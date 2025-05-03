@@ -3,7 +3,7 @@ import { User } from './user.entity';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { OtpType } from 'src/libs/common/constants';
 
-@Entity()
+@Entity('otp')
 export class Otp extends BaseEntity {
   @Column()
   code: string;
