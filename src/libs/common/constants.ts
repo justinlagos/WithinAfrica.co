@@ -15,3 +15,10 @@ export enum OtpType {
   WITHDRAWAL = 'withdrawal',
   BANK_UPDATE = 'bank_update',
 }
+
+export enum VisaStatus {
+  PENDING = 'pending',
+  SUBMITTED = 'submitted',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+}

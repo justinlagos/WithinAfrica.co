@@ -1,8 +1,8 @@
-export interface BaseService {
-  getAll(): Promise<any[]>;
-  getById(id: string): Promise<any>;
-  create(data: any): Promise<any>;
-  update(id: string, data: any): Promise<any>;
-  delete(id: string): Promise<any>;
-  findOne(query: any): Promise<any>;
+export interface BaseService<T> {
+  create(entity: T): Promise<T>;
+  findOne(id: number): Promise<T | null>;
+  findAll(): Promise<T[]>;
+  update(id: number, entity: Partial<T>): Promise<T>;
+  delete(id: number): Promise<void>;
+  findById(id: number): Promise<T | null>;
 }
