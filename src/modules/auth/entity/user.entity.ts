@@ -22,7 +22,7 @@ export class User extends BaseEntity {
   @Column({})
   nationality: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'simple-array', nullable: true })
   travelInterests: string[];
 
   @Column({ default: true })
