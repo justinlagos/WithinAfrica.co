@@ -11,10 +11,11 @@ import { VisaRepository } from '../repository/visa.repository';
 
 @Injectable()
 export class VisaService implements BaseService<Visa> {
-  private primaryClient: AxiosInstance;
-  private fallbackClient: AxiosInstance;
   private logger: Logger;
-  constructor() {
+  constructor(
+    @Inject('PRIMARY_CLIENT') private readonly primaryClient: AxiosInstance,
+    @Inject('FALLBACK_CLIENT') private readonly fallbackClient: AxiosInstance,
+  ) {
     this.logger = new Logger();
   }
 
