@@ -15,13 +15,17 @@ async function bootstrap() {
   app.setGlobalPrefix(globalPrefix);
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
   app.use(cors());
+  app.enableCors({
+    origin: '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+  });
 
-  // Swagger configuration
   const config = new DocumentBuilder()
-    .setTitle('Your API')
-    .setDescription('API documentation')
+    .setTitle('Within Africa API')
+    .setDescription('API documentation for Within Africa')
     .setVersion('1.0')
-    .addBearerAuth() // For JWT authentication
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

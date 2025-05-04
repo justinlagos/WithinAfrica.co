@@ -65,3 +65,24 @@ export enum HotelbedsEndpoints {
   CONTENT_HOTELS = '/hotel-content-api/1.0/hotels',
   CONTENT_RATE_COMMENTS = '/hotel-content-api/1.0/ratecomments'
 }
+export enum RentalType {
+  STANDARD = 'standard',
+  ONE_WAY = 'one-way',
+  MONTHLY = 'monthly',
+}
+
+export enum VehicleCategory {
+  ECONOMY = 'economy',
+  COMPACT = 'compact',
+  SUV = 'suv',
+}
+
+export enum TransmissionType {
+  MANUAL = 'manual',
+  AUTOMATIC = 'automatic',
+}
+
+export enum LocationType {
+  AIRPORT = 'airport',
+  CITY = 'city',
+}
