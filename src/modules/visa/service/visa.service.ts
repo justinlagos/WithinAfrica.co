@@ -73,7 +73,7 @@ export class VisaService implements BaseService<Visa> {
         trackingUrl: 'https://visa-provider.com/track/' + crypto.randomUUID(),
         referenceNumber: 'EVA-' + new Date().getTime(),
       });
-      return await this.visaRepository.save(application);
+      return await this.create(application);
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -119,17 +119,7 @@ export class VisaService implements BaseService<Visa> {
         user.id,
         query,
       );
-
-      return {
-        data: result.data,
-        pagination: {
-          currentPage: result.pagination.page,
-          totalPages: Math.ceil(
-            result.pagination.total / result.pagination.size,
-          ),
-          totalItems: result.pagination.total,
-        },
-      };
+      return result;
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -137,11 +127,10 @@ export class VisaService implements BaseService<Visa> {
 
   async getApplication(applicationId: string, user: User): Promise<Visa> {
     try {
-      const where: any = { id: parseInt(applicationId) };
+      const where: { id: string; userId?: string } = { id: applicationId };
       if (user) {
         where.userId = user.id;
       }
-
       return await this.visaRepository.findOne({ where });
     } catch (error) {
       handleErrorCatch(error);
@@ -302,8 +291,6 @@ export class VisaService implements BaseService<Visa> {
       if (!application) {
         throw new Error('Application not found');
       }
-
-      // Update status from external provider
       const status = await this.checkApplicationStatus(
         application.id.toString(),
       );

@@ -5,6 +5,8 @@ import {
   Logger,
 } from '@nestjs/common';
 import { serialize } from 'class-transformer';
+import { plainToInstance } from 'class-transformer';
+import { validateOrReject } from 'class-validator';
 
 const handleDbErrors = (err) => {
   //foreign key voiation error
@@ -145,3 +147,8 @@ export const isValidDateTime = (dateTimeString: string): boolean => {
 export const serializeObject = (object: any): string => {
   return serialize(object);
 };
+export async function validateDto<T>(DtoClass: new () => T, obj: any): Promise<T> {
+  const dto = plainToInstance(DtoClass, obj);
+  await validateOrReject(dto as any);
+  return dto;
+}

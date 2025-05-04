@@ -6,16 +6,21 @@ import { UserRepository } from './repository/user.repository';
 import { AuthService } from './services/auth.service';
 import { UserService } from './services/user.service';
 import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
+import { AdminController } from './controllers/admin.controller';
+import { AdminService } from './services/admin.service';
+import { VisaRepository } from '../visa/repository/visa.repository';
 
 @Module({
   imports: [],
-  controllers: [AuthController, UserController],
+  controllers: [AuthController, UserController, AdminController],
   providers: [
     UserRepository,
     AuthService,
     UserService,
     OtpRepository,
     FirebaseAuthService,
+    AdminService,
+    VisaRepository,
   ],
 })
 export class AuthModule {}
