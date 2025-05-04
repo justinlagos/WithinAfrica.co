@@ -8,6 +8,7 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { VisaApplicationDto } from '../dto/visa-application.dto';
 import { Visa } from '../entity/visa.entity';
 import { VisaRepository } from '../repository/visa.repository';
+import * as crypto from 'crypto';
 
 @Injectable()
 export class VisaService implements BaseService<Visa> {
@@ -63,6 +64,8 @@ export class VisaService implements BaseService<Visa> {
   @Inject()
   private readonly visaRepository: VisaRepository;
   async submitApplication(dto: VisaApplicationDto): Promise<Visa> {
+    //implementation of external API call to submit application
+    // let externalResponse: any;
     try {
       const application = this.visaRepository.create({
         ...dto,
