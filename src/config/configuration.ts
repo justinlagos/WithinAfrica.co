@@ -64,16 +64,16 @@ class Configuration {
   readonly HOTELBEDS_SHARED_SECRET = process.env
     .HOTELBEDS_SHARED_SECRET as string;
   @IsString()
-  readonly VISA_PRIMARY_API_URL = process.env.VISA_PRIMARY_API_URL as string;
+  readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;
 
   @IsString()
-  readonly VISA_PRIMARY_API_KEY = process.env.VISA_PRIMARY_API_KEY as string;
+  readonly SHERPA_API_KEY = process.env.SHERPA_API_KEY as string;
 
   @IsString()
-  readonly VISA_FALLBACK_API_URL = process.env.VISA_FALLBACK_API_URL as string;
+  readonly FLUXIR_BASE_URL = process.env.FLUXIR_BASE_URL as string;
 
   @IsString()
-  readonly VISA_FALLBACK_API_KEY = process.env.VISA_FALLBACK_API_KEY as string;
+  readonly FLUXIR_BASE_URL_KEY = process.env.FLUXIR_BASE_URL_KEY as string;
 
   constructor() {
     const error = validateSync(this);

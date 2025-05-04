@@ -147,7 +147,10 @@ export const isValidDateTime = (dateTimeString: string): boolean => {
 export const serializeObject = (object: any): string => {
   return serialize(object);
 };
-export async function validateDto<T>(DtoClass: new () => T, obj: any): Promise<T> {
+export async function validateDto<T>(
+  DtoClass: new () => T,
+  obj: any,
+): Promise<T> {
   const dto = plainToInstance(DtoClass, obj);
   await validateOrReject(dto as any);
   return dto;
