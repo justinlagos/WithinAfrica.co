@@ -31,6 +31,7 @@ export enum AmadeusEndpoints {
   HOTEL_OFFERS = '/v3/shopping/hotel-offers',
   HOTEL_RATINGS = '/v2/e-reputation/hotel-sentiments',
   HOTEL_BOOK = '/v1/booking/hotel-bookings',
+  HOTEL_BOOKING = '/v1/booking/hotel-bookings',
   HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels'
 }
 
