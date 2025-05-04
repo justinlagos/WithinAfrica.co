@@ -48,6 +48,22 @@ class Configuration {
   @IsString()
   readonly FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID as string;
 
+
+  @IsString()
+  readonly AMADEUS_BASE_URL = process.env.AMADEUS_BASE_URL as string;
+
+  
+  @IsString()
+  readonly AMADEUS_API_KEY = process.env.AMADEUS_API_KEY as string;
+
+  @IsString()
+  readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
+  
+  @IsString()
+  readonly HOTELBEDS_API_KEY  = process.env.HOTELBEDS_API_KEY as string;
+
+  @IsString()
+  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET  as string;
   constructor() {
     const error = validateSync(this);
 
@@ -58,3 +74,4 @@ class Configuration {
 }
 
 export const Config = new Configuration();
+
