@@ -9,9 +9,10 @@ import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
 import { AdminController } from './controllers/admin.controller';
 import { AdminService } from './services/admin.service';
 import { VisaRepository } from '../visa/repository/visa.repository';
+import { SharedModule } from 'src/shared/shared.module';
 
 @Module({
-  imports: [],
+  imports: [SharedModule],
   controllers: [AuthController, UserController, AdminController],
   providers: [
     UserRepository,
