@@ -8,6 +8,7 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { VisaApplicationDto } from '../dto/visa-application.dto';
 import { Visa } from '../entity/visa.entity';
 import { VisaRepository } from '../repository/visa.repository';
+import * as crypto from 'crypto';
 
 @Injectable()
 export class VisaService implements BaseService<Visa> {
@@ -63,6 +64,8 @@ export class VisaService implements BaseService<Visa> {
   @Inject()
   private readonly visaRepository: VisaRepository;
   async submitApplication(dto: VisaApplicationDto): Promise<Visa> {
+    //implementation of external API call to submit application
+    // let externalResponse: any;
     try {
       const application = this.visaRepository.create({
         ...dto,
@@ -113,7 +116,7 @@ export class VisaService implements BaseService<Visa> {
   ): Promise<{ data: Visa[]; pagination: any }> {
     try {
       const result = await this.visaRepository.findPaginatedByUser(
-        user.id,
+        user.email,
         query,
       );
       return result;
@@ -124,9 +127,9 @@ export class VisaService implements BaseService<Visa> {
 
   async getApplication(applicationId: string, user: User): Promise<Visa> {
     try {
-      const where: { id: string; userId?: string } = { id: applicationId };
+      const where: { id: string; email?: string } = { id: applicationId };
       if (user) {
-        where.userId = user.id;
+        where.email = user.email;
       }
       return await this.visaRepository.findOne({ where });
     } catch (error) {
@@ -134,14 +137,12 @@ export class VisaService implements BaseService<Visa> {
     }
   }
 
-  async checkApplicationStatus(applicationId: string): Promise<any> {
+  async checkApplicationStatus(
+    applicationId: string,
+    application: Visa,
+  ): Promise<any> {
     try {
-      const application = await this.getApplication(applicationId, null);
-      if (!application) {
-        throw new Error('Application not found');
-      }
-
-      let status: any;
+      let status: VisaStatus = VisaStatus.PENDING;
       // if (application.provider === 'ivisa') {
       //   status = await this.checkIVisaStatus(application.externalId);
       // } else {
@@ -149,23 +150,21 @@ export class VisaService implements BaseService<Visa> {
       // }
 
       // Update local status if changed
-      if (status.status !== application.status) {
-        await this.update(applicationId, { status: status.status });
+      if (status !== application.status) {
+        await this.update(applicationId, { status: status });
       }
 
-      return status;
+      return { status };
     } catch (error) {
       handleErrorCatch(error);
     }
   }
 
-  async cancelApplication(applicationId: string): Promise<void> {
+  async cancelApplication(
+    applicationId: string,
+    application: Visa,
+  ): Promise<Visa> {
     try {
-      const application = await this.getApplication(applicationId, null);
-      if (!application) {
-        throw new Error('Application not found');
-      }
-
       // if (application.provider === 'ivisa') {
       //   await this.cancelIVisaApplication(application.externalId);
       // } else {
@@ -173,6 +172,7 @@ export class VisaService implements BaseService<Visa> {
       // }
 
       await this.update(applicationId, { status: VisaStatus.CANCELLED });
+      return await this.findById(applicationId);
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -183,24 +183,20 @@ export class VisaService implements BaseService<Visa> {
     purpose: string,
   ): Promise<any> {
     try {
-      // Try primary API first
-      try {
-        const response = await this.primaryClient.get('/eligibility', {
-          params: { nationality, destination, purpose },
-        });
-        return response.data;
-      } catch (error) {
-        this.logger.error(
-          'Primary API failed, falling back to secondary API',
-          error,
-        );
-        const response = await this.fallbackClient.get('/visa-eligibility', {
-          params: { nationality, destination, purpose },
-        });
-        return response.data;
-      }
+      const response = await this.primaryClient.get('/eligibility', {
+        params: { nationality, destination, purpose },
+      });
+      return response.data;
     } catch (error) {
-      handleErrorCatch(error);
+      this.logger.error('Primary API failed, falling back to Fluxir', error);
+
+      const response = await this.fallbackClient.post('/visa/eligibility', {
+        nationality,
+        destination,
+        purpose,
+      });
+
+      return response.data;
     }
   }
 
@@ -290,6 +286,7 @@ export class VisaService implements BaseService<Visa> {
       }
       const status = await this.checkApplicationStatus(
         application.id.toString(),
+        application,
       );
       return { ...application, ...status };
     } catch (error) {

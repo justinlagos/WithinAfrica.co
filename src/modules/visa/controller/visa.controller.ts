@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
   Param,
   Post,
   Put,
@@ -18,6 +19,7 @@ import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { VisaApplicationDto } from '../dto/visa-application.dto';
 import { VisaService } from '../service/visa.service';
+import { CheckEligibilityDto } from '../dto/check-eligibilty.dto';
 
 @Controller({
   path: 'visa',
@@ -134,8 +136,10 @@ export class VisaController {
     if (!application) {
       return BaseResponse.errorResponse('Application not found', 404);
     }
-
-    const status = await this.service.checkApplicationStatus(applicationId);
+    const status = await this.service.checkApplicationStatus(
+      applicationId,
+      application,
+    );
     return BaseResponse.successResponse(
       status,
       'Application status retrieved successfully',
@@ -144,6 +148,7 @@ export class VisaController {
 
   @UseGuards(AuthGuard)
   @Post('cancel/:applicationId')
+  @HttpCode(200)
   async cancel(
     @Param('applicationId') applicationId: string,
     @CurrentUser() user: User,
@@ -153,19 +158,20 @@ export class VisaController {
       return BaseResponse.errorResponse('Application not found', 404);
     }
 
-    await this.service.cancelApplication(applicationId);
+    const canceledApplication = await this.service.cancelApplication(
+      applicationId,
+      application,
+    );
     return BaseResponse.successResponse(
-      null,
+      canceledApplication,
       'Visa application cancelled successfully',
     );
   }
 
   @Get('check-eligibility')
-  async checkEligibility(
-    @Query('nationality') nationality: string,
-    @Query('destination') destination: string,
-    @Query('purpose') purpose: string,
-  ) {
+  async checkEligibility(@Query() checkEligibilityDto: CheckEligibilityDto) {
+    const { nationality, destination, purpose } = checkEligibilityDto;
+
     // This would typically integrate with external visa eligibility API
     // For now, we'll return a mock response
     const isEligible = await this.service.checkEligibility(

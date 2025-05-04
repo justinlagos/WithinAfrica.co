@@ -3,6 +3,8 @@ import { UserRepository } from '../repository/user.repository';
 import { User } from '../entity/user.entity';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { UpdateUserDto } from '../dto/update-user-dto';
+import { ChangePasswordDto } from '../dto/change-password.dto';
+import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encoder';
 
 @Injectable()
 export class UserService {
@@ -54,6 +56,41 @@ export class UserService {
         role: updatedUser.role,
         lastLoginAt: updatedUser.lastLoginAt,
       };
+    } catch (error) {
+      handleErrorCatch(error);
+    }
+  }
+
+  async changePassword(data: ChangePasswordDto, user: User) {
+    try {
+      const { oldPassword, newPassword, confirmPassword } = data;
+
+      if (newPassword !== confirmPassword) {
+        throw new Error('New password and confirmation do not match');
+      }
+
+      const userExist = await this.userRepository.findOne({
+        where: { id: user.id },
+      });
+
+      if (!userExist) {
+        throw new Error('User not found');
+      }
+
+      const isMatch = await PasswordEncoder.compare(
+        oldPassword,
+        userExist.password,
+      );
+      if (!isMatch) {
+        throw new Error('Old password is incorrect');
+      }
+
+      const hashedPassword = await PasswordEncoder.hash(newPassword);
+      userExist.password = hashedPassword;
+
+      const updatedUser = await this.userRepository.save(userExist);
+
+      return { id: updatedUser.id, email: updatedUser.email };
     } catch (error) {
       handleErrorCatch(error);
     }

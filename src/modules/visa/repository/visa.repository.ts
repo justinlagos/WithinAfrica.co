@@ -32,7 +32,7 @@ export class VisaRepository extends BaseRepository<Visa> {
     return this.findOne({ where: { id } as FindOptionsWhere<Visa> });
   }
 
-  async findPaginatedByUser(userId: string, query: PaginatedQuery) {
+  async findPaginatedByUser(email: string, query: PaginatedQuery) {
     return this.findPaginated(
       {
         page: query.page,
@@ -43,7 +43,7 @@ export class VisaRepository extends BaseRepository<Visa> {
       },
       {
         where: {
-          userId,
+          email,
         },
       },
     );

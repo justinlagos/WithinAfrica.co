@@ -16,9 +16,9 @@ import { UserRepository } from '../auth/repository/user.repository';
       provide: 'PRIMARY_CLIENT',
       useFactory: () => {
         return axios.create({
-          baseURL: Config.VISA_PRIMARY_API_URL,
+          baseURL: Config.SHERPA_BASE_URL,
           headers: {
-            'x-api-key': Config.VISA_PRIMARY_API_KEY,
+            'x-api-key': Config.SHERPA_API_KEY,
           },
         });
       },
@@ -27,9 +27,9 @@ import { UserRepository } from '../auth/repository/user.repository';
       provide: 'FALLBACK_CLIENT',
       useFactory: () => {
         return axios.create({
-          baseURL: Config.VISA_FALLBACK_API_URL,
+          baseURL: Config.FLUXIR_BASE_URL,
           headers: {
-            'x-api-key': Config.VISA_FALLBACK_API_KEY,
+            'x-api-key': Config.FLUXIR_BASE_URL_KEY,
           },
         });
       },

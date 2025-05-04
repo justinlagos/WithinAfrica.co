@@ -48,7 +48,6 @@ class Configuration {
   @IsString()
   readonly FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID as string;
 
-
   @IsString()
   readonly AMADEUS_BASE_URL = process.env.AMADEUS_BASE_URL as string;
   @IsString()
@@ -64,19 +63,26 @@ class Configuration {
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
   @IsString()
 
-  @IsString()
-  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET  as string;
-  @IsString()
-  readonly VISA_PRIMARY_API_URL = process.env.VISA_PRIMARY_API_URL as string;
+  readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
 
   @IsString()
-  readonly VISA_PRIMARY_API_KEY = process.env.VISA_PRIMARY_API_KEY as string;
+  readonly HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY as string;
+
 
   @IsString()
-  readonly VISA_FALLBACK_API_URL = process.env.VISA_FALLBACK_API_URL as string;
+  readonly HOTELBEDS_SHARED_SECRET = process.env
+    .HOTELBEDS_SHARED_SECRET as string;
+  @IsString()
+  readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;
 
   @IsString()
-  readonly VISA_FALLBACK_API_KEY = process.env.VISA_FALLBACK_API_KEY as string;
+  readonly SHERPA_API_KEY = process.env.SHERPA_API_KEY as string;
+
+  @IsString()
+  readonly FLUXIR_BASE_URL = process.env.FLUXIR_BASE_URL as string;
+
+  @IsString()
+  readonly FLUXIR_BASE_URL_KEY = process.env.FLUXIR_BASE_URL_KEY as string;
 
   constructor() {
     const error = validateSync(this);
@@ -88,4 +94,3 @@ class Configuration {
 }
 
 export const Config = new Configuration();
-
