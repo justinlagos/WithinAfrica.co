@@ -48,6 +48,18 @@ class Configuration {
   @IsString()
   readonly FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID as string;
 
+  @IsString()
+  readonly VISA_PRIMARY_API_URL = process.env.VISA_PRIMARY_API_URL as string;
+
+  @IsString()
+  readonly VISA_PRIMARY_API_KEY = process.env.VISA_PRIMARY_API_KEY as string;
+
+  @IsString()
+  readonly VISA_FALLBACK_API_URL = process.env.VISA_FALLBACK_API_URL as string;
+
+  @IsString()
+  readonly VISA_FALLBACK_API_KEY = process.env.VISA_FALLBACK_API_KEY as string;
+
   constructor() {
     const error = validateSync(this);
 
