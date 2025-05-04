@@ -74,16 +74,19 @@ export class AuthService {
       const token = this.signToken(user);
       this.logger.log('Token created successfully');
       return {
-        token,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          nationality: user.nationality,
-          travelInterests: user.travelInterests,
-          createdAt: user.createdAt,
-          updatedAt: user.updatedAt,
-          role: user.role,
+        message: 'User created successfully',
+        data: {
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            nationality: user.nationality,
+            travelInterests: user.travelInterests,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt,
+            role: user.role,
+          },
         },
       };
     } catch (error) {
@@ -111,16 +114,19 @@ export class AuthService {
       }
       const token = this.signToken(user);
       return {
-        token,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          nationality: user.nationality,
-          travelInterests: user.travelInterests,
-          createdAt: user.createdAt,
-          updatedAt: user.updatedAt,
+        message: 'Login successful',
+        data: {
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            role: user.role,
+            nationality: user.nationality,
+            travelInterests: user.travelInterests,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt,
+          },
         },
       };
     } catch (error) {

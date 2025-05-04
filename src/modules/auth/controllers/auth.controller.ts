@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 import { AuthService } from '../services/auth.service';
 import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
 import { SignUpDto } from '../dto/signup.dto';
@@ -18,12 +18,13 @@ export class AuthController {
     private readonly firebaseAuthService: FirebaseAuthService,
   ) {}
 
-  @Post('signup')
+  @Post('register')
   async createUser(@Body() signUpDto: SignUpDto) {
     return await this.authService.signUp(signUpDto);
   }
 
   @Post('login')
+  @HttpCode(200)
   async login(@Body() loginRequestDto: LoginRequestDto) {
     return await this.authService.login(loginRequestDto);
   }
