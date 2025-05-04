@@ -21,4 +21,5 @@ export enum VisaStatus {
   SUBMITTED = 'submitted',
   APPROVED = 'approved',
   REJECTED = 'rejected',
+  CANCELLED = 'cancelled',
 }

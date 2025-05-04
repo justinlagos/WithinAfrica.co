@@ -1,8 +1,7 @@
 export interface BaseService<T> {
   create(entity: T): Promise<T>;
-  findOne(id: number): Promise<T | null>;
   findAll(): Promise<T[]>;
-  update(id: number, entity: Partial<T>): Promise<T>;
-  delete(id: number): Promise<void>;
-  findById(id: number): Promise<T | null>;
+  update(id: string, entity: Partial<T>): Promise<T>;
+  delete(id: string): Promise<void>;
+  findById(id: string): Promise<T | null>;
 }

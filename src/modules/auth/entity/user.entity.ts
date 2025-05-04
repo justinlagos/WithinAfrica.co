@@ -19,7 +19,7 @@ export class User extends BaseEntity {
   @Column({ default: UserRole.USER })
   role: UserRole;
 
-  @Column({})
+  @Column({ type: 'varchar', nullable: true })
   nationality: string;
 
   @Column({ type: 'simple-array', nullable: true })
