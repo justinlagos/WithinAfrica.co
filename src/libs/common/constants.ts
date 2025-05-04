@@ -23,3 +23,25 @@ export enum VisaStatus {
   REJECTED = 'rejected',
   CANCELLED = 'cancelled',
 }
+
+export enum RentalType {
+  STANDARD = 'standard',
+  ONE_WAY = 'one-way',
+  MONTHLY = 'monthly',
+}
+
+export enum VehicleCategory {
+  ECONOMY = 'economy',
+  COMPACT = 'compact',
+  SUV = 'suv',
+}
+
+export enum TransmissionType {
+  MANUAL = 'manual',
+  AUTOMATIC = 'automatic',
+}
+
+export enum LocationType {
+  AIRPORT = 'airport',
+  CITY = 'city',
+}
