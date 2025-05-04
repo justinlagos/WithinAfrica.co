@@ -16,10 +16,9 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
   app.use(cors());
 
-  // Swagger configuration
   const config = new DocumentBuilder()
-    .setTitle('Your API')
-    .setDescription('API documentation')
+    .setTitle('Within Africa API')
+    .setDescription('API documentation for Within Africa')
     .setVersion('1.0')
     .addBearerAuth() // For JWT authentication
     .build();

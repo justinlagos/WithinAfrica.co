@@ -27,13 +27,13 @@ export class VisaController {
   constructor(private readonly service: VisaService) {}
 
   @Post('apply')
-  @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'passportPhoto', maxCount: 1 },
-      { name: 'passportCopy', maxCount: 1 },
-      { name: 'additionalDocuments', maxCount: 5 },
-    ]),
-  )
+  // @UseInterceptors(
+  //   FileFieldsInterceptor([
+  //     { name: 'passportPhoto', maxCount: 1 },
+  //     { name: 'passportCopy', maxCount: 1 },
+  //     { name: 'additionalDocuments', maxCount: 5 },
+  //   ]),
+  // )
   async apply(
     @Body() dto: VisaApplicationDto,
     // @UploadedFiles()
