@@ -1,37 +1,28 @@
 // src/hotels/service/hotelbeds.service.ts
 
-import { Injectable, Logger } from '@nestjs/common';
-import axios from 'axios';
-import { Config } from 'src/config';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { HotelSearchDto, HotelSearchResult } from '../dto/hotel-search.dto';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { AxiosInstance } from 'axios';
 
 @Injectable()
 export class HotelbedsService {
   private readonly logger = new Logger(HotelbedsService.name);
 
+  constructor(
+    @Inject('HOTELBEDS_CLIENT') private readonly http: AxiosInstance,
+  ) {}
+
   async searchHotels(payload: HotelSearchDto): Promise<HotelSearchResult[]> {
     const { destination, checkInDate, checkOutDate, guests } = payload;
-    
-    this.logger.debug('Hotelbeds Auth Header:', {
-      key: Config.HOTELBEDS_API_KEY,
-      secret: Config.HOTELBEDS_SHARED_SECRET,
-      header: Buffer.from(`${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`).toString('base64'),
-    });
 
     try {
-      const response = await axios.get(`${Config.HOTELBEDS_BASE_URL}/hotel-api/1.0/hotels`, {
+      const response = await this.http.get('/hotel-api/1.0/hotels', {
         params: {
           destination,
           checkIn: checkInDate,
           checkOut: checkOutDate,
           occupancies: JSON.stringify([{ adults: guests, rooms: 1 }]),
-        },
-        headers: {
-          Authorization:
-            'Basic ' +
-            Buffer.from(`${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`).toString('base64'),
-          Accept: 'application/json',
         },
       });
 
@@ -50,9 +41,9 @@ export class HotelbedsService {
         amenities: hotel.facilities?.map((f: any) => f.description?.content) || [],
       }));
     } catch (error) {
-      this.logger.error('❌ Hotelbeds API error:', error?.response?.data || error.message);
+      this.logger.error('Hotelbeds API failed:', error?.response?.data || error.message);
       handleErrorCatch(error);
-      return [];
+      throw new Error('Hotelbeds search failed');
     }
   }
 }

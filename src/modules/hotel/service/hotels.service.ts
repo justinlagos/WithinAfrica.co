@@ -20,32 +20,29 @@ export class HotelsService implements BaseService<Hotel> {
     private readonly hotelbedsService: HotelbedsService,
   ) {}
 
-  async create(entity: Hotel): Promise<Hotel | null> {
+  async create(entity: Hotel): Promise<Hotel> {
     try {
       const hotel = this.hotelRepository.create(entity);
       return await this.hotelRepository.save(hotel);
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
-  async findAll(): Promise<Hotel[] | null> {
+  async findAll(): Promise<Hotel[]> {
     try {
       return await this.hotelRepository.findAll();
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
-  async update(id: string, entity: Partial<Hotel>): Promise<Hotel | null> {
+  async update(id: string, entity: Partial<Hotel>): Promise<Hotel> {
     try {
       await this.hotelRepository.findOneAndUpdateById(id, entity);
       return await this.findById(id);
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
@@ -57,12 +54,13 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async findById(id: string): Promise<Hotel | null> {
+  async findById(id: string): Promise<Hotel> {
     try {
-      return await this.hotelRepository.findById(id);
+      const hotel = await this.hotelRepository.findById(id);
+      if (!hotel) throw new Error('Hotel not found');
+      return hotel;
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
@@ -71,7 +69,6 @@ export class HotelsService implements BaseService<Hotel> {
       return await this.hotelRepository.findPaginated(query);
     } catch (error) {
       handleErrorCatch(error);
-      return { data: [], pagination: { total: 0, size: query.size, page: query.page } };
     }
   }
 
@@ -80,7 +77,6 @@ export class HotelsService implements BaseService<Hotel> {
       return await this.hotelRepository.findByCity(city);
     } catch (error) {
       handleErrorCatch(error);
-      return [];
     }
   }
 
@@ -88,23 +84,17 @@ export class HotelsService implements BaseService<Hotel> {
     try {
       return await this.amadeusService.searchHotels(dto);
     } catch (error) {
-      this.logger.warn('⚠️ Amadeus failed. Falling back to Hotelbeds.');
-      try {
-        return await this.hotelbedsService.searchHotels(dto);
-      } catch (fallbackError) {
-        handleErrorCatch(fallbackError);
-        return [];
-      }
+      this.logger.warn('Amadeus failed. Falling back to Hotelbeds.');
+      return await this.hotelbedsService.searchHotels(dto);
     }
   }
 
-  async bookHotel(hotel: Partial<Hotel>): Promise<Hotel | null> {
+  async bookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
     try {
       const entity = this.hotelRepository.create(hotel);
       return await this.hotelRepository.save(entity);
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
@@ -117,11 +107,10 @@ export class HotelsService implements BaseService<Hotel> {
       });
     } catch (error) {
       handleErrorCatch(error);
-      return { data: [], pagination: { total: 0, size: query.size, page: query.page } };
     }
   }
 
-  async cancelBooking(id: string, userId: string): Promise<Hotel | null> {
+  async cancelBooking(id: string, userId: string): Promise<Hotel> {
     try {
       const booking = await this.hotelRepository.findById(id);
       if (!booking || booking.userId !== userId) {
@@ -131,7 +120,6 @@ export class HotelsService implements BaseService<Hotel> {
       return await this.hotelRepository.save(booking);
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 }

@@ -49,10 +49,8 @@ export class HotelBookingDto {
     checkInDate: string;
     checkOutDate: string;
     guests: number;
-    userId: string; // assuming user is authenticated
+    userId: string; 
   }
-  
-// src/hotels/hotel-search.dto.ts/hotel.interfaces.ts
 
 export interface HotelSearchResult {
     id: string;
