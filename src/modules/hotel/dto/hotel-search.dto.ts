@@ -1,7 +1,7 @@
 // src/hotels/dto/hotel-search.dto.ts
 
 import { IsString, IsDateString, IsNumber, Min, IsOptional } from 'class-validator';
-
+import { Type } from 'class-transformer';
 export class HotelSearchDto {
   @IsString()
   destination: string;
@@ -14,6 +14,7 @@ export class HotelSearchDto {
 
   @IsNumber()
   @Min(1)
+  @Type(() => Number)
   guests: number;
 
   @IsOptional()
@@ -48,10 +49,8 @@ export class HotelBookingDto {
     checkInDate: string;
     checkOutDate: string;
     guests: number;
-    userId: string; // assuming user is authenticated
+    userId: string; 
   }
-  
-// src/hotels/hotel-search.dto.ts/hotel.interfaces.ts
 
 export interface HotelSearchResult {
     id: string;

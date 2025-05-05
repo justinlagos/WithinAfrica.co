@@ -54,12 +54,13 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async findById(id: string): Promise<Hotel | null> {
+  async findById(id: string): Promise<Hotel> {
     try {
-      return await this.hotelRepository.findById(id);
+      const hotel = await this.hotelRepository.findById(id);
+      if (!hotel) throw new Error('Hotel not found');
+      return hotel;
     } catch (error) {
       handleErrorCatch(error);
-      return null;
     }
   }
 
@@ -83,7 +84,7 @@ export class HotelsService implements BaseService<Hotel> {
     try {
       return await this.amadeusService.searchHotels(dto);
     } catch (error) {
-      this.logger.warn('⚠️ Amadeus failed. Falling back to Hotelbeds.');
+      this.logger.warn('Amadeus failed. Falling back to Hotelbeds.');
       return await this.hotelbedsService.searchHotels(dto);
     }
   }
@@ -115,7 +116,6 @@ export class HotelsService implements BaseService<Hotel> {
       if (!booking || booking.userId !== userId) {
         throw new Error('Booking not found or access denied');
       }
-
       booking.status = 'CANCELLED';
       return await this.hotelRepository.save(booking);
     } catch (error) {
