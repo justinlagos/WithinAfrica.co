@@ -48,4 +48,7 @@ export class Visa extends BaseEntity {
 
   @Column({ nullable: true })
   referenceNumber: string;
+
+  @Column({ nullable: true })
+  provider: string;
 }

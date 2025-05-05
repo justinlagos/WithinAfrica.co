@@ -5,6 +5,7 @@ import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { User } from '../entity/user.entity';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { UpdateUserDto } from '../dto/update-user-dto';
+import { ChangePasswordDto } from '../dto/change-password.dto';
 
 @Controller({
   path: 'user',
@@ -27,5 +28,15 @@ export class UserController {
   ): Promise<BaseResponse<Partial<User>>> {
     const data = await this.userService.updateUser(updateUserDto, user);
     return BaseResponse.successResponse(data, 'User updated successfully');
+  }
+
+  @UseGuards(AuthGuard)
+  @Patch('change-password')
+  async changePassword(
+    @Body() updateUserDto: ChangePasswordDto,
+    @CurrentUser() user: User,
+  ): Promise<BaseResponse<Partial<User>>> {
+    const data = await this.userService.changePassword(updateUserDto, user);
+    return BaseResponse.successResponse(data, 'Password updated successfully');
   }
 }

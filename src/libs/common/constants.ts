@@ -14,6 +14,8 @@ export enum OtpType {
   SIGNUP = 'signup',
   WITHDRAWAL = 'withdrawal',
   BANK_UPDATE = 'bank_update',
+  PASSWORD_RESET = 'password_reset',
+  EMAIL_VERIFICATION = 'email_verification',
 }
 
 export enum VisaStatus {
@@ -38,7 +40,7 @@ export enum AmadeusEndpoints {
 export enum HotelSource {
   BEDBANK = 'BEDBANK',
   DIRECTCHAIN = 'DIRECTCHAIN',
-  ALL = 'ALL'
+  ALL = 'ALL',
 }
 
 export enum HotelAmenity {
@@ -56,7 +58,7 @@ export enum HotelAmenity {
   MASSAGE = 'MASSAGE',
   BAR = 'BAR',
   ROOM_SERVICE = 'ROOM_SERVICE',
-  MINIBAR = 'MINIBAR'
+  MINIBAR = 'MINIBAR',
 }
 export enum HotelbedsEndpoints {
   AVAILABILITY = '/hotel-api/1.0/hotels',
@@ -64,7 +66,7 @@ export enum HotelbedsEndpoints {
   BOOKING = '/hotel-api/1.0/bookings',
   CANCELLATION = '/hotel-api/1.0/bookings/{reference}/cancellation',
   CONTENT_HOTELS = '/hotel-content-api/1.0/hotels',
-  CONTENT_RATE_COMMENTS = '/hotel-content-api/1.0/ratecomments'
+  CONTENT_RATE_COMMENTS = '/hotel-content-api/1.0/ratecomments',
 }
 export enum RentalType {
   STANDARD = 'standard',
