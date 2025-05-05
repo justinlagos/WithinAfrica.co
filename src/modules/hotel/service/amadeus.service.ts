@@ -83,7 +83,6 @@ export class AmadeusService {
     } catch (mainError) {
       this.logger.error('Amadeus hotel search failed:', mainError?.response?.data || mainError.message);
       handleErrorCatch(mainError);
-      return [];
     }
   }
 }
