@@ -53,21 +53,14 @@ class Configuration {
   @IsString()
   readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
 
- @IsString()
- readonly HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY as string;
+  @IsString()
+  readonly HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY as string;
 
   @IsString()
   readonly AMADEUS_CLIENT_ID = process.env.AMADEUS_CLIENT_ID as string;
 
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
-  @IsString()
-
-  readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
-
-  @IsString()
-  readonly HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY as string;
-
 
   @IsString()
   readonly HOTELBEDS_SHARED_SECRET = process.env
