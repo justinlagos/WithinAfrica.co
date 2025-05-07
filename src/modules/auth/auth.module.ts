@@ -10,6 +10,7 @@ import { AdminController } from './controllers/admin.controller';
 import { AdminService } from './services/admin.service';
 import { VisaRepository } from '../visa/repository/visa.repository';
 import { SharedModule } from 'src/shared/shared.module';
+import { RentalRepository } from '../cars/repository/rental.repository';
 
 @Module({
   imports: [SharedModule],
@@ -22,6 +23,7 @@ import { SharedModule } from 'src/shared/shared.module';
     FirebaseAuthService,
     AdminService,
     VisaRepository,
+    RentalRepository,
   ],
 })
 export class AuthModule {}
