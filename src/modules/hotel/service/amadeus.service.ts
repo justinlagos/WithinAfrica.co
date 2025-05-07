@@ -1,10 +1,10 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AxiosInstance } from 'axios';
 import { Config } from 'src/config';
-import { HotelSearchDto, HotelSearchResult } from '../dto/hotel-search.dto';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
 import { AmadeusEndpoints } from 'src/libs/common/constants';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
-
+import {HotelSearchDto} from '../dto/hotel-search.dto'
 @Injectable()
 export class AmadeusService {
   private readonly logger = new Logger(AmadeusService.name);
@@ -16,18 +16,24 @@ export class AmadeusService {
   ) {}
 
   private async getAccessToken(): Promise<string> {
+    this.logger.debug(`Amadeus client ID: "${Config.AMADEUS_CLIENT_ID}"`);
+    this.logger.debug(`Amadeus client secret length: ${Config.AMADEUS_CLIENT_SECRET.length}`);
+
     const now = Date.now();
     if (this.accessToken && this.tokenExpiry > now) return this.accessToken;
 
     try {
+      const params = new URLSearchParams();
+      params.append('grant_type', 'client_credentials');
+      params.append('client_id', Config.AMADEUS_CLIENT_ID);
+      params.append('client_secret', Config.AMADEUS_CLIENT_SECRET);
+
       const response = await this.amadeusClient.post(
         '/v1/security/oauth2/token',
-        new URLSearchParams({
-          grant_type: 'client_credentials',
-          client_id: Config.AMADEUS_CLIENT_ID,
-          client_secret: Config.AMADEUS_CLIENT_SECRET,
-        }),
-        { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } },
+        params,
+        {
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        },
       );
 
       this.accessToken = response.data.access_token;

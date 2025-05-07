@@ -50,6 +50,7 @@ class Configuration {
 
   @IsString()
   readonly AMADEUS_BASE_URL = process.env.AMADEUS_BASE_URL as string;
+  
   @IsString()
   readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
 
@@ -62,9 +63,10 @@ class Configuration {
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
 
+
   @IsString()
-  readonly HOTELBEDS_SHARED_SECRET = process.env
-    .HOTELBEDS_SHARED_SECRET as string;
+  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET as string;
+
   @IsString()
   readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;
 
@@ -73,6 +75,22 @@ class Configuration {
 
   @IsString()
   readonly FLUXIR_BASE_URL = process.env.FLUXIR_BASE_URL as string;
+
+
+  @IsString()
+  readonly WEATHER_API_KEY = process.env.WEATHER_API_KEY as string;
+
+  @IsString()
+  readonly TIMEZONE_API_KEY = process.env.TIMEZONE_API_KEY as string;
+
+  @IsString()
+  readonly FRANKFURTER_API_KEY = process.env.FRANKFURTER_API_KEY as string;
+
+  // @IsString()
+  // readonly CURRENCYFREAKS_API_KEY = process.env.CURRENCYFREAKS_API_KEY as string;
+
+  @IsString()
+  readonly EXCHANGEHOST_API_KEY = process.env.EXCHANGEHOST_API_KEY as string;
 
   @IsString()
   readonly FLUXIR_BASE_URL_KEY = process.env.FLUXIR_BASE_URL_KEY as string;
