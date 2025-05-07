@@ -155,3 +155,29 @@ export async function validateDto<T>(
   await validateOrReject(dto as any);
   return dto;
 }
+const regionMap: Record<string, string> = {
+  // AFRICA
+  NG: 'Africa', GH: 'Africa', ZA: 'Africa', KE: 'Africa', CI: 'Africa', MA: 'Africa',
+
+  // EUROPE
+  FR: 'Europe', DE: 'Europe', IT: 'Europe', ES: 'Europe', NL: 'Europe',
+
+  // ASIA
+  CN: 'Asia', IN: 'Asia', JP: 'Asia', AE: 'Asia', SG: 'Asia',
+
+  // NORTH AMERICA
+  US: 'North America', CA: 'North America', MX: 'North America',
+
+  // SOUTH AMERICA
+  BR: 'South America', AR: 'South America', CO: 'South America',
+
+  // OCEANIA
+  AU: 'Oceania', NZ: 'Oceania',
+
+  // FALLBACK
+  DEFAULT: 'Unknown',
+};
+
+export const getRegionFromCountryCode = (code: string): string => {
+  return regionMap[code.toUpperCase()] || regionMap.DEFAULT;
+};
