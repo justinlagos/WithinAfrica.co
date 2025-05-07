@@ -89,3 +89,16 @@ export enum LocationType {
   AIRPORT = 'airport',
   CITY = 'city',
 }
+export enum TravelStyle {
+  BUDGET = 'budget',
+  MID = 'mid',
+  LUXURY = 'luxury',
+}
+export enum ToolkitCategory {
+  VISA = 'Visa & Immigration',
+  HEALTH = 'Health & Safety',
+  MONEY = 'Money Matters',
+  CULTURE = 'Local Culture',
+  TRANSPORT = 'Transportation',
+  PACKING = 'Packing Guide'
+}

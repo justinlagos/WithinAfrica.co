@@ -20,20 +20,19 @@ import { UserRepository } from '../auth/repository/user.repository';
 
     {
       provide: 'AMADEUS_CLIENT',
-      useFactory: () => {
-        return axios.create({
+      useFactory: () =>
+        axios.create({
           baseURL: Config.AMADEUS_BASE_URL,
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
           },
-        });
-      },
+        }),
     },
 
     {
       provide: 'HOTELBEDS_CLIENT',
-      useFactory: () => {
-        return axios.create({
+      useFactory: () =>
+        axios.create({
           baseURL: Config.HOTELBEDS_BASE_URL,
           headers: {
             Accept: 'application/json',
@@ -41,8 +40,7 @@ import { UserRepository } from '../auth/repository/user.repository';
               'Basic ' +
               Buffer.from(`${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`).toString('base64'),
           },
-        });
-      },
+        }),
     },
   ],
 })

@@ -1,10 +1,10 @@
 // src/hotels/service/hotelbeds.service.ts
 
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { HotelSearchDto, HotelSearchResult } from '../dto/hotel-search.dto';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { AxiosInstance } from 'axios';
-
+import { HotelSearchResult} from '../dto/hotel-booking-type'
 @Injectable()
 export class HotelbedsService {
   private readonly logger = new Logger(HotelbedsService.name);
