@@ -132,6 +132,8 @@ export class AuthService {
             travelInterests: user.travelInterests,
             createdAt: user.createdAt,
             updatedAt: user.updatedAt,
+            lastLoginAt: new Date(),
+            lastSearchedCountry: user.lastSearchedCountry,
           },
         },
       };
@@ -219,6 +221,7 @@ export class AuthService {
 
       return {
         message: 'Password reset email sent',
+        data: {},
       };
     } catch (error) {
       handleErrorCatch(error);
