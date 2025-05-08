@@ -4,21 +4,17 @@ import { Config } from 'src/config';
 import { HotelSearchResult } from '../dto/hotel-booking-type';
 import { AmadeusEndpoints } from 'src/libs/common/constants';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
-import {HotelSearchDto} from '../dto/hotel-search.dto'
+import { HotelSearchDto } from '../dto/hotel-search.dto';
+
 @Injectable()
 export class AmadeusService {
   private readonly logger = new Logger(AmadeusService.name);
   private accessToken: string | null = null;
-  private tokenExpiry: number = 0;
+  private tokenExpiry = 0;
 
-  constructor(
-    @Inject('AMADEUS_CLIENT') private readonly amadeusClient: AxiosInstance,
-  ) {}
+  constructor(@Inject('AMADEUS_CLIENT') private readonly amadeusClient: AxiosInstance) {}
 
   private async getAccessToken(): Promise<string> {
-    this.logger.debug(`Amadeus client ID: "${Config.AMADEUS_CLIENT_ID}"`);
-    this.logger.debug(`Amadeus client secret length: ${Config.AMADEUS_CLIENT_SECRET.length}`);
-
     const now = Date.now();
     if (this.accessToken && this.tokenExpiry > now) return this.accessToken;
 
@@ -30,7 +26,7 @@ export class AmadeusService {
 
       const response = await this.amadeusClient.post(
         '/v1/security/oauth2/token',
-        params,
+        params.toString(),
         {
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         },
@@ -38,11 +34,11 @@ export class AmadeusService {
 
       this.accessToken = response.data.access_token;
       this.tokenExpiry = now + response.data.expires_in * 1000;
+      this.logger.debug('✅ Amadeus access token acquired');
       return this.accessToken;
     } catch (error) {
-      this.logger.error('Failed to get Amadeus access token:', error?.response?.data || error.message);
+      this.logger.error('❌ Token acquisition failed', error?.response?.data || error.message);
       handleErrorCatch(error);
-      throw new Error('Amadeus token fetch failed');
     }
   }
 
@@ -51,29 +47,80 @@ export class AmadeusService {
       const token = await this.getAccessToken();
       const { destination, checkInDate, checkOutDate, guests } = payload;
 
-      const hotelResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_OFFERS, {
-        params: { cityCode: destination, checkInDate, checkOutDate, adults: guests },
+      this.logger.debug(`🔍 Searching hotels for cityCode=${destination}, checkIn=${checkInDate}, checkOut=${checkOutDate}, guests=${guests}`);
+
+      // Get hotels in city
+      const cityResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_BY_CITY, {
         headers: { Authorization: `Bearer ${token}` },
+        params: {
+          cityCode: destination,
+          radius: payload.radius || 10,
+          radiusUnit: 'KM',
+          hotelSource: 'ALL',
+        },
       });
 
-      const hotels = hotelResponse.data.data || [];
-      const hotelIds = hotels.map((h: any) => h.hotel.hotelId).join(',');
+      const hotelsInCity = cityResponse.data?.data || [];
+      const hotelIds = hotelsInCity.map((h: any) => h.hotelId).slice(0, 20);
 
+      if (!hotelIds.length) throw new Error('No hotels found for the specified city.');
+
+      this.logger.debug(`🏨 Found ${hotelIds.length} hotelIds in city:`);
+      this.logger.debug(hotelIds);
+
+      // Try to get hotel offers
+      let hotels: any[] = [];
+      try {
+        const offersResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_OFFERS, {
+          headers: { Authorization: `Bearer ${token}` },
+          params: {
+            hotelIds: hotelIds.join(','),
+            checkInDate,
+            checkOutDate,
+            adults: guests,
+          },
+        });
+
+        hotels = offersResponse.data?.data || [];
+        this.logger.debug(`💰 Offers received for ${hotels.length} hotels.`);
+      } catch (offerError) {
+        this.logger.warn('💰 Offer fetch failed. Falling back to city listings.', offerError?.response?.data || offerError.message);
+      }
+
+      // If no offers, fallback to showing hotels only
+      if (!hotels.length) {
+        this.logger.debug('📭 No offers available. Returning fallback hotel list.');
+        return hotelsInCity.map((hotel: any) => ({
+          id: hotel.hotelId,
+          name: hotel.name,
+          city: hotel.iataCode,
+          country: hotel.address?.countryCode || '',
+          latitude: hotel.geoCode?.latitude,
+          longitude: hotel.geoCode?.longitude,
+          price: null,
+          currency: null,
+          rating: null,
+          amenities: [],
+          note: 'No availability for selected dates',
+        }));
+      }
+
+      // ratings fetch
       const ratingsMap: Record<string, number> = {};
-
       try {
         const ratingsResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_RATINGS, {
-          params: { hotelIds },
+          params: { hotelIds: hotelIds.join(',') },
           headers: { Authorization: `Bearer ${token}` },
         });
 
-        for (const r of ratingsResponse.data.data || []) {
+        for (const r of ratingsResponse.data?.data || []) {
           ratingsMap[r.hotelId] = r.overallRating;
         }
       } catch (ratingsError) {
-        this.logger.warn('Failed to fetch hotel ratings:', ratingsError?.response?.data || ratingsError.message);
+        this.logger.warn('⚠️ Hotel ratings fetch failed:', ratingsError?.response?.data || ratingsError.message);
       }
 
+      // Format successful hotel list
       return hotels.map((item: any) => ({
         id: item.hotel.hotelId,
         name: item.hotel.name,
@@ -81,14 +128,14 @@ export class AmadeusService {
         country: item.hotel.address?.countryCode || '',
         latitude: item.hotel.latitude || item.hotel.geoCode?.latitude,
         longitude: item.hotel.longitude || item.hotel.geoCode?.longitude,
-        price: parseFloat(item.offers[0].price.total),
-        currency: item.offers[0].price.currency,
+        price: parseFloat(item.offers?.[0]?.price?.total || '0'),
+        currency: item.offers?.[0]?.price?.currency || '',
         rating: ratingsMap[item.hotel.hotelId] || 0,
         amenities: [],
       }));
-    } catch (mainError) {
-      this.logger.error('Amadeus hotel search failed:', mainError?.response?.data || mainError.message);
-      handleErrorCatch(mainError);
+    } catch (error) {
+      this.logger.error('❌ Amadeus hotel search failed:', error?.response?.data || error.message);
+      handleErrorCatch(error);
     }
   }
 }

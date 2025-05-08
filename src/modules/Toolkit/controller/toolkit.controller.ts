@@ -7,6 +7,8 @@ import {
   Post,
   Put,
   Query,
+  Res,
+  UseGuards,
 } from '@nestjs/common';
 import { ToolkitService } from '../service/toolkit.service';
 import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
@@ -15,6 +17,7 @@ import { ToolkitCategory } from 'src/libs/common';
 import { TravelStyle } from 'src/libs/common/constants';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { validateDto } from 'src/libs/common/helpers/util';
+import { Response } from 'express';
 
 @Controller({
   path: 'toolkit',
@@ -28,6 +31,33 @@ export class ToolkitController {
     const validated = await validateDto(CreateToolkitEntryDto, dto);
     const entry = await this.toolkitService.create(validated);
     return BaseResponse.successResponse(entry, 'Toolkit entry created');
+  }
+
+  @Get()
+  async findAll(@Query('category') category?: ToolkitCategory) {
+    const entries = category
+      ? await this.toolkitService.findByCategory(category)
+      : await this.toolkitService.findAllGrouped();
+    return BaseResponse.successResponse(entries, 'Toolkit entries fetched');
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    const entry = await this.toolkitService.findOne(id);
+    return BaseResponse.successResponse(entry, 'Toolkit entry found');
+  }
+
+  @Put(':id')
+  async update(@Param('id') id: string, @Body() dto: UpdateToolkitEntryDto) {
+    const validated = await validateDto(UpdateToolkitEntryDto, dto);
+    const updated = await this.toolkitService.update(id, validated);
+    return BaseResponse.successResponse(updated, 'Toolkit entry updated');
+  }
+
+  @Delete(':id')
+  async remove(@Param('id') id: string) {
+    const deleted = await this.toolkitService.remove(id);
+    return BaseResponse.successResponse(deleted, 'Toolkit entry deleted');
   }
 
   @Get('planner/budget')
@@ -72,30 +102,9 @@ export class ToolkitController {
     return BaseResponse.successResponse(result, 'Currency converted');
   }
 
-  @Get()
-  async findAll(@Query('category') category?: ToolkitCategory) {
-    const entries = category
-      ? await this.toolkitService.findByCategory(category)
-      : await this.toolkitService.findAllGrouped();
-    return BaseResponse.successResponse(entries, 'Toolkit entries fetched');
-  }
-
-  @Get(':id')
-  async findOne(@Param('id') id: string) {
-    const entry = await this.toolkitService.findOne(id);
-    return BaseResponse.successResponse(entry, 'Toolkit entry found');
-  }
-
-  @Put(':id')
-  async update(@Param('id') id: string, @Body() dto: UpdateToolkitEntryDto) {
-    const validated = await validateDto(UpdateToolkitEntryDto, dto);
-    const updated = await this.toolkitService.update(id, validated);
-    return BaseResponse.successResponse(updated, 'Toolkit entry updated');
-  }
-
-  @Delete(':id')
-  async remove(@Param('id') id: string) {
-    const deleted = await this.toolkitService.remove(id);
-    return BaseResponse.successResponse(deleted, 'Toolkit entry deleted');
+  @Get('packing-list/pdf')
+  async downloadPackingList(@Query('items') items: string, @Res() res: Response) {
+    const itemList = items?.split(',').map(i => i.trim()) || [];
+    return await this.toolkitService.generatePackingListPDF(itemList, res);
   }
 }
