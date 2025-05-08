@@ -61,6 +61,8 @@ class Configuration {
   readonly AMADEUS_CLIENT_ID = process.env.AMADEUS_CLIENT_ID as string;
 
   @IsString()
+  readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
+  @IsString()
   readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET as string;
 
   @IsString()
