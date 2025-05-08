@@ -2,21 +2,21 @@ import {
   Body,
   Controller,
   Get,
+  Param,
   Post,
   Query,
   UseGuards,
-  Param,
 } from '@nestjs/common';
-import { HotelsService } from '../service/hotels.service';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelBookingDto } from '../dto/hotel-booking.dto';
-import { BaseResponse } from 'src/libs/core/base/base.response';
-import { validateDto } from 'src/libs/common/helpers/util';
-import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
-import { User } from 'src/modules/auth/entity/user.entity';
-import { PaginatedQuery } from 'src/libs/types/global-types';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { validateDto } from 'src/libs/common/helpers/util';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
+import { BaseResponse } from 'src/libs/core/base/base.response';
+import { PaginatedQuery } from 'src/libs/types/global-types';
+import { User } from 'src/modules/auth/entity/user.entity';
+import { HotelBookingDto } from '../dto/hotel-booking.dto';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
+import { HotelsService } from '../service/hotels.service';
 
 @Controller({
   path: 'hotels',
@@ -28,8 +28,7 @@ export class HotelsController {
   @Get('search')
   async search(
     @Query() query: Record<string, any>,
-    @Query('radius') radius = 10
-
+    @Query('radius') radius = 10,
   ) {
     const dto = await validateDto(HotelSearchDto, query);
     const hotels = await this.service.searchHotels(dto);
@@ -56,20 +55,20 @@ export class HotelsController {
       filterBy: 'status',
       filter: status,
     });
-    return PaginatedResponse.successResponse(result.data, result.pagination, 'Fetched');
+    return PaginatedResponse.successResponse(
+      result.data,
+      result.pagination,
+      'Fetched',
+    );
   }
 
   @Post('cancel/:id')
   @UseGuards(AuthGuard)
   async cancelBooking(@Param('id') id: string, @CurrentUser() user: User) {
     const cancelled = await this.service.cancelBooking(id, user.id);
-    return BaseResponse.successResponse(cancelled, 'Hotel booking cancelled successfully');
+    return BaseResponse.successResponse(
+      cancelled,
+      'Hotel booking cancelled successfully',
+    );
   }
-
-
-
-
-
 }
-
-

@@ -1,10 +1,8 @@
-// src/toolkit/repository/toolkit.repository.ts
-
-import { ToolkitCategory } from 'src/libs/common';
 import { InjectEntityManager } from '@nestjs/typeorm';
-import { EntityManager, FindOptionsWhere } from 'typeorm';
+import { ToolkitCategory } from 'src/libs/common';
 import { BaseRepository } from 'src/libs/core/base/base.repository';
 import { PaginatedQuery } from 'src/libs/types/global-types';
+import { EntityManager, FindOptionsWhere } from 'typeorm';
 import { ToolkitEntry } from '../entity/toolkit.entity';
 export class ToolkitRepository extends BaseRepository<ToolkitEntry> {
   constructor(
@@ -22,8 +20,14 @@ export class ToolkitRepository extends BaseRepository<ToolkitEntry> {
     return this.findAll({ where: { category } });
   }
 
-  async findOneAndUpdateById(id: string, data: Partial<ToolkitEntry>): Promise<ToolkitEntry> {
-    return this.findOneAndUpdate({ id } as FindOptionsWhere<ToolkitEntry>, data);
+  async findOneAndUpdateById(
+    id: string,
+    data: Partial<ToolkitEntry>,
+  ): Promise<ToolkitEntry> {
+    return this.findOneAndUpdate(
+      { id } as FindOptionsWhere<ToolkitEntry>,
+      data,
+    );
   }
 
   async deleteById(id: string): Promise<{ status: boolean }> {

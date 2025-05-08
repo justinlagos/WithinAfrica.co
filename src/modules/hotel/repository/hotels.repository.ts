@@ -1,10 +1,8 @@
-// src/hotels/repository/hotels.repository.ts
-
-import { BaseRepository } from 'src/libs/core/base/base.repository';
-import { Hotel } from '../entity/hotel.entity';
-import { EntityManager, FindOptionsWhere } from 'typeorm';
 import { InjectEntityManager } from '@nestjs/typeorm';
+import { BaseRepository } from 'src/libs/core/base/base.repository';
 import { PaginatedQuery } from 'src/libs/types/global-types';
+import { EntityManager, FindOptionsWhere } from 'typeorm';
+import { Hotel } from '../entity/hotel.entity';
 
 export class HotelRepository extends BaseRepository<Hotel> {
   constructor(
@@ -22,7 +20,10 @@ export class HotelRepository extends BaseRepository<Hotel> {
     return this.findAll({ where: { city } });
   }
 
-  async findOneAndUpdateById(id: string, entity: Partial<Hotel>): Promise<Hotel> {
+  async findOneAndUpdateById(
+    id: string,
+    entity: Partial<Hotel>,
+  ): Promise<Hotel> {
     return this.findOneAndUpdate({ id } as FindOptionsWhere<Hotel>, entity);
   }
 

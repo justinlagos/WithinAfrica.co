@@ -1,12 +1,9 @@
-// entity/toolkit.entity.ts
-import { Column, Entity, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, } from 'typeorm';
 import { ToolkitCategory } from 'src/libs/common';
+import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Column, Entity } from 'typeorm';
 
 @Entity('toolkit_entries')
-export class ToolkitEntry {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
-
+export class ToolkitEntry extends BaseEntity {
   @Column({ type: 'enum', enum: ToolkitCategory })
   category: ToolkitCategory;
 
@@ -21,11 +18,4 @@ export class ToolkitEntry {
 
   @Column({ default: false })
   isGlobal: boolean;
-
-  @CreateDateColumn()
-  createdAt: Date;
-
-  @UpdateDateColumn()
-  updatedAt: Date;
-
 }
