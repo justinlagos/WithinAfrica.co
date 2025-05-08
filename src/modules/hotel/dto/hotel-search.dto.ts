@@ -1,8 +1,7 @@
-// src/hotels/dto/hotel-search.dto.ts
-
 import { IsString, IsDateString, IsNumber, Min, IsOptional } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
+
 export class HotelSearchDto {
   @IsString()
   destination: string;
@@ -37,29 +36,9 @@ export class HotelSearchDto {
   @IsOptional()
   @IsString()
   ratings?: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  radius?: number; 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

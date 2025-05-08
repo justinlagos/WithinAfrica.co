@@ -25,7 +25,7 @@ export enum VisaStatus {
   REJECTED = 'rejected',
   CANCELLED = 'cancelled',
 }
-// src/hotels/constants/hotel.constants.ts
+
 export enum AmadeusEndpoints {
   HOTEL_BY_CITY = '/v1/reference-data/locations/hotels/by-city',
   HOTEL_BY_GEOCODE = '/v1/reference-data/locations/hotels/by-geocode',
@@ -35,6 +35,7 @@ export enum AmadeusEndpoints {
   HOTEL_BOOK = '/v1/booking/hotel-bookings',
   HOTEL_BOOKING = '/v1/booking/hotel-bookings',
   HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels',
+
 }
 
 export enum HotelSource {

@@ -7,6 +7,8 @@ import { TravelStyle } from 'src/libs/common/constants';
 import { getRegionFromCountryCode, handleErrorCatch } from 'src/libs/common/helpers/util';
 import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
+import PDFDocument from 'pdfkit';
+import { Response } from 'express';
 
 @Injectable()
 export class ToolkitService {
@@ -157,7 +159,6 @@ export class ToolkitService {
 
       this.logger.log(`Converting ${safeAmount} from ${safeFrom} to ${safeTo}`);
 
-      // PRIMARY: Frankfurter API
       const frankfurterUrl = `https://api.frankfurter.app/latest?amount=${safeAmount}&from=${safeFrom}&to=${safeTo}`;
       const frankfurterRes = await axios.get(frankfurterUrl);
 
@@ -199,6 +200,26 @@ export class ToolkitService {
         this.logger.error('Both currency providers failed.', fallbackError);
         handleErrorCatch(fallbackError);
       }
+    }
+  }
+
+  async generatePackingListPDF(items: string[], res: Response) {
+    try {
+      const doc = new PDFDocument();
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', 'attachment; filename="packing-list.pdf"');
+      doc.pipe(res);
+
+      doc.fontSize(18).text('Packing List', { underline: true });
+      doc.moveDown();
+
+      items.forEach((item, index) => {
+        doc.fontSize(12).text(`${index + 1}. ${item}`);
+      });
+
+      doc.end();
+    } catch (error) {
+      handleErrorCatch(error);
     }
   }
 }
