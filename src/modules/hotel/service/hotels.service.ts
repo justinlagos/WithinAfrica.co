@@ -1,5 +1,3 @@
-// src/hotels/service/hotels.service.ts
-
 import { Injectable, Logger } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
@@ -84,14 +82,33 @@ export class HotelsService implements BaseService<Hotel> {
     try {
       return await this.amadeusService.searchHotels(dto);
     } catch (error) {
-      this.logger.warn('Amadeus failed. Falling back to Hotelbeds.');
-      return await this.hotelbedsService.searchHotels(dto);
+      handleErrorCatch(error);
     }
   }
 
   async bookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
     try {
-      const entity = this.hotelRepository.create(hotel);
+      const entity = this.hotelRepository.create({
+        hotelId: hotel.hotelId,
+        name: hotel.name,
+        city: hotel.city,
+        country: hotel.country || '',
+        checkInDate: hotel.checkInDate,
+        checkOutDate: hotel.checkOutDate,
+        userId: hotel.userId,
+        numberOfGuests: hotel.numberOfGuests,
+        roomType: hotel.roomType || '',
+        bookingReference: hotel.bookingReference || '',
+        status: 'BOOKED',
+        isWishlisted: false,
+        price: hotel.price || 0,
+        currency: hotel.currency || '',
+        rating: hotel.rating || 0,
+        amenities: hotel.amenities || [],
+        latitude: hotel.latitude || null,
+        longitude: hotel.longitude || null,
+      });
+
       return await this.hotelRepository.save(entity);
     } catch (error) {
       handleErrorCatch(error);

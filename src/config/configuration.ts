@@ -63,12 +63,7 @@ class Configuration {
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
   @IsString()
-
-  readonly HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL as string;
-
-  @IsString()
-  readonly HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY as string;
-
+  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET as string;
 
   @IsString()
   readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;

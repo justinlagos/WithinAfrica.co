@@ -26,7 +26,11 @@ export class HotelsController {
   constructor(private readonly service: HotelsService) {}
 
   @Get('search')
-  async search(@Query() query: Record<string, any>) {
+  async search(
+    @Query() query: Record<string, any>,
+    @Query('radius') radius = 10
+
+  ) {
     const dto = await validateDto(HotelSearchDto, query);
     const hotels = await this.service.searchHotels(dto);
     return BaseResponse.successResponse(hotels, 'Hotels fetched successfully');
@@ -41,6 +45,7 @@ export class HotelsController {
   }
 
   @Get('bookings')
+  @UseGuards(AuthGuard)
   async getBookingHistory(
     @Query() query: PaginatedQuery,
     @Query('status') status: string,
@@ -60,4 +65,11 @@ export class HotelsController {
     const cancelled = await this.service.cancelBooking(id, user.id);
     return BaseResponse.successResponse(cancelled, 'Hotel booking cancelled successfully');
   }
+
+
+
+
+
 }
+
+
