@@ -49,7 +49,7 @@ export class AmadeusService {
 
       this.logger.debug(`🔍 Searching hotels for cityCode=${destination}, checkIn=${checkInDate}, checkOut=${checkOutDate}, guests=${guests}`);
 
-      // Step 1: Get hotels in city
+      // Get hotels in city
       const cityResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_BY_CITY, {
         headers: { Authorization: `Bearer ${token}` },
         params: {
@@ -68,7 +68,7 @@ export class AmadeusService {
       this.logger.debug(`🏨 Found ${hotelIds.length} hotelIds in city:`);
       this.logger.debug(hotelIds);
 
-      // Step 2: Try to get hotel offers
+      // Try to get hotel offers
       let hotels: any[] = [];
       try {
         const offersResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_OFFERS, {
@@ -87,7 +87,7 @@ export class AmadeusService {
         this.logger.warn('💰 Offer fetch failed. Falling back to city listings.', offerError?.response?.data || offerError.message);
       }
 
-      // Step 3: If no offers, fallback to showing hotels only
+      // If no offers, fallback to showing hotels only
       if (!hotels.length) {
         this.logger.debug('📭 No offers available. Returning fallback hotel list.');
         return hotelsInCity.map((hotel: any) => ({
@@ -105,7 +105,7 @@ export class AmadeusService {
         }));
       }
 
-      // Optional: ratings fetch
+      // ratings fetch
       const ratingsMap: Record<string, number> = {};
       try {
         const ratingsResponse = await this.amadeusClient.get(AmadeusEndpoints.HOTEL_RATINGS, {
