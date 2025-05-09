@@ -39,4 +39,16 @@ export class UserController {
     const data = await this.userService.changePassword(updateUserDto, user);
     return BaseResponse.successResponse(data, 'Password updated successfully');
   }
+
+  @UseGuards(AuthGuard)
+  @Get('dashboard')
+  async getDashboard(
+    @CurrentUser() user: User,
+  ): Promise<BaseResponse<Partial<User>>> {
+    const data = await this.userService.getDashboard(user);
+    return BaseResponse.successResponse(
+      data,
+      'Dashboard data retrieved successfully',
+    );
+  }
 }

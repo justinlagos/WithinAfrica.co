@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { UserRepository } from '../repository/user.repository';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
+import { RentalRepository } from 'src/modules/cars/repository/rental.repository';
 
 @Injectable()
 export class AdminService {
@@ -16,9 +17,15 @@ export class AdminService {
   @Inject()
   private visaRepository: VisaRepository;
 
+  @Inject()
+  private rentalRepository: RentalRepository;
+
   async getAuthenticatedUser(user: any): Promise<any> {
     this.logger.log('Fetching authenticated user');
-    return user;
+
+    const { password, ...userWithoutPassword } = user;
+    this.logger.log('Authenticated user fetched successfully');
+    return userWithoutPassword;
   }
   async updateUser(updateUserDto: any, user: any): Promise<any> {
     this.logger.log('Updating user');
@@ -35,6 +42,7 @@ export class AdminService {
     });
     this.logger.log(`Active users: ${activeUsers}`);
     const totalVisaApplications = await this.visaRepository.count();
+    const totalRentalVehicle = await this.rentalRepository.count();
 
     try {
       return {
@@ -42,6 +50,7 @@ export class AdminService {
         activeUsers,
         inactiveUsers: totalUsers - activeUsers,
         totalVisaApplications,
+        totalRentalVehicle,
         numberofVisaChecks: 2,
         numberofEVisaApplication: 2,
         numberofHotelChecks: 2,
