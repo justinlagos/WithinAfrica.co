@@ -8,6 +8,7 @@ import { HotelbedsService } from './service/hotelbeds.service';
 import { HotelRepository } from './repository/hotels.repository';
 import { UserRepository } from '../auth/repository/user.repository';
 
+
 @Module({
   imports: [],
   controllers: [HotelsController],
