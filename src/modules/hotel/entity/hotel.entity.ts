@@ -1,16 +1,8 @@
-import {
-  Column,
-  Entity,
-  PrimaryGeneratedColumn,
-  CreateDateColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Column, Entity } from 'typeorm';
 
 @Entity({ name: 'hotels' })
-export class Hotel {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
-
+export class Hotel extends BaseEntity {
   @Column({ unique: true })
   hotelId: string;
 
@@ -70,10 +62,4 @@ export class Hotel {
 
   @Column({ nullable: true })
   bookingReference: string;
-
-  @CreateDateColumn()
-  createdAt: Date;
-
-  @UpdateDateColumn()
-  updatedAt: Date;
 }

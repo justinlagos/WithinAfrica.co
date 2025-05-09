@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { NodeMailer } from 'src/libs/email/node-mailer';
 import { EmailService } from './email.service';
 import { UserRepository } from 'src/modules/auth/repository/user.repository';
+import { EnumsController } from './enums/enum.controller';
+import { EnumsService } from './enums/emum.service';
 
 const infrastructure = [
   {
@@ -11,8 +13,8 @@ const infrastructure = [
 ];
 
 @Module({
-  controllers: [],
-  providers: [...infrastructure, EmailService, UserRepository],
+  controllers: [EnumsController],
+  providers: [...infrastructure, EmailService, UserRepository, EnumsService],
   exports: [...infrastructure, EmailService, UserRepository],
 })
 export class SharedModule {}
