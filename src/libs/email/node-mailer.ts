@@ -15,10 +15,18 @@ export class NodeMailer implements EmailClient {
   constructor(private readonly configService: ConfigService) {
     this.logger = new Logger(NodeMailer.name);
     this.transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: this.configService.get('EMAIL_HOST'),
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      debug: true,
+      logger: true,
       auth: {
         user: this.configService.get('EMAIL_USER'),
         pass: this.configService.get('EMAIL_PASSWORD'),
+      },
+      tls: {
+        rejectUnauthorized: false,
       },
     });
   }

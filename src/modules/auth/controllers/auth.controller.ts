@@ -30,11 +30,16 @@ export class AuthController {
   }
 
   @Post('forgot-password')
+  @HttpCode(200)
   async forgotPassword(@Body() { email }: ForgotPasswordDto) {
+    if (!email) {
+      throw new Error('Email is required');
+    }
     return await this.authService.forgotPassword(email);
   }
 
   @Post('reset-password')
+  @HttpCode(200)
   async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
     return await this.authService.resetPassword(resetPasswordDto);
   }

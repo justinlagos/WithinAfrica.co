@@ -1,65 +1,79 @@
 import {
-    Column,
-    Entity,
-    PrimaryGeneratedColumn,
-    CreateDateColumn,
-    UpdateDateColumn,
-  } from 'typeorm';
-  
-  @Entity({ name: 'hotels' })
-  export class Hotel {
-    @PrimaryGeneratedColumn('uuid')
-    id: string;
-  
-    @Column({ unique: true })
-    hotelId: string;
-  
-    @Column()
-    name: string;
-  
-    @Column()
-    city: string;
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
-    @Column('boolean', { default: false })
-    isWishlisted: boolean;
+@Entity({ name: 'hotels' })
+export class Hotel {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-    @Column()
-    country: string;
-  
-    @Column('decimal', { precision: 10, scale: 6 })
-    latitude: number;
-  
-    @Column('decimal', { precision: 10, scale: 6 })
-    longitude: number;
-  
-    @Column('decimal', { precision: 10, scale: 2 })
-    price: number;
-  
-    @Column()
-    currency: string;
-  
-    @Column('float', { default: 0 })
-    rating: number;
-  
-    @Column('simple-array', { nullable: true })
-    amenities: string[];
-  
-    @Column({ nullable: true })
-    description?: string;
-  
-    @Column({ nullable: true })
-    image?: string;
-  
-    @Column({ nullable: true })
-    userId: string;
-  
-    @Column({ default: 'BOOKED' })
-    status: 'BOOKED' | 'CANCELLED';
-  
-    @CreateDateColumn()
-    createdAt: Date;
-  
-    @UpdateDateColumn()
-    updatedAt: Date;
-  }
-  
+  @Column({ unique: true })
+  hotelId: string;
+
+  @Column()
+  name: string;
+
+  @Column()
+  city: string;
+
+  @Column('boolean', { default: false })
+  isWishlisted: boolean;
+
+  @Column()
+  country: string;
+
+  @Column('decimal', { precision: 10, scale: 6 })
+  latitude: number;
+
+  @Column('decimal', { precision: 10, scale: 6 })
+  longitude: number;
+
+  @Column('decimal', { precision: 10, scale: 2 })
+  price: number;
+
+  @Column()
+  currency: string;
+
+  @Column('float', { default: 0 })
+  rating: number;
+
+  @Column('simple-array', { nullable: true })
+  amenities: string[];
+
+  @Column({ nullable: true })
+  description?: string;
+
+  @Column({ nullable: true })
+  image?: string;
+
+  @Column({ nullable: true })
+  userId: string;
+
+  @Column({ default: 'BOOKED' })
+  status: 'BOOKED' | 'CANCELLED';
+
+  @Column({ type: 'date', nullable: true })
+  checkInDate: string;
+
+  @Column({ type: 'date', nullable: true })
+  checkOutDate: string;
+
+  @Column({ type: 'int', nullable: true })
+  numberOfGuests: number;
+
+  @Column({ nullable: true })
+  roomType: string;
+
+  @Column({ nullable: true })
+  bookingReference: string;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+}
