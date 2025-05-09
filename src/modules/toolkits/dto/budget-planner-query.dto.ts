@@ -1,10 +1,8 @@
-// dto/budget-planner-query.dto.ts
+import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsNumberString, IsString } from 'class-validator';
 import { TravelStyle } from 'src/libs/common/constants';
-import { ApiProperty } from '@nestjs/swagger';
 
 export class BudgetPlannerQueryDto {
-  
   @ApiProperty()
   @IsString()
   country: string; // ISO country code like "NG", "GH"

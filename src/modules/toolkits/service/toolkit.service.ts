@@ -1,14 +1,17 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ToolkitRepository } from '../repository/toolkit.repository';
-import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
-import { UpdateToolkitEntryDto } from '../dto/update-toolkit-entry.dto';
-import { ToolkitCategory } from 'src/libs/common';
-import { TravelStyle } from 'src/libs/common/constants';
-import { getRegionFromCountryCode, handleErrorCatch } from 'src/libs/common/helpers/util';
 import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
-import PDFDocument from 'pdfkit';
 import { Response } from 'express';
+import PDFDocument from 'pdfkit';
+import { ToolkitCategory } from 'src/libs/common';
+import { TravelStyle } from 'src/libs/common/constants';
+import {
+  getRegionFromCountryCode,
+  handleErrorCatch,
+} from 'src/libs/common/helpers/util';
+import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
+import { UpdateToolkitEntryDto } from '../dto/update-toolkit-entry.dto';
+import { ToolkitRepository } from '../repository/toolkit.repository';
 
 @Injectable()
 export class ToolkitService {
@@ -30,7 +33,10 @@ export class ToolkitService {
 
   async findAllGrouped() {
     try {
-      const entries = await this.toolkitRepo.findPaginated({ page: 1, size: 1000 });
+      const entries = await this.toolkitRepo.findPaginated({
+        page: 1,
+        size: 1000,
+      });
       const grouped = {} as Record<string, any[]>;
       for (const entry of entries.data) {
         if (!grouped[entry.category]) grouped[entry.category] = [];
@@ -95,7 +101,9 @@ export class ToolkitService {
 
       const dailyCost = costMatrix[region]?.[params.style];
       if (!dailyCost) {
-        throw new Error(`Unsupported region or style: ${region} / ${params.style}`);
+        throw new Error(
+          `Unsupported region or style: ${region} / ${params.style}`,
+        );
       }
 
       return {
@@ -176,7 +184,9 @@ export class ToolkitService {
 
       throw new Error('Frankfurter returned no rate');
     } catch (primaryError) {
-      this.logger.warn(`Frankfurter failed: ${primaryError.message}. Falling back to ExchangeRate.host.`);
+      this.logger.warn(
+        `Frankfurter failed: ${primaryError.message}. Falling back to ExchangeRate.host.`,
+      );
 
       try {
         const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
@@ -207,7 +217,10 @@ export class ToolkitService {
     try {
       const doc = new PDFDocument();
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'attachment; filename="packing-list.pdf"');
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="packing-list.pdf"',
+      );
       doc.pipe(res);
 
       doc.fontSize(18).text('Packing List', { underline: true });

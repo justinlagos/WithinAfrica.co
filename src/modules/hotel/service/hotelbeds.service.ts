@@ -1,10 +1,8 @@
-// src/hotels/service/hotelbeds.service.ts
-
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { AxiosInstance } from 'axios';
-import { HotelSearchResult} from '../dto/hotel-booking-type'
+import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 @Injectable()
 export class HotelbedsService {
   private readonly logger = new Logger(HotelbedsService.name);
@@ -28,20 +26,26 @@ export class HotelbedsService {
 
       const hotels = response.data?.hotels || [];
 
-      return hotels.map((hotel: any): HotelSearchResult => ({
-        id: hotel.code?.toString() || '',
-        name: hotel.name?.content || 'Unnamed Hotel',
-        city: hotel.city?.content || destination,
-        country: hotel.country?.content || '',
-        latitude: hotel.coordinates?.latitude || 0,
-        longitude: hotel.coordinates?.longitude || 0,
-        price: hotel.minRate || 0,
-        currency: hotel.currency || 'USD',
-        rating: parseFloat(hotel.categoryCode) || 0,
-        amenities: hotel.facilities?.map((f: any) => f.description?.content) || [],
-      }));
+      return hotels.map(
+        (hotel: any): HotelSearchResult => ({
+          id: hotel.code?.toString() || '',
+          name: hotel.name?.content || 'Unnamed Hotel',
+          city: hotel.city?.content || destination,
+          country: hotel.country?.content || '',
+          latitude: hotel.coordinates?.latitude || 0,
+          longitude: hotel.coordinates?.longitude || 0,
+          price: hotel.minRate || 0,
+          currency: hotel.currency || 'USD',
+          rating: parseFloat(hotel.categoryCode) || 0,
+          amenities:
+            hotel.facilities?.map((f: any) => f.description?.content) || [],
+        }),
+      );
     } catch (error) {
-      this.logger.error('Hotelbeds API failed:', error?.response?.data || error.message);
+      this.logger.error(
+        'Hotelbeds API failed:',
+        error?.response?.data || error.message,
+      );
       handleErrorCatch(error);
       throw new Error('Hotelbeds search failed');
     }

@@ -2,9 +2,11 @@ import {
   Body,
   Controller,
   Get,
+  Param,
   Post,
   Query,
   UseGuards,
+
   Param,
   Logger,
 } from '@nestjs/common';
@@ -18,6 +20,8 @@ import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { PaginatedQuery } from 'src/libs/types/global-types';
+
+
 
 @Controller({
   path: 'hotels',
@@ -33,6 +37,7 @@ export class HotelsController {
     @Query('radius') radius = 10,
     @Query('page') page = 1,
     @Query('size') size = 10,
+
   ) {
     this.logger.debug(`Hotel search triggered with query: ${JSON.stringify(query)} and radius: ${radius}`);
 
@@ -96,15 +101,22 @@ export class HotelsController {
       filterBy: 'status',
       filter: status,
     });
-    return PaginatedResponse.successResponse(result.data, result.pagination, 'Fetched');
+    return PaginatedResponse.successResponse(
+      result.data,
+      result.pagination,
+      'Fetched',
+    );
   }
 
   @Post('cancel/:id')
   @UseGuards(AuthGuard)
   async cancelBooking(@Param('id') id: string, @CurrentUser() user: User) {
     const cancelled = await this.service.cancelBooking(id, user.id);
-    return BaseResponse.successResponse(cancelled, 'Hotel booking cancelled successfully');
-  }
+    return BaseResponse.successResponse(
+      cancelled,
+      'Hotel booking cancelled successfully',
+    );
+
 
   @Get('autocomplete')
   async autocompleteCity(@Query('keyword') keyword: string) {
@@ -123,4 +135,5 @@ export class HotelsController {
     const cities = await this.service.getCitySuggestions(keyword);
     return BaseResponse.successResponse(cities, 'Matching cities fetched successfully');
   }
+
 }
