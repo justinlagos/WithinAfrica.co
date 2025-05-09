@@ -1,3 +1,4 @@
+
 import { Type } from 'class-transformer';
 import {
   IsDateString,
@@ -45,5 +46,18 @@ export class HotelSearchDto {
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
-  radius?: number;
+  radius?: number; 
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  size?: number = 10;
+
 }
