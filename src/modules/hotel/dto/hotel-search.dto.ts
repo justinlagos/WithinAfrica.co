@@ -47,4 +47,20 @@ export class HotelSearchDto {
   @Type(() => Number)
   @IsNumber()
   radius?: number; 
+<<<<<<< HEAD
+=======
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  size?: number = 10;
+
+>>>>>>> 2941f25262fad09577b6a633f56b08d46a9997a2
 }

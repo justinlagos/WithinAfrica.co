@@ -6,6 +6,7 @@ import {
   Post,
   Query,
   UseGuards,
+<<<<<<<<< Temporary merge branch 1
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
@@ -17,6 +18,21 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { HotelBookingDto } from '../dto/hotel-booking.dto';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { HotelsService } from '../service/hotels.service';
+=========
+  Param,
+  Logger,
+} from '@nestjs/common';
+import { HotelsService } from '../service/hotels.service';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
+import { HotelBookingDto } from '../dto/hotel-booking.dto';
+import { BaseResponse } from 'src/libs/core/base/base.response';
+import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
+import { validateDto } from 'src/libs/common/helpers/util';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
+import { User } from 'src/modules/auth/entity/user.entity';
+import { PaginatedQuery } from 'src/libs/types/global-types';
+>>>>>>>>> Temporary merge branch 2
 
 @Controller({
   path: 'hotels',
@@ -29,6 +45,11 @@ export class HotelsController {
   async search(
     @Query() query: Record<string, any>,
     @Query('radius') radius = 10,
+<<<<<<<<< Temporary merge branch 1
+=========
+    @Query('page') page = 1,
+    @Query('size') size = 10,
+>>>>>>>>> Temporary merge branch 2
   ) {
     const dto = await validateDto(HotelSearchDto, query);
     const hotels = await this.service.searchHotels(dto);
@@ -71,4 +92,25 @@ export class HotelsController {
       'Hotel booking cancelled successfully',
     );
   }
+<<<<<<<<< Temporary merge branch 1
+=========
+
+  @Get('autocomplete')
+  async autocompleteCity(@Query('keyword') keyword: string) {
+    if (!keyword) {
+      return BaseResponse.errorResponse('Keyword is required', 400);
+    }
+    const cities = await this.service.autocompleteCity(keyword);
+    return BaseResponse.successResponse(cities, 'Cities fetched successfully');
+  }
+
+  @Get('autocomplete-list')
+  async listAutocompleteCities(@Query('keyword') keyword: string) {
+    if (!keyword) {
+      return BaseResponse.errorResponse('Keyword is required', 400);
+    }
+    const cities = await this.service.getCitySuggestions(keyword);
+    return BaseResponse.successResponse(cities, 'Matching cities fetched successfully');
+  }
+>>>>>>>>> Temporary merge branch 2
 }
