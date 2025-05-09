@@ -1,4 +1,4 @@
-import { IsString, IsDateString, IsNumber, Min, IsOptional } from 'class-validator';
+import { IsString, IsDateString, IsNumber, Min, IsOptional, IsInt } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -41,4 +41,16 @@ export class HotelSearchDto {
   @Type(() => Number)
   @IsNumber()
   radius?: number; 
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  size?: number = 10;
 }

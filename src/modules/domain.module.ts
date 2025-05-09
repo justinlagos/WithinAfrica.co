@@ -5,6 +5,6 @@ import { VisaModule } from './visa/visa.module';
 import { HotelModule } from './hotel/hotel.module';
 import { ToolkitModule } from './toolkit/toolkit.module';
 @Module({
-  imports: [AuthModule, CarModule, VisaModule, HotelModule, ToolkitModule],
+  imports: [AuthModule, CarModule, VisaModule, HotelModule, ToolkitModule, CarModule,],
 })
 export class DomainModule {}
