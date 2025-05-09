@@ -5,11 +5,8 @@ import { Request, Response } from 'express';
 import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
 import { AirportService } from '../serice/airport.service';
 import { Airport }        from '../dto/airtport.dto';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
-import { FlightSelection } from '../entity/tr_flight-selection.entity';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
-import { FlightSelectDto } from '../dto/tr_flight-select.dto';
-import { SearchFlightDto } from '../dto/searchFlight.dto';
+
 
 
 
@@ -23,7 +20,7 @@ export class FlightController {
     private readonly airportService: AirportService,
   ) {}
 
-  // All Airports
+  // Search Airport
   @Get('airports')
   async searchAirports(@Query('search') search: string): Promise<Airport[]> {
     if (!search || !search.trim()) {
@@ -31,68 +28,48 @@ export class FlightController {
     }
     return this.airportService.search(search);
   }
-
-  // search flight
-  @Get('search')
-async searchFlights(@Query() query: GetFlightDto, @Req() req: Request, @Res() res: Response) {
-  try {
+//Search Flight
+ @Post('search')
+  searchFlights(
+    @Body() query: GetFlightDto,
+    @Req() req: Request,
+  ) {
     const userId = req['user']?.id || 'anonymous';
-    const result = await this.flightService.getFlight({ ...query, userId });
-    return res.status(HttpStatus.OK).json({ success: true, data: result });
-  } catch (err) {
-    return res.status(HttpStatus.BAD_REQUEST).json({ success: false, message: err.message });
+    return this.flightService.getFlight({ ...query });
   }
-}
 
+  //Book Flight
+  @Post('booking')
+  saveBooking(@Body() body: FlightBookingDto) {
+    return this.flightService.saveBooking(body);
+  }
 
-   // Save Booking
-   @Post('book')
-   async saveBooking(@Body() body: FlightBookingDto, @Res() res: Response) {
-     try {
-       const saved = await this.flightService.saveBooking(body);
-       return res.status(HttpStatus.CREATED).json({ success: true, data: saved });
-     } catch (err) {
-       return res.status(HttpStatus.BAD_REQUEST).json({ success: false, message: err.message });
-     }
-   }
- 
-   // Get Booking by ID
-   @Get('booking/:id')
-   async getBookingById(@Param('id') id: string, @Res() res: Response) {
-     try {
-       const booking = await this.flightService.findBookingById(id);
-       if (!booking) {
-         return res.status(HttpStatus.NOT_FOUND).json({ success: false, message: 'Booking not found' });
-       }
-       return res.status(HttpStatus.OK).json({ success: true, data: booking });
-     } catch (err) {
-       return res.status(HttpStatus.BAD_REQUEST).json({ success: false, message: err.message });
-     }
-   }
- 
-   // Get All Bookings (Paginated)
-   @Get('bookings')
-   async getAllBookings(@Query() query: any, @Req() req: Request, @Res() res: Response) {
-     try {
-       const userId = req['user']?.id || 'anonymous';
-       const result = await this.flightService.findAllBookings(userId, query);
-       return res.status(HttpStatus.OK).json({ success: true, data: result });
-     } catch (err) {
-       return res.status(HttpStatus.BAD_REQUEST).json({ success: false, message: err.message });
-     }
-   }
- 
-   // Find by Booking Reference
-   @Get('reference/:ref')
-   async getByReference(@Param('ref') ref: string, @Res() res: Response) {
-     try {
-       const result = await this.flightService.findByBookingReference(ref);
-       if (!result) {
-         return res.status(HttpStatus.NOT_FOUND).json({ success: false, message: 'Reference not found' });
-       }
-       return res.status(HttpStatus.OK).json({ success: true, data: result });
-     } catch (err) {
-       return res.status(HttpStatus.BAD_REQUEST).json({ success: false, message: err.message });
-     }
-    }
+  //Get flight booking by id
+  @Get('booking/:id')
+  getBookingById(@Param('id') id: string) {
+    return this.flightService.findByIdResponse(id);
+  }
+
+  //Get all bookings
+  @Get('bookings')
+  getAllBookings(
+    @Query('page') page = '1',
+    @Query('size') size = '10',
+  ) {
+    return this.flightService.findAllBookings( {
+      page: Number(page),
+      size: Number(size),
+    });
+  }
+
+  //Get booking by booking reference
+  @Get('reference/:ref')
+  getByReference(@Param('ref') ref: string) {
+    return this.flightService.findByBookingReference(ref);
+  }
+
+  // @Post('booking/email')
+  // sendToEmail(@Body() dto: SendToEmailDto) {
+  //   return this.flightService.sendBookingToEmail(dto.bookingReference, dto.email);
+  // }
 }

@@ -1,31 +1,7 @@
-// import { IsString, IsArray, ValidateNested } from 'class-validator';
-// import { Type } from 'class-transformer';
-
-// class PassengerInfo {
-//   @IsString()
-//   fullName: string;
-
-//   @IsString()
-//   gender: string;
-
-//   @IsString()
-//   dateOfBirth: string;
-// }
-
-// export class FlightBookingDto {
-//   @IsString()
-//   selectionId: string;
-
-//   @IsArray()
-//   @ValidateNested({ each: true })
-//   @Type(() => PassengerInfo)
-//   passengers: PassengerInfo[];
-// }
-
-import { IsString, IsNotEmpty, IsArray, ValidateNested } from 'class-validator';
+import { IsString , IsNotEmpty, IsArray, ValidateNested, IsOptional } from 'class-validator';
 import { Type } from 'class-transformer';
 
-class PassengerDto {
+export class PassengerDto {
   @IsString()
   fullName: string;
 
@@ -40,12 +16,15 @@ class PassengerDto {
 
   @IsString()
   nationality: string;
+
+  @IsString()
+  email : string
+
+  @IsString()
+  phone : string
 }
 
 export class FlightBookingDto {
-  @IsString()
-  searchId: string;
-
   @IsString()
   userId: string;
 
