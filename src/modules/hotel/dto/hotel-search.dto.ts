@@ -1,6 +1,6 @@
-// src/hotels/dto/hotel-search.dto.ts
-
-import { IsString, IsDateString, IsNumber, Min, IsOptional } from 'class-validator';
+import { IsString, IsDateString, IsNumber, Min, IsOptional, IsInt } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class HotelSearchDto {
   @IsString()
@@ -14,6 +14,7 @@ export class HotelSearchDto {
 
   @IsNumber()
   @Min(1)
+  @Type(() => Number)
   guests: number;
 
   @IsOptional()
@@ -35,36 +36,21 @@ export class HotelSearchDto {
   @IsOptional()
   @IsString()
   ratings?: string;
-}
-export class HotelBookingDto {
-    hotelId: string;
-    name: string;
-    city: string;
-    country: string;
-    latitude?: number;
-    longitude?: number;
-    price: number;
-    currency: string;
-    checkInDate: string;
-    checkOutDate: string;
-    guests: number;
-    userId: string; // assuming user is authenticated
-  }
-  
-// src/hotels/hotel-search.dto.ts/hotel.interfaces.ts
 
-export interface HotelSearchResult {
-    id: string;
-    name: string;
-    city: string;
-    country: string;
-    latitude: number;
-    longitude: number;
-    price: number;
-    currency: string;
-    rating?: number;
-    amenities: string[];
-    description?: string;
-    image?: string;
-  }
-  
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  radius?: number; 
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  size?: number = 10;
+}

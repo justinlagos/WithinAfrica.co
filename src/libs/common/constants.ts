@@ -14,6 +14,8 @@ export enum OtpType {
   SIGNUP = 'signup',
   WITHDRAWAL = 'withdrawal',
   BANK_UPDATE = 'bank_update',
+  PASSWORD_RESET = 'password_reset',
+  EMAIL_VERIFICATION = 'email_verification',
 }
 
 export enum VisaStatus {
@@ -23,7 +25,7 @@ export enum VisaStatus {
   REJECTED = 'rejected',
   CANCELLED = 'cancelled',
 }
-// src/hotels/constants/hotel.constants.ts
+
 export enum AmadeusEndpoints {
   HOTEL_BY_CITY = '/v1/reference-data/locations/hotels/by-city',
   HOTEL_BY_GEOCODE = '/v1/reference-data/locations/hotels/by-geocode',
@@ -31,13 +33,15 @@ export enum AmadeusEndpoints {
   HOTEL_OFFERS = '/v3/shopping/hotel-offers',
   HOTEL_RATINGS = '/v2/e-reputation/hotel-sentiments',
   HOTEL_BOOK = '/v1/booking/hotel-bookings',
-  HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels'
+  HOTEL_BOOKING = '/v1/booking/hotel-bookings',
+  HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels',
+
 }
 
 export enum HotelSource {
   BEDBANK = 'BEDBANK',
   DIRECTCHAIN = 'DIRECTCHAIN',
-  ALL = 'ALL'
+  ALL = 'ALL',
 }
 
 export enum HotelAmenity {
@@ -55,7 +59,7 @@ export enum HotelAmenity {
   MASSAGE = 'MASSAGE',
   BAR = 'BAR',
   ROOM_SERVICE = 'ROOM_SERVICE',
-  MINIBAR = 'MINIBAR'
+  MINIBAR = 'MINIBAR',
 }
 export enum HotelbedsEndpoints {
   AVAILABILITY = '/hotel-api/1.0/hotels',
@@ -63,7 +67,7 @@ export enum HotelbedsEndpoints {
   BOOKING = '/hotel-api/1.0/bookings',
   CANCELLATION = '/hotel-api/1.0/bookings/{reference}/cancellation',
   CONTENT_HOTELS = '/hotel-content-api/1.0/hotels',
-  CONTENT_RATE_COMMENTS = '/hotel-content-api/1.0/ratecomments'
+  CONTENT_RATE_COMMENTS = '/hotel-content-api/1.0/ratecomments',
 }
 export enum RentalType {
   STANDARD = 'standard',
@@ -85,4 +89,17 @@ export enum TransmissionType {
 export enum LocationType {
   AIRPORT = 'airport',
   CITY = 'city',
+}
+export enum TravelStyle {
+  BUDGET = 'budget',
+  MID = 'mid',
+  LUXURY = 'luxury',
+}
+export enum ToolkitCategory {
+  VISA = 'Visa & Immigration',
+  HEALTH = 'Health & Safety',
+  MONEY = 'Money Matters',
+  CULTURE = 'Local Culture',
+  TRANSPORT = 'Transportation',
+  PACKING = 'Packing Guide',
 }

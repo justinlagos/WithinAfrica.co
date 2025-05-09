@@ -1,29 +1,49 @@
 // src/hotels/service/hotelbeds.service.ts
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelSearchResult } from '../dto/hotel-search.dto';
-
+import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { AxiosInstance } from 'axios';
+import { HotelSearchResult} from '../dto/hotel-booking-type'
 @Injectable()
 export class HotelbedsService {
   private readonly logger = new Logger(HotelbedsService.name);
 
+  constructor(
+    @Inject('HOTELBEDS_CLIENT') private readonly http: AxiosInstance,
+  ) {}
+
   async searchHotels(payload: HotelSearchDto): Promise<HotelSearchResult[]> {
-    // Placeholder — real API logic should be added here
-    this.logger.warn('Using mocked Hotelbeds response');
-    return [
-      {
-        id: 'H123',
-        name: 'Mocked Hotelbeds Hotel',
-        city: payload.destination,
-        country: 'XX',
-        latitude: 0,
-        longitude: 0,
-        price: 120,
-        currency: 'USD',
-        rating: 4.2,
-        amenities: ['WiFi', 'Pool'],
-      },
-    ];
+    const { destination, checkInDate, checkOutDate, guests } = payload;
+
+    try {
+      const response = await this.http.get('/hotel-api/1.0/hotels', {
+        params: {
+          destination,
+          checkIn: checkInDate,
+          checkOut: checkOutDate,
+          occupancies: JSON.stringify([{ adults: guests, rooms: 1 }]),
+        },
+      });
+
+      const hotels = response.data?.hotels || [];
+
+      return hotels.map((hotel: any): HotelSearchResult => ({
+        id: hotel.code?.toString() || '',
+        name: hotel.name?.content || 'Unnamed Hotel',
+        city: hotel.city?.content || destination,
+        country: hotel.country?.content || '',
+        latitude: hotel.coordinates?.latitude || 0,
+        longitude: hotel.coordinates?.longitude || 0,
+        price: hotel.minRate || 0,
+        currency: hotel.currency || 'USD',
+        rating: parseFloat(hotel.categoryCode) || 0,
+        amenities: hotel.facilities?.map((f: any) => f.description?.content) || [],
+      }));
+    } catch (error) {
+      this.logger.error('Hotelbeds API failed:', error?.response?.data || error.message);
+      handleErrorCatch(error);
+      throw new Error('Hotelbeds search failed');
+    }
   }
 }

@@ -14,10 +14,12 @@ import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encod
 import { User } from '../entity/user.entity';
 import { Config } from 'src/config';
 import * as jwt from 'jsonwebtoken';
-import { handleErrorCatch } from 'src/libs/common/helpers/util';
-import { UserRole } from 'src/libs/common';
+import { generateOTP, handleErrorCatch } from 'src/libs/common/helpers/util';
+import { OtpType, UserRole } from 'src/libs/common';
 import { LoginRequestDto } from '../dto/login-request.dto';
 import { ResetPasswordDto } from '../dto/reset-password.dto';
+import { EmailService } from 'src/shared/email.service';
+import { MoreThan } from 'typeorm';
 
 @Injectable()
 export class AuthService {
@@ -29,8 +31,8 @@ export class AuthService {
   @Inject()
   private readonly firebaseAuthService: FirebaseAuthService;
 
-  // @Inject()
-  // private readonly emailService: EmailService;
+  @Inject()
+  private readonly emailService: EmailService;
 
   @Inject()
   private readonly userRepository: UserRepository;
@@ -73,6 +75,10 @@ export class AuthService {
       this.logger.log('User created successfully');
       const token = this.signToken(user);
       this.logger.log('Token created successfully');
+      this.emailService.sendAccountCreationEmail({
+        email,
+        name,
+      });
       return {
         message: 'User created successfully',
         data: {
@@ -126,6 +132,8 @@ export class AuthService {
             travelInterests: user.travelInterests,
             createdAt: user.createdAt,
             updatedAt: user.updatedAt,
+            lastLoginAt: new Date(),
+            lastSearchedCountry: user.lastSearchedCountry,
           },
         },
       };
@@ -196,62 +204,57 @@ export class AuthService {
         throw new NotFoundException('User not found');
       }
 
-      // const token = jwt.sign(
-      //   {
-      //     id: user.id,
-      //     type: 'reset-password',
-      //   },
-      //   Config.JWT_SECRET,
-      //   {
-      //     expiresIn: '1h',
-      //   },
-      // );
+      const otp = generateOTP();
+      const otpData = this.otpRepository.create({
+        user: user,
+        code: otp,
+        type: OtpType.PASSWORD_RESET,
+        expiresAt: new Date(Date.now() + 600000),
+      });
+      await this.otpRepository.save(otpData);
 
-      // await this.emailService.sendPasswordResetEmail({
-      //   token,
-      //   email,
-      // });
+      this.emailService.sendPasswordResetEmail({
+        otp,
+        email,
+        // resetLink: `${Config.FRONTEND_URL}/auth/reset-password?token=${otpData.code}`,
+      });
 
       return {
         message: 'Password reset email sent',
+        data: {},
       };
     } catch (error) {
       handleErrorCatch(error);
     }
   }
 
-  async resetPassword({ token, password }: ResetPasswordDto) {
+  async resetPassword({ token, password, email }: ResetPasswordDto) {
     try {
-      const decoded = jwt.verify(token, Config.JWT_SECRET) as {
-        id: string;
-        type: string;
-      };
-
       const user = await this.userRepository.findOne({
-        where: { id: decoded.id },
+        where: { email: email },
       });
 
       if (!user) {
         throw new NotFoundException('User not found');
       }
-
-      if (decoded.type !== 'reset-password') {
-        throw new BadRequestException('Invalid token');
+      const validOtp = await this.otpRepository.findOne({
+        where: {
+          user: { id: user.id },
+          code: token,
+          type: OtpType.PASSWORD_RESET,
+          expiresAt: MoreThan(new Date()),
+        },
+      });
+      if (!validOtp) {
+        throw new BadRequestException('Invalid or expired OTP');
       }
-
       const hashedPassword = await PasswordEncoder.hash(password);
+      user.password = hashedPassword;
+      user.isActive = true;
+      user.lastLoginAt = new Date();
+      await this.userRepository.save(user);
 
-      await this.userRepository.findOneAndUpdate(
-        { id: decoded.id },
-        { password: hashedPassword },
-      );
-
-      // this.eventEmitter.emit(
-      //   Events.NOTIFICATIONS[NotificationType.RESET_PASSWORD],
-      //   {
-      //     user,
-      //   },
-      // );
+      await this.otpRepository.remove(validOtp);
 
       return {
         message: 'Password reset successfully',

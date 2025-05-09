@@ -1,16 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString } from 'class-validator';
+import { IsOptional, IsString } from 'class-validator';
 
 export class UpdateUserDto {
   @ApiProperty({ example: 'Jane Doe' })
   @IsString()
+  @IsOptional()
   name: string;
 
-  @ApiProperty({ example: 'jane.doe@example.com' })
-  @IsString()
-  email: string;
-
   @ApiProperty({ example: 'Ghanaian' })
+  @IsOptional()
   @IsString()
   nationality: string;
 
@@ -20,9 +18,11 @@ export class UpdateUserDto {
     type: String,
   })
   @IsString({ each: true })
+  @IsOptional()
   travelInterests: string[];
 
   @ApiProperty({ example: 'https://example.com/images/profile.jpg' })
   @IsString()
+  @IsOptional()
   profilePicture: string;
 }
