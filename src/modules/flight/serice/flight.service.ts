@@ -1,17 +1,15 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
-import { BaseService } from 'src/libs/core/base/base.service';
-import { BaseResponse } from 'src/libs/core/base/base.response';
-import { PaginatedQuery } from 'src/libs/types/global-types';
-import { FlightSearchRepository } from '../repository/flight-search.repository';
-import { FlightBookingRepository } from '../repository/flight-booking.repository';
-import { GetFlightDto } from '../dto/tr_getFlight.dto';
-import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
-import { FlightBooking } from '../entity/tr_flight-booking.entity';
-import { AirportService } from '../serice/airport.service';
-import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { BaseService } from 'src/libs/core/base/base.service';
+import { PaginatedQuery } from 'src/libs/types/global-types';
 import { v4 as uuidv4 } from 'uuid';
+import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
+import { GetFlightDto } from '../dto/tr_getFlight.dto';
+import { FlightBooking } from '../entity/tr_flight-booking.entity';
+import { FlightSearch } from '../entity/tr_flight-search.entity';
+import { FlightBookingRepository } from '../repository/flight-booking.repository';
+import { FlightSearchRepository } from '../repository/flight-search.repository';
+import { AirportService } from '../serice/airport.service';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {
@@ -21,7 +19,7 @@ export class FlightService implements BaseService<FlightBooking> {
     private readonly airportService: AirportService,
   ) {}
 
- async create(entity: FlightBooking): Promise<FlightBooking> {
+  async create(entity: FlightBooking): Promise<FlightBooking> {
     try {
       return await this.bookingRepo.save(entity);
     } catch (err) {
@@ -45,7 +43,10 @@ export class FlightService implements BaseService<FlightBooking> {
     }
   }
 
-  async update(id: string, entity: Partial<FlightBooking>): Promise<FlightBooking> {
+  async update(
+    id: string,
+    entity: Partial<FlightBooking>,
+  ): Promise<FlightBooking> {
     try {
       return await this.bookingRepo.findOneAndUpdate({ id }, entity);
     } catch (err) {
@@ -100,15 +101,16 @@ export class FlightService implements BaseService<FlightBooking> {
     }
   }
 
- async findAllBookings(
-  query: PaginatedQuery,
-): Promise<{ data: FlightBooking[]; pagination: { total: number; page: number; size: number } }> {
-  try {
-    return await this.bookingRepo.findPaginated(query);
-  } catch (err) {
-    handleErrorCatch(err);
+  async findAllBookings(query: PaginatedQuery): Promise<{
+    data: FlightBooking[];
+    pagination: { total: number; page: number; size: number };
+  }> {
+    try {
+      return await this.bookingRepo.findPaginated(query);
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
-}
 
   async findByBookingReference(reference: string): Promise<FlightBooking> {
     try {

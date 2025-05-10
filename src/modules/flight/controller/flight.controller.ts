@@ -1,21 +1,23 @@
-import { Controller,Body, Get, Query, BadRequestException ,Param,HttpCode,HttpStatus,Version,Post,Req,Res,} from '@nestjs/common';
-import { FlightService }  from '../serice/flight.service';
-import { GetFlightDto } from '../dto/tr_getFlight.dto';
-import { Request, Response } from 'express';
-import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
-import { AirportService } from '../serice/airport.service';
-import { Airport }        from '../dto/airtport.dto';
-import { FlightBooking } from '../entity/tr_flight-booking.entity';
-import { BaseResponse } from 'src/libs/core/base/base.response';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
+import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-
-
-
-
-
-
+import { Airport } from '../dto/airtport.dto';
+import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
+import { GetFlightDto } from '../dto/tr_getFlight.dto';
+import { FlightBooking } from '../entity/tr_flight-booking.entity';
+import { FlightSearch } from '../entity/tr_flight-search.entity';
+import { AirportService } from '../serice/airport.service';
+import { FlightService } from '../serice/flight.service';
 
 @Controller({
   path: 'flight',
@@ -27,17 +29,22 @@ export class FlightController {
     private readonly airportService: AirportService,
   ) {}
 
-  // Search Airport
   @Get('airports')
-  async searchAirports(@Query('search') search: string): Promise<Airport[]> {
+  @HttpCode(200)
+  async searchAirports(
+    @Query('search') search: string,
+  ): Promise<BaseResponse<Airport[]>> {
     if (!search || !search.trim()) {
       throw new BadRequestException('Query parameter `search` is required');
     }
-    return this.airportService.search(search);
+    const result = this.airportService.search(search);
+    return BaseResponse.successResponse<Airport[]>(
+      result,
+      'Airports retrieved successfully.',
+    );
   }
 
-  //Search flight 
- @Post('search')
+  @Post('search')
   async searchFlights(@Body() dto: GetFlightDto) {
     const search = await this.flightService.getFlight(dto);
     return BaseResponse.successResponse<FlightSearch>(
@@ -55,7 +62,7 @@ export class FlightController {
       'Booking successful.',
     );
   }
-//Get Booking by Id
+  //Get Booking by Id
   @Get('booking/:id')
   async getBookingById(@Param('id') id: string) {
     const booking = await this.flightService.findById(id);
@@ -66,19 +73,20 @@ export class FlightController {
   }
 
   // All Bookings
-@Get('bookings')
-async getAllBookings(
-  @Query() query: PaginatedQuery,
-): Promise<PaginatedResponse<FlightBooking[]>> {
-  const { data, pagination } = await this.flightService.findAllBookings(query);
-  return PaginatedResponse.successResponse<FlightBooking[]>(
-    data,
-    pagination,
-    'Bookings retrieved successfully.',
-  );
-}
+  @Get('bookings')
+  async getAllBookings(
+    @Query() query: PaginatedQuery,
+  ): Promise<PaginatedResponse<FlightBooking[]>> {
+    const { data, pagination } =
+      await this.flightService.findAllBookings(query);
+    return PaginatedResponse.successResponse<FlightBooking[]>(
+      data,
+      pagination,
+      'Bookings retrieved successfully.',
+    );
+  }
 
-//Get booking by reference Id
+  //Get booking by reference Id
   @Get('reference/:ref')
   async getByReference(@Param('ref') ref: string) {
     const booking = await this.flightService.findByBookingReference(ref);

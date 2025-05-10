@@ -79,7 +79,9 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
+  async searchHotels(
+    dto: HotelSearchDto,
+  ): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
       const result = await this.amadeusService.searchHotels(dto);
 
@@ -91,7 +93,6 @@ export class HotelsService implements BaseService<Hotel> {
       return result;
     } catch (error) {
       handleErrorCatch(error);
-      return { hotels: [], total: 0, message: 'Hotel search failed' };
     }
   }
 
@@ -157,9 +158,11 @@ export class HotelsService implements BaseService<Hotel> {
       this.logger.debug('Raw autocomplete response:', rawCities);
 
       const cities = rawCities || [];
-      this.logger.debug(`Found ${cities.length} cities for keyword: "${keyword}"`);
+      this.logger.debug(
+        `Found ${cities.length} cities for keyword: "${keyword}"`,
+      );
 
-      const mapped = cities.map(city => ({
+      const mapped = cities.map((city) => ({
         name: city.name,
         iataCode: city.iataCode,
         countryCode: city.address?.countryCode || '',
@@ -169,7 +172,6 @@ export class HotelsService implements BaseService<Hotel> {
       return mapped;
     } catch (error) {
       handleErrorCatch(error);
-      return [];
     }
   }
 
@@ -178,14 +180,13 @@ export class HotelsService implements BaseService<Hotel> {
     try {
       const cities = await this.amadeusService.getCitiesByKeyword(keyword);
       this.logger.debug(`✅ Found ${cities.length} cities for "${keyword}"`);
-      return cities.map(city => ({
+      return cities.map((city) => ({
         name: city.name,
         iataCode: city.iataCode,
         countryCode: city.address?.countryCode || '',
       }));
     } catch (error) {
       handleErrorCatch(error);
-      return [];
     }
   }
 }

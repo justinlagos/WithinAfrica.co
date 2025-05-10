@@ -24,9 +24,15 @@ export class LocalTipsController {
   ) {}
 
   @Get('city-coordinates')
-  async getCoordinates(@Query('name') name: string, @Query('country') country?: string) {
+  async getCoordinates(
+    @Query('name') name: string,
+    @Query('country') country?: string,
+  ) {
     const data = await this.openTripService.getCityCoordinates(name, country);
-    return BaseResponse.successResponse(data, 'Coordinates retrieved successfully');
+    return BaseResponse.successResponse(
+      data,
+      'Coordinates retrieved successfully',
+    );
   }
 
   @Get('poi')
@@ -37,14 +43,23 @@ export class LocalTipsController {
     @Query('kinds') kinds = 'interesting_places',
     @Query('limit') limit = 50,
   ) {
-    const data = await this.openTripService.getNearbyPOIs(lat, lon, radius, kinds, limit);
+    const data = await this.openTripService.getNearbyPOIs(
+      lat,
+      lon,
+      radius,
+      kinds,
+      limit,
+    );
     return BaseResponse.successResponse(data, 'POIs retrieved successfully');
   }
 
   @Get('poi/:xid')
   async getPlaceDetail(@Param('xid') xid: string) {
     const data = await this.openTripService.getPlaceDetails(xid);
-    return BaseResponse.successResponse(data, 'Place details fetched successfully');
+    return BaseResponse.successResponse(
+      data,
+      'Place details fetched successfully',
+    );
   }
 
   @Get(':countryCode/overview')
@@ -67,7 +82,10 @@ export class LocalTipsController {
       communityTips,
     };
 
-    return BaseResponse.successResponse(response, 'Local travel overview fetched successfully');
+    return BaseResponse.successResponse(
+      response,
+      'Local travel overview fetched successfully',
+    );
   }
 
   // ✅ Individual fallback service endpoints
@@ -81,13 +99,19 @@ export class LocalTipsController {
   @Get(':countryCode/customs')
   async getCustoms(@Param('countryCode') countryCode: string) {
     const customs = await this.customsService.getCustomsExtract(countryCode);
-    return BaseResponse.successResponse({ customs }, 'Customs & etiquette fetched');
+    return BaseResponse.successResponse(
+      { customs },
+      'Customs & etiquette fetched',
+    );
   }
 
   @Get(':countryCode/comms')
   async getComms(@Param('countryCode') countryCode: string) {
     const comms = await this.commsService.getCommsInfo(countryCode);
-    return BaseResponse.successResponse({ comms }, 'SIM & communication info fetched');
+    return BaseResponse.successResponse(
+      { comms },
+      'SIM & communication info fetched',
+    );
   }
 
   @Get(':countryCode/tips')
