@@ -1,19 +1,19 @@
 import {
-  Controller,
-  Post,
   Body,
-  Param,
+  Controller,
   Get,
   HttpCode,
+  Param,
   Patch,
+  Post,
   UseGuards,
 } from '@nestjs/common';
-import { CarService } from '../service/car.service';
-import { CarSearchDto } from '../dto/car-offer-search.dto';
-import { BaseResponse } from 'src/libs/core/base/base.response';
-import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { BaseResponse } from 'src/libs/core/base/base.response';
 import { User } from 'src/modules/auth/entity/user.entity';
+import { CarSearchDto } from '../dto/car-offer-search.dto';
+import { CarService } from '../service/car.service';
 
 @Controller({
   path: 'cars',
@@ -25,10 +25,7 @@ export class CarController {
   @UseGuards(AuthGuard)
   @Post('search')
   @HttpCode(200)
-  async searchCars(
-    @Body() dto: CarSearchDto,
-    @CurrentUser() user: User,
-  ) {
+  async searchCars(@Body() dto: CarSearchDto, @CurrentUser() user: User) {
     const result = await this.service.searchCars(dto, user);
     return BaseResponse.successResponse(result, 'Cars fetched successfully');
   }
@@ -38,7 +35,10 @@ export class CarController {
   @HttpCode(200)
   async cancelCar(@Param('id') id: string, @CurrentUser() user: User) {
     const result = await this.service.cancelCar(id, user.id);
-    return BaseResponse.successResponse(result, 'Car booking cancelled successfully');
+    return BaseResponse.successResponse(
+      result,
+      'Car booking cancelled successfully',
+    );
   }
 
   @UseGuards(AuthGuard)

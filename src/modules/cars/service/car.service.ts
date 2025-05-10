@@ -2,10 +2,10 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AxiosInstance } from 'axios';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
+import { User } from 'src/modules/auth/entity/user.entity';
 import { CarSearchDto } from '../dto/car-offer-search.dto';
 import { Car } from '../entity/car.entity';
 import { CarRepository } from '../repository/car.repository';
-import { User } from 'src/modules/auth/entity/user.entity';
 
 @Injectable()
 export class CarService implements BaseService<Car> {
@@ -98,17 +98,22 @@ export class CarService implements BaseService<Car> {
         dropOffTime: dropoffTime,
       };
 
-      this.logger.debug(`[searchCars] Amadeus Params: ${JSON.stringify(params)}`);
+      this.logger.debug(
+        `[searchCars] Amadeus Params: ${JSON.stringify(params)}`,
+      );
 
       const token = await this.getAccessToken();
       this.logger.debug(`[searchCars] Using Token: ${token}`);
 
-      const response = await this.primaryClient.get('/v1/shopping/availability/rental-car', {
-        params,
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await this.primaryClient.get(
+        '/v1/shopping/availability/rental-car',
+        {
+          params,
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       const results = response.data.data;
       const provider = 'Amadeus';
@@ -139,7 +144,9 @@ export class CarService implements BaseService<Car> {
       });
 
       const saved = await this.carRepository.save(rental);
-      this.logger.log(`[searchCars] Booking completed. Ref: ${saved.bookingReference}`);
+      this.logger.log(
+        `[searchCars] Booking completed. Ref: ${saved.bookingReference}`,
+      );
 
       return {
         rental: saved,
@@ -152,7 +159,9 @@ export class CarService implements BaseService<Car> {
   }
 
   async getUserBookingHistory(userId: string): Promise<any[]> {
-    this.logger.log(`[getUserBookingHistory] Fetching history for user: ${userId}`);
+    this.logger.log(
+      `[getUserBookingHistory] Fetching history for user: ${userId}`,
+    );
     try {
       const bookings = await this.carRepository.findAll({
         where: { userId },
@@ -160,7 +169,9 @@ export class CarService implements BaseService<Car> {
       });
 
       const result = bookings.map((b) => {
-        const duration = Math.ceil((+new Date(b.dropoffDateTime) - +new Date(b.pickupDateTime)) / 36e5);
+        const duration = Math.ceil(
+          (+new Date(b.dropoffDateTime) - +new Date(b.pickupDateTime)) / 36e5,
+        );
         return {
           bookingReference: b.bookingReference,
           status: b.status,
@@ -172,18 +183,27 @@ export class CarService implements BaseService<Car> {
         };
       });
 
-      this.logger.debug(`[getUserBookingHistory] Found ${result.length} bookings`);
+      this.logger.debug(
+        `[getUserBookingHistory] Found ${result.length} bookings`,
+      );
       return result;
     } catch (error) {
-      this.logger.error(`[getUserBookingHistory] Failed to fetch history for user: ${userId}`, error);
+      this.logger.error(
+        `[getUserBookingHistory] Failed to fetch history for user: ${userId}`,
+        error,
+      );
       handleErrorCatch(error);
     }
   }
 
   async cancelCar(id: string, userId: string): Promise<any> {
-    this.logger.log(`[cancelCar] Cancelling car with ID: ${id} for user: ${userId}`);
+    this.logger.log(
+      `[cancelCar] Cancelling car with ID: ${id} for user: ${userId}`,
+    );
     try {
-      const booking = await this.carRepository.findOne({ where: { id, userId } });
+      const booking = await this.carRepository.findOne({
+        where: { id, userId },
+      });
 
       if (!booking) {
         this.logger.warn('[cancelCar] Booking not found or access denied');
@@ -203,10 +223,15 @@ export class CarService implements BaseService<Car> {
         },
       );
 
-      this.logger.log(`[cancelCar] Booking cancelled successfully for ID: ${id}`);
+      this.logger.log(
+        `[cancelCar] Booking cancelled successfully for ID: ${id}`,
+      );
       return { message: 'Booking cancelled successfully' };
     } catch (error) {
-      this.logger.error(`[cancelCar] Car cancellation failed for ID: ${id}`, error);
+      this.logger.error(
+        `[cancelCar] Car cancellation failed for ID: ${id}`,
+        error,
+      );
       handleErrorCatch(error);
     }
   }
@@ -214,17 +239,22 @@ export class CarService implements BaseService<Car> {
   async lookupLocation(keyword: string): Promise<any[]> {
     this.logger.log(`[lookupLocation] Looking up keyword: ${keyword}`);
     try {
-      const response = await this.primaryClient.get('/v1/reference-data/locations', {
-        params: {
-          keyword,
-          subType: 'AIRPORT,CITY',
-          'page[limit]': 5,
+      const response = await this.primaryClient.get(
+        '/v1/reference-data/locations',
+        {
+          params: {
+            keyword,
+            subType: 'AIRPORT,CITY',
+            'page[limit]': 5,
+          },
         },
-      });
+      );
 
-      this.logger.log(`[lookupLocation] Results returned: ${response.data.data.length}`);
+      this.logger.log(
+        `[lookupLocation] Results returned: ${response.data.data.length}`,
+      );
 
-      return response.data.data.map(loc => ({
+      return response.data.data.map((loc) => ({
         name: loc.name,
         iataCode: loc.iataCode,
         subType: loc.subType,

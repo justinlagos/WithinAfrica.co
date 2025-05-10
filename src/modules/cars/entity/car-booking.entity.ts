@@ -1,6 +1,5 @@
-// entity/car-booking.entity.ts
-import { Column, Entity } from 'typeorm';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Column, Entity } from 'typeorm';
 
 @Entity({ name: 'car_booking' })
 export class CarBooking extends BaseEntity {

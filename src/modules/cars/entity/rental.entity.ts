@@ -32,5 +32,4 @@ export class RentalEntity extends BaseEntity {
 
   @Column('boolean', { default: false })
   includeDriver: boolean;
-
 }
