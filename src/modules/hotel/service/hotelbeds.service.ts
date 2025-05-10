@@ -47,7 +47,6 @@ export class HotelbedsService {
         error?.response?.data || error.message,
       );
       handleErrorCatch(error);
-      throw new Error('Hotelbeds search failed');
     }
   }
 }

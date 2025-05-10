@@ -10,7 +10,7 @@ export class HotelBookingDto {
   checkInDate: string;
   checkOutDate: string;
   guests: number;
-  userId: string; 
+  userId: string;
 }
 
 export interface HotelSearchResult {

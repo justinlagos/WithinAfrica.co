@@ -4,8 +4,7 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
-import { serialize } from 'class-transformer';
-import { plainToInstance } from 'class-transformer';
+import { plainToInstance, serialize } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
 
 const handleDbErrors = (err) => {
@@ -17,6 +16,23 @@ const handleDbErrors = (err) => {
   //duplicate value
   else if (err.number === 2627 || err.number === 2601) {
     throw new BadRequestException('DB duplicate error value already exists');
+  }
+  // Handle unique constraint violation error here
+  else if (err.number === 2627) {
+    throw new BadRequestException('Unique constraint violation');
+  }
+  // Handle not null constraint violation error here
+  else if (err.number === 515) {
+    throw new BadRequestException('Not null constraint violation');
+  }
+  // Handle check constraint violation error here
+  // Handle other database errors here
+  else if (err.number === 0) {
+    throw new BadRequestException('Database connection error');
+  }
+  // Handle other database errors here
+  else if (err.number === 50000) {
+    throw new BadRequestException('Database error');
   }
 };
 
@@ -157,22 +173,220 @@ export async function validateDto<T>(
 }
 const regionMap: Record<string, string> = {
   // AFRICA
-  NG: 'Africa', GH: 'Africa', ZA: 'Africa', KE: 'Africa', CI: 'Africa', MA: 'Africa',
+  NG: 'Africa', // Nigeria
+  GH: 'Africa', // Ghana
+  ZA: 'Africa', // South Africa
+  KE: 'Africa', // Kenya
+  CI: 'Africa', // Côte d'Ivoire (Ivory Coast)
+  MA: 'Africa', // Morocco
+  EG: 'Africa', // Egypt
+  DZ: 'Africa', // Algeria
+  TN: 'Africa', // Tunisia
+  SN: 'Africa', // Senegal
+  CM: 'Africa', // Cameroon
+  UG: 'Africa', // Uganda
+  TZ: 'Africa', // Tanzania
+  ET: 'Africa', // Ethiopia
+  RW: 'Africa', // Rwanda
+  LY: 'Africa', // Libya
+  MU: 'Africa', // Mauritius
+  MZ: 'Africa', // Mozambique
+  NA: 'Africa', // Namibia
+  ZW: 'Africa', // Zimbabwe
+  AO: 'Africa', // Angola
+  BW: 'Africa', // Botswana
+  BJ: 'Africa', // Benin
+  BF: 'Africa', // Burkina Faso
+  BI: 'Africa', // Burundi
+  CV: 'Africa', // Cape Verde
+  CF: 'Africa', // Central African Republic
+  TD: 'Africa', // Chad
+  KM: 'Africa', // Comoros
+  CD: 'Africa', // Democratic Republic of the Congo
+  DJ: 'Africa', // Djibouti
+  GQ: 'Africa', // Equatorial Guinea
+  ER: 'Africa', // Eritrea
+  SZ: 'Africa', // Eswatini (formerly Swaziland)
+  GA: 'Africa', // Gabon
+  GM: 'Africa', // Gambia
+  GN: 'Africa', // Guinea
+  GW: 'Africa', // Guinea-Bissau
+  LS: 'Africa', // Lesotho
+  LR: 'Africa', // Liberia
+  MG: 'Africa', // Madagascar
+  MW: 'Africa', // Malawi
+  ML: 'Africa', // Mali
+  MR: 'Africa', // Mauritania
+  NE: 'Africa', // Niger
+  CG: 'Africa', // Republic of the Congo
+  RE: 'Africa', // Réunion
+  ST: 'Africa', // São Tomé and Príncipe
+  SC: 'Africa', // Seychelles
+  SL: 'Africa', // Sierra Leone
+  SO: 'Africa', // Somalia
+  SS: 'Africa', // South Sudan
+  SD: 'Africa', // Sudan
+  TG: 'Africa', // Togo
+  ZM: 'Africa', // Zambia
 
   // EUROPE
-  FR: 'Europe', DE: 'Europe', IT: 'Europe', ES: 'Europe', NL: 'Europe',
+  FR: 'Europe', // France
+  DE: 'Europe', // Germany
+  IT: 'Europe', // Italy
+  ES: 'Europe', // Spain
+  NL: 'Europe', // Netherlands
+  GB: 'Europe', // United Kingdom
+  UK: 'Europe', // United Kingdom (alternate code)
+  IE: 'Europe', // Ireland
+  BE: 'Europe', // Belgium
+  SE: 'Europe', // Sweden
+  NO: 'Europe', // Norway
+  DK: 'Europe', // Denmark
+  FI: 'Europe', // Finland
+  PT: 'Europe', // Portugal
+  AT: 'Europe', // Austria
+  CH: 'Europe', // Switzerland
+  PL: 'Europe', // Poland
+  CZ: 'Europe', // Czech Republic
+  GR: 'Europe', // Greece
+  HU: 'Europe', // Hungary
+  RO: 'Europe', // Romania
+  BG: 'Europe', // Bulgaria
+  HR: 'Europe', // Croatia
+  RS: 'Europe', // Serbia
+  SK: 'Europe', // Slovakia
+  SI: 'Europe', // Slovenia
+  LT: 'Europe', // Lithuania
+  LV: 'Europe', // Latvia
+  EE: 'Europe', // Estonia
+  CY: 'Europe', // Cyprus
+  LU: 'Europe', // Luxembourg
+  MT: 'Europe', // Malta
+  IS: 'Europe', // Iceland
+  AL: 'Europe', // Albania
+  BA: 'Europe', // Bosnia and Herzegovina
+  MC: 'Europe', // Monaco
+  ME: 'Europe', // Montenegro
+  MK: 'Europe', // North Macedonia
+  SM: 'Europe', // San Marino
+  UA: 'Europe', // Ukraine
+  VA: 'Europe', // Vatican City
+  BY: 'Europe', // Belarus
+  MD: 'Europe', // Moldova
+  LI: 'Europe', // Liechtenstein
+  AD: 'Europe', // Andorra
 
   // ASIA
-  CN: 'Asia', IN: 'Asia', JP: 'Asia', AE: 'Asia', SG: 'Asia',
+  CN: 'Asia', // China
+  IN: 'Asia', // India
+  JP: 'Asia', // Japan
+  AE: 'Asia', // United Arab Emirates
+  SG: 'Asia', // Singapore
+  KR: 'Asia', // South Korea
+  MY: 'Asia', // Malaysia
+  ID: 'Asia', // Indonesia
+  TH: 'Asia', // Thailand
+  VN: 'Asia', // Vietnam
+  PH: 'Asia', // Philippines
+  PK: 'Asia', // Pakistan
+  SA: 'Asia', // Saudi Arabia
+  IL: 'Asia', // Israel
+  HK: 'Asia', // Hong Kong
+  TR: 'Asia', // Turkey
+  IQ: 'Asia', // Iraq
+  IR: 'Asia', // Iran
+  JO: 'Asia', // Jordan
+  KZ: 'Asia', // Kazakhstan
+  KW: 'Asia', // Kuwait
+  LB: 'Asia', // Lebanon
+  OM: 'Asia', // Oman
+  QA: 'Asia', // Qatar
+  SY: 'Asia', // Syria
+  TW: 'Asia', // Taiwan
+  BD: 'Asia', // Bangladesh
+  BH: 'Asia', // Bahrain
+  BN: 'Asia', // Brunei
+  BT: 'Asia', // Bhutan
+  KH: 'Asia', // Cambodia
+  KG: 'Asia', // Kyrgyzstan
+  LA: 'Asia', // Laos
+  MV: 'Asia', // Maldives
+  MN: 'Asia', // Mongolia
+  MM: 'Asia', // Myanmar (Burma)
+  NP: 'Asia', // Nepal
+  PS: 'Asia', // Palestine
+  TJ: 'Asia', // Tajikistan
+  TM: 'Asia', // Turkmenistan
+  UZ: 'Asia', // Uzbekistan
+  YE: 'Asia', // Yemen
+  AM: 'Asia', // Armenia
+  AZ: 'Asia', // Azerbaijan
+  GE: 'Asia', // Georgia
+  LK: 'Asia', // Sri Lanka
+  TL: 'Asia', // Timor-Leste (East Timor)
 
   // NORTH AMERICA
-  US: 'North America', CA: 'North America', MX: 'North America',
+  US: 'North America', // United States
+  CA: 'North America', // Canada
+  MX: 'North America', // Mexico
+  CR: 'North America', // Costa Rica
+  CU: 'North America', // Cuba
+  DO: 'North America', // Dominican Republic
+  SV: 'North America', // El Salvador
+  GT: 'North America', // Guatemala
+  HT: 'North America', // Haiti
+  HN: 'North America', // Honduras
+  JM: 'North America', // Jamaica
+  NI: 'North America', // Nicaragua
+  PA: 'North America', // Panama
+  PR: 'North America', // Puerto Rico
+  BS: 'North America', // Bahamas
+  BB: 'North America', // Barbados
+  BZ: 'North America', // Belize
+  AG: 'North America', // Antigua and Barbuda
+  DM: 'North America', // Dominica
+  GD: 'North America', // Grenada
+  KN: 'North America', // Saint Kitts and Nevis
+  LC: 'North America', // Saint Lucia
+  VC: 'North America', // Saint Vincent and the Grenadines
+  TT: 'North America', // Trinidad and Tobago
 
   // SOUTH AMERICA
-  BR: 'South America', AR: 'South America', CO: 'South America',
+  BR: 'South America', // Brazil
+  AR: 'South America', // Argentina
+  CO: 'South America', // Colombia
+  CL: 'South America', // Chile
+  PE: 'South America', // Peru
+  VE: 'South America', // Venezuela
+  EC: 'South America', // Ecuador
+  BO: 'South America', // Bolivia
+  PY: 'South America', // Paraguay
+  UY: 'South America', // Uruguay
+  GY: 'South America', // Guyana
+  SR: 'South America', // Suriname
+  GF: 'South America', // French Guiana
+  FK: 'South America', // Falkland Islands
 
   // OCEANIA
-  AU: 'Oceania', NZ: 'Oceania',
+  AU: 'Oceania', // Australia
+  NZ: 'Oceania', // New Zealand
+  FJ: 'Oceania', // Fiji
+  PG: 'Oceania', // Papua New Guinea
+  SB: 'Oceania', // Solomon Islands
+  VU: 'Oceania', // Vanuatu
+  KI: 'Oceania', // Kiribati
+  MH: 'Oceania', // Marshall Islands
+  FM: 'Oceania', // Micronesia
+  NR: 'Oceania', // Nauru
+  PW: 'Oceania', // Palau
+  WS: 'Oceania', // Samoa
+  TO: 'Oceania', // Tonga
+  TV: 'Oceania', // Tuvalu
+  NC: 'Oceania', // New Caledonia
+  PF: 'Oceania', // French Polynesia
+
+  // ANTARCTICA
+  AQ: 'Antarctica', // Antarctica
 
   // FALLBACK
   DEFAULT: 'Unknown',
