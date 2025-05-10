@@ -7,6 +7,7 @@ export class CustomsInfoService {
   private readonly logger = new Logger(CustomsInfoService.name);
 
   async getCustomsExtract(country: string): Promise<string> {
+    this.logger.log(`[getCustomsExtract] -> started for country: ${country}`);
     try {
       const res = await axios.get('https://en.wikivoyage.org/w/api.php', {
         params: {
@@ -23,9 +24,15 @@ export class CustomsInfoService {
       const pages = res.data?.query?.pages;
       const page = Object.values(pages)[0] as { extract?: string };
 
+      if (page?.extract) {
+        this.logger.log(`[getCustomsExtract] -> found extract for ${country}`);
+      } else {
+        this.logger.warn(`[getCustomsExtract] -> no extract found for ${country}`);
+      }
+
       return page?.extract || 'No customs info available.';
     } catch (error) {
-      this.logger.warn(`Failed to fetch customs info for ${country}`);
+      this.logger.error(`[getCustomsExtract] -> failed: ${error.message}`);
       return 'No customs info available.';
     }
   }

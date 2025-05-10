@@ -1,19 +1,29 @@
-// src/modules/local-tips/repository/community-tip.repository.ts
-import { EntityRepository, Repository } from 'typeorm';
+import { InjectEntityManager } from '@nestjs/typeorm';
+import { EntityManager, FindManyOptions } from 'typeorm';
+import { BaseRepository } from 'src/libs/core/base/base.repository';
 import { CommunityTip } from '../entity/community-tip.entity';
 
-@EntityRepository(CommunityTip)
-export class CommunityTipRepository extends Repository<CommunityTip> {
-  async findByCountry(code: string) {
-    return this.find({
+export class CommunityTipRepository extends BaseRepository<CommunityTip> {
+  constructor(
+    @InjectEntityManager()
+    private readonly entityManager: EntityManager,
+  ) {
+    super(entityManager.getRepository(CommunityTip));
+  }
+
+  async findByCountry(code: string): Promise<CommunityTip[]> {
+    return this['entity'].find({
       where: { countryCode: code.toUpperCase() },
       order: { createdAt: 'DESC' },
     });
   }
 
-  async findVerifiedByCountry(code: string) {
-    return this.find({
-      where: { countryCode: code.toUpperCase(), isVerified: true },
+  async findVerifiedByCountry(code: string): Promise<CommunityTip[]> {
+    return this['entity'].find({
+      where: {
+        countryCode: code.toUpperCase(),
+        isVerified: true,
+      },
       order: { createdAt: 'DESC' },
     });
   }
