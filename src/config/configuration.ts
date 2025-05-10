@@ -88,6 +88,8 @@ class Configuration {
   // readonly CURRENCYFREAKS_API_KEY = process.env.CURRENCYFREAKS_API_KEY as string;
 
   @IsString()
+  readonly OPENTRIPMAP_API_KEY = process.env.OPENTRIPMAP_API_KEY as string;
+  @IsString()
   readonly EXCHANGEHOST_API_KEY = process.env.EXCHANGEHOST_API_KEY as string;
 
   @IsString()

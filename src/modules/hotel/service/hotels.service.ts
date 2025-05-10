@@ -2,9 +2,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { Hotel } from '../entity/hotel.entity';
 import { HotelRepository } from '../repository/hotels.repository';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from './amadeus.service';
 import { HotelbedsService } from './hotelbeds.service';
 import { HotelSearchResult } from '../dto/hotel-booking-type';
@@ -79,22 +79,21 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number }> {
+  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
-      const { hotels, total } = await this.amadeusService.searchHotels(dto);
-  
-      if (!Array.isArray(hotels)) {
+      const result = await this.amadeusService.searchHotels(dto);
+
+      if (!Array.isArray(result.hotels)) {
         this.logger.warn('searchHotels: Received invalid hotels array');
-        return { hotels: [], total: 0 };
+        return { hotels: [], total: 0, message: 'Invalid hotel data format' };
       }
-  
-      return { hotels, total };
+
+      return result;
     } catch (error) {
       handleErrorCatch(error);
-      return { hotels: [], total: 0 };
+      return { hotels: [], total: 0, message: 'Hotel search failed' };
     }
   }
-  
 
   async bookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
     try {
@@ -175,7 +174,7 @@ export class HotelsService implements BaseService<Hotel> {
   }
 
   async getCitySuggestions(keyword: string) {
-    this.logger.debug(`📥 Autocomplete list requested for keyword: "${keyword}"`);
+    this.logger.debug(`Autocomplete list requested for keyword: "${keyword}"`);
     try {
       const cities = await this.amadeusService.getCitiesByKeyword(keyword);
       this.logger.debug(`✅ Found ${cities.length} cities for "${keyword}"`);

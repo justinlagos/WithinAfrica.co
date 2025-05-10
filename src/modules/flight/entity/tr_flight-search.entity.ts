@@ -15,7 +15,7 @@ export class FlightSearch extends BaseEntity {
   @Column({ nullable: true })
   returnDate?: string;
 
-  @Column()
+  @Column({nullable: true})
   passengers: number;
 
   @Column({ default: 'economy' })
