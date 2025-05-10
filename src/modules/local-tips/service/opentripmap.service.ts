@@ -1,5 +1,3 @@
-// src/modules/local-tips/service/opentripmap.service.ts
-
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AxiosInstance } from 'axios';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
@@ -15,13 +13,15 @@ export class OpenTripMapService implements BaseService<any> {
   ) {}
 
   async getCityCoordinates(name: string, country?: string): Promise<any> {
+    this.logger.log(`[getCityCoordinates] -> name="${name}", country="${country || 'N/A'}"`);
     try {
       const response = await this.primaryClient.get('/places/geoname', {
         params: { name, country, apikey: process.env.OPENTRIPMAP_API_KEY },
       });
+      this.logger.log(`[getCityCoordinates] -> success`);
       return response.data;
     } catch (error) {
-      this.logger.error('Primary OpenTripMap API failed for geoname', error);
+      this.logger.error(`[getCityCoordinates] -> error: ${error.message}`);
       handleErrorCatch(error);
     }
   }
@@ -33,6 +33,7 @@ export class OpenTripMapService implements BaseService<any> {
     kinds = 'interesting_places',
     limit = 50,
   ): Promise<any> {
+    this.logger.log(`[getNearbyPOIs] -> lat=${lat}, lon=${lon}, radius=${radius}, kinds=${kinds}`);
     try {
       const response = await this.primaryClient.get('/places/radius', {
         params: {
@@ -44,27 +45,30 @@ export class OpenTripMapService implements BaseService<any> {
           apikey: process.env.OPENTRIPMAP_API_KEY,
         },
       });
+      this.logger.log(`[getNearbyPOIs] -> success, returned ${response.data?.length ?? 0} items`);
       return response.data;
     } catch (error) {
-      this.logger.error('Primary OpenTripMap API failed for POIs', error);
+      this.logger.error(`[getNearbyPOIs] -> failed: ${error.message}`);
       handleErrorCatch(error);
     }
   }
 
   async getPlaceDetails(xid: string): Promise<any> {
+    this.logger.log(`[getPlaceDetails] -> xid=${xid}`);
     try {
       const response = await this.primaryClient.get(`/places/xid/${xid}`, {
         params: { apikey: process.env.OPENTRIPMAP_API_KEY },
       });
+      this.logger.log(`[getPlaceDetails] -> success for xid=${xid}`);
       return response.data;
     } catch (error) {
-      this.logger.error('Primary OpenTripMap API failed for POI details', error);
+      this.logger.error(`[getPlaceDetails] -> error for xid=${xid}: ${error.message}`);
       handleErrorCatch(error);
     }
   }
 
-  // BaseService placeholder methods (not used but required)
-  async create(entity: any): Promise<any> {
+  // Stub methods required by BaseService interface
+  async create(): Promise<any> {
     throw new Error('Method not implemented.');
   }
 
@@ -72,15 +76,15 @@ export class OpenTripMapService implements BaseService<any> {
     throw new Error('Method not implemented.');
   }
 
-  async update(id: string, entity: Partial<any>): Promise<any> {
+  async update(): Promise<any> {
     throw new Error('Method not implemented.');
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(): Promise<void> {
     throw new Error('Method not implemented.');
   }
 
-  async findById(id: string): Promise<any> {
+  async findById(): Promise<any> {
     throw new Error('Method not implemented.');
   }
 }

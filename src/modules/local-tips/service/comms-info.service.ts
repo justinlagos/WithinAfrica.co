@@ -1,8 +1,9 @@
-// src/modules/local-tips/service/comms-info.service.ts
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
 export class CommsInfoService {
+  private readonly logger = new Logger(CommsInfoService.name);
+
   private readonly fallbackData: Record<string, string> = {
     NG: 'MTN, Airtel, and Glo are widely available. SIM registration is required.',
     ET: 'Ethio Telecom is the main provider. Buy SIMs at airport or kiosks with ID.',
@@ -11,6 +12,12 @@ export class CommsInfoService {
   };
 
   async getCommsInfo(countryCode: string): Promise<string> {
-    return this.fallbackData[countryCode.toUpperCase()] || 'No information available yet. Ask locals or check at the airport.';
+    const code = countryCode.toUpperCase();
+    this.logger.log(`[getCommsInfo] -> started for country: ${code}`);
+
+    const info = this.fallbackData[code] || 'No information available yet. Ask locals or check at the airport.';
+
+    this.logger.log(`[getCommsInfo] -> resolved: ${info}`);
+    return info;
   }
 }
