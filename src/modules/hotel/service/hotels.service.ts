@@ -2,11 +2,12 @@ import { Injectable, Logger } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { Hotel } from '../entity/hotel.entity';
 import { HotelRepository } from '../repository/hotels.repository';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from './amadeus.service';
 import { HotelbedsService } from './hotelbeds.service';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
 
 @Injectable()
 export class HotelsService implements BaseService<Hotel> {
@@ -78,11 +79,19 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async searchHotels(dto: HotelSearchDto) {
+  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
-      return await this.amadeusService.searchHotels(dto);
+      const result = await this.amadeusService.searchHotels(dto);
+
+      if (!Array.isArray(result.hotels)) {
+        this.logger.warn('searchHotels: Received invalid hotels array');
+        return { hotels: [], total: 0, message: 'Invalid hotel data format' };
+      }
+
+      return result;
     } catch (error) {
       handleErrorCatch(error);
+      return { hotels: [], total: 0, message: 'Hotel search failed' };
     }
   }
 
@@ -137,6 +146,46 @@ export class HotelsService implements BaseService<Hotel> {
       return await this.hotelRepository.save(booking);
     } catch (error) {
       handleErrorCatch(error);
+    }
+  }
+
+  async autocompleteCity(keyword: string) {
+    this.logger.debug(`📥 Autocomplete triggered for keyword: "${keyword}"`);
+
+    try {
+      const rawCities = await this.amadeusService.getCitiesByKeyword(keyword);
+      this.logger.debug('Raw autocomplete response:', rawCities);
+
+      const cities = rawCities || [];
+      this.logger.debug(`Found ${cities.length} cities for keyword: "${keyword}"`);
+
+      const mapped = cities.map(city => ({
+        name: city.name,
+        iataCode: city.iataCode,
+        countryCode: city.address?.countryCode || '',
+      }));
+
+      this.logger.debug('Mapped autocomplete results:', mapped);
+      return mapped;
+    } catch (error) {
+      handleErrorCatch(error);
+      return [];
+    }
+  }
+
+  async getCitySuggestions(keyword: string) {
+    this.logger.debug(`Autocomplete list requested for keyword: "${keyword}"`);
+    try {
+      const cities = await this.amadeusService.getCitiesByKeyword(keyword);
+      this.logger.debug(`✅ Found ${cities.length} cities for "${keyword}"`);
+      return cities.map(city => ({
+        name: city.name,
+        iataCode: city.iataCode,
+        countryCode: city.address?.countryCode || '',
+      }));
+    } catch (error) {
+      handleErrorCatch(error);
+      return [];
     }
   }
 }
