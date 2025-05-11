@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { AxiosInstance } from 'axios';
+import * as crypto from 'crypto';
 import { VisaStatus } from 'src/libs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
@@ -8,17 +8,20 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { VisaApplicationDto } from '../dto/visa-application.dto';
 import { Visa } from '../entity/visa.entity';
 import { VisaRepository } from '../repository/visa.repository';
-import * as crypto from 'crypto';
+import { RapidApiService } from './Ivisa.service';
+import { SherpaApiService } from './sherpa.service';
 
 @Injectable()
 export class VisaService implements BaseService<Visa> {
   private logger: Logger;
   constructor(
-    @Inject('PRIMARY_CLIENT') private readonly primaryClient: AxiosInstance,
-    @Inject('FALLBACK_CLIENT') private readonly fallbackClient: AxiosInstance,
+    @Inject() private readonly sherpaApiService: SherpaApiService,
+    @Inject() private readonly rapidApiService: RapidApiService,
   ) {
-    this.logger = new Logger();
+    this.logger = new Logger(VisaService.name);
   }
+  @Inject()
+  private readonly visaRepository: VisaRepository;
 
   async create(entity: Visa): Promise<Visa> {
     try {
@@ -61,8 +64,7 @@ export class VisaService implements BaseService<Visa> {
       return null;
     }
   }
-  @Inject()
-  private readonly visaRepository: VisaRepository;
+
   async submitApplication(dto: VisaApplicationDto): Promise<Visa> {
     //implementation of external API call to submit application
     // let externalResponse: any;
@@ -70,6 +72,7 @@ export class VisaService implements BaseService<Visa> {
       const application = this.visaRepository.create({
         ...dto,
         status: VisaStatus.SUBMITTED,
+        provider: 'visa-provider', // Replace with actual provider
         trackingUrl: 'https://visa-provider.com/track/' + crypto.randomUUID(),
         referenceNumber: 'EVA-' + new Date().getTime(),
       });
@@ -181,45 +184,53 @@ export class VisaService implements BaseService<Visa> {
     nationality: string,
     destination: string,
     purpose: string,
+    origin?: string,
+
+    currency?: string,
+    locale?: string,
   ): Promise<any> {
     try {
-      const response = await this.primaryClient.get('/eligibility', {
-        params: { nationality, destination, purpose },
-      });
-      return response.data;
+      try {
+        // Try primary API (Sherpa) first
+        return await this.sherpaApiService.checkEligibility(
+          nationality,
+          destination,
+          purpose,
+          origin,
+          currency,
+          locale,
+        );
+      } catch (error) {
+        this.logger.error(
+          'Primary API (Sherpa) failed, falling back to secondary API',
+          error,
+        );
+        return handleErrorCatch(error);
+
+        // // Fall back to secondary API (RapidAPI)
+        // return await this.rapidApiService.checkEligibility(
+        //   nationality,
+        //   destination,
+        //   purpose,
+        // );
+      }
     } catch (error) {
-      this.logger.error('Primary API failed, falling back to Fluxir', error);
-
-      const response = await this.fallbackClient.post('/visa/eligibility', {
-        nationality,
-        destination,
-        purpose,
-      });
-
-      return response.data;
+      return handleErrorCatch(error);
     }
   }
 
   async getVisaRequirements(
     nationality: string,
     destination: string,
+    purpose?: string,
   ): Promise<any> {
     try {
-      try {
-        const response = await this.primaryClient.get('/requirements', {
-          params: { nationality, destination },
-        });
-        return response.data;
-      } catch (error) {
-        this.logger.error(
-          'Primary API failed, falling back to secondary API',
-          error,
-        );
-        const response = await this.fallbackClient.get('/visa-requirements', {
-          params: { fromCountry: nationality, toCountry: destination },
-        });
-        return response.data;
-      }
+      // Try primary API first
+      return await this.sherpaApiService.getVisaRequirements(
+        nationality,
+        destination,
+        purpose,
+      );
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -232,44 +243,50 @@ export class VisaService implements BaseService<Visa> {
   ): Promise<any> {
     try {
       try {
-        const response = await this.primaryClient.get('/fees', {
-          params: { nationality, destination, visaType },
-        });
-        return response.data;
+        // Try primary API first
+        return await this.sherpaApiService.getVisaFees(
+          nationality,
+          destination,
+          visaType,
+        );
       } catch (error) {
         this.logger.error(
           'Primary API failed, falling back to secondary API',
           error,
         );
-        const response = await this.fallbackClient.get('/fee-calculator', {
-          params: { nationality, destination, type: visaType },
-        });
-        return response.data;
+
+        // Fall back to secondary API
+        return await this.rapidApiService.getVisaFees(
+          nationality,
+          destination,
+          visaType,
+        );
       }
     } catch (error) {
-      handleErrorCatch(error);
+      return handleErrorCatch(error);
     }
   }
-
   async getProcessingTime(destination: string, visaType: string): Promise<any> {
     try {
       try {
-        const response = await this.primaryClient.get('/processing-time', {
-          params: { destination, visaType },
-        });
-        return response.data;
+        return await this.sherpaApiService.getProcessingTime(
+          destination,
+          visaType,
+        );
       } catch (error) {
         this.logger.error(
           'Primary API failed, falling back to secondary API',
           error,
         );
-        const response = await this.fallbackClient.get('/processing-duration', {
-          params: { country: destination, type: visaType },
-        });
-        return response.data;
+
+        // Fall back to secondary API
+        return await this.rapidApiService.getProcessingTime(
+          destination,
+          visaType,
+        );
       }
     } catch (error) {
-      handleErrorCatch(error);
+      return handleErrorCatch(error);
     }
   }
 
@@ -284,13 +301,15 @@ export class VisaService implements BaseService<Visa> {
       if (!application) {
         throw new Error('Application not found');
       }
+
       const status = await this.checkApplicationStatus(
         application.id.toString(),
         application,
       );
+
       return { ...application, ...status };
     } catch (error) {
-      handleErrorCatch(error);
+      return handleErrorCatch(error);
     }
   }
 }

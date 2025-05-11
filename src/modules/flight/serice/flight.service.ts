@@ -1,16 +1,15 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { BaseService } from 'src/libs/core/base/base.service';
-import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { FlightSearchRepository } from '../repository/flight-search.repository';
-import { FlightBookingRepository } from '../repository/flight-booking.repository';
-import { GetFlightDto } from '../dto/tr_getFlight.dto';
-import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
-import { FlightBooking } from '../entity/tr_flight-booking.entity';
-import { AirportService } from '../serice/airport.service';
-import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { v4 as uuidv4 } from 'uuid';
+import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
+import { GetFlightDto } from '../dto/tr_getFlight.dto';
+import { FlightBooking } from '../entity/tr_flight-booking.entity';
+import { FlightSearch } from '../entity/tr_flight-search.entity';
+import { FlightBookingRepository } from '../repository/flight-booking.repository';
+import { FlightSearchRepository } from '../repository/flight-search.repository';
+import { AirportService } from '../serice/airport.service';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {
@@ -21,36 +20,55 @@ export class FlightService implements BaseService<FlightBooking> {
   ) {}
 
   async create(entity: FlightBooking): Promise<FlightBooking> {
-    return this.bookingRepo.create(entity);
+    try {
+      return await this.bookingRepo.save(entity);
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
 
   async findAll(): Promise<FlightBooking[]> {
-    return this.bookingRepo.findAll();
+    try {
+      return await this.bookingRepo.findAll();
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
 
   async findById(id: string): Promise<FlightBooking> {
-    return this.bookingRepo.findById(id);
+    try {
+      return await this.bookingRepo.findById(id);
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
 
-  async update(id: string, entity: Partial<FlightBooking>): Promise<FlightBooking> {
-    return this.bookingRepo.findOneAndUpdate({ id }, entity);
+  async update(
+    id: string,
+    entity: Partial<FlightBooking>,
+  ): Promise<FlightBooking> {
+    try {
+      return await this.bookingRepo.findOneAndUpdate({ id }, entity);
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
 
   async delete(id: string): Promise<void> {
-    await this.bookingRepo.delete({ id });
+    try {
+      await this.bookingRepo.delete({ id });
+    } catch (err) {
+      handleErrorCatch(err);
+    }
   }
 
-  // GET "/flight/search" Save and return search parameters
- async getFlight(dto: GetFlightDto): Promise<BaseResponse<FlightSearch>> {
+  async getFlight(dto: GetFlightDto): Promise<FlightSearch> {
     try {
-      // Validate airports exist
       const fromMatches = this.airportService.search(dto.from);
       const toMatches = this.airportService.search(dto.to);
       if (!fromMatches.length || !toMatches.length) {
         throw new BadRequestException('Invalid origin or destination airport');
       }
-
-      // Build entity data
       const toSave = {
         from: dto.from,
         to: dto.to,
@@ -59,26 +77,16 @@ export class FlightService implements BaseService<FlightBooking> {
         passengers: dto.adults ?? 1,
         travelClass: dto.cabin ?? 'economy',
       } as Partial<FlightSearch>;
-
-      // Save to DB
-      const saved = await this.searchRepo.save(toSave);
-
-      return BaseResponse.successResponse(saved, 'Search saved');
+      return await this.searchRepo.save(toSave);
     } catch (err) {
-      return BaseResponse.errorResponse(err.message);
+      handleErrorCatch(err);
     }
   }
 
-
-  // POST "/flight/booking" Save booking details
-  async saveBooking(dto: FlightBookingDto): Promise<BaseResponse<FlightBooking>> {
+  async saveBooking(dto: FlightBookingDto): Promise<FlightBooking> {
     try {
-
-      // Generate reference
       const bookingReference = `BOOK-${uuidv4()}`;
       const passenger = dto.passengerDetails[0];
-
-      // Build booking entity
       const toSave = {
         bookingReference,
         flightId: dto.flightId,
@@ -87,51 +95,28 @@ export class FlightService implements BaseService<FlightBooking> {
         phone: passenger.phone,
         flightDetails: dto.passengerDetails,
       } as Partial<FlightBooking>;
-
-      // Persist to DB
-      const saved = await this.bookingRepo.save(toSave);
-      return BaseResponse.successResponse(saved, 'Booking successful');
+      return await this.bookingRepo.save(toSave);
     } catch (err) {
-      return BaseResponse.errorResponse(err.message);
+      handleErrorCatch(err);
     }
   }
 
-  // GET all bookings "/flight/bookings" Paginated bookings
-  async findAllBookings(
-    query: PaginatedQuery,
-  ): Promise<BaseResponse<{ data: FlightBooking[]; pagination: { total: number; page: number; size: number } }>> {
+  async findAllBookings(query: PaginatedQuery): Promise<{
+    data: FlightBooking[];
+    pagination: { total: number; page: number; size: number };
+  }> {
     try {
-      const pageData = await this.bookingRepo.findPaginated(query);
-      return BaseResponse.successResponse(pageData, 'Bookings fetched');
+      return await this.bookingRepo.findPaginated(query);
     } catch (err) {
-      return BaseResponse.errorResponse(err.message);
-    }
-  } catch (err) {
-      return BaseResponse.errorResponse(err.message);
-    }
-  
-
-  // GET "/flight/booking/:id"
-  async findByIdResponse(id: string): Promise<BaseResponse<FlightBooking>> {
-    try {
-      const booking = await this.bookingRepo.findById(id);
-      if (!booking) throw new NotFoundException('Booking not found');
-      return BaseResponse.successResponse(booking);
-    } catch (err) {
-      return BaseResponse.errorResponse(err.message);
+      handleErrorCatch(err);
     }
   }
 
-  //GET booking by ref "/flight/reference/:ref"
-  async findByBookingReference(
-    reference: string,
-  ): Promise<BaseResponse<FlightBooking>> {
+  async findByBookingReference(reference: string): Promise<FlightBooking> {
     try {
-      const booking = await this.bookingRepo.findByBookingReference(reference);
-      if (!booking) throw new NotFoundException('Reference not found');
-      return BaseResponse.successResponse(booking);
+      return await this.bookingRepo.findByBookingReference(reference);
     } catch (err) {
-      return BaseResponse.errorResponse(err.message);
+      handleErrorCatch(err);
     }
   }
 }

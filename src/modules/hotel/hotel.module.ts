@@ -8,7 +8,6 @@ import { AmadeusService } from './service/amadeus.service';
 import { HotelbedsService } from './service/hotelbeds.service';
 import { HotelsService } from './service/hotels.service';
 
-
 @Module({
   imports: [],
   controllers: [HotelsController],
@@ -18,7 +17,6 @@ import { HotelsService } from './service/hotels.service';
     HotelbedsService,
     HotelRepository,
     UserRepository,
-
     {
       provide: 'AMADEUS_CLIENT',
       useFactory: () =>
@@ -29,7 +27,6 @@ import { HotelsService } from './service/hotels.service';
           },
         }),
     },
-
     {
       provide: 'HOTELBEDS_CLIENT',
       useFactory: () =>

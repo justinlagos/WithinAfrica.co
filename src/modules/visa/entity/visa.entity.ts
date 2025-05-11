@@ -1,4 +1,4 @@
-import { VisaStatus } from 'src/libs/common';
+import { VisaPurpose, VisaStatus } from 'src/libs/common';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity } from 'typeorm';
 
@@ -38,7 +38,7 @@ export class Visa extends BaseEntity {
   accommodationDetails: string;
 
   @Column()
-  purposeOfVisit: string;
+  purposeOfVisit: VisaPurpose;
 
   @Column({ default: VisaStatus.PENDING })
   status: VisaStatus;

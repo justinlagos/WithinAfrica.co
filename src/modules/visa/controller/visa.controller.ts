@@ -170,14 +170,24 @@ export class VisaController {
 
   @Get('check-eligibility')
   async checkEligibility(@Query() checkEligibilityDto: CheckEligibilityDto) {
-    const { nationality, destination, purpose } = checkEligibilityDto;
+    const {
+      nationality,
+      destination,
+      purpose,
+      origin,
 
-    // This would typically integrate with external visa eligibility API
-    // For now, we'll return a mock response
+      currency,
+      locale,
+    } = checkEligibilityDto;
+
     const isEligible = await this.service.checkEligibility(
       nationality,
       destination,
       purpose,
+      origin,
+
+      currency,
+      locale,
     );
     return BaseResponse.successResponse(
       isEligible,
@@ -189,10 +199,12 @@ export class VisaController {
   async getRequirements(
     @Query('nationality') nationality: string,
     @Query('destination') destination: string,
+    @Query('purpose') purpose?: string,
   ) {
     const requirements = await this.service.getVisaRequirements(
       nationality,
       destination,
+      purpose,
     );
     return BaseResponse.successResponse(
       requirements,
