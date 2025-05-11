@@ -4,7 +4,7 @@ import { LocalTips } from '../entity/local-tips.entity';
 import { LocalTipsRepository } from '../repository/local-tips.repository';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { OpenAiService } from 'src/modules/openai/service/openai.service';
-import { countryNameToCodeMap } from 'src/libs/common/countries/countries';
+import { countries, countryNameToCodeMap } from 'src/libs/common/countries/countries';
 import * as dayjs from 'dayjs';
 
 type GPTField = 'safety' | 'foodNotes' | 'transport' | 'communication' | 'customs';
@@ -25,6 +25,7 @@ export class LocalTipsService {
   async getByCountryCode(input: string, forceRefresh = false): Promise<LocalTips> {
     const normalized = input.trim().toLowerCase();
     const code = countryNameToCodeMap[normalized] || input.toUpperCase();
+    const fullName = countries.find((c) => c.code === code)?.name || input;
 
     this.logger.log(`[getByCountryCode] → Started for input: "${input}", resolved code: ${code}`);
 
@@ -37,14 +38,13 @@ export class LocalTipsService {
         return found;
       }
 
+      const fields: GPTField[] = ['safety', 'foodNotes', 'transport', 'communication', 'customs'];
+
       if (found && (isStale || forceRefresh)) {
         this.logger.warn(`[getByCountryCode] → Refreshing data for ${code} (stale: ${isStale}, forced: ${forceRefresh})`);
-
-        const fields: GPTField[] = ['safety', 'foodNotes', 'transport', 'communication', 'customs'];
         for (const field of fields) {
-          found[field] = await this.getFieldFromGPT(code, field);
+          found[field] = await this.getFieldFromGPT(fullName, field);
         }
-
         found.lastUpdated = new Date();
         const updated = await this.repository.save(found);
         this.logger.log(`[getByCountryCode] → GPT data refreshed for ${code}`);
@@ -54,14 +54,12 @@ export class LocalTipsService {
       this.logger.warn(`[getByCountryCode] → No existing record for ${code}, generating via GPT`);
       const data: Partial<LocalTips> = { countryCode: code };
 
-      const fields: GPTField[] = ['safety', 'foodNotes', 'transport', 'communication', 'customs'];
       for (const field of fields) {
-        data[field] = await this.getFieldFromGPT(code, field);
+        data[field] = await this.getFieldFromGPT(fullName, field);
       }
 
       const created = this.repository.create(data as LocalTips);
       const saved = await this.repository.save(created);
-
       this.logger.log(`[getByCountryCode] → GPT data generated and saved for ${code}`);
       return saved;
     } catch (error) {
@@ -70,41 +68,57 @@ export class LocalTipsService {
     }
   }
 
-  async getFieldFromGPT(country: string, type: GPTField): Promise<string> {
-    this.logger.log(`[getFieldFromGPT] → Generating ${type} for ${country}`);
+  async getFieldFromGPT(
+    countryFullName: string,
+    type: GPTField,
+  ): Promise<Record<string, string>> {
+    this.logger.log(`[getFieldFromGPT] → Generating ${type} for ${countryFullName}`);
 
     const prompts: Record<GPTField, string[]> = {
       safety: [
-        `What are the travel safety tips for someone visiting ${country}?`,
-        `What important safety information should tourists know about ${country}?`,
+        `List general travel safety tips for tourists visiting ${countryFullName}.`,
+        `List important safety notices or alerts tourists should know about ${countryFullName}.`,
       ],
       foodNotes: [
-        `What are must-try local foods in ${country}?`,
-        `Any dining tips or food safety info for tourists visiting ${country}?`,
+        `What are must-try local foods in ${countryFullName}?`,
+        `Any dining tips or food safety info for tourists visiting ${countryFullName}?`,
       ],
       transport: [
-        `Describe the best ways to get around in ${country} for tourists.`,
-        `List transport options in ${country} and when to use them cautiously.`,
+        `Describe the best ways to get around in ${countryFullName} for tourists.`,
+        `List transport options in ${countryFullName} and when to use them cautiously.`,
       ],
       communication: [
-        `How can tourists stay connected in ${country}? Mention SIM cards, providers, and internet access.`,
-        `Which mobile networks offer best coverage in ${country}?`,
-        `What are the common challenges tourists face with connectivity in ${country}?`,
+        `How can tourists stay connected in ${countryFullName}? Mention SIM cards, providers, and internet access.`,
+        `Which mobile networks offer best coverage in ${countryFullName}?`,
+        `What are the common challenges tourists face with connectivity in ${countryFullName}?`,
       ],
       customs: [
-        `Summarize customs and etiquette for tourists visiting ${country}.`,
-        `What cultural practices or etiquette should visitors know about ${country}?`,
+        `Summarize customs and etiquette for tourists visiting ${countryFullName}.`,
+        `What cultural practices or etiquette should visitors know about ${countryFullName}?`,
       ],
     };
 
     try {
-      const answers = await Promise.all(prompts[type].map((p) => this.openAiService.askChatGPT(p)));
-      const result = answers.join('\n\n');
-      this.logger.log(`[getFieldFromGPT] → ${type} data generated successfully for ${country}`);
-      return result;
+      const answers = await Promise.all(
+        prompts[type].map(async (prompt, index) => {
+          const res = await this.openAiService.askChatGPT(prompt);
+          this.logger.debug(`[getFieldFromGPT] → Prompt #${index + 1} complete`);
+          return res;
+        }),
+      );
+
+      const structured = prompts[type].reduce((acc, _, index) => {
+        acc[`section${index + 1}`] = answers[index];
+        return acc;
+      }, {} as Record<string, string>);
+
+      this.logger.log(`[getFieldFromGPT] → ${type} structured data generated for ${countryFullName}`);
+      return structured;
     } catch (error) {
-      this.logger.error(`[getFieldFromGPT] → Failed to generate ${type} for ${country}: ${error.message}`);
-      return 'Information currently unavailable.';
+      this.logger.error(`[getFieldFromGPT] → Failed to generate ${type} for ${countryFullName}: ${error.message}`);
+      return {
+        section1: 'Information currently unavailable.',
+      };
     }
   }
 }

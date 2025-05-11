@@ -1,5 +1,3 @@
-// src/modules/local-tips/controller/local-tips.controller.ts
-
 import {
   Controller,
   Get,
@@ -14,6 +12,7 @@ import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { RolesGuard } from 'src/libs/common/guards/roles.guard';
 import { Roles } from 'src/libs/common/decorator/roles.decorator';
 import { UserRole } from 'src/libs/common';
+import { countries } from 'src/libs/common/countries/countries';
 
 @Controller({
   path: 'local-tips',
@@ -66,5 +65,25 @@ export class LocalTipsController {
       forceRefresh === 'true',
     );
     return BaseResponse.successResponse(tips, 'Full local travel guide fetched');
+  }
+
+  @Get(':countryCode/overview/structured')
+  async getStructuredOverview(@Param('countryCode') countryCode: string) {
+    const tips = await this.localTipsService.getByCountryCode(countryCode);
+    const country = countries.find(c => c.code === tips.countryCode);
+
+    return BaseResponse.successResponse(
+      {
+        countryCode: tips.countryCode,
+        countryName: country?.name || tips.countryCode,
+        flag: country?.emoji || '🌍',
+        safety: tips.safety,
+        foodNotes: tips.foodNotes,
+        transport: tips.transport,
+        communication: tips.communication,
+        customs: tips.customs,
+      },
+      'Structured local travel guide fetched',
+    );
   }
 }
