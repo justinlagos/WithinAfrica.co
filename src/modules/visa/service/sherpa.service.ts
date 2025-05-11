@@ -32,8 +32,6 @@ export class SherpaApiService {
             traveller: {
               passports: [nationality],
               travelPurposes: [purpose.toUpperCase()],
-              // Add vaccinations if needed (optional)
-              vaccinations: [{ type: 'COVID_19', status: 'NOT_VACCINATED' }],
             },
             locale: locale || 'en-US',
             currency: currency || 'USD',
@@ -77,6 +75,7 @@ export class SherpaApiService {
           affiliateId: 'sherpa',
         },
       });
+      console.log(response.data);
 
       // Log successful response (headers and status only)
       this.logger.debug('Sherpa API response received:', {
