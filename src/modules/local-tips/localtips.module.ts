@@ -3,7 +3,6 @@ import { Module } from '@nestjs/common';
 import { LocalTipsController } from './controller/local-tips.controller';
 import { LocalTipsService } from './service/local-tips.service';
 import { LocalTipsRepository } from './repository/local-tips.repository';
-import { CommunityTipRepository } from './repository/community-tip.repository';
 import { OpenAiService } from '../openai/service/openai.service';
 import axios from 'axios';
 import { Config } from 'src/config'; // Adjust this path as needed
@@ -17,7 +16,7 @@ import { UserRepository } from '../auth/repository/user.repository';
     OpenAiService,
     LocalTipsRepository,
     UserRepository,
-    CommunityTipRepository,
+
     {
       provide: 'PRIMARY_CLIENT',
       useFactory: () => {
