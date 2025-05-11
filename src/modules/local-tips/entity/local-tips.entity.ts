@@ -9,7 +9,7 @@ export class LocalTips {
   @Column({ unique: true })
   countryCode: string; // e.g. "NG"
 
-  @Column()
+  @Column({ nullable: true })
   safety: string; // e.g. "Generally Safe"
 
   @Column({ type: 'text', nullable: true })
