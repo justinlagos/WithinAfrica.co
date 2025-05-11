@@ -7,6 +7,7 @@ import { FlightModule } from './flight/flight.module';
 import { HotelModule } from './hotel/hotel.module';
 import { ToolkitModule } from './toolkits/toolkit.module';
 import { SharedModule } from 'src/shared/shared.module';
+import { OpenAiModule } from './openai/openai.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { SharedModule } from 'src/shared/shared.module';
     SharedModule,
     FlightModule,
     LocalTipsModule,
+    OpenAiModule
   ],
 })
 export class DomainModule {}

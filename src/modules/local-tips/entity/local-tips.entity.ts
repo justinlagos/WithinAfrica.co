@@ -7,10 +7,10 @@ export class LocalTips {
   id: string;
 
   @Column({ unique: true })
-  countryCode: string; // e.g. "NG"
+  countryCode: string; // e.g. "KE"
 
-  @Column()
-  safety: string; // e.g. "Generally Safe"
+  @Column({ type: 'text', nullable: true })
+  safety: string;
 
   @Column({ type: 'text', nullable: true })
   transport: string;
@@ -23,4 +23,8 @@ export class LocalTips {
 
   @Column({ type: 'text', nullable: true })
   foodNotes: string;
+
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  lastUpdated: Date;
+
 }

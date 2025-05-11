@@ -84,12 +84,16 @@ class Configuration {
   @IsString()
   readonly FRANKFURTER_API_KEY = process.env.FRANKFURTER_API_KEY as string;
 
-  // @IsString()
-  // readonly CURRENCYFREAKS_API_KEY = process.env.CURRENCYFREAKS_API_KEY as string;
+  @IsString()
+  readonly OPENAI_API_KEY = process.env.OPENAI_API_KEY as string;
 
+  @IsString()
+  readonly OPENAI_BASE_URL = process.env.OPENAI_BASE_URL as string;
   @IsString()
   readonly OPENTRIPMAP_API_KEY = process.env.OPENTRIPMAP_API_KEY as string;
 
+  @IsString()
+  readonly LOCAL_TIPS_REFRESH_DAYS = process.env.LOCAL_TIPS_REFRESH_DAYS as string;
   @IsString()
   readonly OPENTRIPMAP_BASE_URL = process.env.OPENTRIPMAP_BASE_URL as string;
   @IsString()
