@@ -26,31 +26,46 @@ export class LocalTipsController {
   @Get(':countryCode/safety')
   async getSafety(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse({ safety: tips.safety }, 'Safety advisory fetched');
+    return BaseResponse.successResponse(
+      tips.safety,
+      'Safety advisory retrieved successfully.',
+    );
   }
 
   @Get(':countryCode/customs')
   async getCustoms(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse({ customs: tips.customs }, 'Customs info fetched');
+    return BaseResponse.successResponse(
+      tips.customs,
+      'Customs information retrieved successfully.',
+    );
   }
 
   @Get(':countryCode/comms')
   async getComms(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse({ communication: tips.communication }, 'Communication info fetched');
+    return BaseResponse.successResponse(
+      tips.communication,
+      'Communication details retrieved successfully.',
+    );
   }
 
   @Get(':countryCode/food')
   async getFood(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse({ foodNotes: tips.foodNotes }, 'Local food tips fetched');
+    return BaseResponse.successResponse(
+      tips.foodNotes,
+      'Food tips retrieved successfully.',
+    );
   }
 
   @Get(':countryCode/transport')
   async getTransport(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse({ transport: tips.transport }, 'Transport tips fetched');
+    return BaseResponse.successResponse(
+      tips.transport,
+      'Transport tips retrieved successfully.',
+    );
   }
 
   @Get(':countryCode/overview')
@@ -64,13 +79,16 @@ export class LocalTipsController {
       countryCode,
       forceRefresh === 'true',
     );
-    return BaseResponse.successResponse(tips, 'Full local travel guide fetched');
+    return BaseResponse.successResponse(
+      tips,
+      'Full local travel guide fetched',
+    );
   }
 
   @Get(':countryCode/overview/structured')
   async getStructuredOverview(@Param('countryCode') countryCode: string) {
     const tips = await this.localTipsService.getByCountryCode(countryCode);
-    const country = countries.find(c => c.code === tips.countryCode);
+    const country = countries.find((c) => c.code === tips.countryCode);
 
     return BaseResponse.successResponse(
       {
@@ -83,7 +101,7 @@ export class LocalTipsController {
         communication: tips.communication,
         customs: tips.customs,
       },
-      'Structured local travel guide fetched',
+      'Structured travel guide retrieved successfully.',
     );
   }
 }

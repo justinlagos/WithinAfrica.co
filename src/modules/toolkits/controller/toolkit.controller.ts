@@ -8,16 +8,15 @@ import {
   Put,
   Query,
   Res,
-  UseGuards,
 } from '@nestjs/common';
-import { ToolkitService } from '../service/toolkit.service';
-import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
-import { UpdateToolkitEntryDto } from '../dto/update-toolkit-entry.dto';
+import { Response } from 'express';
 import { ToolkitCategory } from 'src/libs/common';
 import { TravelStyle } from 'src/libs/common/constants';
-import { BaseResponse } from 'src/libs/core/base/base.response';
 import { validateDto } from 'src/libs/common/helpers/util';
-import { Response } from 'express';
+import { BaseResponse } from 'src/libs/core/base/base.response';
+import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
+import { UpdateToolkitEntryDto } from '../dto/update-toolkit-entry.dto';
+import { ToolkitService } from '../service/toolkit.service';
 
 @Controller({
   path: 'toolkit',
@@ -103,8 +102,11 @@ export class ToolkitController {
   }
 
   @Get('packing-list/pdf')
-  async downloadPackingList(@Query('items') items: string, @Res() res: Response) {
-    const itemList = items?.split(',').map(i => i.trim()) || [];
+  async downloadPackingList(
+    @Query('items') items: string,
+    @Res() res: Response,
+  ) {
+    const itemList = items?.split(',').map((i) => i.trim()) || [];
     return await this.toolkitService.generatePackingListPDF(itemList, res);
   }
 }
