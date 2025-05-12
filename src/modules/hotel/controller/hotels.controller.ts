@@ -7,6 +7,8 @@ import {
   Logger,
   Param,
   Post,
+  Query,
+  Get,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
@@ -16,10 +18,10 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { HotelBookingDto } from '../dto/hotel-booking.dto';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { HotelsService } from '../service/hotels.service';
-
+import { HotelBookingDto } from '../dto/hotel-booking-type';
+import { HotelBookingQueryDto } from '../dto/hotel-booking-type';
 @Controller({
   path: 'hotels',
   version: '1',
@@ -36,94 +38,102 @@ export class HotelsController {
     );
 
     const dto = await validateDto(HotelSearchDto, body);
+    let resolvedCityName = body.destination;
 
-    this.logger.debug(`Normalized search DTO: ${JSON.stringify(dto)}`);
-
-    // Handle destination if not IATA
     if (
       dto.destination.length !== 3 ||
       dto.destination !== dto.destination.toUpperCase()
     ) {
-      this.logger.debug(
-        `Destination "${dto.destination}" is not IATA code. Triggering autocomplete...`,
-      );
+      this.logger.debug(`Resolving city: ${dto.destination}`);
       const cities = await this.service.autocompleteCity(dto.destination);
 
       if (cities.length === 0) {
-        this.logger.warn(`No city matched for keyword: "${dto.destination}"`);
         throw new HttpException(
-          'Please verify this is a city, not a country or region.',
+          'Invalid city. Please verify your input.',
           HttpStatus.BAD_REQUEST,
         );
       }
 
       dto.destination = cities[0].iataCode;
-      this.logger.debug(`Autocomplete matched IATA code: ${dto.destination}`);
+      resolvedCityName = cities[0].name || dto.destination;
     }
+
+    (dto as any).resolvedCityName = resolvedCityName;
 
     const result = await this.service.searchHotels(dto);
 
-    if (
-      !result ||
-      !Array.isArray(result.hotels) ||
-      result.hotels.length === 0
-    ) {
-      const city = body.destination;
-      const message = `No hotels found in ${city}`;
-      this.logger.warn(message);
+    if (!result || !Array.isArray(result.hotels) || result.hotels.length === 0) {
       return PaginatedResponse.successResponse(
         [],
-        {
-          page: dto.page,
-          size: dto.size,
-          total: 0,
-        },
-        message,
+        { page: dto.page, size: dto.size, total: 0 },
+        `No hotels found in ${resolvedCityName}`,
       );
     }
 
-    const responseMessage = result.message || 'Hotels fetched successfully';
-
-    this.logger.debug(
-      `Hotel search completed. Found ${result.hotels.length} result(s).`,
-    );
-
     return PaginatedResponse.successResponse(
       result.hotels,
-      {
-        page: dto.page,
-        size: dto.size,
-        total: result.total,
-      },
-      responseMessage,
+      { page: dto.page, size: dto.size, total: result.total },
+      result.message || 'Hotels fetched successfully',
     );
   }
 
-  @Post('book')
-  @UseGuards(AuthGuard)
-  async bookHotel(@Body() dto: HotelBookingDto, @CurrentUser() user: User) {
-    dto.userId = user.id;
-    const hotel = await this.service.bookHotel(dto);
-    return BaseResponse.successResponse(hotel, 'Hotel booked successfully');
+  @Get(':hotelId')
+  @HttpCode(200)
+  async getHotelDetails(@Param('hotelId') hotelId: string) {
+    const result = await this.service.getHotelDetailsById(hotelId);
+    return BaseResponse.successResponse(result, 'Hotel details fetched');
   }
 
+  @Get(':id/rooms')
+  @HttpCode(200)
+  async getRooms(
+    @Param('id') hotelId: string,
+    @Query() query: { checkInDate: string; checkOutDate: string; adults: number; children?: number }
+  ) {
+    this.logger.log(`[GET /hotels/${hotelId}/rooms] Fetching room offers`);
+    try {
+      const rooms = await this.service.getHotelRooms(hotelId, query);
+      return new BaseResponse(true, 'Hotel rooms fetched successfully', rooms);
+    } catch (error) {
+      this.logger.error(`[GET /hotels/${hotelId}/rooms] Failed`, error);
+      throw new HttpException('Failed to fetch hotel room offers', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  @Post('offer/:offerId/book')
+  @HttpCode(200)
+  @UseGuards(AuthGuard)
+  async bookHotel(
+    @Param('offerId') offerId: string,
+    @Body() bookingDto: HotelBookingDto,
+    @CurrentUser() user: User
+  ) {
+    this.logger.log(`[POST /hotels/offer/${offerId}/book] Booking hotel`);
+    try {
+      const confirmation = await this.service.bookHotelOffer(offerId, bookingDto, user);
+      return new BaseResponse(true, 'Hotel booked successfully', confirmation);
+    } catch (error) {
+      this.logger.error(`Booking failed: ${error.message}`, error);
+      throw new HttpException('Hotel booking failed', HttpStatus.BAD_REQUEST);
+    }
+  }
   @Post('bookings')
   @HttpCode(200)
   @UseGuards(AuthGuard)
   async getBookingHistory(
-    @Body() query: PaginatedQuery,
-    @Body('status') status: string,
+    @Body() body: HotelBookingQueryDto,
     @CurrentUser() user: User,
   ) {
     const result = await this.service.getBookingsByUser(user.id, {
-      ...query,
+      page: body.page,
+      size: body.size,
       filterBy: 'status',
-      filter: status,
+      filter: body.status,
     });
     return PaginatedResponse.successResponse(
       result.data,
       result.pagination,
-      'Fetched',
+      'Bookings fetched successfully',
     );
   }
 
@@ -149,6 +159,7 @@ export class HotelsController {
   }
 
   @Post('autocomplete-list')
+  @HttpCode(200)
   async listAutocompleteCities(@Body('keyword') keyword: string) {
     if (!keyword) {
       return BaseResponse.errorResponse('Keyword is required', 400);
