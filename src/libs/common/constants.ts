@@ -114,3 +114,8 @@ export enum ToolkitCategory {
   TRANSPORT = 'Transportation',
   PACKING = 'Packing Guide',
 }
+
+export enum BookingStatus {
+  BOOKED = 'BOOKED',
+  CANCELLED = 'CANCELLED',
+}
