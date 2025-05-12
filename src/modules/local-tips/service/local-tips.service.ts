@@ -76,25 +76,25 @@ export class LocalTipsService {
 
     const prompts: Record<GPTField, string[]> = {
       safety: [
-        `List general travel safety tips for tourists visiting ${countryFullName}.`,
-        `List important safety notices or alerts tourists should know about ${countryFullName}.`,
+        `List general travel safety tips for tourists visiting ${countryFullName}, just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `List important safety notices or alerts tourists should know about ${countryFullName}, just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
       ],
       foodNotes: [
-        `What are must-try local foods in ${countryFullName}?`,
-        `Any dining tips or food safety info for tourists visiting ${countryFullName}?`,
+        `What are must-try local foods in ${countryFullName}?, just 3 lines and be brief also dont be too harsh just be moderate and fair`,
+        `Any dining tips or food safety info for tourists visiting ${countryFullName}?, just 3 lines and be brief also dont be too harsh just be moderate and fair`,
       ],
       transport: [
-        `Describe the best ways to get around in ${countryFullName} for tourists.`,
-        `List transport options in ${countryFullName} and when to use them cautiously.`,
+        `Describe the best ways to get around in ${countryFullName} for tourists,just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `List transport options in ${countryFullName} and when to use them cautiously,just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
       ],
       communication: [
-        `How can tourists stay connected in ${countryFullName}? Mention SIM cards, providers, and internet access.`,
-        `Which mobile networks offer best coverage in ${countryFullName}?`,
-        `What are the common challenges tourists face with connectivity in ${countryFullName}?`,
+        `How can tourists stay connected in ${countryFullName}? Mention SIM cards, providers, and internet access.just 3 lines and be brief also dont be too harsh just be moderate and fair`,
+        `Which mobile networks offer best coverage in ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
+        `What are the common challenges tourists face with connectivity in ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
       ],
       customs: [
-        `Summarize customs and etiquette for tourists visiting ${countryFullName}.`,
-        `What cultural practices or etiquette should visitors know about ${countryFullName}?`,
+        `Summarize customs and etiquette for tourists visiting ${countryFullName},just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `What cultural practices or etiquette should visitors know about ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
       ],
     };
 
