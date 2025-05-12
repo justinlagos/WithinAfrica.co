@@ -5,7 +5,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-
+import { BookingStatus } from 'src/libs/common';
 @Entity({ name: 'hotels' })
 export class Hotel {
   @PrimaryGeneratedColumn('uuid')
@@ -53,9 +53,6 @@ export class Hotel {
   @Column({ nullable: true })
   userId: string;
 
-  @Column({ default: 'BOOKED' })
-  status: 'BOOKED' | 'CANCELLED';
-
   @Column({ type: 'date', nullable: true })
   checkInDate: string;
 
@@ -73,6 +70,9 @@ export class Hotel {
 
   @CreateDateColumn()
   createdAt: Date;
+
+  @Column({ type: 'enum', enum: BookingStatus, default: BookingStatus.BOOKED })
+  status: BookingStatus;
 
   @UpdateDateColumn()
   updatedAt: Date;

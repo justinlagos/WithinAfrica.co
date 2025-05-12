@@ -96,8 +96,7 @@ class Configuration {
   readonly LOCAL_TIPS_REFRESH_DAYS = process.env.LOCAL_TIPS_REFRESH_DAYS as string;
   @IsString()
   readonly OPENTRIPMAP_BASE_URL = process.env.OPENTRIPMAP_BASE_URL as string;
-  @IsString()
-  readonly OPENTRIPMAP_BASE_URL = process.env.OPENTRIPMAP_BASE_URL as string;
+  
   @IsString()
   readonly EXCHANGEHOST_API_KEY = process.env.EXCHANGEHOST_API_KEY as string;
 
