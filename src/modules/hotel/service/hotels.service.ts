@@ -10,6 +10,7 @@ import { HotelbedsService } from './hotelbeds.service';
 import { HotelSearchResult, HotelBookingDto } from '../dto/hotel-booking-type';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { BookingStatus } from 'src/libs/common';
+
 @Injectable()
 export class HotelsService implements BaseService<Hotel> {
   private readonly logger = new Logger(HotelsService.name);
@@ -84,6 +85,19 @@ export class HotelsService implements BaseService<Hotel> {
     dto: HotelSearchDto,
   ): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
+      // ✅ Auto-resolve to IATA code
+      if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
+        this.logger.debug(`Resolving city: ${dto.destination}`);
+        const cities = await this.autocompleteCity(dto.destination);
+
+        if (!cities.length) {
+          throw new Error(`Invalid city name: ${dto.destination}`);
+        }
+
+        dto.destination = cities[0].iataCode;
+        (dto as any).resolvedCityName = cities[0].name;
+      }
+
       const result = await this.amadeusService.searchHotels(dto);
 
       if (!Array.isArray(result.hotels)) {
@@ -153,37 +167,36 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
+
   async cancelBooking(id: string, userId: string): Promise<Hotel> {
     try {
       const booking = await this.hotelRepository.findById(id);
       if (!booking || booking.userId !== userId) {
         throw new Error('Booking not found or access denied');
       }
-  
+
       const today = new Date();
       const checkIn = new Date(booking.checkInDate);
       if (checkIn <= today) {
         throw new Error('Cannot cancel bookings on or after check-in date');
       }
-  
+
       booking.status = BookingStatus.CANCELLED;
       return await this.hotelRepository.save(booking);
     } catch (error) {
       handleErrorCatch(error);
     }
   }
-  
 
   async autocompleteCity(keyword: string) {
     this.logger.debug(`📥 Autocomplete triggered for keyword: "${keyword}"`);
     try {
       const rawCities = await this.amadeusService.getCitiesByKeyword(keyword);
-      const mapped = rawCities.map((city) => ({
+      return rawCities.map((city) => ({
         name: city.name,
         iataCode: city.iataCode,
         countryCode: city.address?.countryCode || '',
       }));
-      return mapped;
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -228,7 +241,7 @@ export class HotelsService implements BaseService<Hotel> {
 
   async getHotelRooms(
     hotelId: string,
-    query: { checkInDate: string; checkOutDate: string; adults: number; children?: number }
+    query: { checkInDate: string; checkOutDate: string; adults: number; children?: number },
   ): Promise<any> {
     this.logger.debug(`[HotelsService] getHotelRooms for ${hotelId}`);
     try {
@@ -259,6 +272,20 @@ export class HotelsService implements BaseService<Hotel> {
       };
     } catch (error) {
       this.logger.error('❌ Booking failed', error?.response?.data || error.message);
+      handleErrorCatch(error);
+    }
+  }
+
+  async getRawHotelsByCity(cityCode: string) {
+    try {
+      const hotels = await this.amadeusService.getHotelsByCityCode(cityCode);
+      return hotels.map((hotel) => ({
+        hotelId: hotel.hotelId,
+        name: hotel.name,
+        latitude: hotel.geoCode?.latitude,
+        longitude: hotel.geoCode?.longitude,
+      }));
+    } catch (error) {
       handleErrorCatch(error);
     }
   }
