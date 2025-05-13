@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   IsArray,
   IsNotEmpty,
@@ -6,7 +7,6 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
 
 class CarPassengerDto {
   @ApiProperty({ description: 'First name', example: 'John' })
@@ -21,14 +21,25 @@ class CarPassengerDto {
   @IsString()
   title: string;
 
-  @ApiProperty({ description: 'Contacts', example: { phoneNumber: '+33123456789', email: 'john@example.com' } })
+  @ApiProperty({
+    description: 'Contacts',
+    example: { phoneNumber: '+33123456789', email: 'john@example.com' },
+  })
   @IsNotEmpty()
   contacts: {
     phoneNumber: string;
     email: string;
   };
 
-  @ApiProperty({ description: 'Billing address', example: { line: '19 Avenue', zip: '75007', countryCode: 'FR', cityName: 'Paris' } })
+  @ApiProperty({
+    description: 'Billing address',
+    example: {
+      line: '19 Avenue',
+      zip: '75007',
+      countryCode: 'FR',
+      cityName: 'Paris',
+    },
+  })
   @IsNotEmpty()
   billingAddress: {
     line: string;
@@ -61,7 +72,10 @@ class CreditCardDto {
 }
 
 export class BookCarOfferDto {
-  @ApiProperty({ description: 'Note to the driver', example: 'Please meet at Gate 2' })
+  @ApiProperty({
+    description: 'Note to the driver',
+    example: 'Please meet at Gate 2',
+  })
   @IsString()
   note: string;
 
@@ -78,11 +92,19 @@ export class BookCarOfferDto {
     creditCard: CreditCardDto;
   };
 
-  @ApiProperty({ description: 'Optional extra services', required: false, example: [{ code: 'EWT', itemId: 'EWT0291' }] })
+  @ApiProperty({
+    description: 'Optional extra services',
+    required: false,
+    example: [{ code: 'EWT', itemId: 'EWT0291' }],
+  })
   @IsOptional()
   extraServices?: { code: string; itemId: string }[];
 
-  @ApiProperty({ description: 'Optional equipment', required: false, example: [{ code: 'BBS' }] })
+  @ApiProperty({
+    description: 'Optional equipment',
+    required: false,
+    example: [{ code: 'BBS' }],
+  })
   @IsOptional()
   equipment?: { code: string }[];
 
@@ -101,11 +123,17 @@ export class BookCarOfferDto {
     };
   };
 
-  @ApiProperty({ description: 'Start connected transport segment (optional)', required: false })
+  @ApiProperty({
+    description: 'Start connected transport segment (optional)',
+    required: false,
+  })
   @IsOptional()
   startConnectedSegment?: any;
 
-  @ApiProperty({ description: 'End connected transport segment (optional)', required: false })
+  @ApiProperty({
+    description: 'End connected transport segment (optional)',
+    required: false,
+  })
   @IsOptional()
   endConnectedSegment?: any;
 }

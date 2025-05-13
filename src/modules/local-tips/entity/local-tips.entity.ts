@@ -1,26 +1,23 @@
-// src/modules/local-tips/entity/local-tips.entity.ts
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Column, Entity } from 'typeorm';
 
-@Entity()
-export class LocalTips {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
-
+@Entity('local_tips')
+export class LocalTips extends BaseEntity {
   @Column({ unique: true })
-  countryCode: string; // e.g. "NG"
+  countryCode: string;
 
-  @Column()
-  safety: string; // e.g. "Generally Safe"
+  @Column({ type: 'jsonb', nullable: true })
+  safety: Record<string, string>;
 
-  @Column({ type: 'text', nullable: true })
-  transport: string;
+  @Column({ type: 'jsonb', nullable: true })
+  transport: Record<string, string>;
 
-  @Column({ type: 'text', nullable: true })
-  communication: string;
+  @Column({ type: 'jsonb', nullable: true })
+  communication: Record<string, string>;
 
-  @Column({ type: 'text', nullable: true })
-  customs: string;
+  @Column({ type: 'jsonb', nullable: true })
+  customs: Record<string, string>;
 
-  @Column({ type: 'text', nullable: true })
-  foodNotes: string;
+  @Column({ type: 'jsonb', nullable: true })
+  foodNotes: Record<string, string>;
 }

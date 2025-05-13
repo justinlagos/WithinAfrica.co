@@ -7,8 +7,9 @@ import { HotelRepository } from '../repository/hotels.repository';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from './amadeus.service';
 import { HotelbedsService } from './hotelbeds.service';
-import { HotelSearchResult } from '../dto/hotel-booking-type';
-
+import { HotelSearchResult, HotelBookingDto } from '../dto/hotel-booking-type';
+import { User } from 'src/modules/auth/entity/user.entity';
+import { BookingStatus } from 'src/libs/common';
 @Injectable()
 export class HotelsService implements BaseService<Hotel> {
   private readonly logger = new Logger(HotelsService.name);
@@ -79,19 +80,36 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
+  async searchHotels(
+    dto: HotelSearchDto,
+  ): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
       const result = await this.amadeusService.searchHotels(dto);
 
       if (!Array.isArray(result.hotels)) {
         this.logger.warn('searchHotels: Received invalid hotels array');
-        return { hotels: [], total: 0, message: 'Invalid hotel data format' };
+        return {
+          hotels: [],
+          total: 0,
+          message: 'Invalid hotel data format',
+        };
+      }
+
+      if (result.hotels.length === 0) {
+        const displayName = (dto as any).resolvedCityName || dto.destination;
+        const updatedMessage =
+          result.message?.replace(dto.destination, displayName) ||
+          `No hotels found in ${displayName}`;
+
+        return {
+          ...result,
+          message: updatedMessage,
+        };
       }
 
       return result;
     } catch (error) {
       handleErrorCatch(error);
-      return { hotels: [], total: 0, message: 'Hotel search failed' };
     }
   }
 
@@ -108,7 +126,7 @@ export class HotelsService implements BaseService<Hotel> {
         numberOfGuests: hotel.numberOfGuests,
         roomType: hotel.roomType || '',
         bookingReference: hotel.bookingReference || '',
-        status: 'BOOKED',
+        status: BookingStatus.BOOKED,
         isWishlisted: false,
         price: hotel.price || 0,
         currency: hotel.currency || '',
@@ -135,41 +153,39 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-
   async cancelBooking(id: string, userId: string): Promise<Hotel> {
     try {
       const booking = await this.hotelRepository.findById(id);
       if (!booking || booking.userId !== userId) {
         throw new Error('Booking not found or access denied');
       }
-      booking.status = 'CANCELLED';
+  
+      const today = new Date();
+      const checkIn = new Date(booking.checkInDate);
+      if (checkIn <= today) {
+        throw new Error('Cannot cancel bookings on or after check-in date');
+      }
+  
+      booking.status = BookingStatus.CANCELLED;
       return await this.hotelRepository.save(booking);
     } catch (error) {
       handleErrorCatch(error);
     }
   }
+  
 
   async autocompleteCity(keyword: string) {
     this.logger.debug(`📥 Autocomplete triggered for keyword: "${keyword}"`);
-
     try {
       const rawCities = await this.amadeusService.getCitiesByKeyword(keyword);
-      this.logger.debug('Raw autocomplete response:', rawCities);
-
-      const cities = rawCities || [];
-      this.logger.debug(`Found ${cities.length} cities for keyword: "${keyword}"`);
-
-      const mapped = cities.map(city => ({
+      const mapped = rawCities.map((city) => ({
         name: city.name,
         iataCode: city.iataCode,
         countryCode: city.address?.countryCode || '',
       }));
-
-      this.logger.debug('Mapped autocomplete results:', mapped);
       return mapped;
     } catch (error) {
       handleErrorCatch(error);
-      return [];
     }
   }
 
@@ -177,15 +193,73 @@ export class HotelsService implements BaseService<Hotel> {
     this.logger.debug(`Autocomplete list requested for keyword: "${keyword}"`);
     try {
       const cities = await this.amadeusService.getCitiesByKeyword(keyword);
-      this.logger.debug(`✅ Found ${cities.length} cities for "${keyword}"`);
-      return cities.map(city => ({
+      return cities.map((city) => ({
         name: city.name,
         iataCode: city.iataCode,
         countryCode: city.address?.countryCode || '',
       }));
     } catch (error) {
       handleErrorCatch(error);
-      return [];
+    }
+  }
+
+  async getHotelDetailsById(hotelId: string) {
+    try {
+      const [detailsResponse, ratingsResponse] = await Promise.all([
+        this.amadeusService.getHotelById(hotelId),
+        this.amadeusService.getHotelRating(hotelId),
+      ]);
+
+      const hotel = detailsResponse?.[0];
+      const rating = ratingsResponse?.[0];
+
+      return {
+        hotelId: hotel.hotelId,
+        name: hotel.name,
+        address: hotel.address,
+        geoCode: hotel.geoCode,
+        rating: rating?.overallRating || 0,
+        sentiments: rating?.sentiments || {},
+      };
+    } catch (error) {
+      handleErrorCatch(error);
+    }
+  }
+
+  async getHotelRooms(
+    hotelId: string,
+    query: { checkInDate: string; checkOutDate: string; adults: number; children?: number }
+  ): Promise<any> {
+    this.logger.debug(`[HotelsService] getHotelRooms for ${hotelId}`);
+    try {
+      const rooms = await this.amadeusService.getHotelOffersById(hotelId, query);
+      if (rooms?.length) return rooms;
+    } catch (error) {
+      this.logger.error('[HotelsService] getHotelRooms failed', error);
+      throw error;
+    }
+  }
+
+  async bookHotelOffer(offerId: string, dto: HotelBookingDto, user: User) {
+    try {
+      const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
+        offerId,
+        dto,
+        user,
+      );
+
+      const saved = await this.hotelRepository.save(
+        this.hotelRepository.create(localBooking),
+      );
+
+      return {
+        message: 'Hotel booked and saved locally',
+        confirmation: amadeusConfirmation,
+        local: saved,
+      };
+    } catch (error) {
+      this.logger.error('❌ Booking failed', error?.response?.data || error.message);
+      handleErrorCatch(error);
     }
   }
 }

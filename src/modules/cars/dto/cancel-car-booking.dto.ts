@@ -9,4 +9,3 @@ export class CancelCarBookingDto {
   @IsString()
   confirmNbr: string;
 }
-
