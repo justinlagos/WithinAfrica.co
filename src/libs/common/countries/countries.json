@@ -2,6 +2,10 @@
   {
     "code": "AD",
     "name": "Andorra",
+    "currencyName": "Euro",
+    "currency": "EUR",
+    "region": "Europe",
+    "subregion": "Southern Europe",
     "emoji": "🇦🇩"
   },
   {

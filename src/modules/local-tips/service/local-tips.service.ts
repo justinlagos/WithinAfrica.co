@@ -1,13 +1,21 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { LocalTips } from '../entity/local-tips.entity';
-import { LocalTipsRepository } from '../repository/local-tips.repository';
+import * as dayjs from 'dayjs';
+import {
+  countries,
+  countryNameToCodeMap,
+} from 'src/libs/common/countries/countries';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { OpenAiService } from 'src/modules/openai/service/openai.service';
-import { countries, countryNameToCodeMap } from 'src/libs/common/countries/countries';
-import * as dayjs from 'dayjs';
+import { LocalTips } from '../entity/local-tips.entity';
+import { LocalTipsRepository } from '../repository/local-tips.repository';
 
-type GPTField = 'safety' | 'foodNotes' | 'transport' | 'communication' | 'customs';
+type GPTField =
+  | 'safety'
+  | 'foodNotes'
+  | 'transport'
+  | 'communication'
+  | 'customs';
 
 @Injectable()
 export class LocalTipsService {
@@ -19,39 +27,59 @@ export class LocalTipsService {
     private readonly openAiService: OpenAiService,
     private readonly configService: ConfigService,
   ) {
-    this.refreshDays = this.configService.get<number>('localTips.refreshDays') || 60;
+    this.refreshDays =
+      this.configService.get<number>('localTips.refreshDays') || 60;
   }
 
-  async getByCountryCode(input: string, forceRefresh = false): Promise<LocalTips> {
+  async getByCountryCode(
+    input: string,
+    forceRefresh = false,
+  ): Promise<LocalTips> {
     const normalized = input.trim().toLowerCase();
     const code = countryNameToCodeMap[normalized] || input.toUpperCase();
     const fullName = countries.find((c) => c.code === code)?.name || input;
 
-    this.logger.log(`[getByCountryCode] → Started for input: "${input}", resolved code: ${code}`);
+    this.logger.log(
+      `[getByCountryCode] → Started for input: "${input}", resolved code: ${code}`,
+    );
 
     try {
       const found = await this.repository.findByCountryCode(code);
-      const isStale = found && dayjs().diff(dayjs(found.lastUpdated), 'day') >= this.refreshDays;
+      const isStale =
+        found &&
+        dayjs().diff(dayjs(found.updatedAt), 'day') >= this.refreshDays;
 
       if (found && !isStale && !forceRefresh) {
-        this.logger.log(`[getByCountryCode] → Using fresh cached record for ${code}`);
+        this.logger.log(
+          `[getByCountryCode] → Using fresh cached record for ${code}`,
+        );
         return found;
       }
 
-      const fields: GPTField[] = ['safety', 'foodNotes', 'transport', 'communication', 'customs'];
+      const fields: GPTField[] = [
+        'safety',
+        'foodNotes',
+        'transport',
+        'communication',
+        'customs',
+      ];
 
       if (found && (isStale || forceRefresh)) {
-        this.logger.warn(`[getByCountryCode] → Refreshing data for ${code} (stale: ${isStale}, forced: ${forceRefresh})`);
+        this.logger.warn(
+          `[getByCountryCode] → Refreshing data for ${code} (stale: ${isStale}, forced: ${forceRefresh})`,
+        );
         for (const field of fields) {
           found[field] = await this.getFieldFromGPT(fullName, field);
         }
-        found.lastUpdated = new Date();
+        found.updatedAt = new Date();
         const updated = await this.repository.save(found);
         this.logger.log(`[getByCountryCode] → GPT data refreshed for ${code}`);
         return updated;
       }
 
-      this.logger.warn(`[getByCountryCode] → No existing record for ${code}, generating via GPT`);
+      this.logger.warn(
+        `[getByCountryCode] → No existing record for ${code}, generating via GPT`,
+      );
       const data: Partial<LocalTips> = { countryCode: code };
 
       for (const field of fields) {
@@ -60,10 +88,14 @@ export class LocalTipsService {
 
       const created = this.repository.create(data as LocalTips);
       const saved = await this.repository.save(created);
-      this.logger.log(`[getByCountryCode] → GPT data generated and saved for ${code}`);
+      this.logger.log(
+        `[getByCountryCode] → GPT data generated and saved for ${code}`,
+      );
       return saved;
     } catch (error) {
-      this.logger.error(`[getByCountryCode] → Failed for ${input} (${code}): ${error.message}`);
+      this.logger.error(
+        `[getByCountryCode] → Failed for ${input} (${code}): ${error.message}`,
+      );
       handleErrorCatch(error);
     }
   }
@@ -72,7 +104,9 @@ export class LocalTipsService {
     countryFullName: string,
     type: GPTField,
   ): Promise<Record<string, string>> {
-    this.logger.log(`[getFieldFromGPT] → Generating ${type} for ${countryFullName}`);
+    this.logger.log(
+      `[getFieldFromGPT] → Generating ${type} for ${countryFullName}`,
+    );
 
     const prompts: Record<GPTField, string[]> = {
       safety: [
@@ -102,20 +136,29 @@ export class LocalTipsService {
       const answers = await Promise.all(
         prompts[type].map(async (prompt, index) => {
           const res = await this.openAiService.askChatGPT(prompt);
-          this.logger.debug(`[getFieldFromGPT] → Prompt #${index + 1} complete`);
+          this.logger.debug(
+            `[getFieldFromGPT] → Prompt #${index + 1} complete`,
+          );
           return res;
         }),
       );
 
-      const structured = prompts[type].reduce((acc, _, index) => {
-        acc[`section${index + 1}`] = answers[index];
-        return acc;
-      }, {} as Record<string, string>);
+      const structured = prompts[type].reduce(
+        (acc, _, index) => {
+          acc[`section${index + 1}`] = answers[index];
+          return acc;
+        },
+        {} as Record<string, string>,
+      );
 
-      this.logger.log(`[getFieldFromGPT] → ${type} structured data generated for ${countryFullName}`);
+      this.logger.log(
+        `[getFieldFromGPT] → ${type} structured data generated for ${countryFullName}`,
+      );
       return structured;
     } catch (error) {
-      this.logger.error(`[getFieldFromGPT] → Failed to generate ${type} for ${countryFullName}: ${error.message}`);
+      this.logger.error(
+        `[getFieldFromGPT] → Failed to generate ${type} for ${countryFullName}: ${error.message}`,
+      );
       return {
         section1: 'Information currently unavailable.',
       };
