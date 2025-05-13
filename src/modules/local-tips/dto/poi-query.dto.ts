@@ -1,4 +1,3 @@
-// src/modules/local-tips/dto/poi-query.dto.ts
 import { IsNumber, IsOptional, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
