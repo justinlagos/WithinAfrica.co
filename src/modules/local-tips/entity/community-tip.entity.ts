@@ -1,4 +1,3 @@
-// src/modules/local-tips/entity/community-tip.entity.ts
 import { Column, Entity, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
 
 @Entity()

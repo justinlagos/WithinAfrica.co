@@ -18,10 +18,10 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { HotelsService } from '../service/hotels.service';
-import { HotelBookingDto } from '../dto/hotel-booking-type';
-import { HotelBookingQueryDto } from '../dto/hotel-booking-type';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
+import { HotelBookingDto, HotelBookingQueryDto } from '../dto/hotel-booking-type';
+
 @Controller({
   path: 'hotels',
   version: '1',
@@ -33,17 +33,12 @@ export class HotelsController {
   @Post('search')
   @HttpCode(200)
   async search(@Body() body: HotelSearchDto) {
-    this.logger.debug(
-      `Hotel search triggered with payload: ${JSON.stringify(body)}`,
-    );
-
+    this.logger.debug(`Hotel search triggered with payload: ${JSON.stringify(body)}`);
     const dto = await validateDto(HotelSearchDto, body);
     let resolvedCityName = body.destination;
 
-    if (
-      dto.destination.length !== 3 ||
-      dto.destination !== dto.destination.toUpperCase()
-    ) {
+    // Resolve destination to IATA code if it's not already
+    if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
       this.logger.debug(`Resolving city: ${dto.destination}`);
       const cities = await this.service.autocompleteCity(dto.destination);
 
@@ -66,7 +61,7 @@ export class HotelsController {
       return PaginatedResponse.successResponse(
         [],
         { page: dto.page, size: dto.size, total: 0 },
-        `No hotels found in ${resolvedCityName}`,
+        result?.message || `No hotels with offers available in ${resolvedCityName}`,
       );
     }
 
@@ -88,12 +83,12 @@ export class HotelsController {
   @HttpCode(200)
   async getRooms(
     @Param('id') hotelId: string,
-    @Query() query: { checkInDate: string; checkOutDate: string; adults: number; children?: number }
+    @Query() query: { checkInDate: string; checkOutDate: string; adults: number; children?: number },
   ) {
     this.logger.log(`[GET /hotels/${hotelId}/rooms] Fetching room offers`);
     try {
       const rooms = await this.service.getHotelRooms(hotelId, query);
-      return new BaseResponse(true, 'Hotel rooms fetched successfully', rooms);
+      return BaseResponse.successResponse(rooms, 'Hotel rooms fetched successfully');
     } catch (error) {
       this.logger.error(`[GET /hotels/${hotelId}/rooms] Failed`, error);
       throw new HttpException('Failed to fetch hotel room offers', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -106,17 +101,18 @@ export class HotelsController {
   async bookHotel(
     @Param('offerId') offerId: string,
     @Body() bookingDto: HotelBookingDto,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ) {
     this.logger.log(`[POST /hotels/offer/${offerId}/book] Booking hotel`);
     try {
       const confirmation = await this.service.bookHotelOffer(offerId, bookingDto, user);
-      return new BaseResponse(true, 'Hotel booked successfully', confirmation);
+      return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
     } catch (error) {
       this.logger.error(`Booking failed: ${error.message}`, error);
       throw new HttpException('Hotel booking failed', HttpStatus.BAD_REQUEST);
     }
   }
+
   @Post('bookings')
   @HttpCode(200)
   @UseGuards(AuthGuard)
@@ -130,11 +126,7 @@ export class HotelsController {
       filterBy: 'status',
       filter: body.status,
     });
-    return PaginatedResponse.successResponse(
-      result.data,
-      result.pagination,
-      'Bookings fetched successfully',
-    );
+    return PaginatedResponse.successResponse(result.data, result.pagination, 'Bookings fetched successfully');
   }
 
   @Post('cancel/:id')
@@ -142,10 +134,7 @@ export class HotelsController {
   @UseGuards(AuthGuard)
   async cancelBooking(@Param('id') id: string, @CurrentUser() user: User) {
     const cancelled = await this.service.cancelBooking(id, user.id);
-    return BaseResponse.successResponse(
-      cancelled,
-      'Hotel booking cancelled successfully',
-    );
+    return BaseResponse.successResponse(cancelled, 'Hotel booking cancelled successfully');
   }
 
   @Post('autocomplete')
@@ -165,9 +154,13 @@ export class HotelsController {
       return BaseResponse.errorResponse('Keyword is required', 400);
     }
     const cities = await this.service.getCitySuggestions(keyword);
-    return BaseResponse.successResponse(
-      cities,
-      'Matching cities fetched successfully',
-    );
+    return BaseResponse.successResponse(cities, 'Matching cities fetched successfully');
+  }
+
+  @Get('city/:cityCode/hotel-ids')
+  @HttpCode(200)
+  async listHotelIdsByCity(@Param('cityCode') cityCode: string) {
+    const hotels = await this.service.getRawHotelsByCity(cityCode);
+    return BaseResponse.successResponse(hotels, `Hotels in ${cityCode} listed`);
   }
 }

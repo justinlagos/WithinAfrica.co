@@ -1,4 +1,3 @@
-// src/modules/local-tips/repository/local-tips.repository.ts
 import { EntityManager } from 'typeorm';
 import { InjectEntityManager } from '@nestjs/typeorm';
 import { BaseRepository } from 'src/libs/core/base/base.repository';

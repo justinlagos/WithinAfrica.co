@@ -1,4 +1,3 @@
-// src/shared/openai/openai.service.ts
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AxiosInstance } from 'axios';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';

@@ -1,4 +1,3 @@
-// src/modules/local-tips/dto/food-query.dto.ts
 import { IsNumber, IsOptional } from 'class-validator';
 import { Type } from 'class-transformer';
 

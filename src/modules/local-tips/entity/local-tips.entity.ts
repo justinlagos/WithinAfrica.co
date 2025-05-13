@@ -1,4 +1,3 @@
-// src/modules/local-tips/entity/local-tips.entity.ts
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('local_tips')

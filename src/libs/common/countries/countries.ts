@@ -1253,3 +1253,12 @@ export const countries = [
     },
     {} as Record<string, string>
   );
+
+  export const AFRICAN_COUNTRY_CODES = new Set([
+    'DZ', 'AO', 'BJ', 'BW', 'BF', 'BI', 'CM', 'CV', 'CF', 'TD', 'KM', 'CD', 'DJ',
+    'EG', 'GQ', 'ER', 'SZ', 'ET', 'GA', 'GM', 'GH', 'GN', 'GW', 'CI', 'KE', 'LS',
+    'LR', 'LY', 'MG', 'MW', 'ML', 'MR', 'MU', 'YT', 'MA', 'MZ', 'NA', 'NE', 'NG',
+    'CG', 'RE', 'RW', 'SH', 'ST', 'SN', 'SC', 'SL', 'SO', 'ZA', 'SS', 'SD', 'TZ',
+    'TG', 'TN', 'UG', 'EH', 'ZM', 'ZW'
+  ]);
+  
