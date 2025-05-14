@@ -1,5 +1,5 @@
-import { Column, Entity } from 'typeorm';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Column, Entity } from 'typeorm';
 
 @Entity()
 export class FlightSearch extends BaseEntity {
@@ -15,7 +15,7 @@ export class FlightSearch extends BaseEntity {
   @Column({ nullable: true })
   returnDate?: string;
 
-  @Column()
+  @Column({ nullable: true })
   passengers: number;
 
   @Column({ default: 'economy' })
@@ -23,5 +23,4 @@ export class FlightSearch extends BaseEntity {
 
   @Column({ nullable: true })
   userId: string;
-
 }

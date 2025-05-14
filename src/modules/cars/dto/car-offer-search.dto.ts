@@ -12,7 +12,10 @@ import {
 import { Type } from 'class-transformer';
 
 class CarPassengerDto {
-  @ApiProperty({ description: 'Passenger type (e.g., ADT for adult)', example: 'ADT' })
+  @ApiProperty({
+    description: 'Passenger type (e.g., ADT for adult)',
+    example: 'ADT',
+  })
   @IsString()
   passengerTypeCode: string;
 
@@ -32,11 +35,17 @@ export class CarOfferSearchDto {
   @IsNotEmpty()
   dropoffLocation: string;
 
-  @ApiProperty({ description: 'Pickup date and time (ISO format)', example: '2025-08-15T14:00:00' })
+  @ApiProperty({
+    description: 'Pickup date and time (ISO format)',
+    example: '2025-08-15T14:00:00',
+  })
   @IsDateString()
   pickupDateTime: string;
 
-  @ApiProperty({ description: 'Dropoff date and time (ISO format)', example: '2025-08-17T12:00:00' })
+  @ApiProperty({
+    description: 'Dropoff date and time (ISO format)',
+    example: '2025-08-17T12:00:00',
+  })
   @IsDateString()
   dropoffDateTime: string;
 
@@ -48,18 +57,24 @@ export class CarOfferSearchDto {
   @IsNumber()
   passengers: number;
 
-  @ApiProperty({ description: 'Optional provider code', example: 'TXO', required: false })
+  @ApiProperty({
+    description: 'Optional provider code',
+    example: 'TXO',
+    required: false,
+  })
   @IsOptional()
   @IsString()
   providerCodes?: string;
 
-  @ApiProperty({ description: 'List of passenger characteristics', type: [CarPassengerDto] })
+  @ApiProperty({
+    description: 'List of passenger characteristics',
+    type: [CarPassengerDto],
+  })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CarPassengerDto)
   passengerCharacteristics: CarPassengerDto[];
 
-  
   @ApiProperty({ description: 'Include driver in rental', example: true })
   @IsBoolean()
   includeDriver: boolean;

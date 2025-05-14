@@ -1,13 +1,12 @@
 import { Module } from '@nestjs/common';
 import axios from 'axios';
 import { Config } from 'src/config';
+import { UserRepository } from '../auth/repository/user.repository';
 import { HotelsController } from './controller/hotels.controller';
-import { HotelsService } from './service/hotels.service';
+import { HotelRepository } from './repository/hotels.repository';
 import { AmadeusService } from './service/amadeus.service';
 import { HotelbedsService } from './service/hotelbeds.service';
-import { HotelRepository } from './repository/hotels.repository';
-import { UserRepository } from '../auth/repository/user.repository';
-
+import { HotelsService } from './service/hotels.service';
 
 @Module({
   imports: [],
@@ -18,7 +17,6 @@ import { UserRepository } from '../auth/repository/user.repository';
     HotelbedsService,
     HotelRepository,
     UserRepository,
-
     {
       provide: 'AMADEUS_CLIENT',
       useFactory: () =>
@@ -29,7 +27,6 @@ import { UserRepository } from '../auth/repository/user.repository';
           },
         }),
     },
-
     {
       provide: 'HOTELBEDS_CLIENT',
       useFactory: () =>
@@ -39,7 +36,9 @@ import { UserRepository } from '../auth/repository/user.repository';
             Accept: 'application/json',
             Authorization:
               'Basic ' +
-              Buffer.from(`${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`).toString('base64'),
+              Buffer.from(
+                `${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`,
+              ).toString('base64'),
           },
         }),
     },

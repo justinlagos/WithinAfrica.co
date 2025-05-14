@@ -1,13 +1,13 @@
+import { ApiProperty } from '@nestjs/swagger';
 import {
+  IsArray,
   IsDateString,
+  IsInt,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
-  IsInt,
-  IsNumber,
-  IsArray,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
 
 export class HotelBookingDto {
   @ApiProperty()
@@ -79,6 +79,6 @@ export class HotelBookingDto {
 
   @ApiProperty()
   @IsOptional()
-  @IsString() // Keep string if you're not validating UUID strictly
+  @IsString()
   userId?: string;
 }

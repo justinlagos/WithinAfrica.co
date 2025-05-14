@@ -19,11 +19,24 @@ export enum OtpType {
 }
 
 export enum VisaStatus {
-  PENDING = 'pending',
-  SUBMITTED = 'submitted',
-  APPROVED = 'approved',
-  REJECTED = 'rejected',
-  CANCELLED = 'cancelled',
+  DRAFT = 'DRAFT',
+  SUBMITTED = 'SUBMITTED',
+  PENDING = 'PENDING',
+  PROCESSING = 'PROCESSING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  CANCELLED = 'CANCELLED',
+  EXPIRED = 'EXPIRED',
+}
+export enum VisaPurpose {
+  TOURISM = 'TOURISM',
+  BUSINESS = 'BUSINESS',
+  WORK = 'WORK',
+  STUDY = 'STUDY',
+  MEDICAL = 'MEDICAL',
+  VISIT_FAMILY = 'VISIT_FAMILY',
+  TRANSIT = 'TRANSIT',
+  OTHER = 'OTHER',
 }
 
 export enum AmadeusEndpoints {
@@ -33,9 +46,7 @@ export enum AmadeusEndpoints {
   HOTEL_OFFERS = '/v3/shopping/hotel-offers',
   HOTEL_RATINGS = '/v2/e-reputation/hotel-sentiments',
   HOTEL_BOOK = '/v1/booking/hotel-bookings',
-  HOTEL_BOOKING = '/v1/booking/hotel-bookings',
   HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels',
-
 }
 
 export enum HotelSource {
@@ -102,4 +113,9 @@ export enum ToolkitCategory {
   CULTURE = 'Local Culture',
   TRANSPORT = 'Transportation',
   PACKING = 'Packing Guide',
+}
+
+export enum BookingStatus {
+  BOOKED = 'BOOKED',
+  CANCELLED = 'CANCELLED',
 }

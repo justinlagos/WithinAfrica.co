@@ -7,10 +7,7 @@ import { FlightBookingRepository } from '../repository/flight-booking.repository
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
-
 import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/lcc-airlines';
-
-
 import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
 import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';

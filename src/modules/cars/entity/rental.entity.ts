@@ -1,7 +1,6 @@
 import { RentalType } from 'src/libs/common';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity, ManyToOne } from 'typeorm';
-import { VehicleEntity } from './vehicle.entity';
 import { LocationEntity } from './location.entity';
 
 @Entity('rental')
@@ -33,7 +32,4 @@ export class RentalEntity extends BaseEntity {
 
   @Column('boolean', { default: false })
   includeDriver: boolean;
-
-  @ManyToOne(() => VehicleEntity, { onDelete: 'CASCADE' })
-  vehicle: VehicleEntity;
 }

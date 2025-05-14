@@ -1,7 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDateString, IsEmail, IsString } from 'class-validator';
+import { IsDateString, IsEmail, IsOptional, IsString } from 'class-validator';
+import { VisaPurpose } from 'src/libs/common';
 
 export class VisaApplicationDto {
+  @ApiProperty({ example: '1234567890' })
+  @IsOptional()
+  @IsString()
+  userId?: string;
+
   @ApiProperty({ example: 'NG' })
   @IsString()
   passportCountry: string;
@@ -44,5 +50,14 @@ export class VisaApplicationDto {
 
   @ApiProperty({ example: 'Tourism' })
   @IsString()
-  purposeOfVisit: string;
+  purposeOfVisit: VisaPurpose;
+
+  @IsOptional()
+  passportPhotoFile?: any;
+
+  @IsOptional()
+  passportCopyFile?: any;
+
+  @IsOptional()
+  additionalDocumentFiles?: any[];
 }

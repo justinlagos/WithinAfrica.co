@@ -1,4 +1,6 @@
 import { IsString, IsDateString, IsOptional, IsInt, Min, IsEnum } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+
 
 
   export enum JourneyType {
@@ -37,11 +39,12 @@ export class GetFlightDto {
 
   @IsOptional()
   @IsString()
-  cabin?: string; 
+  cabin?: string;
 
   @IsString()
   travelClass?: string; 
 
   @IsEnum(JourneyType)
   journeyType: JourneyType;
+
 }

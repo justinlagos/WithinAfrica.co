@@ -10,12 +10,26 @@ export class AirportService implements OnModuleInit {
 
   async onModuleInit() {
     const filePath = join(process.cwd(), 'data', 'airport.dat');
-    const parser = createReadStream(filePath).pipe(parse({ delimiter: ',', quote: '"', relax_quotes: true }))
+    const parser = createReadStream(filePath).pipe(
+      parse({ delimiter: ',', quote: '"', relax_quotes: true }),
+    );
 
     for await (const record of parser) {
       const [
-        id, name, city, country, iata, icao,
-        lat, lon, alt, tz, dst, tzdb, type, source
+        id,
+        name,
+        city,
+        country,
+        iata,
+        icao,
+        lat,
+        lon,
+        alt,
+        tz,
+        dst,
+        tzdb,
+        type,
+        source,
       ] = record;
 
       this.airports.push({
@@ -37,18 +51,21 @@ export class AirportService implements OnModuleInit {
     }
 
     console.log(`Loaded ${this.airports.length} airports.`);
-}
+  }
 
   /**
    * Simple case-insensitive substring search on name, city, country or IATA.
    */
   search(term: string): Airport[] {
     const q = term.trim().toLowerCase();
-    return this.airports.filter(a =>
-      a.name.toLowerCase().includes(q) ||
-      a.city.toLowerCase().includes(q) ||
-      a.country.toLowerCase().includes(q) ||
-      a.iata.toLowerCase() === q
-    ).slice(0, 20); // limit to first 20
+    return this.airports
+      .filter(
+        (a) =>
+          a.name.toLowerCase().includes(q) ||
+          a.city.toLowerCase().includes(q) ||
+          a.country.toLowerCase().includes(q) ||
+          a.iata.toLowerCase() === q,
+      )
+      .slice(0, 20); // limit to first 20
   }
 }

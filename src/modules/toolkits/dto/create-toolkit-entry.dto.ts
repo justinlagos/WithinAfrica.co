@@ -1,7 +1,6 @@
-// dto/create-toolkit-entry.dto.ts
+import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 import { ToolkitCategory } from 'src/libs/common';
-import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateToolkitEntryDto {
   @ApiProperty({ example: 'NG' })
@@ -18,7 +17,6 @@ export class CreateToolkitEntryDto {
 
   @ApiProperty()
   @IsOptional()
-
   @ApiProperty()
   @IsString()
   countryCode?: string;

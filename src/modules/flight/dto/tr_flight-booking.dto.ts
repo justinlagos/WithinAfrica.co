@@ -1,25 +1,33 @@
-import { IsString , IsNotEmpty, IsArray, ValidateNested, IsOptional } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
+import { IsArray, IsString, ValidateNested } from 'class-validator';
 
 export class PassengerDto {
+  @ApiProperty()
   @IsString()
   fullName: string;
 
+  @ApiProperty()
   @IsString()
   gender: string;
 
+  @ApiProperty()
   @IsString()
   dateOfBirth: string;
 
+  @ApiProperty()
   @IsString()
   passportNumber: string;
 
+  @ApiProperty()
   @IsString()
   nationality: string;
 
+  @ApiProperty()
   @IsString()
-  email : string
+  email: string;
 
+  @ApiProperty()
   @IsString()
   phone : string
 
@@ -30,12 +38,13 @@ export class PassengerDto {
   title : string
  
   @IsString()
-  passportIssueCountry : string
-
+  passportIssueCountry : string 
+  
   @IsString()
   passportExpiryDate : string
-
 }
+
+
 
 export class FlightBookingDto {
   @IsString() 
@@ -56,6 +65,5 @@ export class FlightBookingDto {
   @IsString() 
   airlineCode: string;      
 
+
 }
-
-
