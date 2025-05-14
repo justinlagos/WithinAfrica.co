@@ -112,7 +112,6 @@ export class SherpaApiService {
         purpose,
       );
 
-      // Return a more structured response for visa requirements
       return {
         nationality,
         destination,
@@ -139,8 +138,7 @@ export class SherpaApiService {
         destination,
       );
 
-      // Look for fee information in the requirements
-      const feeInfo = this.extractFeeInformation(requirementsData, visaType);
+      const feeInfo = this.extractFeeInformation(requirementsData);
 
       return {
         nationality,
@@ -154,7 +152,7 @@ export class SherpaApiService {
     }
   }
 
-  private extractFeeInformation(requirementsData: any, visaType: string): any {
+  private extractFeeInformation(requirementsData: any): any {
     const allRequirements = [
       ...(requirementsData.requirements || []),
       ...(requirementsData.additionalRequirements || []),
@@ -213,12 +211,11 @@ export class SherpaApiService {
       const processingTimeInfo = this.extractProcessingTimeInfo(
         eligibilityData.requirements,
         eligibilityData.additionalRequirements,
-        visaType,
       );
 
       return {
         destination,
-        visaType,
+
         processingTimes: processingTimeInfo,
       };
     } catch (error) {
@@ -230,7 +227,6 @@ export class SherpaApiService {
   private extractProcessingTimeInfo(
     requirements = [],
     additionalRequirements = [],
-    visaType: string,
   ): any {
     // Combine all requirements
     const allRequirements = [...requirements, ...additionalRequirements];
@@ -409,7 +405,6 @@ export class SherpaApiService {
         }
       }
 
-      // Format for a consistent response
       return {
         eligible: result.eligible,
         visaType: result.visaType,
