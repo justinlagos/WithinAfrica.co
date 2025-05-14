@@ -44,18 +44,6 @@ export class LocalTipsService {
     );
 
     try {
-      const found = await this.repository.findByCountryCode(code);
-      const isStale =
-        found &&
-        dayjs().diff(dayjs(found.updatedAt), 'day') >= this.refreshDays;
-
-      if (found && !isStale && !forceRefresh) {
-        this.logger.log(
-          `[getByCountryCode] → Using fresh cached record for ${code}`,
-        );
-        return found;
-      }
-
       const fields: GPTField[] = [
         'safety',
         'foodNotes',
@@ -64,24 +52,56 @@ export class LocalTipsService {
         'customs',
       ];
 
-      if (found && (isStale || forceRefresh)) {
-        this.logger.warn(
-          `[getByCountryCode] → Refreshing data for ${code} (stale: ${isStale}, forced: ${forceRefresh})`,
-        );
+      const found = await this.repository.findByCountryCode(code);
+
+      if (found) {
+        let updated = false;
+
+        // Fill missing fields
         for (const field of fields) {
-          found[field] = await this.getFieldFromGPT(fullName, field);
+          if (!found[field]) {
+            this.logger.warn(
+              `[getByCountryCode] → Missing ${field} for ${code}, generating...`,
+            );
+            found[field] = await this.getFieldFromGPT(fullName, field);
+            updated = true;
+          }
         }
-        found.updatedAt = new Date();
-        const updated = await this.repository.save(found);
-        this.logger.log(`[getByCountryCode] → GPT data refreshed for ${code}`);
-        return updated;
+
+        // Refresh all fields if stale or forced
+        const isStale =
+          dayjs().diff(dayjs(found.updatedAt), 'day') >= this.refreshDays;
+
+        if (forceRefresh || isStale) {
+          this.logger.warn(
+            `[getByCountryCode] → Record is stale or force-refresh active for ${code}`,
+          );
+
+          for (const field of fields) {
+            found[field] = await this.getFieldFromGPT(fullName, field);
+          }
+
+          found.updatedAt = new Date();
+          return await this.repository.save(found);
+        }
+
+        if (updated) {
+          found.updatedAt = new Date();
+          return await this.repository.save(found);
+        }
+
+        this.logger.log(
+          `[getByCountryCode] → Returning complete cached record for ${code}`,
+        );
+        return found;
       }
 
+      // No existing record – generate all fields
       this.logger.warn(
         `[getByCountryCode] → No existing record for ${code}, generating via GPT`,
       );
-      const data: Partial<LocalTips> = { countryCode: code };
 
+      const data: Partial<LocalTips> = { countryCode: code };
       for (const field of fields) {
         data[field] = await this.getFieldFromGPT(fullName, field);
       }
@@ -118,17 +138,17 @@ export class LocalTipsService {
         `Any dining tips or food safety info for tourists visiting ${countryFullName}?, just 3 lines and be brief also dont be too harsh just be moderate and fair`,
       ],
       transport: [
-        `Describe the best ways to get around in ${countryFullName} for tourists,just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
-        `List transport options in ${countryFullName} and when to use them cautiously,just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `Describe the best ways to get around in ${countryFullName} for tourists, just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `List transport options in ${countryFullName} and when to use them cautiously, just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
       ],
       communication: [
-        `How can tourists stay connected in ${countryFullName}? Mention SIM cards, providers, and internet access.just 3 lines and be brief also dont be too harsh just be moderate and fair`,
-        `Which mobile networks offer best coverage in ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
-        `What are the common challenges tourists face with connectivity in ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
+        `How can tourists stay connected in ${countryFullName}? Mention SIM cards, providers, and internet access. Just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `Which mobile networks offer best coverage in ${countryFullName}? Just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `What are the common challenges tourists face with connectivity in ${countryFullName}? Just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
       ],
       customs: [
-        `Summarize customs and etiquette for tourists visiting ${countryFullName},just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
-        `What cultural practices or etiquette should visitors know about ${countryFullName}?just 3 lines and be brief also dont be too harsh just be moderate and fair`,
+        `Summarize customs and etiquette for tourists visiting ${countryFullName}, just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
+        `What cultural practices or etiquette should visitors know about ${countryFullName}? Just 3 lines and be brief also dont be too harsh just be moderate and fair.`,
       ],
     };
 
