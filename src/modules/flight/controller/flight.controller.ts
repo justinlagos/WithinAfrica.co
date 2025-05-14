@@ -10,6 +10,8 @@ import { BaseResponse } from 'src/libs/core/base/base.response';
 import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { PaginatedQuery } from 'src/libs/types/global-types';
+import { FlightOfferDto } from '../dto/flightOffer.dto';
+import { FlightViewDto } from '../dto/flightView.dto';
 
 
 
@@ -38,23 +40,33 @@ export class FlightController {
 
   //Search flight 
  @Post('search')
-  async searchFlights(@Body() dto: GetFlightDto) {
-    const search = await this.flightService.getFlight(dto);
-    return BaseResponse.successResponse<FlightSearch>(
-      search,
-      'Flight search complete.',
+  @HttpCode(HttpStatus.OK)
+  async searchFlights(
+    @Body() dto: GetFlightDto,
+  ): Promise<BaseResponse<FlightOfferDto[]>> {
+    const offers = await this.flightService.getFlight(dto);
+    return BaseResponse.successResponse(
+      offers,
+      'Flight offers retrieved successfully',
     );
   }
 
   //Book flight
-  @Post('booking')
-  async saveBooking(@Body() dto: FlightBookingDto) {
-    const booking = await this.flightService.saveBooking(dto);
-    return BaseResponse.successResponse<FlightBooking>(
-      booking,
-      'Booking successful.',
-    );
+ @Post('book')
+async bookFlight(@Body() dto: FlightBookingDto) {
+  const result = await this.flightService.saveBooking(dto);
+  return BaseResponse.successResponse(result, 'Flight booked successfully.');
+}
+
+// View Booking Details 
+@Post('view-booking-details')
+  @HttpCode(HttpStatus.OK)
+  async viewBookingDetails(
+    @Body() dto: FlightViewDto
+  ): Promise<BaseResponse<any>> {
+    return this.flightService.viewBookingDetails(dto);
   }
+
 //Get Booking by Id
   @Get('booking/:id')
   async getBookingById(@Param('id') id: string) {

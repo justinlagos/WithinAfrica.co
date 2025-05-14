@@ -1,5 +1,3 @@
-// src/airports/airport.service.ts
-
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { parse } from 'csv-parse';
 import { createReadStream } from 'fs';

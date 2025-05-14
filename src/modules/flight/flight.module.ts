@@ -6,10 +6,12 @@ import { AirportService } from './serice/airport.service';
 import { Flights } from './entity/flight.entity';
 import { FlightBookingRepository } from './repository/flight-booking.repository';
 import { FlightSearchRepository } from './repository/flight-search.repository';
+import { HttpModule } from '@nestjs/axios';
+
 
 
 @Module({
-  imports: [],
+  imports: [HttpModule  ],
   controllers: [
     FlightController,
        
@@ -19,6 +21,7 @@ import { FlightSearchRepository } from './repository/flight-search.repository';
     AirportService,      
     FlightBookingRepository,
     FlightSearchRepository,
+    
   ],
   exports: [],
 })

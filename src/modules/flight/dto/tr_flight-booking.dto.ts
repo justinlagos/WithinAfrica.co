@@ -22,19 +22,40 @@ export class PassengerDto {
 
   @IsString()
   phone : string
+
+  @IsString() 
+  passengerType: 'adult' | 'child' | 'infant';
+
+  @IsString()
+  title : string
+ 
+  @IsString()
+  passportIssueCountry : string
+
+  @IsString()
+  passportExpiryDate : string
+
 }
 
 export class FlightBookingDto {
-  @IsString()
-  userId: string;
-
-  @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => PassengerDto)
+  @IsString() 
+  flightId: string;
+  @IsString() 
+  fareSourceCode: string;
+  @IsString() 
+  flightSessionId: string;
+  @IsString() 
+  bookingReference: string;
+  @IsArray() 
+  @ValidateNested({ each: true }) @Type(() => PassengerDto)
   passengerDetails: PassengerDto[];
+  @IsString() 
+  totalAmount: number;
+  @IsString() 
+  userId: string; 
+  @IsString() 
+  airlineCode: string;      
 
-  @IsString()
-  flightId: string; 
 }
 
 

@@ -1,5 +1,11 @@
-import { IsString, IsDateString, IsOptional, IsInt, Min } from 'class-validator';
+import { IsString, IsDateString, IsOptional, IsInt, Min, IsEnum } from 'class-validator';
 
+
+  export enum JourneyType {
+  ONE_WAY = 'OneWay',
+  ROUND_TRIP = 'RoundTrip',
+  MULTI_CITY = 'MultiCity',
+}
 export class GetFlightDto {
   @IsString()
   from: string;
@@ -35,4 +41,7 @@ export class GetFlightDto {
 
   @IsString()
   travelClass?: string; 
+
+  @IsEnum(JourneyType)
+  journeyType: JourneyType;
 }
