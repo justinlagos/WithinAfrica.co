@@ -67,23 +67,12 @@ export class AmadeusService {
         total = allHotelsInCity.length;
 
         if (!total) {
-          return {
-            hotels: [],
-            total: 0,
-            message: `No hotels found in ${destination}. Try a nearby city or check back later.`,
-          };
+          return { hotels: [], total: 0, message: `No hotels found in ${destination}.` };
         }
       } catch (error) {
-        if (
-          error.response?.data?.errors?.[0]?.code === 895 ||
-          error.response?.status === 400
-        ) {
+        if (error.response?.data?.errors?.[0]?.code === 895 || error.response?.status === 400) {
           this.logger.warn(`Amadeus returned 895 — No hotels found for ${destination}`);
-          return {
-            hotels: [],
-            total: 0,
-            message: `No hotels available for ${destination}.`,
-          };
+          return { hotels: [], total: 0, message: `No hotels available for ${destination}.` };
         }
 
         this.logger.error('Hotel search failed', error);
@@ -125,11 +114,7 @@ export class AmadeusService {
       if (!hotels.length) {
         const cityName = (payload as any).resolvedCityName || destination;
         this.logger.warn(`No hotels with offers found in ${cityName}`);
-        return {
-          hotels: [],
-          total,
-          message: `No hotels with offers available in ${cityName}`,
-        };
+        return { hotels: [], total, message: `No hotels with offers available in ${cityName}` };
       }
 
       const ratingsMap: Record<string, number> = {};
@@ -146,7 +131,6 @@ export class AmadeusService {
             headers: {
               Authorization: `Bearer ${token}`,
               Accept: 'application/json',
-              'Content-Type': 'application/json',
             },
           });
 
@@ -180,7 +164,41 @@ export class AmadeusService {
     }
   }
 
-  async getCitiesByKeyword(keyword: string) {
+  async getHotelRating(hotelId: string) {
+    this.logger.debug(`[getHotelRating] Requesting rating for hotelId: ${hotelId}`);
+    const token = await this.getAccessToken();
+    this.logger.debug('[getHotelRating] Access token acquired');
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json',
+      'Content-Type': undefined, 
+    };
+    this.logger.debug('[getHotelRating] Sending GET request to /v2/e-reputation/hotel-sentiments with:', {
+      params: { hotelIds: hotelId },
+      headers,
+    });
+    try{
+    const response = await this.amadeusClient.get(
+      '/v2/e-reputation/hotel-sentiments', 
+      {
+      params: { hotelIds: hotelId },
+      headers,
+      },
+    );
+    if (!response.data?.data?.length) {
+      this.logger.warn(`[getHotelRating] No sentiment data returned for hotelId: ${hotelId}`);
+    } else {
+      this.logger.debug(`[getHotelRating] Sentiment data received for hotelId: ${hotelId}`);
+    }
+    this.logger.debug('[getHotelRating] Response received:', response.data);
+    return response.data?.data || [];
+  } catch(error){
+    this.logger.error('[getHotelRating] Request failed', error?.response?.data || error.message);
+    throw error;
+  }
+  }
+  
+async getCitiesByKeyword(keyword: string) {
     try {
       const token = await this.getAccessToken();
   
@@ -193,15 +211,12 @@ export class AmadeusService {
       );
   
       const results = response.data?.data || [];
-  
-      // ✅ Prefer cities located in African countries
       const africanResults = results.filter(
         (r) => AFRICAN_COUNTRY_CODES.has(r.address?.countryCode)
       );
   
       if (africanResults.length) return africanResults;
   
-      // 🟡 Fallback if no African match
       return results;
     } catch (error) {
       this.logger.error('City autocomplete failed:', error?.response?.data || error.message);
@@ -217,16 +232,7 @@ export class AmadeusService {
     return response.data?.data || [];
   }
 
-  async getHotelRating(hotelId: string) {
-    const token = await this.getAccessToken();
-    const response = await this.amadeusClient.get('/v2/e-reputation/hotel-sentiments', {
-      params: { hotelIds: hotelId },
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    return response.data?.data || [];
-  }
-
-  async getHotelOffersById(hotelId: string, query: { checkInDate: string; checkOutDate: string; adults: number; children?: number }): Promise<any[]> {
+  async getHotelOffersById(hotelId: string, query: { checkInDate: string; checkOutDate: string; adults: number }): Promise<any[]> {
     this.logger.debug(`[AmadeusService] getHotelOffersById: ${hotelId}`);
     try {
       const token = await this.getAccessToken();

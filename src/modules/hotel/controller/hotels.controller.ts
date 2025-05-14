@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpException,
   HttpStatus,
@@ -8,7 +9,6 @@ import {
   Param,
   Post,
   Query,
-  Get,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
@@ -20,37 +20,43 @@ import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { HotelsService } from '../service/hotels.service';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelBookingDto, HotelBookingQueryDto } from '../dto/hotel-booking-type';
+import {
+  HotelBookingDto,
+  HotelBookingQueryDto,
+} from '../dto/hotel-booking-type';
 
 @Controller({
   path: 'hotels',
   version: '1',
 })
 export class HotelsController {
-  constructor(private readonly service: HotelsService) {}
   private readonly logger = new Logger(HotelsController.name);
+
+  constructor(private readonly service: HotelsService) {}
 
   @Post('search')
   @HttpCode(200)
   async search(@Body() body: HotelSearchDto) {
     this.logger.debug(`Hotel search triggered with payload: ${JSON.stringify(body)}`);
     const dto = await validateDto(HotelSearchDto, body);
-    let resolvedCityName = body.destination;
+    let resolvedCityName = dto.destination;
 
-    // Resolve destination to IATA code if it's not already
+    // Resolve IATA code for Amadeus or fallback to city_name for Trawex
     if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
-      this.logger.debug(`Resolving city: ${dto.destination}`);
+      this.logger.debug(`Resolving city keyword: ${dto.destination}`);
       const cities = await this.service.autocompleteCity(dto.destination);
 
-      if (cities.length === 0) {
-        throw new HttpException(
-          'Invalid city. Please verify your input.',
-          HttpStatus.BAD_REQUEST,
-        );
+      if (!cities.length) {
+        throw new HttpException('Invalid city. Please verify your input.', HttpStatus.BAD_REQUEST);
       }
 
       dto.destination = cities[0].iataCode;
       resolvedCityName = cities[0].name || dto.destination;
+      dto.city_name = cities[0].name;
+      dto.country_name = cities[0].country || 'United Arab Emirates'; // fallback default
+    } else {
+      dto.city_name = resolvedCityName;
+      dto.country_name = 'United Arab Emirates';
     }
 
     (dto as any).resolvedCityName = resolvedCityName;

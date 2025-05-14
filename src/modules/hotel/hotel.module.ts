@@ -5,7 +5,7 @@ import { UserRepository } from '../auth/repository/user.repository';
 import { HotelsController } from './controller/hotels.controller';
 import { HotelRepository } from './repository/hotels.repository';
 import { AmadeusService } from './service/amadeus.service';
-import { HotelbedsService } from './service/hotelbeds.service';
+import { TrawexHotelsService } from './service/trawex-hotels.service';
 import { HotelsService } from './service/hotels.service';
 
 @Module({
@@ -14,7 +14,7 @@ import { HotelsService } from './service/hotels.service';
   providers: [
     HotelsService,
     AmadeusService,
-    HotelbedsService,
+    TrawexHotelsService,
     HotelRepository,
     UserRepository,
     {
@@ -28,17 +28,12 @@ import { HotelsService } from './service/hotels.service';
         }),
     },
     {
-      provide: 'HOTELBEDS_CLIENT',
+      provide: 'FALLBACK_CLIENT',
       useFactory: () =>
         axios.create({
-          baseURL: Config.HOTELBEDS_BASE_URL,
+          baseURL: 'https://travelnext.works/api',
           headers: {
-            Accept: 'application/json',
-            Authorization:
-              'Basic ' +
-              Buffer.from(
-                `${Config.HOTELBEDS_API_KEY}:${Config.HOTELBEDS_SHARED_SECRET}`,
-              ).toString('base64'),
+            'Content-Type': 'application/json',
           },
         }),
     },
