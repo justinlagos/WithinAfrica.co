@@ -41,7 +41,6 @@ export class HotelsController {
     const dto = await validateDto(HotelSearchDto, body);
     let resolvedCityName = dto.destination;
 
-    // Resolve IATA code for Amadeus or fallback to city_name for Trawex
     if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
       this.logger.debug(`Resolving city keyword: ${dto.destination}`);
       const cities = await this.service.autocompleteCity(dto.destination);
@@ -78,12 +77,6 @@ export class HotelsController {
     );
   }
 
-  @Get(':hotelId')
-  @HttpCode(200)
-  async getHotelDetails(@Param('hotelId') hotelId: string) {
-    const result = await this.service.getHotelDetailsById(hotelId);
-    return BaseResponse.successResponse(result, 'Hotel details fetched');
-  }
 
   @Get(':id/rooms')
   @HttpCode(200)
@@ -169,4 +162,39 @@ export class HotelsController {
     const hotels = await this.service.getRawHotelsByCity(cityCode);
     return BaseResponse.successResponse(hotels, `Hotels in ${cityCode} listed`);
   }
+
+  @Post('details')
+  @HttpCode(200)
+  async getHotelDetails(@Body() body: {
+  hotelId: string;
+  checkInDate?: string;
+  checkOutDate?: string;
+  adults?: number;
+  children?: number;
+  roomQuantity?: number;
+  }) {
+  const {
+    hotelId,
+    checkInDate,
+    checkOutDate,
+    adults = 1,
+    children = 0,
+    roomQuantity = 1,
+  } = body;
+
+  const result = await this.service.getHotelDetailsById(hotelId, {
+    checkInDate,
+    checkOutDate,
+    guests: [
+      {
+        adults,
+        children,
+      },
+    ],
+    roomQuantity,
+  });
+
+  return BaseResponse.successResponse(result, 'Hotel details fetched');
+}
+
 }

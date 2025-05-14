@@ -236,39 +236,86 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-
-  async getHotelDetailsById(hotelId: string) {
+  async getHotelDetailsById(
+    hotelId: string,
+    query: { 
+      checkInDate: string; 
+      checkOutDate: string; 
+      guests: {
+        adults: number;
+        children?: number;
+        childAges?: number[];
+      }[];
+      roomQuantity?: number;
+     },
+  ) {
     this.logger.log(`Fetching hotel details by ID: ${hotelId}`);
+  
+    
+  
     try {
-      const [detailsResponse, ratingsResponse] = await Promise.all([
+      const checkInDate = query.checkInDate || new Date().toISOString().split('T')[0];
+      const checkOutDate = query.checkOutDate || new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      const guests = query.guests?.length
+      ? query.guests
+      : [{ adults: 1, children: 0 }];
+      
+      const roomQuantity = query.roomQuantity || 1;
+
+      const [detailsResponse, ratingsResponse, offersResponse] = await Promise.all([
         this.amadeusService.getHotelById(hotelId),
         this.amadeusService.getHotelRating(hotelId),
+        this.amadeusService.getHotelOffersById(hotelId, {
+          checkInDate,
+          checkOutDate,
+          guests,
+          roomQuantity,
+        }),
       ]);
-
+  
       const hotel = detailsResponse?.[0];
       const rating = ratingsResponse?.[0];
-
+  
+      if (!hotel) throw new Error('Hotel not found');
+  
       return {
         hotelId: hotel.hotelId,
         name: hotel.name,
         address: hotel.address,
         geoCode: hotel.geoCode,
+        description: hotel.description?.text || '',
         rating: rating?.overallRating || 0,
         sentiments: rating?.sentiments || {},
+        amenities: hotel.amenities || [],
+        images: hotel.images || [],
+        rooms: offersResponse || [],
       };
     } catch (error) {
       this.logger.error('Error fetching hotel details', error);
       handleErrorCatch(error);
     }
   }
-
+  
   async getHotelRooms(
     hotelId: string,
     query: { checkInDate: string; checkOutDate: string; adults: number; children?: number },
   ): Promise<any> {
     this.logger.debug(`Fetching rooms for hotel ID: ${hotelId}`);
     try {
-      const rooms = await this.amadeusService.getHotelOffersById(hotelId, query);
+      const guests = [
+        {
+          adults: query.adults || 1,
+          children: query.children || 0,
+        },
+      ];
+  
+      const rooms = await this.amadeusService.getHotelOffersById(hotelId, {
+        checkInDate: query.checkInDate,
+        checkOutDate: query.checkOutDate,
+        guests,
+      });
+
+
       if (rooms?.length) return rooms;
     } catch (error) {
       this.logger.error('Error fetching hotel rooms', error);
