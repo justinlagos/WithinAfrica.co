@@ -13,12 +13,11 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { Airport } from '../dto/airtport.dto';
+import { FlightOfferDto } from '../dto/flightOffer.dto';
+import { FlightViewDto } from '../dto/flightView.dto';
 import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
-import { FlightOfferDto } from '../dto/flightOffer.dto';
-import { FlightViewDto } from '../dto/flightView.dto';
 import { AirportService } from '../serice/airport.service';
 import { FlightService } from '../serice/flight.service';
 
