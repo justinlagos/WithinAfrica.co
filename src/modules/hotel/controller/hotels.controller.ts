@@ -38,7 +38,11 @@ export class HotelsController {
   @HttpCode(200)
   async search(@Body() body: HotelSearchDto) {
     this.logger.debug(`Hotel search triggered with payload: ${JSON.stringify(body)}`);
+
     const dto = await validateDto(HotelSearchDto, body);
+
+    dto.guests = dto.rooms.reduce((sum, r) => sum + r.adults, 0);
+
     let resolvedCityName = dto.destination;
 
     if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
@@ -76,7 +80,6 @@ export class HotelsController {
       result.message || 'Hotels fetched successfully',
     );
   }
-
 
   @Get(':id/rooms')
   @HttpCode(200)
@@ -162,36 +165,48 @@ export class HotelsController {
     const hotels = await this.service.getRawHotelsByCity(cityCode);
     return BaseResponse.successResponse(hotels, `Hotels in ${cityCode} listed`);
   }
-
-  @Post('details')
+  @Get('details')
   @HttpCode(200)
-  async getHotelDetails(@Body() body: {
-  hotelId: string;
-  checkInDate?: string;
-  checkOutDate?: string;
-  adults?: number;
-  children?: number;
-  roomQuantity?: number;
-  }) {
-  const {
-    hotelId,
-    checkInDate,
-    checkOutDate,
-    adults = 1,
-    children = 0,
-    roomQuantity = 1,
-  } = body;
+  async getHotelDetails(
+  @Query('hotelId') hotelId: string,
+  @Query('checkInDate') checkInDate?: string,
+  @Query('checkOutDate') checkOutDate?: string,
+  @Query('adults') adults?: string,
+  @Query('children') children?: string,
+  @Query('childAge') childAge?: string,
+  @Query('roomQuantity') roomQuantity?: string,
+  @Query('currency') currency?: string,
+) {
+  if (!adults || isNaN(+adults)) {
+    throw new HttpException('Adults parameter is required and must be a number', HttpStatus.BAD_REQUEST);
+  }
+
+  const guest: {
+    adults: number;
+    children?: number;
+    childAges?: number[];
+  } = {
+    adults: parseInt(adults),
+  };
+
+  if (children && !isNaN(+children)) {
+    guest.children = parseInt(children);
+  }
+
+  if (childAge) {
+    const ages = childAge
+      .split(',')
+      .map((a) => parseInt(a))
+      .filter((n) => !isNaN(n));
+    if (ages.length) guest.childAges = ages;
+  }
 
   const result = await this.service.getHotelDetailsById(hotelId, {
     checkInDate,
     checkOutDate,
-    guests: [
-      {
-        adults,
-        children,
-      },
-    ],
-    roomQuantity,
+    guests: [guest],
+    roomQuantity: roomQuantity ? parseInt(roomQuantity) : undefined,
+    currency,
   });
 
   return BaseResponse.successResponse(result, 'Hotel details fetched');
