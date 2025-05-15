@@ -8,6 +8,12 @@ export class FlightBookingRepository extends BaseRepository<FlightBooking> {
     super(em.getRepository(FlightBooking));
   }
 
+
+    async findAll(): Promise<FlightBooking[]> {
+    return this.findAll();
+  }
+
+
   async findById(id: string): Promise<FlightBooking | null> {
     return this.findOne({ where: { id } as FindOptionsWhere<FlightBooking> });
   }
