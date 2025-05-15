@@ -247,21 +247,17 @@ export class HotelsService implements BaseService<Hotel> {
         childAges?: number[];
       }[];
       roomQuantity?: number;
+      currency?: string;
      },
   ) {
     this.logger.log(`Fetching hotel details by ID: ${hotelId}`);
-  
     
-  
     try {
       const checkInDate = query.checkInDate || new Date().toISOString().split('T')[0];
       const checkOutDate = query.checkOutDate || new Date(Date.now() + 86400000).toISOString().split('T')[0];
-      const guests = query.guests?.length
-      ? query.guests
-      : [{ adults: 1, children: 0 }];
-      
+      const guests = query.guests?.length ? query.guests : [{ adults: 1}];
       const roomQuantity = query.roomQuantity || 1;
-
+    
       const [detailsResponse, ratingsResponse, offersResponse] = await Promise.all([
         this.amadeusService.getHotelById(hotelId),
         this.amadeusService.getHotelRating(hotelId),
@@ -270,6 +266,7 @@ export class HotelsService implements BaseService<Hotel> {
           checkOutDate,
           guests,
           roomQuantity,
+          currency: query.currency,
         }),
       ]);
   

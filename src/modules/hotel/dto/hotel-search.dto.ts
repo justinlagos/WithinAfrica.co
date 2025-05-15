@@ -19,12 +19,15 @@ class RoomDto {
 
   @IsInt()
   @Min(0)
-  @ApiProperty({ description: 'Number of children in the room' })
+  @ApiProperty({ description: 'Number of children in the room (ignored by Amadeus)' })
   children: number;
 
   @IsArray()
   @IsInt({ each: true })
-  @ApiProperty({ description: 'Ages of each child', example: [5, 8], default: [] })
+  @ApiProperty({ 
+    description: 'Ages of each child (ignored by Amadeus)', 
+    example: [5, 8], 
+    default: [] })
   childAges: number[];
 }
 
@@ -110,6 +113,7 @@ export class HotelSearchDto {
   @ApiPropertyOptional({ description: 'Longitude for geo-location search' })
   longitude?: number;
 
+  @IsOptional()
   @IsNumber()
   @Min(1)
   @Type(() => Number)
@@ -121,7 +125,7 @@ export class HotelSearchDto {
   @IsInt()
   @Min(1)
   @ApiPropertyOptional({ description: 'Page number for pagination', default: 1 })
-  page?: number = 1;
+  page?: number;
 
   @IsOptional()
   @Type(() => Number)
