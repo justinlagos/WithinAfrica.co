@@ -14,11 +14,6 @@ import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
 
 
-
-
-
-
-
 @Controller({
   path: 'flight',
   version: '1',
@@ -52,13 +47,19 @@ export class FlightController {
   }
 
   //Book flight
-  @Post('booking')
-  async saveBooking(@Body() dto: FlightBookingDto) {
-    const booking = await this.flightService.saveBooking(dto);
-    return BaseResponse.successResponse<FlightBooking>(
-      booking,
-      'Booking successful.',
-    );
+ @Post('book')
+async bookFlight(@Body() dto: FlightBookingDto) {
+  const result = await this.flightService.saveBooking(dto);
+  return BaseResponse.successResponse(result, 'Flight booked successfully.');
+}
+
+// View Booking Details 
+@Post('view-booking-details')
+  @HttpCode(HttpStatus.OK)
+  async viewBookingDetails(
+    @Body() dto: FlightViewDto
+  ): Promise<BaseResponse<any>> {
+    return this.flightService.viewBookingDetails(dto);
   }
 
 //Get Booking by Id
