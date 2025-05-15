@@ -14,11 +14,6 @@ import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
 
 
-
-
-
-
-
 @Controller({
   path: 'flight',
   version: '1',
@@ -33,7 +28,7 @@ export class FlightController {
   @Get('airports')
   async searchAirports(@Query('search') search: string): Promise<Airport[]> {
     if (!search || !search.trim()) {
-      throw new BadRequestException('Query parameter `search` is required');
+      throw new BadRequestException('Query parameter search is required');
     }
     return this.airportService.search(search);
   }
