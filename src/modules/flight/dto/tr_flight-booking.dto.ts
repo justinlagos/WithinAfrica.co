@@ -29,41 +29,54 @@ export class PassengerDto {
 
   @ApiProperty()
   @IsString()
-  phone : string
+  phone: string;
 
-  @IsString() 
+  @IsString()
   passengerType: 'adult' | 'child' | 'infant';
 
   @IsString()
-  title : string
- 
+  title: string;
+
   @IsString()
-  passportIssueCountry : string 
-  
+  passportIssueCountry: string;
+
   @IsString()
-  passportExpiryDate : string
+  passportExpiryDate: string;
 }
 
-
-
 export class FlightBookingDto {
-  @IsString() 
+  @ApiProperty()
+  @IsString()
   flightId: string;
-  @IsString() 
+
+  @ApiProperty()
+  @IsString()
   fareSourceCode: string;
-  @IsString() 
+
+  @ApiProperty()
+  @IsString()
   flightSessionId: string;
-  @IsString() 
+
+  @ApiProperty()
+  @IsString()
   bookingReference: string;
-  @IsArray() 
-  @ValidateNested({ each: true }) @Type(() => PassengerDto)
+
+  @ApiProperty()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @ApiProperty({ type: () => PassengerDto, isArray: true })
+  @Type(() => PassengerDto)
   passengerDetails: PassengerDto[];
-  @IsString() 
+
+  @ApiProperty()
+  @IsString()
   totalAmount: number;
-  @IsString() 
-  userId: string; 
-  @IsString() 
-  airlineCode: string;      
 
+  @ApiProperty()
+  @IsString()
+  userId: string;
 
+  @ApiProperty()
+  @IsString()
+  airlineCode: string;
 }

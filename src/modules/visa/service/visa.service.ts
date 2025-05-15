@@ -163,10 +163,7 @@ export class VisaService implements BaseService<Visa> {
     }
   }
 
-  async cancelApplication(
-    applicationId: string,
-    application: Visa,
-  ): Promise<Visa> {
+  async cancelApplication(applicationId: string): Promise<Visa> {
     try {
       // if (application.provider === 'ivisa') {
       //   await this.cancelIVisaApplication(application.externalId);
@@ -216,23 +213,6 @@ export class VisaService implements BaseService<Visa> {
       }
     } catch (error) {
       return handleErrorCatch(error);
-    }
-  }
-
-  async getVisaRequirements(
-    nationality: string,
-    destination: string,
-    purpose?: string,
-  ): Promise<any> {
-    try {
-      // Try primary API first
-      return await this.sherpaApiService.getVisaRequirements(
-        nationality,
-        destination,
-        purpose,
-      );
-    } catch (error) {
-      handleErrorCatch(error);
     }
   }
 
