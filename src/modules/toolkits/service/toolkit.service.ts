@@ -1,238 +1,182 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import axios from 'axios';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Response } from 'express';
-import PDFDocument from 'pdfkit';
-import { ToolkitCategory } from 'src/libs/common';
-import { TravelStyle } from 'src/libs/common/constants';
-import {
-  getRegionFromCountryCode,
-  handleErrorCatch,
-} from 'src/libs/common/helpers/util';
-import { CreateToolkitEntryDto } from '../dto/create-toolkit-entry.dto';
-import { UpdateToolkitEntryDto } from '../dto/update-toolkit-entry.dto';
+import * as PDFDocument from 'pdfkit';
+import { EmailToolkitDto } from '../dto/toolkit-email.dto';
+import { CountryToolkit, ToolkitSection } from '../entity/toolkit.entity';
 import { ToolkitRepository } from '../repository/toolkit.repository';
+import { EmailService } from 'src/shared/email.service';
 
 @Injectable()
 export class ToolkitService {
-  private readonly logger = new Logger(ToolkitService.name);
+  constructor() {}
+  @Inject()
+  private readonly toolkitRepository: ToolkitRepository;
 
-  constructor(
-    private readonly toolkitRepo: ToolkitRepository,
-    private readonly configService: ConfigService,
-  ) {}
+  @Inject()
+  private readonly emailService: EmailService;
 
-  async create(dto: CreateToolkitEntryDto) {
-    try {
-      const entry = this.toolkitRepo.create(dto);
-      return await this.toolkitRepo.save(entry);
-    } catch (error) {
-      handleErrorCatch(error);
+  async generateToolkitPDF(countryCode: string, res: Response) {
+    const toolkit = await this.toolkitRepository.findOne({
+      where: { countryCode, isActive: true },
+    });
+
+    if (!toolkit) {
+      throw new NotFoundException(
+        `Toolkit for country code ${countryCode} not found`,
+      );
     }
-  }
 
-  async findAllGrouped() {
-    try {
-      const entries = await this.toolkitRepo.findPaginated({
-        page: 1,
-        size: 1000,
+    // Create PDF document
+    const doc = new PDFDocument({ margin: 50 });
+
+    // Set response headers
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename=${countryCode}_travel_toolkit.pdf`,
+    );
+
+    // Pipe PDF to response
+    doc.pipe(res);
+
+    // Add document title
+    doc
+      .fontSize(24)
+      .text(`${toolkit.country} Travel Toolkit`, { align: 'center' });
+    doc.moveDown();
+
+    // Add last updated info
+    doc
+      .fontSize(10)
+      .text(`Last updated: ${toolkit.lastRefreshed.toLocaleDateString()}`, {
+        align: 'center',
       });
-      const grouped = {} as Record<string, any[]>;
-      for (const entry of entries.data) {
-        if (!grouped[entry.category]) grouped[entry.category] = [];
-        grouped[entry.category].push(entry);
-      }
-      return grouped;
-    } catch (error) {
-      handleErrorCatch(error);
-    }
+    doc.moveDown(2);
+
+    // Sort sections by order
+    const sortedSections = [...toolkit.sections].sort(
+      (a, b) => a.order - b.order,
+    );
+
+    // Add each section
+    sortedSections.forEach((section, index) => {
+      this.addSectionToPDF(doc, section, index);
+    });
+
+    // Finalize PDF
+    doc.end();
+
+    return res;
   }
 
-  async findByCategory(category: ToolkitCategory) {
-    try {
-      return await this.toolkitRepo.findByCategory(category);
-    } catch (error) {
-      handleErrorCatch(error);
+  private addSectionToPDF(
+    doc: PDFKit.PDFDocument,
+    section: ToolkitSection,
+    index: number,
+  ) {
+    // Add section header
+    doc.fontSize(16).text(section.title);
+    doc.moveDown(0.5);
+
+    if (section.description) {
+      doc.fontSize(12).text(section.description);
+      doc.moveDown(0.5);
     }
-  }
 
-  async findOne(id: string) {
-    try {
-      return await this.toolkitRepo.findById(id);
-    } catch (error) {
-      handleErrorCatch(error);
-    }
-  }
+    // Sort items by order
+    const sortedItems = [...section.items].sort((a, b) => a.order - b.order);
 
-  async update(id: string, dto: UpdateToolkitEntryDto) {
-    try {
-      await this.findOne(id); // Validate existence
-      await this.toolkitRepo.findOneAndUpdateById(id, dto);
-      return await this.findOne(id);
-    } catch (error) {
-      handleErrorCatch(error);
-    }
-  }
+    // Add each item
+    sortedItems.forEach((item) => {
+      doc.fontSize(14).text(item.title);
 
-  async remove(id: string) {
-    try {
-      return await this.toolkitRepo.deleteById(id);
-    } catch (error) {
-      handleErrorCatch(error);
-    }
-  }
-
-  async getBudgetEstimate(params: {
-    country: string;
-    days: number;
-    people: number;
-    style: TravelStyle;
-  }) {
-    try {
-      const region = getRegionFromCountryCode(params.country);
-      const costMatrix = {
-        Africa: { budget: 30, mid: 60, luxury: 120 },
-        Europe: { budget: 50, mid: 100, luxury: 200 },
-        Asia: { budget: 40, mid: 80, luxury: 160 },
-        'North America': { budget: 70, mid: 130, luxury: 300 },
-        'South America': { budget: 35, mid: 75, luxury: 140 },
-        Oceania: { budget: 60, mid: 110, luxury: 220 },
-      };
-
-      const dailyCost = costMatrix[region]?.[params.style];
-      if (!dailyCost) {
-        throw new Error(
-          `Unsupported region or style: ${region} / ${params.style}`,
-        );
+      if (Array.isArray(item.content)) {
+        // Handle list content
+        item.content.forEach((bullet) => {
+          doc.fontSize(12).text(`• ${bullet}`, { indent: 20 });
+        });
+      } else {
+        // Handle text content
+        doc.fontSize(12).text(item.content);
       }
 
-      return {
-        region,
-        country: params.country,
-        days: params.days,
-        people: params.people,
-        travelStyle: params.style,
-        dailyCost,
-        estimatedTotal: dailyCost * params.days * params.people,
-      };
-    } catch (error) {
-      handleErrorCatch(error);
+      doc.moveDown();
+    });
+
+    // Add space between sections
+    if (index < section.items.length - 1) {
+      doc.moveDown();
     }
   }
 
-  async getWeather(city: string) {
-    try {
-      const apiKey = this.configService.get<string>('WEATHER_API_KEY');
-      const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
-      const { data } = await axios.get(url);
+  async emailToolkit(countryCode: string, emailDto: EmailToolkitDto) {
+    const toolkit = await this.toolkitRepository.findOne({
+      where: { countryCode, isActive: true },
+    });
 
-      return {
-        city: data.location.name,
-        country: data.location.country,
-        temperature: data.current.temp_c,
-        condition: data.current.condition.text,
-        icon: data.current.condition.icon,
-      };
-    } catch (error) {
-      handleErrorCatch(error);
-    }
-  }
-
-  async getTimezone(city: string) {
-    try {
-      const apiKey = this.configService.get<string>('TIMEZONE_API_KEY');
-      const url = `http://api.timezonedb.com/v2.1/get-time-zone?key=${apiKey}&format=json&by=zone&zone=${city}`;
-      const { data } = await axios.get(url);
-
-      return {
-        zoneName: data.zoneName,
-        abbreviation: data.abbreviation,
-        gmtOffset: data.gmtOffset,
-        formatted: data.formatted,
-      };
-    } catch (error) {
-      handleErrorCatch(error);
-    }
-  }
-
-  async convertCurrency(from: string, to: string, amount: number) {
-    try {
-      const safeFrom = from.trim().toUpperCase();
-      const safeTo = to.trim().toUpperCase();
-      const safeAmount = Number(amount);
-
-      if (!safeFrom || !safeTo || isNaN(safeAmount) || safeAmount <= 0) {
-        throw new Error('Invalid currency conversion input');
-      }
-
-      this.logger.log(`Converting ${safeAmount} from ${safeFrom} to ${safeTo}`);
-
-      const frankfurterUrl = `https://api.frankfurter.app/latest?amount=${safeAmount}&from=${safeFrom}&to=${safeTo}`;
-      const frankfurterRes = await axios.get(frankfurterUrl);
-
-      if (frankfurterRes.data?.rates?.[safeTo]) {
-        return {
-          from: safeFrom,
-          to: safeTo,
-          originalAmount: safeAmount,
-          convertedAmount: frankfurterRes.data.rates[safeTo],
-          rate: frankfurterRes.data.rates[safeTo] / safeAmount,
-          date: frankfurterRes.data.date,
-          provider: 'Frankfurter',
-        };
-      }
-
-      throw new Error('Frankfurter returned no rate');
-    } catch (primaryError) {
-      this.logger.warn(
-        `Frankfurter failed: ${primaryError.message}. Falling back to ExchangeRate.host.`,
+    if (!toolkit) {
+      throw new NotFoundException(
+        `Toolkit for country code ${countryCode} not found`,
       );
-
-      try {
-        const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
-        const url = `https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}&apikey=${apiKey}`;
-        const { data } = await axios.get(url);
-
-        if (data?.result) {
-          return {
-            from,
-            to,
-            originalAmount: amount,
-            convertedAmount: data.result,
-            rate: data.info?.rate,
-            date: data.date,
-            provider: 'ExchangeRate.host',
-          };
-        }
-
-        throw new Error('ExchangeRate.host returned no result');
-      } catch (fallbackError) {
-        this.logger.error('Both currency providers failed.', fallbackError);
-        handleErrorCatch(fallbackError);
-      }
     }
+
+    // Generate PDF as buffer
+    const pdfBuffer = await this.generateToolkitBuffer(toolkit);
+
+    // Send email with PDF attachment
+    await this.emailService.sendToolKitEMail({
+      to: emailDto.email,
+      subject: `${toolkit.country} Travel Toolkit`,
+      text: `Here is your travel toolkit for ${toolkit.country}. Safe travels!`,
+      attachments: [
+        {
+          filename: `${countryCode}_travel_toolkit.pdf`,
+          content: pdfBuffer,
+          contentType: 'application/pdf',
+        },
+      ],
+    });
+
+    return { success: true };
   }
 
-  async generatePackingListPDF(items: string[], res: Response) {
-    try {
-      const doc = new PDFDocument();
-      res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader(
-        'Content-Disposition',
-        'attachment; filename="packing-list.pdf"',
-      );
-      doc.pipe(res);
+  private async generateToolkitBuffer(
+    toolkit: CountryToolkit,
+  ): Promise<Buffer> {
+    return new Promise((resolve, reject) => {
+      const chunks: Buffer[] = [];
+      const doc = new PDFDocument({ margin: 50 });
 
-      doc.fontSize(18).text('Packing List', { underline: true });
+      doc.on('data', (chunk) => chunks.push(chunk));
+      doc.on('end', () => resolve(Buffer.concat(chunks)));
+      doc.on('error', reject);
+
+      // Add document title
+      doc
+        .fontSize(24)
+        .text(`${toolkit.country} Travel Toolkit`, { align: 'center' });
       doc.moveDown();
 
-      items.forEach((item, index) => {
-        doc.fontSize(12).text(`${index + 1}. ${item}`);
+      // Add last updated info
+      doc
+        .fontSize(10)
+        .text(`Last updated: ${toolkit.lastRefreshed.toLocaleDateString()}`, {
+          align: 'center',
+        });
+      doc.moveDown(2);
+
+      // Sort sections by order
+      const sortedSections = [...toolkit.sections].sort(
+        (a, b) => a.order - b.order,
+      );
+
+      // Add each section
+      sortedSections.forEach((section, index) => {
+        this.addSectionToPDF(doc, section, index);
       });
 
+      // Finalize PDF
       doc.end();
-    } catch (error) {
-      handleErrorCatch(error);
-    }
+    });
   }
 }
