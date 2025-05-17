@@ -23,18 +23,15 @@ export class ToolkitController {
     return await this.toolkitService.generateToolkitPDF(countryCode, res);
   }
 
-  @Post('country/:countryCode/email')
-  async emailToolkit(
-    @Param('countryCode') countryCode: string,
-    @Body() emailDto: EmailToolkitDto,
-  ) {
+  @Post('country/email')
+  async emailToolkit(@Body() emailDto: EmailToolkitDto) {
     const result = await this.toolkitService.emailToolkit(
-      countryCode,
+      emailDto.countryCode,
       emailDto,
     );
     return BaseResponse.successResponse(
       result,
-      `Travel toolkit for ${countryCode} sent to ${emailDto.email}`,
+      `Travel toolkit for ${emailDto.countryCode} sent to ${emailDto.email}`,
     );
   }
 }

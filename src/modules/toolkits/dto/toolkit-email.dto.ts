@@ -6,4 +6,9 @@ export class EmailToolkitDto {
   @IsString()
   @ApiProperty()
   email: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @ApiProperty()
+  countryCode: string;
 }
