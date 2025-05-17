@@ -7,7 +7,8 @@ import { HotelRepository } from '../repository/hotels.repository';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from './amadeus.service';
 import { TrawexHotelsService } from './trawex-hotels.service';
-import { HotelSearchResult, HotelBookingDto } from '../dto/hotel-booking-type';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
+import { HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { BookingStatus } from 'src/libs/common';
 
@@ -136,7 +137,7 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async bookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
+  async persistBookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
     this.logger.log(`Booking hotel: ${hotel.name}`);
     try {
       const entity = this.hotelRepository.create({
@@ -313,19 +314,19 @@ export class HotelsService implements BaseService<Hotel> {
       });
 
 
-      if (rooms?.length) return rooms;
+      return rooms;
     } catch (error) {
       this.logger.error('Error fetching hotel rooms', error);
       throw error;
     }
   }
 
-  async bookHotelOffer(offerId: string, dto: HotelBookingDto, user: User) {
+  async bookHotelOffer(offerId: string, dto: HotelBookingWrapperDto, user: User) {
     this.logger.log(`Booking hotel offer ID: ${offerId} for user: ${user.id}`);
     try {
       const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
         offerId,
-        dto,
+        dto.data,
         user,
       );
 

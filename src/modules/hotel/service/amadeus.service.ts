@@ -2,11 +2,13 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AxiosInstance } from 'axios';
 import { Config } from 'src/config';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelBookingDto, HotelSearchResult } from '../dto/hotel-booking-type';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
 import { AmadeusEndpoints, BookingStatus } from 'src/libs/common/constants';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { AFRICAN_COUNTRY_CODES } from 'src/libs/common/countries/countries';
+import { HotelBookingDataDto } from '../dto/hotel-booking.dto'; // adjust the path to match your project
+
 @Injectable()
 export class AmadeusService {
   private readonly logger = new Logger(AmadeusService.name);
@@ -25,6 +27,9 @@ export class AmadeusService {
       params.append('client_id', Config.AMADEUS_CLIENT_ID);
       params.append('client_secret', Config.AMADEUS_CLIENT_SECRET);
 
+      // this.logger.debug('CLIENT_ID:', Config.AMADEUS_CLIENT_ID);
+      // this.logger.debug('CLIENT_SECRET:', Config.AMADEUS_CLIENT_SECRET);
+
       const response = await this.amadeusClient.post(
         '/v1/security/oauth2/token',
         params.toString(),
@@ -34,13 +39,52 @@ export class AmadeusService {
       this.accessToken = response.data.access_token;
       this.tokenExpiry = now + response.data.expires_in * 1000;
       this.logger.debug('Amadeus access token acquired');
+      this.logger.debug(`Retrieved Amadeus token: ${this.accessToken}`);
+
       return this.accessToken;
     } catch (error) {
       this.logger.error('Token acquisition failed', error?.response?.data || error.message);
       handleErrorCatch(error);
     }
   }
-
+  // private mapToAmadeusPayload(dto: HotelBookingWrapperDto, offer: any) {
+    // return {
+      // data: {
+        // offerId: offer.id,
+        // guests: dto.guests.map((g, index) => ({
+          // id: index + 1,
+          // name: {
+            // title: g.title,
+            // firstName: g.firstName,
+            // lastName: g.lastName,
+          // },
+          // contact: {
+            // phone: g.phone,
+            // email: g.email,
+          // },
+        // })),
+        // payments: [
+          // {
+            // id: 1,
+            // method: 'creditCard',
+            // card: {
+              // vendorCode: dto.payment.paymentCard.paymentCardInfo.vendorCode,
+              // cardNumber: dto.payment.paymentCard.paymentCardInfo.cardNumber,
+              // expiryDate: dto.payment.paymentCard.paymentCardInfo.expiryDate,
+            // },
+          // },
+        // ],
+        // rooms: [
+          // {
+            // guestIds: dto.guests.map((_, i) => i + 1),
+            // paymentId: 1,
+            // specialRequest: 'I will arrive at midnight',
+          // },
+        // ],
+      // },
+    // };
+  // }
+  
   async searchHotels(payload: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
       const token = await this.getAccessToken();
@@ -322,72 +366,68 @@ async getCitiesByKeyword(keyword: string) {
 
     return Object.values(roomMap);
   }
-
-  async bookHotel(offerId: string, dto: HotelBookingDto, user: User) {
+  async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
+    this.logger.debug('Incoming booking DTO:', JSON.stringify(dto, null, 2));
     const token = await this.getAccessToken();
-
+  
+    // Extract the offer ID from the DTO
+    const updatedOffer = await this.repriceSingleOffer(dto.offerId);
+  
     const payload = {
       data: {
-        offerId,
-        guests: [
-          {
-            name: {
-              title: 'MR',
-              firstName: dto.guestFirstName,
-              lastName: dto.guestLastName,
-            },
-            contact: {
-              phone: dto.phone || '+2340000000000',
-              email: dto.guestEmail,
-            },
+        offerId: updatedOffer?.id,
+        guests: dto.guests.map((g, i) => ({
+          id: g.id ?? i + 1,
+          name: {
+            title: g.name.title,
+            firstName: g.name.firstName,
+            lastName: g.name.lastName,
           },
-        ],
-        payments: [
-          {
-            method: dto.cardType,
-            card: {
-              vendorCode: 'VI',
-              cardNumber: dto.cardNumber,
-              expiryDate: `${dto.cardExpiryYear}-${dto.cardExpiryMonth}`,
-              holderName: dto.cardHolderName,
-            },
+          contact: {
+            phone: g.contact.phone,
+            email: g.contact.email,
           },
-        ],
+        })),
+        payments: dto.payments.map((p) => ({
+          id: p.id,
+          method: p.method,
+          card: {
+            vendorCode: p.card.vendorCode,
+            cardNumber: p.card.cardNumber,
+            expiryDate: p.card.expiryDate,
+          },
+        })),
+        rooms: dto.rooms.map((r) => ({
+          guestIds: r.guestIds,
+          paymentId: r.paymentId,
+          specialRequest: r.specialRequest,
+        })),
       },
     };
-
+  
+    this.logger.debug('Booking payload:', JSON.stringify(payload, null, 2));
+  
     try {
-      const response = await this.amadeusClient.post('/v1/booking/hotel-bookings', payload, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
+      const response = await this.amadeusClient.post(
+        '/v1/booking/hotel-bookings',
+        payload,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
         },
-      });
-
+      );
       const data = response.data;
-
+  
       return {
         amadeusConfirmation: data,
         localBooking: {
-          hotelId: data.hotel.hotelId,
-          name: data.hotel.name,
-          city: data.hotel.cityCode,
-          country: data.hotel.address?.countryCode || '',
-          latitude: data.hotel.geoCode?.latitude,
-          longitude: data.hotel.geoCode?.longitude,
-          price: parseFloat(data.offers?.[0]?.price?.total || '0'),
-          currency: data.offers?.[0]?.price?.currency || 'USD',
-          rating: 0,
-          amenities: [],
-          description: data.hotel.description?.text || '',
-          image: '',
-          roomType: data.room?.typeEstimated?.category || '',
-          checkInDate: data.room?.checkInDate || '',
-          checkOutDate: data.room?.checkOutDate || '',
-          numberOfGuests: 1,
-          bookingReference: data.id,
+          offerId: updatedOffer.id,
+          bookingReference: data?.[0]?.associatedRecords?.[0]?.reference || data?.[0]?.id,
           userId: user.id,
           status: BookingStatus.BOOKED,
+          numberOfGuests: dto.guests.length,
         },
       };
     } catch (error) {
@@ -395,7 +435,8 @@ async getCitiesByKeyword(keyword: string) {
       handleErrorCatch(error);
     }
   }
-
+  
+  
   async getHotelsByCityCode(cityCode: string): Promise<any[]> {
     const token = await this.getAccessToken();
 
@@ -412,4 +453,45 @@ async getCitiesByKeyword(keyword: string) {
     this.logger.debug(`Found ${response.data?.data?.length} hotels in ${cityCode}`);
     return response.data?.data || [];
   }
+
+  async repriceSingleOffer(offerId: string): Promise<any> {
+  const token = await this.getAccessToken();
+
+  try {
+    const response = await this.amadeusClient.get(`/v3/shopping/hotel-offers/${offerId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    this.logger.debug(`[repriceSingleOffer] Offer ${offerId} repriced.`);
+    return response.data;
+  } catch (error) {
+    this.logger.error('[repriceSingleOffer] failed', error?.response?.data || error.message);
+    handleErrorCatch(error);
+  }
+}
+
+async bulkRepriceOffers(offerIds: string[]): Promise<any[]> {
+  const token = await this.getAccessToken();
+
+  try {
+    const response = await this.amadeusClient.post(
+      '/v3/shopping/hotel-offers/pricing',
+      {
+        data: offerIds.map((id) => ({ id })),
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      },
+    );
+
+    this.logger.debug(`[bulkRepriceOffers] ${offerIds.length} offer(s) repriced.`);
+    return response.data?.data || [];
+  } catch (error) {
+    this.logger.error('[bulkRepriceOffers] failed', error?.response?.data || error.message);
+    handleErrorCatch(error);
+  }
+}
+
 }
