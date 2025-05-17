@@ -1,15 +1,28 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsString, ValidateNested , IsOptional, IsEnum } from 'class-validator';
 
 export class PassengerDto {
   @ApiProperty()
+  @IsOptional()
   @IsString()
   fullName: string;
 
   @ApiProperty()
   @IsString()
-  gender: string;
+  firstName: string;
+
+  @ApiProperty()
+  @IsString()
+  lastName: string;
+
+  @ApiProperty()
+  @IsString()
+  email: string;
+
+  @ApiProperty()
+  @IsString()
+  phone : string
 
   @ApiProperty()
   @IsString()
@@ -21,62 +34,56 @@ export class PassengerDto {
 
   @ApiProperty()
   @IsString()
+  gender: string;
+
+  @IsString()
+  title : 'Mr' | 'Mrs' | 'Miss'
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
   nationality: string;
 
-  @ApiProperty()
-  @IsString()
-  email: string;
-
-  @ApiProperty()
-  @IsString()
-  phone: string;
-
-  @IsString()
+  @IsString() 
+  @IsOptional()
   passengerType: 'adult' | 'child' | 'infant';
-
+ 
   @IsString()
-  title: string;
-
+  @IsOptional()
+  passportIssueCountry : string 
+  
   @IsString()
-  passportIssueCountry: string;
-
-  @IsString()
-  passportExpiryDate: string;
+  @IsOptional()
+  passportExpiryDate : string
 }
 
+
+
 export class FlightBookingDto {
-  @ApiProperty()
   @IsString()
+  @IsOptional() 
   flightId: string;
-
-  @ApiProperty()
-  @IsString()
+  @IsString() 
+  @IsOptional()
   fareSourceCode: string;
-
-  @ApiProperty()
-  @IsString()
+  @IsString() 
+  @IsOptional()
   flightSessionId: string;
-
-  @ApiProperty()
   @IsString()
+  @IsOptional() 
   bookingReference: string;
-
-  @ApiProperty()
-  @IsArray()
-  @ValidateNested({ each: true })
-  @ApiProperty({ type: () => PassengerDto, isArray: true })
-  @Type(() => PassengerDto)
+  @IsArray() 
+  @ValidateNested({ each: true }) @Type(() => PassengerDto)
   passengerDetails: PassengerDto[];
-
-  @ApiProperty()
   @IsString()
+  @IsOptional() 
   totalAmount: number;
-
-  @ApiProperty()
   @IsString()
-  userId: string;
+  @IsOptional() 
+  userId: string; 
+  @IsString() 
+  @IsOptional()
+  airlineCode: string;      
 
-  @ApiProperty()
-  @IsString()
-  airlineCode: string;
+
 }
