@@ -8,7 +8,6 @@ import { ToolkitDataPopulator } from 'src/modules/toolkits/service/toolkit-data-
 export class ToolkitSeederService {
   private readonly logger = new Logger(ToolkitSeederService.name);
 
-  // List of countries to seed with their ISO codes
   private readonly countries = [
     { code: 'ZA', name: 'South Africa' },
     { code: 'NG', name: 'Nigeria' },

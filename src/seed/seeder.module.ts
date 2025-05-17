@@ -7,13 +7,13 @@ import { ToolkitRepository } from 'src/modules/toolkits/repository/toolkit.repos
 import { ToolkitDataPopulator } from 'src/modules/toolkits/service/toolkit-data-populator.service';
 import { ToolkitSeederService } from '../modules/toolkits/service/toolkit-seeder.service';
 import { SeederCommand } from './seeder-command';
-import { ToolKitSeeder } from './toolkitseeder';
+// import { ToolKitSeeder } from './toolkitseeder';
 
 @Module({
   imports: [RedisModule, OpenAiModule],
   providers: [
     SeederCommand,
-    ToolKitSeeder,
+    // ToolKitSeeder,
     ToolkitSeederService,
     ToolkitDataPopulator,
     ToolkitRepository,
@@ -24,11 +24,11 @@ import { ToolKitSeeder } from './toolkitseeder';
 export class SeederModule implements OnModuleInit {
   constructor(
     private readonly seederCommand: SeederCommand,
-    private readonly toolkitSeeder: ToolKitSeeder,
+    // private readonly toolkitSeeder: ToolKitSeeder,
   ) {}
 
   async onModuleInit(): Promise<void> {
-    this.seederCommand.registerSeeder('toolkit', this.toolkitSeeder);
-    await this.seederCommand.initSeeders(); // now safely runs after registration
+    // this.seederCommand.registerSeeder('toolkit', this.toolkitSeeder);
+    // await this.seederCommand.initSeeders(); // now safely runs after registration
   }
 }
