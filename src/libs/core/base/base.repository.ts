@@ -12,7 +12,7 @@ import {
 import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { BaseEntity } from './baseEntity';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { CREATED_AT_COLUMN } from 'src/libs/common/constants';
+import { CREATED_AT_COLUMN } from 'src/libs/common/constants/constants';
 
 export abstract class BaseRepository<T extends BaseEntity> {
   private entity: Repository<T>;

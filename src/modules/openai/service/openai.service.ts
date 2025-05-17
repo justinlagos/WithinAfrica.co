@@ -7,8 +7,10 @@ export class OpenAiService {
   private readonly logger = new Logger(OpenAiService.name);
 
   constructor(
-    @Inject('PRIMARY_CLIENT') private readonly primaryClient: AxiosInstance,
-    @Inject('FALLBACK_CLIENT') private readonly fallbackClient: AxiosInstance,
+    @Inject('OPEN_AI_PRIMARY_CLIENT')
+    private readonly primaryClient: AxiosInstance,
+    @Inject('OPEN_AI_BACKUP_CLIENT')
+    private readonly fallbackClient: AxiosInstance,
   ) {}
 
   async askChatGPT(prompt: string): Promise<string> {

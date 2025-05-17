@@ -27,7 +27,6 @@ export class HotelBookingDto {
   cardType: string; // e.g. 'credit'
   cardNumber: string;
   cardExpiryMonth: string; // e.g. '12'
-  cardExpiryYear: string;  // e.g. '2026'
+  cardExpiryYear: string; // e.g. '2026'
   cardHolderName: string;
 }
-

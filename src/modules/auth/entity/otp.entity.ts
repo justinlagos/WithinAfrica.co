@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { User } from './user.entity';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
-import { OtpType } from 'src/libs/common/constants';
+import { OtpType } from 'src/libs/common/constants/constants';
 
 @Entity('otp')
 export class Otp extends BaseEntity {

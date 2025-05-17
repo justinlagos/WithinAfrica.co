@@ -5,6 +5,15 @@ import Redis from 'ioredis';
 export class RedisService {
   constructor(@Inject('REDIS_CLIENT') private readonly client: Redis) {}
 
+  async ping(): Promise<string> {
+    try {
+      return await this.client.ping();
+    } catch (error) {
+      console.error('Error pinging Redis:', error);
+      throw error;
+    }
+  }
+
   async set(key: string, value: string, ttlInSeconds?: number): Promise<void> {
     try {
       if (ttlInSeconds) {

@@ -86,7 +86,10 @@ export class HotelsService implements BaseService<Hotel> {
   ): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
     try {
       // ✅ Auto-resolve to IATA code
-      if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
+      if (
+        dto.destination.length !== 3 ||
+        dto.destination !== dto.destination.toUpperCase()
+      ) {
         this.logger.debug(`Resolving city: ${dto.destination}`);
         const cities = await this.autocompleteCity(dto.destination);
 
@@ -241,11 +244,19 @@ export class HotelsService implements BaseService<Hotel> {
 
   async getHotelRooms(
     hotelId: string,
-    query: { checkInDate: string; checkOutDate: string; adults: number; children?: number },
+    query: {
+      checkInDate: string;
+      checkOutDate: string;
+      adults: number;
+      children?: number;
+    },
   ): Promise<any> {
     this.logger.debug(`[HotelsService] getHotelRooms for ${hotelId}`);
     try {
-      const rooms = await this.amadeusService.getHotelOffersById(hotelId, query);
+      const rooms = await this.amadeusService.getHotelOffersById(
+        hotelId,
+        query,
+      );
       if (rooms?.length) return rooms;
     } catch (error) {
       this.logger.error('[HotelsService] getHotelRooms failed', error);
@@ -255,11 +266,8 @@ export class HotelsService implements BaseService<Hotel> {
 
   async bookHotelOffer(offerId: string, dto: HotelBookingDto, user: User) {
     try {
-      const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
-        offerId,
-        dto,
-        user,
-      );
+      const { amadeusConfirmation, localBooking } =
+        await this.amadeusService.bookHotel(offerId, dto, user);
 
       const saved = await this.hotelRepository.save(
         this.hotelRepository.create(localBooking),
@@ -271,7 +279,10 @@ export class HotelsService implements BaseService<Hotel> {
         local: saved,
       };
     } catch (error) {
-      this.logger.error('❌ Booking failed', error?.response?.data || error.message);
+      this.logger.error(
+        '❌ Booking failed',
+        error?.response?.data || error.message,
+      );
       handleErrorCatch(error);
     }
   }
