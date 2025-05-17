@@ -1,84 +1,134 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsArray,
-  IsDateString,
+  IsEmail,
+  IsIn,
   IsInt,
   IsNotEmpty,
-  IsNumber,
-  IsOptional,
+  IsPhoneNumber,
   IsString,
+  Matches,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 
-export class HotelBookingDto {
-  @ApiProperty()
+class NameDto {
+  @ApiProperty({ example: 'MR' })
   @IsString()
   @IsNotEmpty()
-  hotelId: string;
+  title: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: 'BOB' })
   @IsString()
   @IsNotEmpty()
-  name: string;
+  firstName: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: 'SMITH' })
   @IsString()
   @IsNotEmpty()
-  city: string;
+  lastName: string;
+}
 
-  @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
-  country: string;
+class ContactDto {
+  @ApiProperty({ example: '+33679278416' })
+  @IsPhoneNumber()
+  phone: string;
 
-  @ApiProperty()
-  @IsNumber()
-  latitude: number;
+  @ApiProperty({ example: 'bob.smith@email.com' })
+  @IsEmail()
+  email: string;
+}
 
-  @ApiProperty()
-  @IsNumber()
-  longitude: number;
-
-  @ApiProperty()
-  @IsNumber()
-  price: number;
-
-  @ApiProperty()
-  @IsString()
-  currency: string;
-
-  @ApiProperty()
-  @IsNumber()
-  rating: number;
-
-  @ApiProperty()
-  @IsArray()
-  @IsOptional()
-  amenities?: string[];
-
-  @ApiProperty()
-  @IsDateString()
-  checkInDate: string;
-
-  @ApiProperty()
-  @IsDateString()
-  checkOutDate: string;
-
-  @ApiProperty()
+class GuestAmadeusDto {
+  @ApiProperty({ example: 1 })
   @IsInt()
-  numberOfGuests: number;
+  id: number;
 
-  @ApiProperty()
-  @IsOptional()
-  @IsString()
-  roomType?: string;
+  @ApiProperty({ type: () => NameDto })
+  @ValidateNested()
+  @Type(() => NameDto)
+  name: NameDto;
 
-  @ApiProperty()
-  @IsOptional()
-  @IsString()
-  bookingReference?: string;
+  @ApiProperty({ type: () => ContactDto })
+  @ValidateNested()
+  @Type(() => ContactDto)
+  contact: ContactDto;
+}
 
-  @ApiProperty()
-  @IsOptional()
+class CardDto {
+  @ApiProperty({ example: 'VI', enum: ['VI', 'MC', 'AX', 'DC'] })
+  @IsIn(['VI', 'MC', 'AX', 'DC'])
+  vendorCode: string;
+
+  @ApiProperty({ example: '4151289722471370' })
+  @Matches(/^\d{13,19}$/, {
+    message: 'cardNumber must be between 13 and 19 digits',
+  })
+  cardNumber: string;
+
+  @ApiProperty({ example: '2026-08' })
+  @Matches(/^\d{4}-(0[1-9]|1[0-2])$/, {
+    message: 'expiryDate must be in YYYY-MM format',
+  })
+  expiryDate: string;
+}
+
+class PaymentAmadeusDto {
+  @ApiProperty({ example: 1 })
+  @IsInt()
+  id: number;
+
+  @ApiProperty({ example: 'creditCard' })
+  @IsIn(['creditCard'])
+  method: string;
+
+  @ApiProperty({ type: () => CardDto })
+  @ValidateNested()
+  @Type(() => CardDto)
+  card: CardDto;
+}
+
+class RoomDto {
+  @ApiProperty({ example: [1] })
+  @IsArray()
+  guestIds: number[];
+
+  @ApiProperty({ example: 1 })
+  @IsInt()
+  paymentId: number;
+
+  @ApiProperty({ example: 'I will arrive at midnight' })
   @IsString()
-  userId?: string;
+  specialRequest?: string;
+}
+
+export class HotelBookingDataDto {
+  @ApiProperty({ example: 'ZBC0IYFMFV' })
+  @IsString()
+  offerId: string;
+
+  @ApiProperty({ type: () => [GuestAmadeusDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => GuestAmadeusDto)
+  guests: GuestAmadeusDto[];
+
+  @ApiProperty({ type: () => [PaymentAmadeusDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PaymentAmadeusDto)
+  payments: PaymentAmadeusDto[];
+
+  @ApiProperty({ type: () => [RoomDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => RoomDto)
+  rooms: RoomDto[];
+}
+
+export class HotelBookingWrapperDto {
+  @ApiProperty({ type: () => HotelBookingDataDto })
+  @ValidateNested()
+  @Type(() => HotelBookingDataDto)
+  data: HotelBookingDataDto;
 }

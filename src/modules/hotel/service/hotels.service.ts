@@ -7,7 +7,8 @@ import { HotelRepository } from '../repository/hotels.repository';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from './amadeus.service';
 import { TrawexHotelsService } from './trawex-hotels.service';
-import { HotelSearchResult, HotelBookingDto } from '../dto/hotel-booking-type';
+import { HotelSearchResult } from '../dto/hotel-booking-type';
+import { HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { BookingStatus } from 'src/libs/common';
 
@@ -136,7 +137,7 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async bookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
+  async persistBookHotel(hotel: Partial<Hotel>): Promise<Hotel> {
     this.logger.log(`Booking hotel: ${hotel.name}`);
     try {
       const entity = this.hotelRepository.create({
@@ -304,7 +305,6 @@ export class HotelsService implements BaseService<Hotel> {
   ): Promise<any> {
     this.logger.debug(`Fetching rooms for hotel ID: ${hotelId}`);
     try {
-<<<<<<< HEAD
       const guests = [
         {
           adults: query.adults || 1,
@@ -319,24 +319,21 @@ export class HotelsService implements BaseService<Hotel> {
       });
 
 
-=======
-      const rooms = await this.amadeusService.getHotelOffersById(
-        hotelId,
-        query,
-      );
->>>>>>> dev-alebs
-      if (rooms?.length) return rooms;
+      return rooms;
     } catch (error) {
       this.logger.error('Error fetching hotel rooms', error);
       throw error;
     }
   }
 
-  async bookHotelOffer(offerId: string, dto: HotelBookingDto, user: User) {
+  async bookHotelOffer(offerId: string, dto: HotelBookingWrapperDto, user: User) {
     this.logger.log(`Booking hotel offer ID: ${offerId} for user: ${user.id}`);
     try {
-      const { amadeusConfirmation, localBooking } =
-        await this.amadeusService.bookHotel(offerId, dto, user);
+      const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
+        offerId,
+        dto.data,
+        user,
+      );
 
       const saved = await this.hotelRepository.save(
         this.hotelRepository.create(localBooking),

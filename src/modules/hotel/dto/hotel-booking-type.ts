@@ -1,4 +1,7 @@
 import { BookingStatus } from 'src/libs/common';
+import { ValidateNested } from 'class-validator';
+import { HotelBookingWrapperDto } from './hotel-booking.dto';
+import { Type } from 'class-transformer';
 export interface HotelSearchResult {
   id: string;
   name: string;
@@ -17,6 +20,38 @@ export class HotelBookingQueryDto {
   page: number;
   size: number;
   status?: BookingStatus;
+}
+
+export class HotelBookingDtoType {
+  travelAgentEmail: string;
+
+  guests: {
+    tid: number;
+    title: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    email: string;
+  }[];
+
+  roomAssociations: {
+    guestReferences: { guestReference: string }[];
+    hotelOfferId: string;
+  }[];
+
+  payment: {
+    method: string;
+    paymentCard: {
+      paymentCardInfo: {
+        vendorCode: string;
+        cardNumber: number;
+        expiryDate: Date;
+        holderName: string;
+      };
+    };
+  };
+
+
 }
 export class HotelBookingDto {
   guestFirstName: string;

@@ -21,10 +21,11 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { HotelsService } from '../service/hotels.service';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
 import {
-  HotelBookingDto,
   HotelBookingQueryDto,
 } from '../dto/hotel-booking-type';
-
+import { ValidationPipe } from '@nestjs/common';
+import { HotelBookingWrapperDto  } from '../dto/hotel-booking.dto'
+import {AmadeusService} from '../service/amadeus.service'
 @Controller({
   path: 'hotels',
   version: '1',
@@ -32,8 +33,11 @@ import {
 export class HotelsController {
   private readonly logger = new Logger(HotelsController.name);
 
-  constructor(private readonly service: HotelsService) {}
-
+  constructor(
+    private readonly service: HotelsService,
+    private readonly amadeusService: AmadeusService
+  ) {}
+  
   @Post('search')
   @HttpCode(200)
   async search(@Body() body: HotelSearchDto) {
@@ -96,24 +100,24 @@ export class HotelsController {
       throw new HttpException('Failed to fetch hotel room offers', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
-
+  
   @Post('offer/:offerId/book')
   @HttpCode(200)
   @UseGuards(AuthGuard)
   async bookHotel(
-    @Param('offerId') offerId: string,
-    @Body() bookingDto: HotelBookingDto,
-    @CurrentUser() user: User,
+  @Param('offerId') offerId: string,
+  @Body(new ValidationPipe({ transform: true })) bookingWrapper: HotelBookingWrapperDto,
+  @CurrentUser() user: User,
   ) {
-    this.logger.log(`[POST /hotels/offer/${offerId}/book] Booking hotel`);
-    try {
-      const confirmation = await this.service.bookHotelOffer(offerId, bookingDto, user);
-      return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
-    } catch (error) {
-      this.logger.error(`Booking failed: ${error.message}`, error);
-      throw new HttpException('Hotel booking failed', HttpStatus.BAD_REQUEST);
-    }
+    this.logger.debug('RAW booking wrapper:', JSON.stringify(bookingWrapper, null, 2));
+    this.logger.log(`${user.email} Current user:`);
+  const confirmation = await this.amadeusService.bookHotel(
+    offerId, 
+    bookingWrapper.data,
+    user);
+  return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
   }
+
 
   @Post('bookings')
   @HttpCode(200)
@@ -165,6 +169,18 @@ export class HotelsController {
     const hotels = await this.service.getRawHotelsByCity(cityCode);
     return BaseResponse.successResponse(hotels, `Hotels in ${cityCode} listed`);
   }
+
+  // @Post('v1/book')
+  // @HttpCode(200)
+  // @UseGuards(AuthGuard)
+  // async bookAmadeusV1Hotel(
+  // @Body(new ValidationPipe({ transform: true })) body: BookingRequestDto,
+  // @CurrentUser() user: User,
+// ) {
+  // const result = await this.service.bookHotel(body, user);
+  // return BaseResponse.successResponse(result, 'Hotel booked successfully');
+  // }
+
   @Get('details')
   @HttpCode(200)
   async getHotelDetails(
