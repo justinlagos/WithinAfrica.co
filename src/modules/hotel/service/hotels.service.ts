@@ -305,7 +305,6 @@ export class HotelsService implements BaseService<Hotel> {
   ): Promise<any> {
     this.logger.debug(`Fetching rooms for hotel ID: ${hotelId}`);
     try {
-<<<<<<< HEAD
       const guests = [
         {
           adults: query.adults || 1,
@@ -320,12 +319,6 @@ export class HotelsService implements BaseService<Hotel> {
       });
 
 
-=======
-      const rooms = await this.amadeusService.getHotelOffersById(
-        hotelId,
-        query,
-      );
->>>>>>> dev-alebs
       return rooms;
     } catch (error) {
       this.logger.error('Error fetching hotel rooms', error);
