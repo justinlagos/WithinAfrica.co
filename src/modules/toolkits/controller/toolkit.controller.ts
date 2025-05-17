@@ -15,7 +15,7 @@ export class ToolkitController {
     private readonly extraToolkitService: ExtraToolkitService,
   ) {}
 
-  @Get('country/:countryCode/download')
+  @Get('country/download/:countryCode')
   async downloadToolkit(
     @Param('countryCode') countryCode: string,
     @Res() res: Response,

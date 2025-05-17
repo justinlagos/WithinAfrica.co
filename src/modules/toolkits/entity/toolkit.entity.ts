@@ -30,18 +30,6 @@ export class CountryToolkit extends BaseEntity {
   @Column({ nullable: true })
   countryCode: string;
 
-  @Column({ nullable: true })
-  countryFlag: string;
-
-  @Column({ nullable: true })
-  currencyCode: string;
-
-  @Column({ nullable: true })
-  currencyName: string;
-
-  @Column('simple-array', { nullable: true })
-  languagesSpoken: string[];
-
   @Column()
   lastRefreshed: Date;
 
