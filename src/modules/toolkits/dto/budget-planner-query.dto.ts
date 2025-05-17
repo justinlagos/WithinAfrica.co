@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsNumberString, IsString } from 'class-validator';
-import { TravelStyle } from 'src/libs/common/constants';
+import { TravelStyle } from 'src/libs/common/constants/constants';
 
 export class BudgetPlannerQueryDto {
   @ApiProperty()

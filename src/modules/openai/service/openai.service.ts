@@ -7,8 +7,10 @@ export class OpenAiService {
   private readonly logger = new Logger(OpenAiService.name);
 
   constructor(
-    @Inject('PRIMARY_CLIENT') private readonly primaryClient: AxiosInstance,
-    @Inject('FALLBACK_CLIENT') private readonly fallbackClient: AxiosInstance,
+    @Inject('OPEN_AI_PRIMARY_CLIENT')
+    private readonly primaryClient: AxiosInstance,
+    @Inject('OPEN_AI_BACKUP_CLIENT')
+    private readonly fallbackClient: AxiosInstance,
   ) {}
 
   async askChatGPT(prompt: string): Promise<string> {
@@ -21,7 +23,8 @@ export class OpenAiService {
         temperature: 0.7,
       });
 
-      const reply = response.data?.choices?.[0]?.message?.content ?? 'No response';
+      const reply =
+        response.data?.choices?.[0]?.message?.content ?? 'No response';
       this.logger.log(`[askChatGPT] → Response received from PRIMARY`);
       return reply;
     } catch (primaryError: any) {
@@ -36,7 +39,9 @@ export class OpenAiService {
           temperature: 0.7,
         });
 
-        const reply = response.data?.choices?.[0]?.message?.content ?? 'No fallback response';
+        const reply =
+          response.data?.choices?.[0]?.message?.content ??
+          'No fallback response';
         this.logger.log(`[askChatGPT] → Response received from FALLBACK`);
         return reply;
       } catch (fallbackError: any) {

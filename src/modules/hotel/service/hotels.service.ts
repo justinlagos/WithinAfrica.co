@@ -295,10 +295,16 @@ export class HotelsService implements BaseService<Hotel> {
   
   async getHotelRooms(
     hotelId: string,
-    query: { checkInDate: string; checkOutDate: string; adults: number; children?: number },
+    query: {
+      checkInDate: string;
+      checkOutDate: string;
+      adults: number;
+      children?: number;
+    },
   ): Promise<any> {
     this.logger.debug(`Fetching rooms for hotel ID: ${hotelId}`);
     try {
+<<<<<<< HEAD
       const guests = [
         {
           adults: query.adults || 1,
@@ -313,6 +319,12 @@ export class HotelsService implements BaseService<Hotel> {
       });
 
 
+=======
+      const rooms = await this.amadeusService.getHotelOffersById(
+        hotelId,
+        query,
+      );
+>>>>>>> dev-alebs
       if (rooms?.length) return rooms;
     } catch (error) {
       this.logger.error('Error fetching hotel rooms', error);
@@ -323,11 +335,8 @@ export class HotelsService implements BaseService<Hotel> {
   async bookHotelOffer(offerId: string, dto: HotelBookingDto, user: User) {
     this.logger.log(`Booking hotel offer ID: ${offerId} for user: ${user.id}`);
     try {
-      const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
-        offerId,
-        dto,
-        user,
-      );
+      const { amadeusConfirmation, localBooking } =
+        await this.amadeusService.bookHotel(offerId, dto, user);
 
       const saved = await this.hotelRepository.save(
         this.hotelRepository.create(localBooking),
