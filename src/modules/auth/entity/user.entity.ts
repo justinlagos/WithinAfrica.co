@@ -1,7 +1,7 @@
 import { Exclude } from 'class-transformer';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
-import { UserRole } from 'src/libs/common/constants';
+import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 
 @Entity('user')

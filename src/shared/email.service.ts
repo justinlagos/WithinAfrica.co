@@ -218,4 +218,40 @@ export class EmailService {
       handleErrorCatch(error);
     }
   }
+
+  async sendToolKitEMail({
+    to,
+    subject,
+    text,
+    attachments,
+  }: {
+    to: string;
+    subject: string;
+    text: string;
+    attachments: {
+      filename: string;
+      content: Buffer;
+      contentType: string;
+    }[];
+  }) {
+    const mailOptions = {
+      to,
+      subject,
+      text,
+      attachments: attachments.map((attachment) => ({
+        filename: attachment.filename,
+        content: attachment.content,
+        contentType: attachment.contentType,
+      })),
+    };
+
+    console.log('Sending toolkit email to:', to);
+
+    try {
+      return await this.emailClient.send(mailOptions);
+    } catch (error) {
+      console.error('Error sending toolkit email:', error);
+      handleErrorCatch(error);
+    }
+  }
 }

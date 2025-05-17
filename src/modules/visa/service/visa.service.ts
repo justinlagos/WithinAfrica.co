@@ -89,7 +89,7 @@ export class VisaService implements BaseService<Visa> {
     try {
       const application = await this.getApplication(applicationId, null);
       if (!application) {
-        throw new Error('Application not found');
+        throw new Error(' Visa Application not found');
       }
 
       // Update external application
@@ -134,7 +134,13 @@ export class VisaService implements BaseService<Visa> {
       if (user) {
         where.email = user.email;
       }
-      return await this.visaRepository.findOne({ where });
+      const application = await this.visaRepository.findOne({
+        where,
+      });
+      if (!application) {
+        throw new Error('Visa application not found');
+      }
+      return application;
     } catch (error) {
       handleErrorCatch(error);
     }
@@ -163,10 +169,7 @@ export class VisaService implements BaseService<Visa> {
     }
   }
 
-  async cancelApplication(
-    applicationId: string,
-    application: Visa,
-  ): Promise<Visa> {
+  async cancelApplication(applicationId: string): Promise<Visa> {
     try {
       // if (application.provider === 'ivisa') {
       //   await this.cancelIVisaApplication(application.externalId);
@@ -216,23 +219,6 @@ export class VisaService implements BaseService<Visa> {
       }
     } catch (error) {
       return handleErrorCatch(error);
-    }
-  }
-
-  async getVisaRequirements(
-    nationality: string,
-    destination: string,
-    purpose?: string,
-  ): Promise<any> {
-    try {
-      // Try primary API first
-      return await this.sherpaApiService.getVisaRequirements(
-        nationality,
-        destination,
-        purpose,
-      );
-    } catch (error) {
-      handleErrorCatch(error);
     }
   }
 

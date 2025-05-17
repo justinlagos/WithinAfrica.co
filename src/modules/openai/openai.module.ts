@@ -15,7 +15,7 @@ import { LocalTipsRepository } from '../local-tips/repository/local-tips.reposit
     LocalTipsService,
     LocalTipsRepository,
     {
-      provide: 'PRIMARY_CLIENT',
+      provide: 'OPEN_AI_PRIMARY_CLIENT',
       useFactory: () => {
         return axios.create({
           baseURL: Config.OPENAI_BASE_URL,
@@ -27,7 +27,7 @@ import { LocalTipsRepository } from '../local-tips/repository/local-tips.reposit
       },
     },
     {
-      provide: 'FALLBACK_CLIENT',
+      provide: 'OPEN_AI_BACKUP_CLIENT',
       useFactory: () => {
         return axios.create({
           baseURL: Config.OPENAI_BASE_URL, // You can switch to another backup baseURL if needed
@@ -39,6 +39,6 @@ import { LocalTipsRepository } from '../local-tips/repository/local-tips.reposit
       },
     },
   ],
-  exports: [OpenAiService],
+  exports: [OpenAiService, 'OPEN_AI_PRIMARY_CLIENT', 'OPEN_AI_BACKUP_CLIENT'],
 })
 export class OpenAiModule {}
