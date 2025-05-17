@@ -1,15 +1,28 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsString, ValidateNested , IsOptional, IsEnum } from 'class-validator';
 
 export class PassengerDto {
   @ApiProperty()
+  @IsOptional()
   @IsString()
   fullName: string;
 
   @ApiProperty()
   @IsString()
-  gender: string;
+  firstName: string;
+
+  @ApiProperty()
+  @IsString()
+  lastName: string;
+
+  @ApiProperty()
+  @IsString()
+  email: string;
+
+  @ApiProperty()
+  @IsString()
+  phone : string
 
   @ApiProperty()
   @IsString()
@@ -21,48 +34,55 @@ export class PassengerDto {
 
   @ApiProperty()
   @IsString()
+  gender: string;
+
+  @IsString()
+  title : 'Mr' | 'Mrs' | 'Miss'
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
   nationality: string;
 
-  @ApiProperty()
-  @IsString()
-  email: string;
-
-  @ApiProperty()
-  @IsString()
-  phone : string
-
   @IsString() 
+  @IsOptional()
   passengerType: 'adult' | 'child' | 'infant';
-
-  @IsString()
-  title : string
  
   @IsString()
+  @IsOptional()
   passportIssueCountry : string 
   
   @IsString()
+  @IsOptional()
   passportExpiryDate : string
 }
 
 
 
 export class FlightBookingDto {
-  @IsString() 
+  @IsString()
+  @IsOptional() 
   flightId: string;
   @IsString() 
+  @IsOptional()
   fareSourceCode: string;
   @IsString() 
+  @IsOptional()
   flightSessionId: string;
-  @IsString() 
+  @IsString()
+  @IsOptional() 
   bookingReference: string;
   @IsArray() 
   @ValidateNested({ each: true }) @Type(() => PassengerDto)
   passengerDetails: PassengerDto[];
-  @IsString() 
+  @IsString()
+  @IsOptional() 
   totalAmount: number;
-  @IsString() 
+  @IsString()
+  @IsOptional() 
   userId: string; 
   @IsString() 
+  @IsOptional()
   airlineCode: string;      
 
 

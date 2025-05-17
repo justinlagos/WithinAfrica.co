@@ -10,21 +10,25 @@ export class FlightBooking extends BaseEntity {
   @Column()
   bookingReference: string;
 
-  @Column()
-  flightId: string;
+  // @Column()
+  // flightId: string;
 
   @Column({ nullable: true })
   userId: string;
 
-  @Column()
-  fullName: string;
+  @Column({ nullable: true })
+  firstName: string;
 
-  @Column()
+  @Column({ nullable: true })
+  lastName: string;
+
+  @Column({ nullable: true })
   email: string;
 
-  @Column()
+  @Column({ nullable: true })
   phone: string;
 
+  @Column({ nullable: true })
   @Column('jsonb')
   flightDetails: any;
 }

@@ -20,6 +20,8 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {
+    private readonly sleepMode = true;
+
   constructor(
     private readonly searchRepo: FlightSearchRepository,
     private readonly bookingRepo: FlightBookingRepository,
@@ -68,7 +70,13 @@ export class FlightService implements BaseService<FlightBooking> {
     }
   }
 
-   async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
+  async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
+  if (this.sleepMode) {
+    return [
+      ({ ...dto } as unknown) as FlightOfferDto
+    ];
+  }
+
     try {
       // 1) Normalize class value
       const normalizedClass =
@@ -170,6 +178,46 @@ export class FlightService implements BaseService<FlightBooking> {
 
 
 async saveBooking(dto: FlightBookingDto): Promise<BaseResponse<any>> {
+ if (this.sleepMode) {
+    // 1. Validate passengerDetails
+    if (!dto.passengerDetails || dto.passengerDetails.length === 0) {
+      throw new BadRequestException('At least one passenger must be provided in passengerDetails');
+    }
+
+    const primary = dto.passengerDetails[0];
+
+    if (!primary.firstName || !primary.lastName || !primary.email || !primary.phone) {
+      throw new BadRequestException(
+        ' passenger must include firstName, lastName, email, and phone'
+      );
+    }
+
+    // 2. Generate 12-character alphanumeric booking reference
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const booking_ref = Array.from({ length: 12 }, () =>
+      chars.charAt(Math.floor(Math.random() * chars.length))
+    ).join('');
+
+    // 3. Prepare booking entity
+    const dummyBooking: Partial<FlightBooking> = {
+      bookingReference: booking_ref,
+      userId: dto.userId,
+      firstName: primary.firstName,
+      lastName: primary.lastName,
+      email: primary.email,
+      phone: primary.phone,
+      flightDetails: {
+        sessionId: dto.flightSessionId,
+        fareSourceCode: dto.fareSourceCode,
+        passengers: dto.passengerDetails,
+      },
+      search: dto.flightId ? ({ id: dto.flightId } as FlightSearch) : undefined,
+    };
+
+    // 4. Save to DB
+    const saved = await this.bookingRepo.save(dummyBooking as FlightBooking);
+    return BaseResponse.successResponse(saved, 'Dummy booking saved (sleep mode)');
+  }
     try {
       // Book flight
       const bookingPayload = this.buildBookingPayload(dto);
