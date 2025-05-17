@@ -1,0 +1,54 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { TravelStyle } from 'src/libs/common';
+import { BaseResponse } from 'src/libs/core/base/base.response';
+import { ExtraToolkitService } from '../service/extra-toolkit.service';
+
+@Controller({
+  path: 'toolkit',
+  version: '1',
+})
+export class ExtraToolkitController {
+  constructor(private readonly extraToolkitService: ExtraToolkitService) {}
+
+  @Get('planner/budget')
+  async getBudgetEstimate(
+    @Query('country') country: string,
+    @Query('days') days: string,
+    @Query('people') people: string,
+    @Query('style') style: TravelStyle,
+  ) {
+    const result = await this.extraToolkitService.getBudgetEstimate({
+      country,
+      days: parseInt(days, 10),
+      people: parseInt(people, 10),
+      style,
+    });
+    return BaseResponse.successResponse(result, 'Budget estimate calculated');
+  }
+
+  @Get('weather')
+  async getWeather(@Query('city') city: string) {
+    const result = await this.extraToolkitService.getWeather(city);
+    return BaseResponse.successResponse(result, 'Weather data fetched');
+  }
+
+  @Get('timezone')
+  async getTimezone(@Query('city') city: string) {
+    const result = await this.extraToolkitService.getTimezone(city);
+    return BaseResponse.successResponse(result, 'Timezone data fetched');
+  }
+
+  @Get('convert')
+  async convertCurrency(
+    @Query('from') from: string,
+    @Query('to') to: string,
+    @Query('amount') amount: string,
+  ) {
+    const result = await this.extraToolkitService.convertCurrency(
+      from,
+      to,
+      parseFloat(amount),
+    );
+    return BaseResponse.successResponse(result, 'Currency converted');
+  }
+}

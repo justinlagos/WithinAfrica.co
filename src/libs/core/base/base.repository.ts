@@ -12,7 +12,7 @@ import {
 import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { BaseEntity } from './baseEntity';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { CREATED_AT_COLUMN } from 'src/libs/common/constants';
+import { CREATED_AT_COLUMN } from 'src/libs/common/constants/constants';
 
 export abstract class BaseRepository<T extends BaseEntity> {
   private entity: Repository<T>;
@@ -31,8 +31,18 @@ export abstract class BaseRepository<T extends BaseEntity> {
 
   async findOne(options: FindOneOptions<T>): Promise<T> {
     const entity = await this.entity.findOne(options);
-
     return entity;
+  }
+
+  async exists(
+    where: FindOptionsWhere<T>,
+    options?: FindOneOptions<T>,
+  ): Promise<boolean> {
+    const entity = await this.entity.findOne({
+      ...options,
+      where,
+    });
+    return Boolean(entity);
   }
 
   async findOneAndUpdate(

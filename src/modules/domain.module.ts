@@ -19,7 +19,7 @@ import { OpenAiModule } from './openai/openai.module';
     SharedModule,
     FlightModule,
     LocalTipsModule,
-    OpenAiModule
+    OpenAiModule,
   ],
 })
 export class DomainModule {}

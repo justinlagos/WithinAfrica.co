@@ -1,37 +1,45 @@
 import { InjectEntityManager } from '@nestjs/typeorm';
-import { ToolkitCategory } from 'src/libs/common';
 import { BaseRepository } from 'src/libs/core/base/base.repository';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { EntityManager, FindOptionsWhere } from 'typeorm';
-import { ToolkitEntry } from '../entity/toolkit.entity';
-export class ToolkitRepository extends BaseRepository<ToolkitEntry> {
+import { CountryToolkit } from '../entity/toolkit.entity';
+export class ToolkitRepository extends BaseRepository<CountryToolkit> {
   constructor(
     @InjectEntityManager()
     private readonly entityManager: EntityManager,
   ) {
-    super(entityManager.getRepository(ToolkitEntry));
+    super(entityManager.getRepository(CountryToolkit));
   }
 
-  async findById(id: string): Promise<ToolkitEntry | null> {
+  async findById(id: string): Promise<CountryToolkit | null> {
     return this.findOne({ where: { id } });
   }
+  async findByCountryCode(countryCode: string): Promise<CountryToolkit | null> {
+    return this.findOne({ where: { countryCode } });
+  }
+  async findByCountry(country: string): Promise<CountryToolkit | null> {
+    return this.findOne({ where: { country } });
+  }
+  async existByCountryCode(countryCode: string): Promise<boolean> {
+    return this.exists({ countryCode });
+  }
 
-  async findByCategory(category: ToolkitCategory): Promise<ToolkitEntry[]> {
-    return this.findAll({ where: { category } });
+  async existByCountry(country: string): Promise<boolean> {
+    return this.exists({ country });
   }
 
   async findOneAndUpdateById(
     id: string,
-    data: Partial<ToolkitEntry>,
-  ): Promise<ToolkitEntry> {
+    data: Partial<CountryToolkit>,
+  ): Promise<CountryToolkit> {
     return this.findOneAndUpdate(
-      { id } as FindOptionsWhere<ToolkitEntry>,
+      { id } as FindOptionsWhere<CountryToolkit>,
       data,
     );
   }
 
   async deleteById(id: string): Promise<{ status: boolean }> {
-    return this.delete({ id } as FindOptionsWhere<ToolkitEntry>);
+    return this.delete({ id } as FindOptionsWhere<CountryToolkit>);
   }
 
   async findPaginated(query: PaginatedQuery) {

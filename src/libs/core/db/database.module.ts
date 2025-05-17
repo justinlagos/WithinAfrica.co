@@ -21,22 +21,32 @@ function onModuleDestroy<T extends object>(
 const databaseProvider = {
   provide: typeorm.Connection,
   useFactory: async () => {
-    const conn = await new typeorm.DataSource({
-      type: 'postgres',
-      host: Config.DATABASE_HOST,
-      port: Config.DATABASE_PORT,
-      username: Config.DATABASE_USER,
-      password: Config.DATABASE_PASSWORD,
-      database: Config.DATABASE_NAME,
-      entities: ['dist/**/*.entity{.ts,.js}'],
-      migrations: [path.join(__dirname, './migrations/*{.ts,.js}')],
-      logging: false,
-      synchronize: Config.DATABASE_SYNC,
-      ssl: {
-        rejectUnauthorized: false,
-      },
-    });
-    return onModuleDestroy(conn, (c) => c.destroy());
+    try {
+      const conn = new typeorm.DataSource({
+        type: 'postgres',
+        host: Config.DATABASE_HOST,
+        port: Config.DATABASE_PORT,
+        username: Config.DATABASE_USER,
+        password: Config.DATABASE_PASSWORD,
+        database: Config.DATABASE_NAME,
+        entities: ['dist/**/*.entity{.ts,.js}'],
+        migrations: [path.join(__dirname, './migrations/*{.ts,.js}')],
+        logging: false,
+        synchronize: Config.DATABASE_SYNC,
+        ssl: {
+          rejectUnauthorized: false,
+        },
+      });
+
+      await conn.initialize();
+      console.log('[DB] PostgreSQL connection established');
+
+      return onModuleDestroy(conn, (c) => c.destroy());
+    } catch (error) {
+      console.error('[DB ERROR] Failed to initialize database connection');
+      console.error(error.message || error);
+      throw error; // rethrow to fail the app if DB is critical
+    }
   },
 };
 
