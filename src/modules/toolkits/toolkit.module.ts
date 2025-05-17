@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
+import { SharedModule } from 'src/shared/shared.module';
+import { ExtraToolkitController } from './controller/extratoolkit.controller';
 import { ToolkitController } from './controller/toolkit.controller';
 import { ToolkitRepository } from './repository/toolkit.repository';
-import { ToolkitService } from './service/toolkit.service';
-import { ExtraToolkitController } from './controller/extratoolkit.controller';
 import { ExtraToolkitService } from './service/extra-toolkit.service';
-import { SharedModule } from 'src/shared/shared.module';
+import { ToolkitService } from './service/toolkit.service';
 
 @Module({
   imports: [SharedModule],

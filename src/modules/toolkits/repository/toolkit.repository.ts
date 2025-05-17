@@ -14,6 +14,19 @@ export class ToolkitRepository extends BaseRepository<CountryToolkit> {
   async findById(id: string): Promise<CountryToolkit | null> {
     return this.findOne({ where: { id } });
   }
+  async findByCountryCode(countryCode: string): Promise<CountryToolkit | null> {
+    return this.findOne({ where: { countryCode } });
+  }
+  async findByCountry(country: string): Promise<CountryToolkit | null> {
+    return this.findOne({ where: { country } });
+  }
+  async existByCountryCode(countryCode: string): Promise<boolean> {
+    return this.exists({ countryCode });
+  }
+
+  async existByCountry(country: string): Promise<boolean> {
+    return this.exists({ country });
+  }
 
   async findOneAndUpdateById(
     id: string,

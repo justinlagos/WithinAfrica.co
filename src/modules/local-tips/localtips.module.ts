@@ -16,7 +16,6 @@ import { UserRepository } from '../auth/repository/user.repository';
     OpenAiService,
     LocalTipsRepository,
     UserRepository,
-
     {
       provide: 'PRIMARY_CLIENT',
       useFactory: () => {

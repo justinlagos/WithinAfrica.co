@@ -31,8 +31,18 @@ export abstract class BaseRepository<T extends BaseEntity> {
 
   async findOne(options: FindOneOptions<T>): Promise<T> {
     const entity = await this.entity.findOne(options);
-
     return entity;
+  }
+
+  async exists(
+    where: FindOptionsWhere<T>,
+    options?: FindOneOptions<T>,
+  ): Promise<boolean> {
+    const entity = await this.entity.findOne({
+      ...options,
+      where,
+    });
+    return Boolean(entity);
   }
 
   async findOneAndUpdate(

@@ -106,14 +106,15 @@ export enum TravelStyle {
   MID = 'mid',
   LUXURY = 'luxury',
 }
-export enum ToolkitCategory {
-  VISA = 'Visa & Immigration',
-  HEALTH = 'Health & Safety',
-  MONEY = 'Money Matters',
-  CULTURE = 'Local Culture',
-  TRANSPORT = 'Transportation',
-  PACKING = 'Packing Guide',
-}
+export type ToolkitCategory =
+  | 'VISA_IMMIGRATION'
+  | 'HEALTH_SAFETY'
+  | 'MONEY'
+  | 'CULTURE'
+  | 'TRANSPORTATION'
+  | 'PACKING'
+  | 'EMERGENCY'
+  | 'LANGUAGE';
 
 export enum BookingStatus {
   BOOKED = 'BOOKED',

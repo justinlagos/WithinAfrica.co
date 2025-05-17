@@ -39,7 +39,7 @@ export class CountryToolkit extends BaseEntity {
   @Column({ nullable: true })
   currencyName: string;
 
-  @Column({ nullable: true })
+  @Column('simple-array', { nullable: true })
   languagesSpoken: string[];
 
   @Column()

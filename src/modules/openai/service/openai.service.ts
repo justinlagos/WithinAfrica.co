@@ -21,7 +21,8 @@ export class OpenAiService {
         temperature: 0.7,
       });
 
-      const reply = response.data?.choices?.[0]?.message?.content ?? 'No response';
+      const reply =
+        response.data?.choices?.[0]?.message?.content ?? 'No response';
       this.logger.log(`[askChatGPT] → Response received from PRIMARY`);
       return reply;
     } catch (primaryError: any) {
@@ -36,7 +37,9 @@ export class OpenAiService {
           temperature: 0.7,
         });
 
-        const reply = response.data?.choices?.[0]?.message?.content ?? 'No fallback response';
+        const reply =
+          response.data?.choices?.[0]?.message?.content ??
+          'No fallback response';
         this.logger.log(`[askChatGPT] → Response received from FALLBACK`);
         return reply;
       } catch (fallbackError: any) {

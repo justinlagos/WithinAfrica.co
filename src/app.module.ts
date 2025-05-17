@@ -3,9 +3,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DomainModule } from './modules/domain.module';
 import { CoreModule } from './libs/core/core.module';
+import { SeederModule } from './seed/seeder.module';
 
 @Module({
-  imports: [DomainModule, CoreModule],
+  imports: [DomainModule, CoreModule, SeederModule],
   controllers: [AppController],
   providers: [AppService],
 })
