@@ -98,6 +98,8 @@ export class ToolkitSeederService {
                 country.name,
               );
 
+            await this.toolkitRepository.save(toolkit);
+
             // Cache the toolkit data in Redis
             await this.cacheToolkitData(country.code, toolkit);
 

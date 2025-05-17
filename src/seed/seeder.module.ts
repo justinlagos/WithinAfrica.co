@@ -5,8 +5,9 @@ import { OpenAiModule } from 'src/modules/openai/openai.module';
 import { OpenAiService } from 'src/modules/openai/service/openai.service';
 import { ToolkitRepository } from 'src/modules/toolkits/repository/toolkit.repository';
 import { ToolkitDataPopulator } from 'src/modules/toolkits/service/toolkit-data-populator.service';
-import { SeederCommand, ToolKitSeeder } from './seeder-command';
-import { ToolkitSeederService } from './toolkit-seeder';
+import { ToolkitSeederService } from '../modules/toolkits/service/toolkit-seeder.service';
+import { SeederCommand } from './seeder-command';
+import { ToolKitSeeder } from './toolkitseeder';
 
 @Module({
   imports: [RedisModule, OpenAiModule],
@@ -28,5 +29,6 @@ export class SeederModule implements OnModuleInit {
 
   async onModuleInit(): Promise<void> {
     this.seederCommand.registerSeeder('toolkit', this.toolkitSeeder);
+    await this.seederCommand.initSeeders(); // now safely runs after registration
   }
 }
