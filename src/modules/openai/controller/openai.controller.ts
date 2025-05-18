@@ -14,6 +14,9 @@ export class OpenAiController {
   @Post('generate')
   async generate(@Body() body: { prompt: string }) {
     const response = await this.openAiService.askChatGPT(body.prompt);
-    return BaseResponse.successResponse({ prompt: body.prompt, response }, 'Prompt executed');
+    return BaseResponse.successResponse(
+      { prompt: body.prompt, response },
+      'Prompt executed',
+    );
   }
 }

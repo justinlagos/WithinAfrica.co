@@ -42,6 +42,9 @@ class Configuration {
   @IsString()
   readonly REDIS_HOST = process.env.REDIS_HOST as string;
 
+  @IsString()
+  readonly REDIS_URL = process.env.REDIS_URL as string;
+
   @IsInt()
   readonly REDIS_PORT = Number(process.env.REDIS_PORT);
 
@@ -63,8 +66,7 @@ class Configuration {
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
   @IsString()
-  readonly HOTELBEDS_SHARED_SECRET = process.env
-    .HOTELBEDS_SHARED_SECRET as string;
+  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET as string;
 
   @IsString()
   readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;
@@ -94,9 +96,10 @@ class Configuration {
 
   @IsString()
   readonly LOCAL_TIPS_REFRESH_DAYS = process.env.LOCAL_TIPS_REFRESH_DAYS as string;
+
   @IsString()
   readonly OPENTRIPMAP_BASE_URL = process.env.OPENTRIPMAP_BASE_URL as string;
-  
+
   @IsString()
   readonly EXCHANGEHOST_API_KEY = process.env.EXCHANGEHOST_API_KEY as string;
 

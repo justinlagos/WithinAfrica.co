@@ -1,9 +1,14 @@
-import { IsString, IsDateString, IsOptional, IsInt, Min, IsEnum } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import {
+  IsDateString,
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
-
-
-  export enum JourneyType {
+export enum JourneyType {
   ONE_WAY = 'OneWay',
   ROUND_TRIP = 'RoundTrip',
   MULTI_CITY = 'MultiCity',
@@ -26,19 +31,28 @@ export class GetFlightDto {
   @IsDateString()
   returnDate?: string;
 
-  @ApiProperty({example: '1',required: true,})
+  @ApiProperty({
+    description: 'Number of adults',
+    example: 1,
+  })
   @IsOptional()
   @IsInt()
   @Min(1)
   adults?: number;
   
-  @ApiProperty({example: '0',required: false,})
+  @ApiProperty({
+    description: 'Number of children',
+    example: 0,
+  })
   @IsOptional()
   @IsInt()
   @Min(0)
   children?: number;
 
-  @ApiProperty({example: '0',required: false,})
+  @ApiProperty({
+    description: 'Number of infants',
+    example: 0,
+  })
   @IsOptional()
   @IsInt()
   @Min(0)
@@ -49,12 +63,19 @@ export class GetFlightDto {
   @IsString()
   cabin?: string;
 
-  @ApiProperty({example: 'Economy',required: true,})
-  @IsString()
-  travelClass?: string; 
 
-  @ApiProperty({example: 'OneWay',required: true,})
+  @ApiProperty({
+    description: 'Travel class (e.g., First, Business, Economy)',
+    example: 'Economy',
+  })
+  @IsString()
+  travelClass?: string;
+
+  @ApiProperty({
+    description: 'Journey type (e.g., OneWay, RoundTrip, MultiCity)',
+    enum: JourneyType,
+    example: JourneyType.ONE_WAY,
+  })
   @IsEnum(JourneyType)
   journeyType: JourneyType;
-
 }

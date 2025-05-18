@@ -1,11 +1,14 @@
 import { Module } from '@nestjs/common';
+import { SharedModule } from 'src/shared/shared.module';
+import { ExtraToolkitController } from './controller/extratoolkit.controller';
 import { ToolkitController } from './controller/toolkit.controller';
 import { ToolkitRepository } from './repository/toolkit.repository';
+import { ExtraToolkitService } from './service/extra-toolkit.service';
 import { ToolkitService } from './service/toolkit.service';
 
 @Module({
-  imports: [],
-  controllers: [ToolkitController],
-  providers: [ToolkitService, ToolkitRepository],
+  imports: [SharedModule],
+  controllers: [ToolkitController, ExtraToolkitController],
+  providers: [ToolkitService, ToolkitRepository, ExtraToolkitService],
 })
 export class ToolkitModule {}

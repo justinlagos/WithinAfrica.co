@@ -46,7 +46,9 @@ export class AuthGuard implements CanActivate {
 
       return true;
     } catch {
-      throw new UnauthorizedException('You are not authorized');
+      throw new UnauthorizedException(
+        'You are not authorized to access this resource',
+      );
     }
   }
 }

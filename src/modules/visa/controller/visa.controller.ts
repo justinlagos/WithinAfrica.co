@@ -158,10 +158,8 @@ export class VisaController {
       return BaseResponse.errorResponse('Application not found', 404);
     }
 
-    const canceledApplication = await this.service.cancelApplication(
-      applicationId,
-      application,
-    );
+    const canceledApplication =
+      await this.service.cancelApplication(applicationId);
     return BaseResponse.successResponse(
       canceledApplication,
       'Visa application cancelled successfully',
@@ -170,45 +168,19 @@ export class VisaController {
 
   @Get('check-eligibility')
   async checkEligibility(@Query() checkEligibilityDto: CheckEligibilityDto) {
-    const {
-      nationality,
-      destination,
-      purpose,
-      origin,
-
-      currency,
-      locale,
-    } = checkEligibilityDto;
-
+    const { nationality, destination, purpose, origin, currency, locale } =
+      checkEligibilityDto;
     const isEligible = await this.service.checkEligibility(
       nationality,
       destination,
       purpose,
       origin,
-
       currency,
       locale,
     );
     return BaseResponse.successResponse(
       isEligible,
       'Eligibility check completed',
-    );
-  }
-
-  @Get('requirements')
-  async getRequirements(
-    @Query('nationality') nationality: string,
-    @Query('destination') destination: string,
-    @Query('purpose') purpose?: string,
-  ) {
-    const requirements = await this.service.getVisaRequirements(
-      nationality,
-      destination,
-      purpose,
-    );
-    return BaseResponse.successResponse(
-      requirements,
-      'Visa requirements retrieved successfully',
     );
   }
 

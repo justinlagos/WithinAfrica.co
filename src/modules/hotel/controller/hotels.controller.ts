@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpException,
   HttpStatus,
@@ -8,7 +9,6 @@ import {
   Param,
   Post,
   Query,
-  Get,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
@@ -20,37 +20,50 @@ import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { HotelsService } from '../service/hotels.service';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelBookingDto, HotelBookingQueryDto } from '../dto/hotel-booking-type';
-
+import {
+  HotelBookingQueryDto,
+} from '../dto/hotel-booking-type';
+import { ValidationPipe } from '@nestjs/common';
+import { HotelBookingWrapperDto  } from '../dto/hotel-booking.dto'
+import {AmadeusService} from '../service/amadeus.service'
 @Controller({
   path: 'hotels',
   version: '1',
 })
 export class HotelsController {
-  constructor(private readonly service: HotelsService) {}
   private readonly logger = new Logger(HotelsController.name);
 
+  constructor(
+    private readonly service: HotelsService,
+    private readonly amadeusService: AmadeusService
+  ) {}
+  
   @Post('search')
   @HttpCode(200)
   async search(@Body() body: HotelSearchDto) {
     this.logger.debug(`Hotel search triggered with payload: ${JSON.stringify(body)}`);
-    const dto = await validateDto(HotelSearchDto, body);
-    let resolvedCityName = body.destination;
 
-    // Resolve destination to IATA code if it's not already
+    const dto = await validateDto(HotelSearchDto, body);
+
+    dto.guests = dto.rooms.reduce((sum, r) => sum + r.adults, 0);
+
+    let resolvedCityName = dto.destination;
+
     if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
-      this.logger.debug(`Resolving city: ${dto.destination}`);
+      this.logger.debug(`Resolving city keyword: ${dto.destination}`);
       const cities = await this.service.autocompleteCity(dto.destination);
 
-      if (cities.length === 0) {
-        throw new HttpException(
-          'Invalid city. Please verify your input.',
-          HttpStatus.BAD_REQUEST,
-        );
+      if (!cities.length) {
+        throw new HttpException('Invalid city. Please verify your input.', HttpStatus.BAD_REQUEST);
       }
 
       dto.destination = cities[0].iataCode;
       resolvedCityName = cities[0].name || dto.destination;
+      dto.city_name = cities[0].name;
+      dto.country_name = cities[0].country || 'United Arab Emirates'; // fallback default
+    } else {
+      dto.city_name = resolvedCityName;
+      dto.country_name = 'United Arab Emirates';
     }
 
     (dto as any).resolvedCityName = resolvedCityName;
@@ -72,13 +85,6 @@ export class HotelsController {
     );
   }
 
-  @Get(':hotelId')
-  @HttpCode(200)
-  async getHotelDetails(@Param('hotelId') hotelId: string) {
-    const result = await this.service.getHotelDetailsById(hotelId);
-    return BaseResponse.successResponse(result, 'Hotel details fetched');
-  }
-
   @Get(':id/rooms')
   @HttpCode(200)
   async getRooms(
@@ -94,24 +100,24 @@ export class HotelsController {
       throw new HttpException('Failed to fetch hotel room offers', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
-
+  
   @Post('offer/:offerId/book')
   @HttpCode(200)
   @UseGuards(AuthGuard)
   async bookHotel(
-    @Param('offerId') offerId: string,
-    @Body() bookingDto: HotelBookingDto,
-    @CurrentUser() user: User,
+  @Param('offerId') offerId: string,
+  @Body(new ValidationPipe({ transform: true })) bookingWrapper: HotelBookingWrapperDto,
+  @CurrentUser() user: User,
   ) {
-    this.logger.log(`[POST /hotels/offer/${offerId}/book] Booking hotel`);
-    try {
-      const confirmation = await this.service.bookHotelOffer(offerId, bookingDto, user);
-      return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
-    } catch (error) {
-      this.logger.error(`Booking failed: ${error.message}`, error);
-      throw new HttpException('Hotel booking failed', HttpStatus.BAD_REQUEST);
-    }
+    this.logger.debug('RAW booking wrapper:', JSON.stringify(bookingWrapper, null, 2));
+    this.logger.log(`${user.email} Current user:`);
+  const confirmation = await this.amadeusService.bookHotel(
+    offerId, 
+    bookingWrapper.data,
+    user);
+  return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
   }
+
 
   @Post('bookings')
   @HttpCode(200)
@@ -163,4 +169,63 @@ export class HotelsController {
     const hotels = await this.service.getRawHotelsByCity(cityCode);
     return BaseResponse.successResponse(hotels, `Hotels in ${cityCode} listed`);
   }
+
+  // @Post('v1/book')
+  // @HttpCode(200)
+  // @UseGuards(AuthGuard)
+  // async bookAmadeusV1Hotel(
+  // @Body(new ValidationPipe({ transform: true })) body: BookingRequestDto,
+  // @CurrentUser() user: User,
+// ) {
+  // const result = await this.service.bookHotel(body, user);
+  // return BaseResponse.successResponse(result, 'Hotel booked successfully');
+  // }
+
+  @Get('details')
+  @HttpCode(200)
+  async getHotelDetails(
+  @Query('hotelId') hotelId: string,
+  @Query('checkInDate') checkInDate?: string,
+  @Query('checkOutDate') checkOutDate?: string,
+  @Query('adults') adults?: string,
+  @Query('children') children?: string,
+  @Query('childAge') childAge?: string,
+  @Query('roomQuantity') roomQuantity?: string,
+  @Query('currency') currency?: string,
+) {
+  if (!adults || isNaN(+adults)) {
+    throw new HttpException('Adults parameter is required and must be a number', HttpStatus.BAD_REQUEST);
+  }
+
+  const guest: {
+    adults: number;
+    children?: number;
+    childAges?: number[];
+  } = {
+    adults: parseInt(adults),
+  };
+
+  if (children && !isNaN(+children)) {
+    guest.children = parseInt(children);
+  }
+
+  if (childAge) {
+    const ages = childAge
+      .split(',')
+      .map((a) => parseInt(a))
+      .filter((n) => !isNaN(n));
+    if (ages.length) guest.childAges = ages;
+  }
+
+  const result = await this.service.getHotelDetailsById(hotelId, {
+    checkInDate,
+    checkOutDate,
+    guests: [guest],
+    roomQuantity: roomQuantity ? parseInt(roomQuantity) : undefined,
+    currency,
+  });
+
+  return BaseResponse.successResponse(result, 'Hotel details fetched');
+}
+
 }
