@@ -11,8 +11,11 @@ export class Hotel {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ unique: true })
+  @Column()
   hotelId: string;
+
+  @Column({ unique: true, nullable: true })
+  offerId: string;
 
   @Column()
   name: string;
@@ -50,7 +53,7 @@ export class Hotel {
   @Column({ nullable: true })
   image?: string;
 
-  @Column({ nullable: true })
+  @Column({ nullable: false})
   userId: string;
 
   @Column({ type: 'date', nullable: true })

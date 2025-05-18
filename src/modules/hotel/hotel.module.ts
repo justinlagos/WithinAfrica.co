@@ -39,5 +39,32 @@ const qs = require('qs');
         }),
     },
   ],
+  exports: [
+    HotelsService,
+    AmadeusService,
+    TrawexHotelsService,
+    HotelRepository,
+    UserRepository,
+    {
+      provide: 'AMADEUS_CLIENT',
+      useFactory: () =>
+        axios.create({
+          baseURL: Config.AMADEUS_BASE_URL,
+          headers: {
+            Accept: 'application/json',
+          },
+        }),
+    },
+    {
+      provide: 'FALLBACK_CLIENT',
+      useFactory: () =>
+        axios.create({
+          baseURL: 'https://travelnext.works/api',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }),
+    },
+  ],
 })
 export class HotelModule {}

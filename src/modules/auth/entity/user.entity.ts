@@ -3,6 +3,8 @@ import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
 import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Notification } from 'src/modules/notifications/entity/notifications.entity';
+import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
 
 @Entity('user')
 export class User extends BaseEntity {
@@ -40,4 +42,14 @@ export class User extends BaseEntity {
 
   @Column({ nullable: true })
   lastSearchedCountry: string | null;
+
+  @OneToMany(() => Notification, (notification) => notification.user, {
+    cascade: true,
+  })
+  notifications: Notification[];
+
+  @OneToMany(() => SavedCountry, (savedCountry) => savedCountry.user, {
+    cascade: true,
+  })
+  savedCountries: SavedCountry[];
 }

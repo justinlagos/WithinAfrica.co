@@ -17,7 +17,6 @@ import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { User } from 'src/modules/auth/entity/user.entity';
 
 
-
 @Controller({
   path: 'flight',
   version: '1',
