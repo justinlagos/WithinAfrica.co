@@ -116,7 +116,7 @@ export class AuthService {
         user.password,
       );
       if (!isPasswordValid) {
-        throw new BadRequestException('Invalid password');
+        throw new BadRequestException('Invalid Credentials');
       }
       const token = this.signToken(user);
       return {
