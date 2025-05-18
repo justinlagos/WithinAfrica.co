@@ -2,7 +2,6 @@ import { Body, Controller, Get, Param, Post, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { EmailToolkitDto } from '../dto/toolkit-email.dto';
-import { ExtraToolkitService } from '../service/extra-toolkit.service';
 import { ToolkitService } from '../service/toolkit.service';
 
 @Controller({
@@ -10,28 +9,25 @@ import { ToolkitService } from '../service/toolkit.service';
   version: '1',
 })
 export class ToolkitController {
-  constructor(
-    private readonly toolkitService: ToolkitService,
-    private readonly extraToolkitService: ExtraToolkitService,
-  ) {}
+  constructor(private readonly toolkitService: ToolkitService) {}
 
-  @Get('country/download/:countryCode')
+  @Get('country/download/:country')
   async downloadToolkit(
-    @Param('countryCode') countryCode: string,
+    @Param('country') country: string,
     @Res() res: Response,
   ) {
-    return await this.toolkitService.generateToolkitPDF(countryCode, res);
+    return await this.toolkitService.generateToolkitPDF(country, res);
   }
 
   @Post('country/email')
   async emailToolkit(@Body() emailDto: EmailToolkitDto) {
     const result = await this.toolkitService.emailToolkit(
-      emailDto.countryCode,
+      emailDto.country,
       emailDto,
     );
     return BaseResponse.successResponse(
       result,
-      `Travel toolkit for ${emailDto.countryCode} sent to ${emailDto.email}`,
+      `Travel toolkit for ${emailDto.country} sent to ${emailDto.email}`,
     );
   }
 }
