@@ -1,3 +1,5 @@
+import { Country } from './country-types';
+
 export const countries = [
   {
     code: 'AD',
@@ -8367,3 +8369,34 @@ export const AFRICAN_COUNTRY_CODES = new Set([
   'ZM',
   'ZW',
 ]);
+
+export const findCountryByCode = (code: string): Country | undefined => {
+  const upperCode = code.toUpperCase();
+  return countries.find(
+    (country) =>
+      country.code === upperCode ||
+      country.alpha2 === upperCode ||
+      country.alpha3 === upperCode,
+  );
+};
+
+export const findCountryByName = (name: string): Country | undefined => {
+  const lowerName = name.toLowerCase();
+  return countries.find(
+    (country) =>
+      country.name.toLowerCase() === lowerName ||
+      country.officialName.toLowerCase() === lowerName,
+  );
+};
+
+export const getCountriesByRegion = (region: string): Country[] => {
+  return countries.filter(
+    (country) => country.region.toLowerCase() === region.toLowerCase(),
+  );
+};
+
+export const getCountriesByContinent = (continent: string): Country[] => {
+  return countries.filter(
+    (country) => country.continent.toLowerCase() === continent.toLowerCase(),
+  );
+};
