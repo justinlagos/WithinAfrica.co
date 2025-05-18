@@ -11,6 +11,9 @@ import { AdminService } from './services/admin.service';
 import { VisaRepository } from '../visa/repository/visa.repository';
 import { SharedModule } from 'src/shared/shared.module';
 import { RentalRepository } from '../cars/repository/rental.repository';
+import { FlightService } from '../flight/serice/flight.service';
+import { HotelsService } from '../hotel/service/hotels.service';
+import { FlightSearchRepository } from '../flight/repository/flight-search.repository';
 
 @Module({
   imports: [SharedModule],
@@ -20,6 +23,9 @@ import { RentalRepository } from '../cars/repository/rental.repository';
     AuthService,
     UserService,
     OtpRepository,
+    FlightService,
+    HotelsService,
+    FlightSearchRepository,
     FirebaseAuthService,
     AdminService,
     VisaRepository,
