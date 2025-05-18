@@ -10,5 +10,5 @@ export class EmailToolkitDto {
   @IsString()
   @IsNotEmpty()
   @ApiProperty()
-  countryCode: string;
+  country: string;
 }
