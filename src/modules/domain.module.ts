@@ -1,13 +1,15 @@
 import { Module } from '@nestjs/common';
+import { SharedModule } from 'src/shared/shared.module';
 import { AuthModule } from './auth/auth.module';
 import { CarModule } from './cars/cars.module';
-import { LocalTipsModule } from './local-tips/localtips.module';
-import { VisaModule } from './visa/visa.module';
+import { SavedCountryModule } from './countries/country.module';
 import { FlightModule } from './flight/flight.module';
 import { HotelModule } from './hotel/hotel.module';
-import { ToolkitModule } from './toolkits/toolkit.module';
-import { SharedModule } from 'src/shared/shared.module';
+import { LocalTipsModule } from './local-tips/localtips.module';
+import { NotificationModule } from './notifications/notifications.module';
 import { OpenAiModule } from './openai/openai.module';
+import { ToolkitModule } from './toolkits/toolkit.module';
+import { VisaModule } from './visa/visa.module';
 
 @Module({
   imports: [
@@ -20,6 +22,8 @@ import { OpenAiModule } from './openai/openai.module';
     FlightModule,
     LocalTipsModule,
     OpenAiModule,
+    NotificationModule,
+    SavedCountryModule,
   ],
 })
 export class DomainModule {}
