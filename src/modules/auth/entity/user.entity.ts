@@ -70,4 +70,7 @@ export class User extends BaseEntity {
 
   @Column({ default: true, name: 'newsletter_enabled' })
   newsletterEnabled: boolean;
+
+  @Column({ type: 'simple-array', nullable: true })
+  savedToolkits: string[];
 }

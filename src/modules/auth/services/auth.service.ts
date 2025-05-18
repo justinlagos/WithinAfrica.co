@@ -134,6 +134,14 @@ export class AuthService {
             updatedAt: user.updatedAt,
             lastLoginAt: new Date(),
             lastSearchedCountry: user.lastSearchedCountry,
+            isActive: user.isActive,
+            emailNotificationsEnabled: user.emailNotificationsEnabled,
+            travelAlertsEnabled: user.travelAlertsEnabled,
+            visaStatusUpdatesEnabled: user.visaStatusUpdatesEnabled,
+            travelTipsRecommendationsEnabled:
+              user.travelTipsRecommendationsEnabled,
+            newsletterEnabled: user.newsletterEnabled,
+            promotionalOffersEnabled: user.promotionalOffersEnabled,
           },
         },
       };
