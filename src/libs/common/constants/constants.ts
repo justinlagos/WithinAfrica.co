@@ -197,3 +197,18 @@ export const LCC_AIRLINE_CODES: string[] = [
   'DJ', // Virgin Australia (low‑fare on some routes)
   'NT', // Air New Zealand Link (state carrier but short haul low cost)
 ];
+
+export enum NotificationType {
+  VISA_STATUS_UPDATE = 'visa_status_update',
+  TRAVEL_ALERT = 'travel_alert',
+  FLIGHT_UPDATE = 'flight_update',
+  PROMOTIONAL_OFFER = 'promotional_offer',
+  TRAVEL_TIP = 'travel_tip',
+  GENERAL = 'general',
+}
+
+export enum NotificationStatus {
+  UNREAD = 'unread',
+  READ = 'read',
+  ARCHIVED = 'archived',
+}

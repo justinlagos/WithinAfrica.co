@@ -6,6 +6,7 @@ import { UpdateUserDto } from '../dto/update-user-dto';
 import { ChangePasswordDto } from '../dto/change-password.dto';
 import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encoder';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
+import { FlightService } from 'src/modules/flight/serice/flight.service';
 
 @Injectable()
 export class UserService {
@@ -20,6 +21,9 @@ export class UserService {
 
   @Inject()
   private readonly visaRepository: VisaRepository;
+
+  @Inject()
+  private readonly flightService: FlightService;
 
   async getAuthenticatedUser(user: User) {
     try {
@@ -100,7 +104,7 @@ export class UserService {
     }
   }
   async getDashboard(user: User) {
-    //return user visa count; user last searched country; user travel interests, user flight count upcoming , flights
+    //USER DASHBOARD should have number of visa applications, flights booked, number of favourite countries, number of travel interests, number of saved countries, number of saved cities, number of saved hotels, number of saved flights, number of saved visa applications
     try {
       const userExist = await this.userRepository.findOne({
         where: { id: user.id },
@@ -112,8 +116,14 @@ export class UserService {
         where: { email: user.email },
       });
 
+      //count flights
+      //call upcoming flights
+      const flightsCount = 2;
+
       return {
-        visaCount: visaCount,
+        visaCount: visaCount || 0,
+        savedCountries: userExist.savedCountries.length || 0,
+        flightsCount: flightsCount || 0,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
         // flightCountUpcoming: userExist.flightCountUpcoming,

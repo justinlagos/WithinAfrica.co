@@ -42,9 +42,7 @@ export class UserController {
 
   @UseGuards(AuthGuard)
   @Get('dashboard')
-  async getDashboard(
-    @CurrentUser() user: User,
-  ): Promise<BaseResponse<Partial<User>>> {
+  async getDashboard(@CurrentUser() user: User): Promise<BaseResponse<any>> {
     const data = await this.userService.getDashboard(user);
     return BaseResponse.successResponse(
       data,
