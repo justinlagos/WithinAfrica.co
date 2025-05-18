@@ -19,7 +19,6 @@ import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { FlightBookingRepository } from '../repository/flight-booking.repository';
 import { FlightSearchRepository } from '../repository/flight-search.repository';
 import { AirportService } from '../serice/airport.service';
-import { LCC_AIRLINE_CODES } from 'src/libs/common';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {

@@ -53,7 +53,7 @@ export class Hotel {
   @Column({ nullable: true })
   image?: string;
 
-  @Column({ nullable: true })
+  @Column({ nullable: false})
   userId: string;
 
   @Column({ type: 'date', nullable: true })
