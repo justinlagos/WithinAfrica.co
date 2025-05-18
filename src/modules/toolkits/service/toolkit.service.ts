@@ -15,14 +15,14 @@ export class ToolkitService {
   @Inject()
   private readonly emailService: EmailService;
 
-  async generateToolkitPDF(countryCode: string, res: Response) {
+  async generateToolkitPDF(country: string, res: Response) {
     const toolkit = await this.toolkitRepository.findOne({
-      where: { countryCode, isActive: true },
+      where: { country, isActive: true },
     });
 
     if (!toolkit) {
       throw new NotFoundException(
-        `Toolkit for country code ${countryCode} not found`,
+        `Toolkit for country code ${country} not found`,
       );
     }
 
@@ -33,7 +33,7 @@ export class ToolkitService {
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename=${countryCode}_travel_toolkit.pdf`,
+      `attachment; filename=${country}_travel_toolkit.pdf`,
     );
 
     // Pipe PDF to response
@@ -109,14 +109,14 @@ export class ToolkitService {
     }
   }
 
-  async emailToolkit(countryCode: string, emailDto: EmailToolkitDto) {
+  async emailToolkit(country: string, emailDto: EmailToolkitDto) {
     const toolkit = await this.toolkitRepository.findOne({
-      where: { countryCode, isActive: true },
+      where: { country, isActive: true },
     });
 
     if (!toolkit) {
       throw new NotFoundException(
-        `Toolkit for country code ${countryCode} not found`,
+        `Toolkit for country code ${country} not found`,
       );
     }
 
@@ -130,7 +130,7 @@ export class ToolkitService {
       text: `Here is your travel toolkit for ${toolkit.country}. Safe travels!`,
       attachments: [
         {
-          filename: `${countryCode}_travel_toolkit.pdf`,
+          filename: `${country}_travel_toolkit.pdf`,
           content: pdfBuffer,
           contentType: 'application/pdf',
         },
