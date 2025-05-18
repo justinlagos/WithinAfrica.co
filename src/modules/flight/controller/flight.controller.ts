@@ -1,23 +1,11 @@
-import {
-  Controller,
-  Body,
-  Get,
-  Query,
-  BadRequestException,
-  Param,
-  HttpCode,
-  HttpStatus,
-  Version,
-  Post,
-  Req,
-  Res,
-} from '@nestjs/common';
-import { FlightService } from '../serice/flight.service';
+import { Controller,Body, Get, Query, BadRequestException ,Param,HttpCode,HttpStatus,Version,Post,Req,Res,  UseGuards,} from '@nestjs/common';
+import { FlightService }  from '../serice/flight.service';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { Request, Response } from 'express';
 import { FlightBookingDto } from '../dto/tr_flight-booking.dto';
 import { AirportService } from '../serice/airport.service';
-import { Airport } from '../dto/airtport.dto';
+import { Airport }        from '../dto/airtport.dto';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard'
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { FlightSearch } from '../entity/tr_flight-search.entity';
@@ -25,6 +13,9 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
+import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
+import { User } from 'src/modules/auth/entity/user.entity';
+
 
 @Controller({
   path: 'flight',
@@ -45,8 +36,7 @@ export class FlightController {
     return this.airportService.search(search);
   }
 
-  //Search flight
-  @Post('search')
+   @Post('search')
   @HttpCode(HttpStatus.OK)
   async searchFlights(
     @Body() dto: GetFlightDto,
@@ -57,40 +47,54 @@ export class FlightController {
       'Flight offers retrieved successfully',
     );
   }
-
-  //Book flight
-  @Post('book')
-  async bookFlight(@Body() dto: FlightBookingDto) {
-    const result = await this.flightService.saveBooking(dto);
-    return BaseResponse.successResponse(result, 'Flight booked successfully.');
+  
+  // Book flight
+   @Post('book')
+  @UseGuards(AuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async bookFlight(
+    @Body() dto: FlightBookingDto,
+    @CurrentUser() user: User,
+  ): Promise<BaseResponse<any>> {
+    return this.flightService.saveBooking(dto, user.id);
   }
 
   // View Booking Details
   @Post('view-booking-details')
+  @UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
   async viewBookingDetails(
     @Body() dto: FlightViewDto,
+    @CurrentUser() user: User,
   ): Promise<BaseResponse<any>> {
     return this.flightService.viewBookingDetails(dto);
   }
 
-  //Get Booking by Id
+  // Get Booking by Id
   @Get('booking/:id')
-  async getBookingById(@Param('id') id: string) {
-    const booking = await this.flightService.findById(id);
-    return BaseResponse.successResponse<FlightBooking>(
+  @UseGuards(AuthGuard)
+  async getBookingById(
+    @Param('id') id: string,
+    @CurrentUser() user: User,
+  ): Promise<BaseResponse<FlightBooking>> {
+    const booking = await this.flightService.findByIdForUser(id, user.id);
+    return BaseResponse.successResponse(
       booking,
       'Booking retrieved successfully.',
     );
   }
 
-  // All Bookings
+  // All Bookings for authenticated user
   @Get('bookings')
+  @UseGuards(AuthGuard)
   async getAllBookings(
     @Query() query: PaginatedQuery,
+    @CurrentUser() user: User,
   ): Promise<PaginatedResponse<FlightBooking[]>> {
-    const { data, pagination } =
-      await this.flightService.findAllBookings(query);
+    const { data, pagination } = await this.flightService.findAllBookings(
+      query,
+      user.id,
+    );
     return PaginatedResponse.successResponse<FlightBooking[]>(
       data,
       pagination,
@@ -98,17 +102,17 @@ export class FlightController {
     );
   }
 
-  //Get booking by reference Id
-  @Get('booking-refId/:ref')
-  async getByReference(@Param('ref') ref: string) {
-    const booking = await this.flightService.findByBookingReference(ref);
-    return BaseResponse.successResponse<FlightBooking>(
+  // Get booking by reference Id
+  @Get('booking-reference/:ref')
+  @UseGuards(AuthGuard)
+  async getByReference(
+    @Param('ref') ref: string,
+    @CurrentUser() user: User,
+  ): Promise<BaseResponse<FlightBooking>> {
+    const booking = await this.flightService.findByBookingReference(ref, user.id);
+    return BaseResponse.successResponse(
       booking,
       'Booking retrieved by reference.',
     );
   }
-  // @Post('booking/email')
-  // sendToEmail(@Body() dto: SendToEmailDto) {
-  //   return this.flightService.sendBookingToEmail(dto.bookingReference, dto.email);
-  // }
 }
