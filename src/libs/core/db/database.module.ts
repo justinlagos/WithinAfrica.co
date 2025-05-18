@@ -32,9 +32,9 @@ const databaseProvider = {
       migrations: [path.join(__dirname, './migrations/*{.ts,.js}')],
       logging: false,
       synchronize: Config.DATABASE_SYNC,
-      // ssl: {
-      //   rejectUnauthorized: false,
-      // },
+      ssl: {
+        rejectUnauthorized: false,
+      },
     });
     return onModuleDestroy(conn, (c) => c.destroy());
   },
