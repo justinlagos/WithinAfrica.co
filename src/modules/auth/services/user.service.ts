@@ -1,12 +1,11 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { UserRepository } from '../repository/user.repository';
-import { User } from '../entity/user.entity';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
-import { UpdateUserDto } from '../dto/update-user-dto';
-import { ChangePasswordDto } from '../dto/change-password.dto';
 import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encoder';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
-import { FlightService } from 'src/modules/flight/serice/flight.service';
+import { ChangePasswordDto } from '../dto/change-password.dto';
+import { UpdateUserDto } from '../dto/update-user-dto';
+import { User } from '../entity/user.entity';
+import { UserRepository } from '../repository/user.repository';
 
 @Injectable()
 export class UserService {
@@ -22,8 +21,8 @@ export class UserService {
   @Inject()
   private readonly visaRepository: VisaRepository;
 
-  @Inject()
-  private readonly flightService: FlightService;
+  // @Inject()
+  // private readonly flightbookingRepo: FlightBookingRepository;
 
   async getAuthenticatedUser(user: User) {
     try {
