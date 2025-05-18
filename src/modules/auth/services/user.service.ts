@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encoder';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
@@ -6,6 +6,7 @@ import { ChangePasswordDto } from '../dto/change-password.dto';
 import { UpdateUserDto } from '../dto/update-user-dto';
 import { User } from '../entity/user.entity';
 import { UserRepository } from '../repository/user.repository';
+import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
 
 @Injectable()
 export class UserService {
@@ -131,5 +132,53 @@ export class UserService {
     } catch (error) {
       handleErrorCatch(error);
     }
+  }
+  async getUserNotificationsPreferences(user: User) {
+    try {
+      const userExist = await this.userRepository.findOne({
+        where: { id: user.id },
+      });
+      if (!userExist) {
+        throw new Error('User not found');
+      }
+      return {
+        emailNotificationsEnabled: userExist.emailNotificationsEnabled,
+        travelAlertsEnabled: userExist.travelAlertsEnabled,
+        visaStatusUpdatesEnabled: userExist.visaStatusUpdatesEnabled,
+        travelTipsRecommendationsEnabled:
+          userExist.travelTipsRecommendationsEnabled,
+        promotionalOffersEnabled: userExist.promotionalOffersEnabled,
+        newsletterEnabled: userExist.newsletterEnabled,
+      };
+    } catch (error) {
+      handleErrorCatch(error);
+    }
+  }
+  async updateUserNotificationsPreferences(
+    updatePreferencesDto: UpdateNotificationPreferencesDto,
+    user: User,
+  ): Promise<User> {
+    const userExist = await this.userRepository.findOne({
+      where: { id: user.id },
+    });
+
+    if (!userExist) {
+      throw new NotFoundException('User not found');
+    }
+
+    const fieldsToUpdate: Partial<User> = Object.entries(updatePreferencesDto)
+      .filter(([, value]) => value !== undefined)
+      .reduce((acc, [key, value]) => {
+        (acc as any)[key] = value;
+        return acc;
+      }, {} as Partial<User>);
+
+    if (Object.keys(fieldsToUpdate).length === 0) {
+      return userExist;
+    }
+    Object.assign(userExist, fieldsToUpdate);
+    const updatedUser = await this.userRepository.save(userExist);
+
+    return updatedUser;
   }
 }

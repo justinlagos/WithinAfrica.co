@@ -52,4 +52,22 @@ export class User extends BaseEntity {
     cascade: true,
   })
   savedCountries: SavedCountry[];
+
+  @Column({ default: true, name: 'email_notifications_enabled' })
+  emailNotificationsEnabled: boolean;
+
+  @Column({ default: true, name: 'travel_alerts_enabled' })
+  travelAlertsEnabled: boolean;
+
+  @Column({ default: true, name: 'visa_status_updates_enabled' })
+  visaStatusUpdatesEnabled: boolean;
+
+  @Column({ default: true, name: 'travel_tips_recommendations_enabled' })
+  travelTipsRecommendationsEnabled: boolean;
+
+  @Column({ default: true, name: 'promotional_offers_enabled' })
+  promotionalOffersEnabled: boolean;
+
+  @Column({ default: true, name: 'newsletter_enabled' })
+  newsletterEnabled: boolean;
 }
