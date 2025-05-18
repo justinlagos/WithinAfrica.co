@@ -99,7 +99,7 @@ export class FlightController {
   }
 
   //Get booking by reference Id
-  @Get('reference/:ref')
+  @Get('booking-refId/:ref')
   async getByReference(@Param('ref') ref: string) {
     const booking = await this.flightService.findByBookingReference(ref);
     return BaseResponse.successResponse<FlightBooking>(

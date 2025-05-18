@@ -103,6 +103,11 @@ class RoomDto {
 }
 
 export class HotelBookingDataDto {
+
+  @IsString()
+  @ApiProperty({ example: 'HLPAR266' }) 
+  hotelId: string;
+
   @ApiProperty({ example: 'ZBC0IYFMFV' })
   @IsString()
   offerId: string;
@@ -124,6 +129,20 @@ export class HotelBookingDataDto {
   @ValidateNested({ each: true })
   @Type(() => RoomDto)
   rooms: RoomDto[];
+
+  @IsString()
+@Matches(/^\d{4}-\d{2}-\d{2}$/, {
+  message: 'checkInDate must be in YYYY-MM-DD format',
+})
+checkInDate: string;
+
+@IsString()
+@Matches(/^\d{4}-\d{2}-\d{2}$/, {
+  message: 'checkOutDate must be in YYYY-MM-DD format',
+})
+checkOutDate: string;
+
+
 }
 
 export class HotelBookingWrapperDto {
