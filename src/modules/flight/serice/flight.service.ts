@@ -11,6 +11,7 @@ import { BaseService } from 'src/libs/core/base/base.service';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
+import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/constants';
 import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
