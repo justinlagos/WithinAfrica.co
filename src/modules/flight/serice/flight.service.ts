@@ -7,7 +7,7 @@ import { FlightBookingRepository } from '../repository/flight-booking.repository
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
-import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/lcc-airlines';
+import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/constants';
 import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
 import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
@@ -46,13 +46,26 @@ export class FlightService implements BaseService<FlightBooking> {
     }
   }
 
-  async findById(id: string): Promise<FlightBooking> {
+  async findById(id: string ,
+  ): Promise<FlightBooking> {
     try {
       return await this.bookingRepo.findById(id);
     } catch (err) {
       handleErrorCatch(err);
     }
   }
+
+
+  async findByIdForUser(
+  id: string,
+  userId: string,
+): Promise<FlightBooking> {
+  const booking = await this.findById(id);  // calls the original one-arg method
+  if (booking.userId !== userId) {
+    throw new NotFoundException('Booking not found');
+  }
+  return booking;
+}
 
   async update(id: string, entity: Partial<FlightBooking>): Promise<FlightBooking> {
     try {
@@ -71,10 +84,36 @@ export class FlightService implements BaseService<FlightBooking> {
   }
 
   async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
-  if (this.sleepMode) {
-    return [
-      ({ ...dto } as unknown) as FlightOfferDto
-    ];
+    if (this.sleepMode) {
+    // 1) Build your fully‐hardcoded mock—any keys you want
+    const mockOffer = {
+      flightId:            'MOCK123456',
+      flightCode:          'AA100',
+      origin:              'LOS',
+      destination:         'JFK',
+      departureDate:       dto.departureDate,
+      returnDate:          dto.returnDate || null,
+      price:               500.00,
+      currency:            'USD',
+      airline:             'American Airlines',
+      airlineFlightCode:   'AA100',
+      duration:            '8h 15m',
+      stops:               1,
+      cabinClass:         'Economy',
+      passengers:          1,
+      fareSourceCode:      'DUMMY-FARE-SRC',
+      sessionId:           'mock-session-0001',
+      baggage: {
+        cabin: '7kg',
+        checkIn: '23kg',
+      },
+      availableSeats: 4,
+      // —and any other “extra” keys you like:
+      mockSpecialNote: 'This is totally made up!',
+    };
+
+    // 2) Cast it to FlightOfferDto
+    return [ mockOffer as unknown as FlightOfferDto ];
   }
 
     try {
@@ -177,7 +216,8 @@ export class FlightService implements BaseService<FlightBooking> {
   }
 
 
-async saveBooking(dto: FlightBookingDto): Promise<BaseResponse<any>> {
+async saveBooking(dto: FlightBookingDto   , userId: string,
+): Promise<BaseResponse<any>> {
  if (this.sleepMode) {
     // 1. Validate passengerDetails
     if (!dto.passengerDetails || dto.passengerDetails.length === 0) {
@@ -201,7 +241,7 @@ async saveBooking(dto: FlightBookingDto): Promise<BaseResponse<any>> {
     // 3. Prepare booking entity
     const dummyBooking: Partial<FlightBooking> = {
       bookingReference: booking_ref,
-      userId: dto.userId,
+      userId,
       firstName: primary.firstName,
       lastName: primary.lastName,
       email: primary.email,
@@ -409,17 +449,25 @@ async saveBooking(dto: FlightBookingDto): Promise<BaseResponse<any>> {
 
  async findAllBookings(
   query: PaginatedQuery,
+  userId: string,
 ): Promise<{ data: FlightBooking[]; pagination: { total: number; page: number; size: number } }> {
   try {
-    return await this.bookingRepo.findPaginated(query);
+      return await this.bookingRepo.findPaginated(query, { where: { userId } });
   } catch (err) {
     handleErrorCatch(err);
   }
 }
 
-  async findByBookingReference(reference: string): Promise<FlightBooking> {
+  async findByBookingReference(reference: string,
+        userId: string,
+
+  ): Promise<FlightBooking> {
     try {
-      return await this.bookingRepo.findByBookingReference(reference);
+      const booking = await this.bookingRepo.findByBookingReference(reference);
+      if (!booking || booking.userId !== userId) {
+        throw new NotFoundException('Booking not found');
+      }
+      return booking;
     } catch (err) {
       handleErrorCatch(err);
     }
