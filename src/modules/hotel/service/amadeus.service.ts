@@ -55,6 +55,7 @@ export class AmadeusService {
     user: { id: number; email: string; firstName?: string; lastName?: string },
     bookingRef: string,
     offerId: string,
+    hotelId: string,
   ) {
     return {
       invoiceId: `INV-${bookingRef}`,
@@ -63,6 +64,7 @@ export class AmadeusService {
         : `User-${user.id}`,
       userEmail: user.email,
       offerId,
+      hotelId,
       amount: 'N/A (Demo)',
       status: 'BOOKED',
       date: new Date().toISOString(),
@@ -152,7 +154,7 @@ export class AmadeusService {
         .filter((id: string) => typeof id === 'string' && id.trim().length > 0);
 
       if (!paginatedHotelIds.length) {
-        this.logger.warn('No valid hotel IDs found after filtering.');
+        this.logger.warn('❌ No valid hotel IDs found after filtering.');
         return { hotels: [], total, message: `No valid hotels found in ${destination}` };
       }
 
@@ -607,6 +609,7 @@ async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
       },
       fakeBookingRef,
       dto.offerId,
+      dto.hotelId,
     );
 
     const saved = await this.hotelRepository.save(
