@@ -1,3 +1,4 @@
+import { UserRepository } from 'src/modules/auth/repository/user.repository';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Response } from 'express';
 import * as PDFDocument from 'pdfkit';
@@ -5,6 +6,7 @@ import { EmailToolkitDto } from '../dto/toolkit-email.dto';
 import { CountryToolkit, ToolkitSection } from '../entity/toolkit.entity';
 import { ToolkitRepository } from '../repository/toolkit.repository';
 import { EmailService } from 'src/shared/email.service';
+import { SavedToolKitRepository } from '../repository/saved-toolkit-repository';
 
 @Injectable()
 export class ToolkitService {
@@ -14,6 +16,12 @@ export class ToolkitService {
 
   @Inject()
   private readonly emailService: EmailService;
+
+  @Inject()
+  private readonly userRepository: UserRepository;
+
+  @Inject()
+  private readonly savedToolkitRepository: SavedToolKitRepository;
 
   // Color scheme for the PDF
   private readonly colors = {
@@ -394,6 +402,19 @@ export class ToolkitService {
   }
 
   async emailToolkit(country: string, emailDto: EmailToolkitDto) {
+    // Find user by email with their saved toolkits
+    const user = await this.userRepository.findOne({
+      where: { email: emailDto.email },
+      relations: ['savedToolkits'],
+    });
+
+    if (!user) {
+      throw new NotFoundException(
+        `User with email ${emailDto.email} not found`,
+      );
+    }
+
+    // Find the toolkit for the specified country
     const toolkit = await this.toolkitRepository.findOne({
       where: { country, isActive: true },
     });
@@ -402,6 +423,23 @@ export class ToolkitService {
       throw new NotFoundException(
         `Toolkit for country code ${country} not found`,
       );
+    }
+
+    // Check if the user has already saved this toolkit
+    const existingToolkit = user.savedToolkit?.find(
+      (savedToolkit) => savedToolkit.country === country,
+    );
+
+    // If not already saved, save it to user's saved toolkits
+    if (!existingToolkit) {
+      const savedToolkit = this.savedToolkitRepository.create({
+        country,
+        userId: user.id,
+        toolkitId: toolkit.id,
+        savedAt: new Date(),
+      });
+
+      await this.savedToolkitRepository.save(savedToolkit);
     }
 
     // Generate PDF as buffer
@@ -421,9 +459,13 @@ export class ToolkitService {
       ],
     });
 
-    return { success: true };
+    return {
+      success: true,
+      message: existingToolkit
+        ? 'Toolkit sent successfully'
+        : 'Toolkit sent and saved to your profile',
+    };
   }
-
   private async generateToolkitBuffer(
     toolkit: CountryToolkit,
   ): Promise<Buffer> {

@@ -122,7 +122,7 @@ export class UserService {
 
       return {
         visaCount: visaCount || 0,
-        savedCountries: userExist.savedCountries.length || 0,
+        savedCountries: userExist.savedCountries?.length || 0,
         flightsCount: flightsCount || 0,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
@@ -180,5 +180,32 @@ export class UserService {
     const updatedUser = await this.userRepository.save(userExist);
 
     return updatedUser;
+  }
+  async getUserSavedToolkits(user: User) {
+    try {
+      const userExist = await this.userRepository.findOne({
+        where: { id: user.id },
+        relations: ['savedToolkit'],
+      });
+      if (!userExist) {
+        throw new Error('User not found');
+      }
+      return userExist.savedToolkit;
+    } catch (error) {
+      handleErrorCatch(error);
+    }
+  }
+  async getUserSavedLocalTips(user: User) {
+    try {
+      const userExist = await this.userRepository.findOne({
+        where: { id: user.id },
+      });
+      if (!userExist) {
+        throw new Error('User not found');
+      }
+      return userExist.savedLocalTips;
+    } catch (error) {
+      handleErrorCatch(error);
+    }
   }
 }

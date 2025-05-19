@@ -5,6 +5,7 @@ import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Notification } from 'src/modules/notifications/entity/notifications.entity';
 import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
+import { SavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 
 @Entity('user')
 export class User extends BaseEntity {
@@ -71,6 +72,11 @@ export class User extends BaseEntity {
   @Column({ default: true, name: 'newsletter_enabled' })
   newsletterEnabled: boolean;
 
+  @OneToMany(() => SavedToolkit, (savedToolkit) => savedToolkit.user, {
+    cascade: true,
+  })
+  savedToolkit: SavedToolkit[];
+
   @Column({ type: 'simple-array', nullable: true })
-  savedToolkits: string[];
+  savedLocalTips: string[];
 }

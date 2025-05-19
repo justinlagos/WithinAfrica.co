@@ -76,4 +76,24 @@ export class UserController {
       'User notifications updated successfully',
     );
   }
+  //get user saved toolkits and local tips
+  @Get('saved-toolkits')
+  @UseGuards(AuthGuard)
+  async getUserSavedToolkits(@CurrentUser() user: User) {
+    const data = await this.userService.getUserSavedToolkits(user);
+    return BaseResponse.successResponse(
+      data,
+      'User saved toolkits retrieved successfully',
+    );
+  }
+
+  @Get('saved-local-tips')
+  @UseGuards(AuthGuard)
+  async getUserSavedLocalTips(@CurrentUser() user: User) {
+    const data = await this.userService.getUserSavedLocalTips(user);
+    return BaseResponse.successResponse(
+      data,
+      'User saved local tips retrieved successfully',
+    );
+  }
 }
