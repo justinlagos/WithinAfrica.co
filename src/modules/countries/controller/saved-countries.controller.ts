@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Post,
   UseGuards,
@@ -23,6 +24,7 @@ export class SavedCountryController {
 
   @UseGuards(AuthGuard)
   @Post('')
+  @HttpCode(200)
   async saveCountry(
     @Body() saveCountryDto: SaveCountryDto,
     @CurrentUser() user: User,
@@ -36,6 +38,7 @@ export class SavedCountryController {
 
   @UseGuards(AuthGuard)
   @Get('')
+  @HttpCode(200)
   async getUserSavedCountries(@CurrentUser() user: User) {
     const data = await this.savedCountryService.getUserSavedCountries(user);
     return BaseResponse.successResponse(

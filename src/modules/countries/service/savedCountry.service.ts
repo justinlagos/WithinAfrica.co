@@ -1,8 +1,15 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { SavedCountryRepository } from '../repository/savedCountry.repository';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { SaveCountryDto } from '../dto/save-country-dto';
+import { countries } from 'src/libs/common/countries/countries';
 
 @Injectable()
 export class SavedCountryService {
@@ -17,18 +24,70 @@ export class SavedCountryService {
 
   async saveCountry(saveCountryDto: SaveCountryDto, user: User) {
     try {
-      const existingSavedCountry =
-        await this.savedCountryRepository.findByCountryAndUser(
-          saveCountryDto.countryCode,
-          user.id,
-        );
+      // Check if country is already saved by this user
+      const existingSavedCountry = await this.savedCountryRepository.findOne({
+        where: {
+          countryCode: saveCountryDto.countryCode,
+          userId: user.id,
+        },
+      });
 
       if (existingSavedCountry) {
-        throw new Error('Country is already saved');
+        throw new ConflictException('Country is already saved');
       }
 
+      // Find country details from your country data
+      const countryDetails = countries.find(
+        (country) =>
+          country.code === saveCountryDto.countryCode ||
+          country.alpha2 === saveCountryDto.countryCode ||
+          country.alpha3 === saveCountryDto.countryCode,
+      );
+
+      if (!countryDetails) {
+        throw new NotFoundException(
+          `Country with code ${saveCountryDto.countryCode} not found`,
+        );
+      }
+
+      // Prepare metadata with additional country information
+      const metadata = {
+        alpha2: countryDetails?.alpha2,
+        alpha3: countryDetails?.alpha3,
+        numeric: countryDetails?.numeric,
+        officialName: countryDetails?.officialName,
+        nativeName: countryDetails?.nativeName,
+        currencies: countryDetails?.currencies,
+        currencyName: countryDetails?.currencyName,
+        currency: countryDetails?.currency,
+        currencySymbol: countryDetails?.currencySymbol,
+        languages: countryDetails?.languages,
+        capital: countryDetails?.capital,
+        subregion: countryDetails?.subregion,
+        continent: countryDetails?.continent,
+        latitude: countryDetails?.latitude,
+        longitude: countryDetails?.longitude,
+        latlng: countryDetails?.latlng,
+        area: countryDetails?.area,
+        population: countryDetails?.population,
+        countryCallingCodes: countryDetails?.countryCallingCodes,
+        ioc: countryDetails?.ioc,
+        borders: countryDetails?.borders,
+        timezones: countryDetails?.timezones,
+        tld: countryDetails?.tld,
+        unMember: countryDetails?.unMember,
+        independent: countryDetails?.independent,
+        landlocked: countryDetails?.landlocked,
+      };
+
+      // Create saved country with auto-populated details
       const savedCountry = this.savedCountryRepository.create({
-        ...saveCountryDto,
+        countryName: countryDetails.name,
+        countryCode: countryDetails.code,
+        region: countryDetails.region,
+        flagUrl: `https://flagcdn.com/w80/${countryDetails.code.toLowerCase()}.png`,
+        description: `${countryDetails.name} - ${countryDetails.officialName}`,
+        metadata: metadata,
         userId: user.id,
         savedAt: new Date(),
       });

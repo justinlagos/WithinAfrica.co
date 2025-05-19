@@ -5,6 +5,7 @@ import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Notification } from 'src/modules/notifications/entity/notifications.entity';
 import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
+import { SavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 
 @Entity('user')
 export class User extends BaseEntity {
@@ -52,4 +53,30 @@ export class User extends BaseEntity {
     cascade: true,
   })
   savedCountries: SavedCountry[];
+
+  @Column({ default: true, name: 'email_notifications_enabled' })
+  emailNotificationsEnabled: boolean;
+
+  @Column({ default: true, name: 'travel_alerts_enabled' })
+  travelAlertsEnabled: boolean;
+
+  @Column({ default: true, name: 'visa_status_updates_enabled' })
+  visaStatusUpdatesEnabled: boolean;
+
+  @Column({ default: true, name: 'travel_tips_recommendations_enabled' })
+  travelTipsRecommendationsEnabled: boolean;
+
+  @Column({ default: true, name: 'promotional_offers_enabled' })
+  promotionalOffersEnabled: boolean;
+
+  @Column({ default: true, name: 'newsletter_enabled' })
+  newsletterEnabled: boolean;
+
+  @OneToMany(() => SavedToolkit, (savedToolkit) => savedToolkit.user, {
+    cascade: true,
+  })
+  savedToolkit: SavedToolkit[];
+
+  @Column({ type: 'simple-array', nullable: true })
+  savedLocalTips: string[];
 }
