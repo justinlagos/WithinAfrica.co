@@ -15,6 +15,9 @@ import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { User } from 'src/modules/auth/entity/user.entity';
+import { SelectFlightDto } from '../dto/selectFlight.dto';
+import { ApiBody, ApiParam } from '@nestjs/swagger';
+
 
 
 @Controller({
@@ -115,4 +118,25 @@ export class FlightController {
       'Booking retrieved by reference.',
     );
   }
+
+
+  @ApiBody({ type: SelectFlightDto })
+  @Post('select')
+  @HttpCode(HttpStatus.OK)
+  async selectFlight(
+  @Body('search') search: GetFlightDto,
+  @Body('selectedOffer') selectedOffer: FlightOfferDto,
+    
+  ): Promise<BaseResponse<{ }>> {
+  console.log('search:', search);
+  console.log('selectedOffer:', selectedOffer);
+
+  const result = await this.flightService.selectFlight({ search, selectedOffer });
+  return BaseResponse.successResponse(
+    result,
+    'Flight selection recorded successfully',
+  );
 }
+
+}
+ 

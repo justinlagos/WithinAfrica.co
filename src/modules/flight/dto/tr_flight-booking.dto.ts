@@ -96,11 +96,6 @@ export class FlightBookingDto {
   totalAmount: number;
   
   @ApiProperty({example: 'ASJDHJ1',required: false,})
-  @IsString()
-  @IsOptional() 
-  userId: string; 
-  
-  @ApiProperty({example: 'ASJDHJ1',required: false,})
   @IsString() 
   @IsOptional()
   airlineCode: string;      
