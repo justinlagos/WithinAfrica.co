@@ -4,6 +4,7 @@ import { CarService } from './service/car.service';
 import { CarRepository } from './repository/car.repository';
 import axios from 'axios';
 import { UserRepository } from '../auth/repository/user.repository';
+import { LocationRepository } from './repository/location.repository';
 
 @Module({
   imports: [],
@@ -11,6 +12,7 @@ import { UserRepository } from '../auth/repository/user.repository';
   providers: [
     CarService,
     CarRepository,
+    LocationRepository,
     UserRepository,
     {
       provide: 'PRIMARY_CLIENT',

@@ -6,6 +6,7 @@ import { FlightSearchRepository } from './repository/flight-search.repository';
 import { AirportService } from './serice/airport.service';
 import { FlightService } from './serice/flight.service';
 import { UserRepository } from '../auth/repository/user.repository';
+import { AmadeusService } from './providers/amadeusService';
 
 
 @Module({
@@ -18,6 +19,7 @@ import { UserRepository } from '../auth/repository/user.repository';
     FlightBookingRepository,
     FlightSearchRepository,
     UserRepository,
+    AmadeusService ,
 
   ],
   exports: [
