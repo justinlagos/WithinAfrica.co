@@ -78,4 +78,14 @@ export class GetFlightDto {
   })
   @IsEnum(JourneyType)
   journeyType: JourneyType;
+
+  @IsString()
+  @IsOptional()
+  nonStop : string
+
+
+  @IsString()
+  @IsOptional()
+  currency : string
+  
 }

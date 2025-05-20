@@ -7,11 +7,14 @@ import { FlightBookingRepository } from '../repository/flight-booking.repository
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { FlightViewDto } from '../dto/flightView.dto';
+import { SelectFlightDto } from '../dto/selectFlight.dto';
+
 import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/constants';
 import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
 import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
 import { AirportService } from '../serice/airport.service';
+import { AmadeusService } from '../providers/amadeusService';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { v4 as uuidv4 } from 'uuid';
@@ -26,6 +29,8 @@ export class FlightService implements BaseService<FlightBooking> {
     private readonly searchRepo: FlightSearchRepository,
     private readonly bookingRepo: FlightBookingRepository,
     private readonly airportService: AirportService,
+    private readonly amadeusService: AmadeusService,
+
     private readonly http: HttpService,
 
   ) {}
@@ -83,138 +88,34 @@ export class FlightService implements BaseService<FlightBooking> {
     }
   }
 
+
+
   async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
-    if (this.sleepMode) {
-    // 1) Build your fully‐hardcoded mock—any keys you want
-    const mockOffer = {
-      flightId:            'MOCK123456',
-      flightCode:          'AA100',
-      origin:              'LOS',
-      destination:         'JFK',
-      departureDate:       dto.departureDate,
-      returnDate:          dto.returnDate || null,
-      price:               500.00,
-      currency:            'USD',
-      airline:             'American Airlines',
-      airlineFlightCode:   'AA100',
-      duration:            '8h 15m',
-      stops:               1,
-      cabinClass:         'Economy',
-      passengers:          1,
-      fareSourceCode:      'DUMMY-FARE-SRC',
-      sessionId:           'mock-session-0001',
-      baggage: {
-        cabin: '7kg',
-        checkIn: '23kg',
-      },
-      availableSeats: 4,
-      // —and any other “extra” keys you like:
-      mockSpecialNote: 'This is totally made up!',
-    };
-
-    // 2) Cast it to FlightOfferDto
-    return [ mockOffer as unknown as FlightOfferDto ];
+    // Live-mode: AmadeusService
+    return this.amadeusService.getFlightOffers(dto);
   }
 
-    try {
-      // 1) Normalize class value
-      const normalizedClass =
-        dto.travelClass?.charAt(0).toUpperCase() +
-        dto.travelClass?.slice(1).toLowerCase() || 'Economy';
 
-      // 2) Build Travex payload
-      const travexReq = {
-        user_id: 'withinafrica_testAPI',
-        user_password: 'withinafricaTest@2025',
-        access: 'Test',
-        ip_address: '192.168.228.120',
-        requiredCurrency: 'NGN',
-        journeyType: dto.journeyType,
-        OriginDestinationInfo: [
-          {
-            departureDate: dto.departureDate,
-            airportOriginCode: dto.from,
-            airportDestinationCode: dto.to,
-          },
-        ],
-        class: normalizedClass,
-        adults: dto.adults || 1,
-        childs: dto.children || 0,
-        infants: dto.infants || 0,
-      };
+  async selectFlight(payload: SelectFlightDto): Promise<{ }> {
+    const { search, selectedOffer } = payload;
 
-      // 3) Call Travex API
-      const response = (await firstValueFrom(
-        this.http.post(
-          'https://travelnext.works/api/aeroVE5/availability',
-          travexReq,
-        ),
-      )) as import('axios').AxiosResponse<any>;
+   console.log("Search" ,  search);
 
-      // 4) Extract itineraries
-      const fareItins: any[] | undefined = response.data
-        ?.AirSearchResponse
-        ?.AirSearchResult
-        ?.FareItineraries;
-
-      if (!Array.isArray(fareItins)) {
-        throw new BadRequestException(
-          'No available flights returned by Travex',
-        );
-      }
-
-     
-      // 5) Map each itinerary to FlightOfferDto with enrichment
-      const offers: FlightOfferDto[] = fareItins.map((fit) => {
-        const fareInfo = fit.FareItinerary
-          .AirItineraryFareInfo
-          .ItinTotalFares
-          .TotalFare;
-        const seg = fit.FareItinerary
-          .OriginDestinationOptions[0]
-          .OriginDestinationOption[0]
-          .FlightSegment;
-    //Retrieve fareSouceCode 
-    const fareInfoNode = fit.FareItinerary
-    .AirItineraryFareInfo;
-    const fareSourceCode = fareInfoNode.FareSourceCode;
-
-  //Retrieve session ID from the AirSearchResponse response array
-  const sessionId = response.data.AirSearchResponse.session_id;
-
-  console.log(fareInfo);
-        // Extract IATA codes
-        const originCode = seg.DepartureAirport?.LocationCode || dto.from;
-        const destCode = seg.ArrivalAirport?.LocationCode || dto.to;
-        
-
-        // Lookup full airport info
-        const [origin] = this.airportService.search(originCode);
-        const [destination] = this.airportService.search(destCode);
-
-        return {
-          flightNumber: seg.FlightNumber,
-          price: Number(fareInfo.Amount),
-          duration: seg.JourneyDuration,
-          departureTime: seg.DepartureDateTime,
-          arrivalTime: seg.ArrivalDateTime,
-          airlineName: seg.OperatingAirline.Name,
-          airlineCode: seg.OperatingAirline.Code,
-          flightOrigin: originCode,
-          flightDestination: destCode,
-          originName: origin?.name,
-          destinationName: destination?.name,
-          sessionId,                 
-          fareSourceCode, 
-        };
-      });
-
-      return offers;
-    } catch (err) {
-      handleErrorCatch(err);
+    // Validate search
+    if (!search?.from || !search?.to || !search?.departureDate ) {
+      throw new BadRequestException('Incomplete search parameters.');
     }
-  }
 
+    // Validate selected offer
+    if (!selectedOffer) {
+      throw new BadRequestException('Incomplete flight offer selection.');
+    }
+    // TODO: implement persistence
+    // Return confirmation
+    return {
+      payload,
+    };
+  }
 
 async saveBooking(dto: FlightBookingDto   , userId: string,
 ): Promise<BaseResponse<any>> {
