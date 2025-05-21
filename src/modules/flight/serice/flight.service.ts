@@ -93,7 +93,7 @@ export class FlightService implements BaseService<FlightBooking> {
   Logger.debug('Searching flights via Amadeus', { dto });
   try {
     const offers = await this.amadeusService.getFlightOffers(dto);
-    Logger.debug('Received flight‑offers', { count: offers.length });
+    Logger.debug('Received flight offers', { count: offers.length });
     return offers;
   } catch (err) {
     Logger.error('Amadeus API error', {
