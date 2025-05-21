@@ -45,13 +45,13 @@ export class LocationRepository extends BaseRepository<LocationEntity> {
   }
 
   async searchByTerm(country: string, searchTerm: string): Promise<LocationEntity[]> {
-    // Use the search method from BaseRepository
+    
     const result = await this.search(
       searchTerm,
-      ['name', 'address'], // columns to search in
-      'location', // entity alias
-      100, // pageSize - using large number to get all results
-      1, // currentPage
+      ['name', 'address'], 
+      'location', 
+      100, 
+      1, 
       { country, isActive: true } as FindOptionsWhere<LocationEntity>
     );
     return result.data;
