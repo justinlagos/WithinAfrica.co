@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException ,BadRequestException} from '@nestjs/common';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { HttpService } from '@nestjs/axios';
@@ -26,6 +26,12 @@ export class AmadeusService {
   }
 
   async getFlightOffers(dto: GetFlightDto): Promise<FlightOfferDto[]> {
+     const jt = dto.journeyType?.toLowerCase();
+    if (jt !== 'oneway' && !dto.returnDate) {
+      throw new BadRequestException(
+        'Return date is required for round-trip or multi-city journeys.'
+      );
+    }
     // 1) Get OAuth token
     const token = await this.fetchToken();
 

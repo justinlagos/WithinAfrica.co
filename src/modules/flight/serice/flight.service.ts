@@ -1,4 +1,4 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException ,InternalServerErrorException ,HttpException ,Logger } from '@nestjs/common';
 import { BaseService } from 'src/libs/core/base/base.service';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
@@ -30,7 +30,6 @@ export class FlightService implements BaseService<FlightBooking> {
     private readonly bookingRepo: FlightBookingRepository,
     private readonly airportService: AirportService,
     private readonly amadeusService: AmadeusService,
-
     private readonly http: HttpService,
 
   ) {}
@@ -91,9 +90,36 @@ export class FlightService implements BaseService<FlightBooking> {
 
 
   async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
-    // Live-mode: AmadeusService
-    return this.amadeusService.getFlightOffers(dto);
+  Logger.debug('Searching flights via Amadeus', { dto });
+  try {
+    const offers = await this.amadeusService.getFlightOffers(dto);
+    Logger.debug('Received flight‑offers', { count: offers.length });
+    return offers;
+  } catch (err) {
+    Logger.error('Amadeus API error', {
+      status: err.response?.status,
+      data: err.response?.data,
+      message: err.message,
+      stack: err.stack,
+    });
+
+    // Re‑throw Nest HttpExceptions (400/404 etc) untouched:
+    if (err instanceof HttpException) {
+      throw err;
+    }
+
+    // Map 400/404 from Axios into Nest exceptions:
+    if (err.response?.status === 400) {
+      throw new BadRequestException(err.response.data || err.message);
+    }
+    if (err.response?.status === 404) {
+      throw new NotFoundException('No flights found');
+    }
+
+    // For any other error, include the original message in the 500
+    throw new InternalServerErrorException(err.message);
   }
+}
 
 
   async selectFlight(payload: SelectFlightDto): Promise<{ }> {
