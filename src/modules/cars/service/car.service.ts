@@ -6,7 +6,6 @@ import { RentalEntity } from '../entity/rental.entity';
 import { LocationEntity } from '../entity/location.entity';
 import { CarRepository } from '../repository/car.repository';
 import { LocationRepository } from '../repository/location.repository';
-import {SearchLocationsDto} from '../dto/SearchLocations.dto';
 import {SearchRidesDto} from '../dto/searchRides.dto';
 import {SelectRideDto} from '../dto/selectRide.dto';
 import {BookRideDto} from '../dto/bookRide.dto';
@@ -74,55 +73,6 @@ export class CarService implements BaseService<RentalEntity> {
   async delete(id: string): Promise<void> {
     try {
       await this.carRepository.deleteById(id);
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-  async searchLocations(searchDto: SearchLocationsDto): Promise<BaseResponse<LocationSearchResult[]>> {
-    try {
-      // Mock location search for now
-      const mockLocations: LocationSearchResult[] = [
-        {
-          id: '1',
-          name: 'Ikeja',
-          type: 'town',
-          country: searchDto.country,
-          address: 'Ikeja, Lagos State, Nigeria'
-        },
-        {
-          id: '2',
-          name: 'Obalende',
-          type: 'town',
-          country: searchDto.country,
-          address: 'Obalende, Lagos Island, Lagos State, Nigeria'
-        },
-        {
-          id: '3',
-          name: 'Victoria Island',
-          type: 'town',
-          country: searchDto.country,
-          address: 'Victoria Island, Lagos State, Nigeria'
-        },
-        {
-          id: '4',
-          name: 'Abuja Airport',
-          type: 'town',
-          country: searchDto.country,
-          address: 'Nnamdi Azikiwe International Airport, Abuja, Nigeria'
-        }
-      ];
-
-      // Filter based on search term if provided
-      let results = mockLocations;
-      if (searchDto.searchTerm) {
-        results = mockLocations.filter(location => 
-          location.name.toLowerCase().includes(searchDto.searchTerm.toLowerCase()) ||
-          location.address.toLowerCase().includes(searchDto.searchTerm.toLowerCase())
-        );
-      }
-
-      return BaseResponse.successResponse(results, 'Locations retrieved successfully');
     } catch (err) {
       handleErrorCatch(err);
     }
