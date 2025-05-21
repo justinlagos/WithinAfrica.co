@@ -15,7 +15,6 @@ import { CarService } from '../service/car.service';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
-import {SearchLocationsDto} from '../dto/SearchLocations.dto';
 import {SearchRidesDto} from '../dto/searchRides.dto';
 import {SelectRideDto} from '../dto/selectRide.dto';
 import {BookRideDto} from '../dto/bookRide.dto';
@@ -32,15 +31,6 @@ import { User } from 'src/modules/auth/entity/user.entity';
 })
 export class CarController {
   constructor(private readonly carService: CarService) {}
-
-  @Get('search-locations')
-  @HttpCode(HttpStatus.OK)
-  @UsePipes(new ValidationPipe({ transform: true }))
-  async searchLocations(
-    @Query() searchDto: SearchLocationsDto
-  ): Promise<BaseResponse<LocationSearchResult[]>> {
-    return await this.carService.searchLocations(searchDto);
-  }
 
   @Post('search-rides')
   @HttpCode(HttpStatus.OK)
