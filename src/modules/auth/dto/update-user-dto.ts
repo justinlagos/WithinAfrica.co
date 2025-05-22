@@ -5,7 +5,12 @@ export class UpdateUserDto {
   @ApiProperty({ example: 'Jane Doe' })
   @IsString()
   @IsOptional()
-  name: string;
+  firstName: string;
+
+  @ApiProperty({ example: 'Doe' })
+  @IsString()
+  @IsOptional()
+  lastName: string;
 
   @ApiProperty({ example: 'Ghanaian' })
   @IsOptional()
