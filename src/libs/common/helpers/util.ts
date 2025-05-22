@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { plainToInstance, serialize } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
-
+import { countries } from '../countries/countries';
 /**
  * Error code mapping object for better maintainability
  * Contains SQL Server error codes and their descriptions
@@ -820,3 +820,9 @@ const regionMap: Record<string, string> = {
 export const getRegionFromCountryCode = (code: string): string => {
   return regionMap[code.toUpperCase()] || regionMap.DEFAULT;
 };
+export const countryToCurrencyMap = countries.reduce((map, country) => {
+  const code = country.alpha2?.toUpperCase();
+  const currency = country.currency?.toUpperCase();
+  if (code && currency) map[code] = currency;
+  return map;
+}, {} as Record<string, string>);
