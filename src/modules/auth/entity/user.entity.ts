@@ -13,7 +13,10 @@ export class User extends BaseEntity {
   email: string;
 
   @Column({ type: 'varchar', nullable: true })
-  name: string;
+  firstName: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  lastName: string;
 
   @Exclude()
   @Column({ type: 'varchar', nullable: true })
