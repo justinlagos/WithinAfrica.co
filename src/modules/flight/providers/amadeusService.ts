@@ -1,16 +1,25 @@
-import { Injectable, NotFoundException ,BadRequestException} from '@nestjs/common';
+import { Injectable,Logger, NotFoundException ,BadRequestException} from '@nestjs/common';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
+import { FlightOfferRepository } from '../repository/flightOffer.repo';
+import { v4 as uuidv4 } from 'uuid';
+import { FlightBookingDto } from '../dto/flight-booking.dto';
+
 
 @Injectable()
 export class AmadeusService {
+    private logger: Logger;
+  
   constructor(
     private readonly http: HttpService,
-  ) {}
+      private readonly offerRepo: FlightOfferRepository,
 
-  private async fetchToken(): Promise<string> {
+  ) {this.logger = new Logger(AmadeusService.name);
+}
+
+  public async fetchToken(): Promise<string> {
     const res = await firstValueFrom(
       this.http.post(
         'https://test.api.amadeus.com/v1/security/oauth2/token',
@@ -34,7 +43,6 @@ export class AmadeusService {
     }
     // 1) Get OAuth token
     const token = await this.fetchToken();
-
     // 2) Fetch flight offers
     const res = await firstValueFrom(
       this.http.get('https://test.api.amadeus.com/v2/shopping/flight-offers', {
@@ -51,27 +59,29 @@ export class AmadeusService {
         headers: { Authorization: `Bearer ${token}` },
       })
     );
-
+//Create Session Id , Extract raw data and offer Id from amadeus before Formatting response . 
     const flightOffers = res.data.data as any[];
-    const dictionaries = res.data.dictionaries || {};
-    const locations = dictionaries.locations || {};
-    const carriers = dictionaries.carriers || {};
-
-    // 3) No results
+       // If no flight is found then,,,,,No results
     if (!Array.isArray(flightOffers) || flightOffers.length === 0) {
       throw new NotFoundException('No flights were found for the given search.');
     }
-
+  const searchSessionId = uuidv4();
+  const rawInserts = flightOffers.map(o => ({
+  searchSessionId,
+  offerId: o.id,
+  rawOffer: o,
+  }));
+  await this.offerRepo.saveMany(rawInserts);
+    const dictionaries = res.data.dictionaries || {};
+    const locations = dictionaries.locations || {};
+    const carriers = dictionaries.carriers || {};
     // 4) Map to FlightOfferDto
     return flightOffers.map((offer) => {
       const itin = offer.itineraries[0];
       const seg = itin.segments[0];
       const price = offer.price;
-
       const originCode = seg.departure.iataCode;
       const destCode = seg.arrival.iataCode;
-
-      // build human-readable names from dictionaries
       const originDict = locations[originCode] || {};
       const destDict = locations[destCode] || {};
       const originName = originDict.cityCode
@@ -80,11 +90,11 @@ export class AmadeusService {
       const destinationName = destDict.cityCode
         ? `${destDict.cityCode}, ${destDict.countryCode}`
         : destCode;
-
       const airlineCode = seg.operating?.carrierCode || seg.carrierCode;
       const airlineName = carriers[airlineCode] || airlineCode;
-
       return {
+        sessionId: searchSessionId,
+        offerId: offer.id,         
         flightNumber: `${seg.carrierCode}${seg.number}`,
         airlineCode,
         airlineName,
@@ -98,12 +108,223 @@ export class AmadeusService {
         price: Number(price.total),
         currency: price.currency,
         availableSeats: offer.numberOfBookableSeats,
-        sessionId: offer.id,
         fareSourceCode:
           offer.pricingOptions?.fareType?.[0] ||
           offer.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.fareBasis,
       } as FlightOfferDto;
     });
   }
+
+
+
+ async priceFlightOffer(rawOffer: any, token: string): Promise<any> {
+    const payload = {
+      data: {
+        type: 'flight-offers-pricing',
+        flightOffers: [rawOffer],
+      },
+    };
+
+    // 1) Log the outgoing request
+    this.logger.debug('Pricing flight offer: sending request to Amadeus', {
+      endpoint: '/v1/shopping/flight-offers/pricing',
+      payload,
+    });
+
+    try {
+      const start = Date.now();
+      const res = await firstValueFrom(
+        this.http.post(
+          'https://test.api.amadeus.com/v1/shopping/flight-offers/pricing',
+          payload,
+          { headers: { Authorization: `Bearer ${token}` } },
+        )
+      );
+      const duration = Date.now() - start;
+
+      // 2) Log the incoming response
+      this.logger.debug('Received price response from Amadeus', {
+        status: res.status,
+        durationMs: duration,
+        dataSnippet: JSON.stringify(res.data).slice(0, 500) + '…',
+      });
+
+const priced = res.data?.data?.flightOffers?.[0];
+      if (!priced) {
+        this.logger.error('Amadeus returned no priced offer', {
+          fullResponse: res.data,
+        });
+        throw new BadRequestException('Failed to price selected flight.');
+      }
+
+      return priced;
+    } catch (err: any) {
+      // 3) Log errors in detail
+      this.logger.error('Error pricing flight offer with Amadeus', {
+        message: err.message,
+        status: err.response?.status,
+        responseData: err.response?.data,
+        stack: err.stack,
+      });
+
+      // Wrap or rethrow
+      throw new BadRequestException(
+        err.response?.data?.errors || err.message || 'Failed to price flight offer.'
+      );
+    }
+  }
+
+ async bookFlightOrder(
+    pricedOffer: any,
+    dto: FlightBookingDto,
+    token: string,
+  ): Promise<any> {
+    // Build travelers and payload
+    const travelers = dto.passengerDetails.map((p, idx) => ({
+      id: `${idx + 1}`,
+      dateOfBirth: p.dateOfBirth,
+      name: { firstName: p.firstName, lastName: p.lastName },
+      gender: p.gender.toUpperCase(),
+      contact: {
+        emailAddress: p.email,
+        phones: [{
+          deviceType: 'MOBILE',
+          countryCallingCode: p.phone.match(/^\+(\d{1,3})/)?.[1] || '',
+          number: p.phone.replace(/\D/g, '').slice(-10),
+        }],
+      },
+      documents: [{
+        documentType: 'PASSPORT',
+        number: p.passportNumber,
+        issuanceDate: p.passportIssueDate,
+        issuanceLocation: p.passportIssueCountry,
+        issuanceCountry :p.passportIssueCountry,
+        expiryDate: p.passportExpiryDate,
+        nationality: p.nationality,
+        holder: true,
+      }],
+    }));
+
+    const payload = {
+      data: {
+        type: 'flight-order',
+        flightOffers: [pricedOffer],
+        travelers,
+        remarks: {
+          general: [
+            {
+              subType: 'GENERAL_MISCELLANEOUS',
+              text: `Seat(s): ${dto.seatSelection.selectedSeats?.join(', ') || 'None'}`,
+            },
+          ],
+        },
+      },
+    };
+
+    // 1) Log outgoing booking request
+    this.logger.debug('Booking flight order: sending request to Amadeus', {
+      endpoint: '/v1/booking/flight-orders',
+      payload,
+    });
+
+    try {
+      const start = Date.now();
+      const res = await firstValueFrom(
+        this.http.post(
+          'https://test.api.amadeus.com/v1/booking/flight-orders',
+          payload,
+          { headers: { Authorization: `Bearer ${token}` } },
+        )
+      );
+      const duration = Date.now() - start;
+
+      // 2) Log incoming booking response
+      this.logger.debug('Received booking response from Amadeus', {
+        status: res.status,
+        durationMs: duration,
+        dataSnippet: JSON.stringify(res.data).slice(0, 500) + '…',
+      });
+
+      if (!res.data?.data) {
+        this.logger.error('Amadeus returned no booking data', { fullResponse: res.data });
+        throw new BadRequestException('Amadeus booking failed.');
+      }
+
+      return res.data.data;
+    } catch (err: any) {
+      // 3) Log any errors
+      this.logger.error('Error booking flight order with Amadeus', {
+        message: err.message,
+        status: err.response?.status,
+        responseData: err.response?.data,
+        stack: err.stack,
+      });
+
+      throw new BadRequestException(
+        err.response?.data || err.message || 'Failed to book flight order.'
+      );
+    }
+  }
+
+
+
+
+
+
+
+public mapRawOfferToDto(raw: any): FlightOfferDto {
+    const itin = raw.itineraries[0];
+    const seg  = itin.segments[0];
+    const price= raw.price;
+    const dicts= raw.dictionaries || {};
+    const locations = this.extractLocations(dicts.locations || {});
+    const carriers  = this.extractCarriers(dicts.carriers || {});
+
+    const originCode = seg.departure.iataCode;
+    const destCode   = seg.arrival.iataCode;
+
+    return {
+      sessionId: raw.id,             
+      offerId:   raw.id,              
+      flightNumber: `${seg.carrierCode}${seg.number}`,
+      airlineCode:  seg.operating?.carrierCode || seg.carrierCode,
+      airlineName:  carriers[seg.operating?.carrierCode || seg.carrierCode],
+      flightOrigin: originCode,
+      flightDestination: destCode,
+      originName:   locations[originCode],
+      destinationName: locations[destCode],
+      departureTime:  seg.departure.at,
+      arrivalTime:    seg.arrival.at,
+      duration:       itin.duration,
+      price:          Number(price.total),
+      currency:       price.currency,
+      availableSeats: raw.numberOfBookableSeats,
+      fareSourceCode:
+        raw.pricingOptions?.fareType?.[0] ||
+        raw.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.fareBasis,
+    } as FlightOfferDto;
+  }
+
+  /** Helper to turn Amadeus’s locations dict into a map of “IATA → ‘CITY, CC’” */
+  private extractLocations(locDict: Record<string, { cityCode: string; countryCode: string }>): Record<string,string> {
+    const out: Record<string,string> = {};
+    for (const [iata, info] of Object.entries(locDict)) {
+      out[iata] = info.cityCode
+        ? `${info.cityCode}, ${info.countryCode}`
+        : iata;
+    }
+    return out;
+  }
+
+  /** Helper to turn Amadeus’s carriers dict into a map of “CODE → Airline Name” */
+  private extractCarriers(carDict: Record<string,string>): Record<string,string> {
+    // carDict is e.g. { "LO": "LOT POLISH AIRLINES", ... }
+    return { ...carDict };
+  }
+
+
+
+
+
 }
 

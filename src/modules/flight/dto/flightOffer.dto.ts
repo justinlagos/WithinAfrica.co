@@ -1,8 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { IsString } from 'class-validator';
 
 export class FlightOfferDto {
-  @ApiProperty({ example: '1' })
+  @ApiProperty({ example: 'dd538660-bb45-41e1-ad7d-12ac130fddbe' })
   sessionId: string;
+
+  @ApiProperty({ example: '1' })
+  @IsString()
+  offerId : string
 
   @ApiProperty({ example: 'TOWLGW' })
   fareSourceCode: string;

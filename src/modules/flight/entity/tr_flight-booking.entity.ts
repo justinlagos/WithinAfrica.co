@@ -1,6 +1,10 @@
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity, ManyToOne } from 'typeorm';
 import { FlightSearch } from './tr_flight-search.entity';
+import { PassengerDto } from '../dto/passenger.dto';
+import { TravelAddOnsDto } from '../dto/travel-addOns.dto';
+import { SeatSelectionDto } from '../dto/seat-selection.dto';
+import { ExtraOptionsDto } from '../dto/extra-options.dto';
 
 @Entity()
 export class FlightBooking extends BaseEntity {
@@ -9,9 +13,6 @@ export class FlightBooking extends BaseEntity {
 
   @Column()
   bookingReference: string;
-
-  // @Column()
-  // flightId: string;
 
   @Column({ nullable: true })
   userId: string;
@@ -28,7 +29,18 @@ export class FlightBooking extends BaseEntity {
   @Column({ nullable: true })
   phone: string;
 
-  @Column({ nullable: true })
-  @Column('jsonb')
+  @Column({ type: 'jsonb' , nullable: true })
+  passengerDetails: PassengerDto[];
+
+  @Column({ type: 'jsonb', nullable: true })
+  travelAddOns: TravelAddOnsDto;
+
+  @Column({ type: 'jsonb' , nullable: true})
+  seatSelection: SeatSelectionDto;
+
+  @Column({ type: 'jsonb' , nullable: true})
+  extraOptions: ExtraOptionsDto;
+
+  @Column({ type: 'jsonb', nullable: true })
   flightDetails: any;
 }
