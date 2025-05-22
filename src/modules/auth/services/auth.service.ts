@@ -46,7 +46,8 @@ export class AuthService {
   async signUp({
     email,
     password,
-    name,
+    firstName,
+    lastName,
     nationality,
     travelInterests,
     adminToken,
@@ -62,7 +63,7 @@ export class AuthService {
       const user = await this.userRepository.create({
         email,
         password: hashedPassword,
-        name,
+        firstName,
         nationality,
         travelInterests,
         role: adminToken ? UserRole.ADMIN : UserRole.USER,
@@ -77,7 +78,7 @@ export class AuthService {
       this.logger.log('Token created successfully');
       this.emailService.sendAccountCreationEmail({
         email,
-        name,
+        name: firstName + ' ' + lastName,
       });
       return {
         message: 'User created successfully',
@@ -86,12 +87,23 @@ export class AuthService {
           user: {
             id: user.id,
             email: user.email,
-            name: user.name,
+            firstName: user.firstName,
+            lastName: user.lastName,
             nationality: user.nationality,
             travelInterests: user.travelInterests,
             createdAt: user.createdAt,
             updatedAt: user.updatedAt,
             role: user.role,
+            lastLoginAt: user.lastLoginAt,
+            lastSearchedCountry: user.lastSearchedCountry,
+            isActive: user.isActive,
+            emailNotificationsEnabled: user.emailNotificationsEnabled,
+            travelAlertsEnabled: user.travelAlertsEnabled,
+            visaStatusUpdatesEnabled: user.visaStatusUpdatesEnabled,
+            travelTipsRecommendationsEnabled:
+              user.travelTipsRecommendationsEnabled,
+            newsletterEnabled: user.newsletterEnabled,
+            promotionalOffersEnabled: user.promotionalOffersEnabled,
           },
         },
       };
@@ -126,7 +138,8 @@ export class AuthService {
           user: {
             id: user.id,
             email: user.email,
-            name: user.name,
+            firstName: user.firstName,
+            lastName: user.lastName,
             role: user.role,
             nationality: user.nationality,
             travelInterests: user.travelInterests,
@@ -180,7 +193,8 @@ export class AuthService {
       } else {
         const createdUser = await this.userRepository.create({
           email: decodedToken.email,
-          name: decodedToken.name,
+          firstName: decodedToken.name,
+          lastName: decodedToken.name,
           isActive: true,
           password: null,
           oAuthUserId: decodedToken.uid,
@@ -194,7 +208,7 @@ export class AuthService {
         user: {
           id: user.id,
           email: user.email,
-          name: user.name,
+          firstName: user.firstName,
         },
       };
     } catch (error) {

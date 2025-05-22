@@ -33,7 +33,18 @@ export class UserService {
           'id',
           'email',
           'lastSearchedCountry',
-          'name',
+          'firstName',
+          'lastName',
+          'savedCountries',
+          'savedLocalTips',
+          'savedToolkit',
+          'emailNotificationsEnabled',
+          'travelAlertsEnabled',
+          'visaStatusUpdatesEnabled',
+          'travelTipsRecommendationsEnabled',
+          'promotionalOffersEnabled',
+          'newsletterEnabled',
+          'lastSearchedCountry',
           'isActive',
           'nationality',
           'travelInterests',
@@ -56,7 +67,20 @@ export class UserService {
       return {
         id: updatedUser.id,
         email: updatedUser.email,
-        name: updatedUser.name,
+        firstName: updatedUser.firstName,
+        lastName: updatedUser.lastName,
+        savedCountries: updatedUser.savedCountries,
+        savedLocalTips: updatedUser.savedLocalTips,
+        savedToolkit: updatedUser.savedToolkit,
+        emailNotificationsEnabled: updatedUser.emailNotificationsEnabled,
+        travelAlertsEnabled: updatedUser.travelAlertsEnabled,
+        visaStatusUpdatesEnabled: updatedUser.visaStatusUpdatesEnabled,
+        travelTipsRecommendationsEnabled:
+          updatedUser.travelTipsRecommendationsEnabled,
+        promotionalOffersEnabled: updatedUser.promotionalOffersEnabled,
+        newsletterEnabled: updatedUser.newsletterEnabled,
+        createdAt: updatedUser.createdAt,
+        updatedAt: updatedUser.updatedAt,
         nationality: updatedUser.nationality,
         travelInterests: updatedUser.travelInterests,
         lastSearchedCountry: updatedUser.lastSearchedCountry,
@@ -119,13 +143,21 @@ export class UserService {
       //count flights
       //call upcoming flights
       const flightsCount = 2;
+      const acceptedVisaCount = 4;
+      const rejectedVisaCount = 3;
+      const bookedHotelsCount = 2;
 
       return {
         visaCount: visaCount || 0,
-        savedCountries: userExist.savedCountries?.length || 0,
+        acceptedVisaCount: acceptedVisaCount || 0,
+        rejectedVisaCount: rejectedVisaCount || 0,
+        savedCountriesCount: userExist.savedCountries?.length || 0,
         flightsCount: flightsCount || 0,
+        upComingVisaCount: visaCount || 0,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
+        bookedHotelsCount: bookedHotelsCount || 0,
+
         // flightCountUpcoming: userExist.flightCountUpcoming,
         // flights: userExist.flights,
       };

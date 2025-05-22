@@ -12,10 +12,15 @@ export class SignUpDto {
   @MinLength(8)
   password: string;
 
-  @ApiProperty({ example: 'John Doe' })
+  @ApiProperty({ example: 'John' })
   @IsString()
   @MinLength(2)
-  name: string;
+  firstName: string;
+
+  @ApiProperty({ example: 'Doe' })
+  @IsString()
+  @MinLength(2)
+  lastName: string;
 
   @ApiPropertyOptional({ example: 'Kenyan' })
   @IsString()
