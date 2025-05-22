@@ -143,13 +143,21 @@ export class UserService {
       //count flights
       //call upcoming flights
       const flightsCount = 2;
+      const acceptedVisaCount = 4;
+      const rejectedVisaCount = 3;
+      const bookedHotelsCount = 2;
 
       return {
         visaCount: visaCount || 0,
-        savedCountries: userExist.savedCountries?.length || 0,
+        acceptedVisaCount: acceptedVisaCount || 0,
+        rejectedVisaCount: rejectedVisaCount || 0,
+        savedCountriesCount: userExist.savedCountries?.length || 0,
         flightsCount: flightsCount || 0,
+        upComingVisaCount: visaCount || 0,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
+        bookedHotelsCount: bookedHotelsCount || 0,
+
         // flightCountUpcoming: userExist.flightCountUpcoming,
         // flights: userExist.flights,
       };

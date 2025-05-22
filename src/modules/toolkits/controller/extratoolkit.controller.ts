@@ -27,16 +27,24 @@ export class ExtraToolkitController {
   }
 
   @Get('weather')
-  async getWeather(@Query('city') city: string) {
-    const result = await this.extraToolkitService.getWeather(city);
-    return BaseResponse.successResponse(result, 'Weather data fetched');
-  }
+async getWeather(
+  @Query('city') city: string,
+  @Query('country') country?: string,
+) {
+  const result = await this.extraToolkitService.getWeather(city, country);
+  return BaseResponse.successResponse(result, 'Weather data fetched');
+}
+
 
   @Get('timezone')
-  async getTimezone(@Query('city') city: string) {
-    const result = await this.extraToolkitService.getTimezone(city);
-    return BaseResponse.successResponse(result, 'Timezone data fetched');
-  }
+async getTimezone(
+  @Query('city') city: string,
+  @Query('country') country?: string,
+) {
+  const result = await this.extraToolkitService.getTimezone(city, country);
+  return BaseResponse.successResponse(result, 'Timezone data fetched');
+}
+
 
   @Get('convert')
   async convertCurrency(
