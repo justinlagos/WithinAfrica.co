@@ -118,18 +118,12 @@ async getBookingById(
   }
 
 
-  @ApiBody({ type: SelectFlightDto })
-  @Post('select')
-  @HttpCode(HttpStatus.OK)
-  async selectFlight(
-  @Body('search') search: GetFlightDto,
-  @Body('selectedOffer') selectedOffer: FlightOfferDto,
-    
-  ): Promise<BaseResponse<{ }>> {
-  console.log('search:', search);
-  console.log('selectedOffer:', selectedOffer);
-
-  const result = await this.flightService.selectFlight({ search, selectedOffer });
+ @Post('select')
+@HttpCode(HttpStatus.OK)
+async selectFlight(
+  @Body() payload: SelectFlightDto,
+): Promise<BaseResponse<any>> {
+  const result = await this.flightService.selectFlight(payload);
   return BaseResponse.successResponse(
     result,
     'Flight selection recorded successfully',

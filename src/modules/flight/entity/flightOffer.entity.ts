@@ -12,4 +12,21 @@ export class FlightOfferEntity extends BaseEntity {
 
   @Column({ type: 'jsonb' ,nullable :true})
   rawOffer: any; 
+
+  @Column({ type: 'jsonb', default: {} })
+  locations: Record<string, any>;
+
+  @Column({ type: 'jsonb', default: {} })
+  carriers: Record<string, string>;
 }
+
+
+export interface RawOfferInsert
+  extends Pick<
+    FlightOfferEntity,
+    | 'searchSessionId'
+    | 'offerId'
+    | 'rawOffer'
+    | 'locations'
+    | 'carriers'
+  > {}

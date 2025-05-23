@@ -124,28 +124,57 @@ return {
   }
 }
 
+async selectFlight(payload: SelectFlightDto):  Promise<BaseResponse<any>> {
+  const { sessionId, offerId } = payload;
 
-  async selectFlight(payload: SelectFlightDto): Promise<{ }> {
-    const { search, selectedOffer } = payload;
-
-   console.log("Search" ,  search);
-
-    // Validate search
-    if (!search?.from || !search?.to || !search?.departureDate ) {
-      throw new BadRequestException('Incomplete search parameters.');
-    }
-
-    // Validate selected offer
-    if (!selectedOffer) {
-      throw new BadRequestException('Incomplete flight offer selection.');
-    }
-    // TODO: implement persistence
-    // Return confirmation
-    return {
-      payload,
-    };
+  // Basic validation
+  if (!sessionId || !offerId) {
+    throw new BadRequestException('sessionId and offerId are required.');
   }
 
+  // Load all offers for that session
+  const offers = await this.offerRepo.findBySearchSessionId(sessionId);
+  if (!offers || offers.length === 0) {
+    throw new NotFoundException('No flight offers found for this session. Please search again.');
+  }
+
+  // Find the exact one the user selected
+  const found = offers.find(o => o.offerId === offerId);
+  if (!found) {
+    throw new BadRequestException('Selected offer not found in this session.');
+  }
+  const offer = found.rawOffer;
+const segment = offer.itineraries[0]?.segments[0];
+const pricing = offer.travelerPricings?.[0];
+const price = offer.price;
+  const code        = segment.operating?.carrierCode || segment.carrierCode;
+  const airlineName = found.carriers[code] || code;const tailoredResponse = {
+  sessionId: found.searchSessionId,
+  offerId: offer.id,
+  flightNumber: `${segment.carrierCode}${segment.number}`,
+  airlineCode: segment.carrierCode,
+  airlineName, 
+  flightOrigin: segment.departure.iataCode,
+  flightDestination: segment.arrival.iataCode,
+  originName: `${segment.departure.iataCode}`,
+  destinationName: `${segment.arrival.iataCode}`,
+  departureTime: segment.departure.at,
+  arrivalTime: segment.arrival.at,
+  duration: offer.itineraries[0]?.duration,
+  price: Number(price.total),
+  currency: price.currency,
+  availableSeats: offer.numberOfBookableSeats,
+  fareSourceCode:
+    offer.pricingOptions?.fareType?.[0] ||
+    pricing?.fareDetailsBySegment?.[0]?.fareBasis,
+};
+
+  return BaseResponse.successResponse(
+  tailoredResponse,
+ 'Flight selection recorded successfully',
+  );
+
+}
 
  async findAllBookings(
   query: PaginatedQuery,
@@ -235,6 +264,8 @@ return {
     saved,
     'Flight booked successfully via Amadeus',
   );
+
+  
   }
 
 
