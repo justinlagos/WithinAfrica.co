@@ -6,32 +6,28 @@ import { FlightSearchRepository } from '../repository/flight-search.repository';
 import { FlightBookingRepository } from '../repository/flight-booking.repository';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
-import { FlightViewDto } from '../dto/flightView.dto';
 import { SelectFlightDto } from '../dto/selectFlight.dto';
-
-import { LCC_AIRLINE_CODES } from 'src/libs/common/constants/constants';
-import { FlightBookingDto, PassengerDto } from '../dto/tr_flight-booking.dto';
-import { FlightSearch } from '../entity/tr_flight-search.entity';
 import { FlightBooking } from '../entity/tr_flight-booking.entity';
 import { AirportService } from '../serice/airport.service';
 import { AmadeusService } from '../providers/amadeusService';
-import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { v4 as uuidv4 } from 'uuid';
 import { HttpService } from '@nestjs/axios';
-import { firstValueFrom } from 'rxjs';
+import { FlightOfferRepository } from '../repository/flightOffer.repo';
+import { FlightBookingDto } from '../dto/flight-booking.dto';
+import { PassengerDto } from '../dto/passenger.dto';
+import { TravelAddOnsDto } from '../dto/travel-addOns.dto';
+import { SeatSelectionDto } from '../dto/seat-selection.dto';
+import { ExtraOptionsDto } from '../dto/extra-options.dto';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {
-    private readonly sleepMode = true;
+    private readonly sleepMode = false;
 
   constructor(
-    private readonly searchRepo: FlightSearchRepository,
     private readonly bookingRepo: FlightBookingRepository,
-    private readonly airportService: AirportService,
     private readonly amadeusService: AmadeusService,
-    private readonly http: HttpService,
-
+    private readonly offerRepo: FlightOfferRepository,
   ) {}
 
  async create(entity: FlightBooking): Promise<FlightBooking> {
@@ -60,16 +56,7 @@ export class FlightService implements BaseService<FlightBooking> {
   }
 
 
-  async findByIdForUser(
-  id: string,
-  userId: string,
-): Promise<FlightBooking> {
-  const booking = await this.findById(id);  // calls the original one-arg method
-  if (booking.userId !== userId) {
-    throw new NotFoundException('Booking not found');
-  }
-  return booking;
-}
+
 
   async update(id: string, entity: Partial<FlightBooking>): Promise<FlightBooking> {
     try {
@@ -89,12 +76,28 @@ export class FlightService implements BaseService<FlightBooking> {
 
 
 
-  async getFlight(dto: GetFlightDto): Promise<FlightOfferDto[]> {
+  async getFlight(dto: GetFlightDto):  Promise<{
+  data: FlightOfferDto[];
+  pagination: { total: number; page: number; size: number };
+}> {
   Logger.debug('Searching flights via Amadeus', { dto });
   try {
     const offers = await this.amadeusService.getFlightOffers(dto);
     Logger.debug('Received flight offers', { count: offers.length });
-    return offers;
+const page = dto.page || 1;
+    const size = dto.size || 10;
+    const start = (page - 1) * size;
+    const end = start + size;
+
+    const paginated = offers.slice(start, end);
+return {
+      data: paginated,
+      pagination: {
+        total: offers.length,
+        page,
+        size,
+      },
+    };
   } catch (err) {
     Logger.error('Amadeus API error', {
       status: err.response?.status,
@@ -103,7 +106,7 @@ export class FlightService implements BaseService<FlightBooking> {
       stack: err.stack,
     });
 
-    // Re‑throw Nest HttpExceptions (400/404 etc) untouched:
+    // Rethrow Nest HttpExceptions
     if (err instanceof HttpException) {
       throw err;
     }
@@ -143,236 +146,6 @@ export class FlightService implements BaseService<FlightBooking> {
     };
   }
 
-async saveBooking(dto: FlightBookingDto   , userId: string,
-): Promise<BaseResponse<any>> {
- if (this.sleepMode) {
-    // 1. Validate passengerDetails
-    if (!dto.passengerDetails || dto.passengerDetails.length === 0) {
-      throw new BadRequestException('At least one passenger must be provided in passengerDetails');
-    }
-
-    const primary = dto.passengerDetails[0];
-
-    if (!primary.firstName || !primary.lastName || !primary.email || !primary.phone) {
-      throw new BadRequestException(
-        ' passenger must include firstName, lastName, email, and phone'
-      );
-    }
-
-    // 2. Generate 12-character alphanumeric booking reference
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    const booking_ref = Array.from({ length: 12 }, () =>
-      chars.charAt(Math.floor(Math.random() * chars.length))
-    ).join('');
-
-    // 3. Prepare booking entity
-    const dummyBooking: Partial<FlightBooking> = {
-      bookingReference: booking_ref,
-      userId,
-      firstName: primary.firstName,
-      lastName: primary.lastName,
-      email: primary.email,
-      phone: primary.phone,
-      flightDetails: {
-        sessionId: dto.flightSessionId,
-        fareSourceCode: dto.fareSourceCode,
-        passengers: dto.passengerDetails,
-      },
-      search: dto.flightId ? ({ id: dto.flightId } as FlightSearch) : undefined,
-    };
-
-    // 4. Save to DB
-    const saved = await this.bookingRepo.save(dummyBooking as FlightBooking);
-    return BaseResponse.successResponse(saved, 'Dummy booking saved (sleep mode)');
-  }
-    try {
-      // Book flight
-      const bookingPayload = this.buildBookingPayload(dto);
-      const bookingRes = (
-        await firstValueFrom(
-          this.http.post(
-            'https://travelnext.works/api/aeroVE5/booking',
-            bookingPayload
-          )
-        )
-      ).data;
-
-      // Handle Travex body‑level errors
-      if (bookingRes?.Errors) {
-        return BaseResponse.errorResponse(
-          bookingRes.Errors.ErrorMessage,
-          bookingRes.Errors
-        );
-      }
-
-      // Determine LCC vs Non‑LCC by airlineCode in DTO 
-      const isLcc = LCC_AIRLINE_CODES.includes(dto.airlineCode);
-
-      //  If Non‑LCC, call ticket_order immediately 
-      let ticketRes: any = null;
-      if (!isLcc) {
-        const ticketPayload = {
-          user_id:       'withinafrica_testAPI',
-          user_password: 'withinafricaTest@2025',
-          access:        'Test',
-          ip_address:    '102.88.109.54',
-          UniqueID:      bookingRes.UniqueID
-        };
-
-        ticketRes = (
-          await firstValueFrom(
-            this.http.post(
-              'https://travelnext.works/api/aeroVE5/ticket_order',
-              ticketPayload
-            )
-          )
-        ).data;
-
-        // Check ticket_order for Errors 
-        if (ticketRes?.Errors) {
-          return BaseResponse.errorResponse(
-            ticketRes.Errors.ErrorMessage,
-            ticketRes.Errors
-          );
-        }
-      }
-
-      // Return merged result
-      return BaseResponse.successResponse(
-        {
-          booking: bookingRes,
-          ticket: isLcc ? null : ticketRes,
-          flow: isLcc ? 'LCC' : 'Non-LCC',
-        },
-        'Flight booked successfully'
-      );
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-  //Helper to map  DTO into Travex’s booking payload
- private buildBookingPayload(dto: FlightBookingDto): any {
-  const { flightSessionId, fareSourceCode, passengerDetails, bookingReference } = dto;
-
-  // 1) Group passengers by type
-  const adults  = passengerDetails.filter(p => p.passengerType === 'adult');
-  const children= passengerDetails.filter(p => p.passengerType === 'child');
-  const infants = passengerDetails.filter(p => p.passengerType === 'infant');
-
-  // 2) Helper to pluck a key into an array of strings
-  const pluck = (group: PassengerDto[], key: keyof PassengerDto) =>
-    group.map(p => String(p[key]));
-
-  // 3) Build the Travex payload
-  return {
-    flightBookingInfo: {
-      flight_session_id:   flightSessionId,
-      fare_source_code:    fareSourceCode,
-      IsPassportMandatory: 'false',
-      fareType:            'Public',
-      areaCode:            '080',
-      countryCode:         '234',
-    },
-    paxInfo: {
-      clientRef:     bookingReference,
-      postCode:      '100001',
-      customerEmail: adults[0]?.email,
-      customerPhone: adults[0]?.phone,
-      bookingNote:   'Booking via WithinAfrica',
-      paxDetails: [
-        {
-          // Adult parallel arrays
-          adult: {
-            title:                pluck(adults, 'title'),
-            firstName:            pluck(adults, 'fullName').map(n => n.split(' ')[0]),
-            lastName:             pluck(adults, 'fullName').map(n => n.split(' ').slice(1).join(' ')),
-            dob:                  pluck(adults, 'dateOfBirth'),
-            nationality:          pluck(adults, 'nationality'),
-            passportNo:           pluck(adults, 'passportNumber'),
-            passportIssueCountry: pluck(adults, 'passportIssueCountry'),
-            passportExpiryDate:   pluck(adults, 'passportExpiryDate'),
-            ExtraServiceOutbound: [], 
-            ExtraServiceInbound:  [],
-          },
-
-          // Child using same schema if child exists
-          child: children.length
-            ? {
-                title:                pluck(children, 'title'),
-                firstName:            pluck(children, 'fullName').map(n => n.split(' ')[0]),
-                lastName:             pluck(children, 'fullName').map(n => n.split(' ').slice(1).join(' ')),
-                dob:                  pluck(children, 'dateOfBirth'),
-                nationality:          pluck(children, 'nationality'),
-                passportNo:           pluck(children, 'passportNumber'),
-                passportIssueCountry: pluck(children, 'passportIssueCountry'),
-                passportExpiryDate:   pluck(children, 'passportExpiryDate'),
-                ExtraServiceOutbound: [],
-                ExtraServiceInbound:  [],
-              }
-            : undefined,
-
-          // Infant if infant exist
-          infant: infants.length
-            ? {
-                title:                pluck(infants, 'title'),
-                firstName:            pluck(infants, 'fullName').map(n => n.split(' ')[0]),
-                lastName:             pluck(infants, 'fullName').map(n => n.split(' ').slice(1).join(' ')),
-                dob:                  pluck(infants, 'dateOfBirth'),
-                nationality:          pluck(infants, 'nationality'),
-                passportNo:           pluck(infants, 'passportNumber'),
-                passportIssueCountry: pluck(infants, 'passportIssueCountry'),
-                passportExpiryDate:   pluck(infants, 'passportExpiryDate'),
-              }
-            : undefined,
-        },
-      ],
-    },
-  };
-}
-
-
- async viewBookingDetails(dto: FlightViewDto): Promise<BaseResponse<any>> {
-    try {
-      // 1) Validate that UniqueID is present
-      if (!dto.uniqueId) {
-        throw new NotFoundException('Booking UniqueID is required');
-      }
-
-      // 2) Build Travex payload
-      const payload = {
-        user_id:       dto.user_id,
-        user_password: dto.user_password,
-        access:        'Test',
-        ip_address:    '102.88.109.54',
-        UniqueID:      dto.uniqueId,
-      };
-
-      // 3) Call Travex trip_details endpoint
-      const response = await firstValueFrom(
-        this.http.post(
-          'https://travelnext.works/api/aeroVE5/trip_details',
-          payload
-        )
-      );
-
-      const data = response.data;
-
-      
-      if (data?.Errors) {
-        return BaseResponse.errorResponse(
-          data.Errors.ErrorMessage,
-          data.Errors
-        );
-      }
-
-      // 5) Return the full trip details
-      return BaseResponse.successResponse(data, 'Trip details retrieved');
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
 
  async findAllBookings(
   query: PaginatedQuery,
@@ -399,4 +172,115 @@ async saveBooking(dto: FlightBookingDto   , userId: string,
       handleErrorCatch(err);
     }
   }
+
+
+
+
+
+
+  async saveBooking(dto: FlightBookingDto, userId: string): Promise<BaseResponse<any>> {
+    // 1) Ensure sessionId & offerId exist
+    if (!dto.searchSessionId || !dto.offerId) {
+      throw new BadRequestException('searchSessionId and offerId are required.');
+    }
+
+    // 2) Load the raw offer from your DB
+    const offerEntity = await this.offerRepo.findOne({
+      where: {
+        searchSessionId: dto.searchSessionId,
+        offerId: dto.offerId,
+      },
+    });
+    if (!offerEntity) {
+      throw new NotFoundException('Selected flight no longer available; please search again.');
+    }
+
+    // 3) Fetch Amadeus token
+    const token = await this.amadeusService.fetchToken();
+
+    // 4) Re-price the offer
+    const pricedOffer = await this.amadeusService.priceFlightOffer(offerEntity.rawOffer, token);
+
+    // 5) Book the flight
+    const bookingConfirmation = await this.amadeusService.bookFlightOrder(
+      pricedOffer,
+      dto,
+      token,
+    );
+
+      const bookingReference = uuidv4();
+
+  // Build a full entity object
+  const bookingToSave: Partial<FlightBooking> = {
+    bookingReference,
+    userId,
+    firstName: dto.passengerDetails[0].firstName,
+    lastName:  dto.passengerDetails[0].lastName,
+    email:     dto.passengerDetails[0].email,
+    phone:     dto.passengerDetails[0].phone,
+
+    passengerDetails: dto.passengerDetails,
+    travelAddOns:     dto.travelAddOns,
+    seatSelection:    dto.seatSelection,
+    extraOptions:     dto.extraOptions,
+
+    flightDetails:    bookingConfirmation,
+
+  };
+
+  const saved = await this.bookingRepo.save(bookingToSave as FlightBooking);
+  console.log('Booking saved:', saved);
+
+  return BaseResponse.successResponse(
+    saved,
+    'Flight booked successfully via Amadeus',
+  );
+  }
+
+
+  async findByIdForUser(id: string, userId: string): Promise<FlightBooking> {
+    const booking = await this.findById(id); 
+    if (booking.userId !== userId) {
+      throw new NotFoundException(`Booking ${id} not found for this user`);
+    }
+    return booking;
+  }
+
+
+
+async getBookingWithDetails(
+  bookingId: string,
+  userId: string,
+): Promise<{
+  flightDetails: FlightOfferDto;
+  passengerDetails: PassengerDto[];
+  travelAddOns: TravelAddOnsDto;
+  seatSelection: SeatSelectionDto;
+  extraOptions: ExtraOptionsDto;
+}> {
+  const booking = await this.findByIdForUser(bookingId, userId);
+
+  const { sessionId, offerId } = booking.flightDetails;
+
+  const offerEntity = await this.offerRepo.findOne({
+    where: { searchSessionId: sessionId, offerId },
+  });
+  if (!offerEntity) {
+    throw new NotFoundException(
+      'Original flight offer not found; please search again.',
+    );
+  }
+
+  const raw = offerEntity.rawOffer;
+  const flightDetails = this.amadeusService.mapRawOfferToDto(raw);
+
+  const {
+    passengerDetails,
+    travelAddOns,
+    seatSelection,
+    extraOptions,
+  } = booking;
+
+  return { flightDetails, passengerDetails, travelAddOns, seatSelection, extraOptions };
+}
 }
