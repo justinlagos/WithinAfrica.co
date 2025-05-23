@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   IsDateString,
   IsEnum,
@@ -6,6 +7,8 @@ import {
   IsOptional,
   IsString,
   Min,
+  IsNumber,
+  
 } from 'class-validator';
 
 export enum JourneyType {
@@ -87,5 +90,16 @@ export class GetFlightDto {
   @IsString()
   @IsOptional()
   currency : string
+
+  
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  size?: number = 10;
   
 }
