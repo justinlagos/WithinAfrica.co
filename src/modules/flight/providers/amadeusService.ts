@@ -66,15 +66,18 @@ export class AmadeusService {
       throw new NotFoundException('No flights were found for the given search.');
     }
   const searchSessionId = uuidv4();
-  const rawInserts = flightOffers.map(o => ({
-  searchSessionId,
-  offerId: o.id,
-  rawOffer: o,
-  }));
-  await this.offerRepo.saveMany(rawInserts);
-    const dictionaries = res.data.dictionaries || {};
+     const dictionaries = res.data.dictionaries || {};
     const locations = dictionaries.locations || {};
     const carriers = dictionaries.carriers || {};
+  const rawInserts = flightOffers.map(o => ({
+   searchSessionId,
+    offerId:   o.id,
+    rawOffer:  o,
+    locations,
+    carriers,
+  }));
+      await this.offerRepo.saveMany(rawInserts);
+
     // 4) Map to FlightOfferDto
     return flightOffers.map((offer) => {
       const itin = offer.itineraries[0];
