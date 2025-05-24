@@ -9,7 +9,7 @@ export class FlightBookingRepository extends BaseRepository<FlightBooking> {
   }
 
 
-    async findAll(): Promise<FlightBooking[]> {
+    async findAllBookings(): Promise<FlightBooking[]> {
     return this.findAll();
   }
 

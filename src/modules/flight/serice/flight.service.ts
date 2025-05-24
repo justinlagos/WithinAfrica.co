@@ -238,6 +238,8 @@ const price = offer.price;
     );
 
       const bookingReference = uuidv4();
+      const firstOffer = bookingConfirmation.flightOffers?.[0];
+      const firstLeg = firstOffer.itineraries?.[0]?.segments?.[0];
 
   // Build a full entity object
   const bookingToSave: Partial<FlightBooking> = {
@@ -254,7 +256,8 @@ const price = offer.price;
     extraOptions:     dto.extraOptions,
 
     flightDetails:    bookingConfirmation,
-
+ departureTime: firstLeg.departure.at,
+  arrivalTime:   firstLeg.arrival.at,
   };
 
   const saved = await this.bookingRepo.save(bookingToSave as FlightBooking);
