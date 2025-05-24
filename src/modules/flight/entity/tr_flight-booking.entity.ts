@@ -43,4 +43,10 @@ export class FlightBooking extends BaseEntity {
 
   @Column({ type: 'jsonb', nullable: true })
   flightDetails: any;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  departureTime: Date;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  arrivalTime: Date;
 }
