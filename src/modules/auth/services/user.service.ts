@@ -7,6 +7,7 @@ import { UpdateUserDto } from '../dto/update-user-dto';
 import { User } from '../entity/user.entity';
 import { UserRepository } from '../repository/user.repository';
 import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
+import { FlightBookingRepository } from 'src/modules/flight/repository/flight-booking.repository';
 
 @Injectable()
 export class UserService {
@@ -18,12 +19,14 @@ export class UserService {
 
   @Inject()
   private readonly userRepository: UserRepository;
+  
+  @Inject()
+  private readonly flightBookingRepo: FlightBookingRepository;
+
 
   @Inject()
   private readonly visaRepository: VisaRepository;
 
-  // @Inject()
-  // private readonly flightbookingRepo: FlightBookingRepository;
 
   async getAuthenticatedUser(user: User) {
     try {
@@ -140,9 +143,28 @@ export class UserService {
         where: { email: user.email },
       });
 
-      //count flights
-      //call upcoming flights
-      const flightsCount = 2;
+
+           // Flights booked (total)
+            const totalFlights = await this.flightBookingRepo.count({
+           where: { userId: user.id }
+          });
+
+        // Upcoming flights 
+         const allBookings = await this.flightBookingRepo.findAll({
+           where: { userId: user.id }
+          });
+        const now = new Date();
+         const upcomingFlights = allBookings.filter(b =>
+           b.departureTime instanceof Date && b.departureTime > now
+         );
+
+      // extra display if needed :
+        const upcomingFlightSummaries = upcomingFlights.map(b => ({
+          bookingReference: b.bookingReference,
+          departureTime:    b.departureTime.toISOString(), 
+        }));
+
+   
       const acceptedVisaCount = 4;
       const rejectedVisaCount = 3;
       const bookedHotelsCount = 2;
@@ -152,14 +174,13 @@ export class UserService {
         acceptedVisaCount: acceptedVisaCount || 0,
         rejectedVisaCount: rejectedVisaCount || 0,
         savedCountriesCount: userExist.savedCountries?.length || 0,
-        flightsCount: flightsCount || 0,
+        flightsCount: totalFlights,
         upComingVisaCount: visaCount || 0,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
         bookedHotelsCount: bookedHotelsCount || 0,
-
-        // flightCountUpcoming: userExist.flightCountUpcoming,
-        // flights: userExist.flights,
+        upcomingFlightsCount: upcomingFlights.length,
+        upcomingFlights: upcomingFlightSummaries,
       };
     } catch (error) {
       handleErrorCatch(error);
