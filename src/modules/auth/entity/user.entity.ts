@@ -6,7 +6,8 @@ import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Notification } from 'src/modules/notifications/entity/notifications.entity';
 import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
 import { SavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
-
+import { CountryTip } from 'src/modules/toolkits/entity/toolkit.entity'; 
+import { SavedTip } from 'src/modules/toolkits/entity/savedtips.entity';
 @Entity('user')
 export class User extends BaseEntity {
   @Column({ unique: true, type: 'varchar' })
@@ -79,6 +80,13 @@ export class User extends BaseEntity {
     cascade: true,
   })
   savedToolkit: SavedToolkit[];
+
+  @OneToMany(() => CountryTip, (tip) => tip.author)
+  tips: CountryTip[];
+
+  @OneToMany(() => SavedTip, (saved) => saved.user)
+  savedTips: SavedTip[];
+
 
   @Column({ type: 'simple-array', nullable: true })
   savedLocalTips: string[];
