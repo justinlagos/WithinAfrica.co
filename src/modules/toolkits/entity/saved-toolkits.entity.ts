@@ -3,8 +3,8 @@ import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { CountryToolkit } from './toolkit.entity';
 
-@Entity('saved_toolkit')
-export class SavedToolkit extends BaseEntity {
+@Entity('user_saved_toolkit')
+export class UserSavedToolkit extends BaseEntity {
   @Column()
   country: string;
 

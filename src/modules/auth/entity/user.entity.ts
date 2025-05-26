@@ -1,13 +1,13 @@
 import { Exclude } from 'class-transformer';
-import { Column, Entity, OneToMany } from 'typeorm';
-import { Otp } from './otp.entity';
 import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
-import { Notification } from 'src/modules/notifications/entity/notifications.entity';
+import { CommunityTips } from 'src/modules/community-tip/entity/community-tips.entity';
+import { USerSavedCommunityTip } from 'src/modules/community-tip/entity/user-saved-community-tips.entity';
 import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
-import { SavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
-import { CountryTip } from 'src/modules/toolkits/entity/toolkit.entity';
-import { SavedTip } from 'src/modules/toolkits/entity/savedtips.entity';
+import { Notification } from 'src/modules/notifications/entity/notifications.entity';
+import { UserSavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
+import { Column, Entity, OneToMany } from 'typeorm';
+import { Otp } from './otp.entity';
 @Entity('user')
 export class User extends BaseEntity {
   @Column({ unique: true, type: 'varchar' })
@@ -76,16 +76,16 @@ export class User extends BaseEntity {
   @Column({ default: true, name: 'newsletter_enabled' })
   newsletterEnabled: boolean;
 
-  @OneToMany(() => SavedToolkit, (savedToolkit) => savedToolkit.user, {
+  @OneToMany(() => UserSavedToolkit, (savedToolkit) => savedToolkit.user, {
     cascade: true,
   })
-  savedToolkit: SavedToolkit[];
+  savedToolkit: UserSavedToolkit[];
 
-  @OneToMany(() => CountryTip, (tip) => tip.author)
-  tips: CountryTip[];
+  @OneToMany(() => CommunityTips, (tip) => tip.author)
+  tips: CommunityTips[];
 
-  @OneToMany(() => SavedTip, (saved) => saved.user)
-  savedTips: SavedTip[];
+  @OneToMany(() => USerSavedCommunityTip, (saved) => saved.user)
+  savedTips: USerSavedCommunityTip[];
 
   @Column({ type: 'simple-array', nullable: true })
   savedLocalTips: string[];

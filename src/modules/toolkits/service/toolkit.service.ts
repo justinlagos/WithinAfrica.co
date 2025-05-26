@@ -1,12 +1,13 @@
-import { UserRepository } from 'src/modules/auth/repository/user.repository';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Response } from 'express';
 import * as PDFDocument from 'pdfkit';
-import { EmailToolkitDto } from '../dto/toolkit-email.dto';
-import { CountryToolkit, ToolkitSection } from '../entity/toolkit.entity';
-import { ToolkitRepository } from '../repository/toolkit.repository';
+import { UserRepository } from 'src/modules/auth/repository/user.repository';
 import { EmailService } from 'src/shared/email.service';
+import { EmailToolkitDto } from '../dto/toolkit-email.dto';
+import { CountryToolkit } from '../entity/toolkit.entity';
 import { SavedToolKitRepository } from '../repository/saved-toolkit-repository';
+import { ToolkitRepository } from '../repository/toolkit.repository';
+import { ToolkitSection } from '../types/ToolKitSection';
 
 @Injectable()
 export class ToolkitService {

@@ -13,13 +13,9 @@ import { UserRepository } from './repository/user.repository';
 import { AdminService } from './services/admin.service';
 import { AuthService } from './services/auth.service';
 import { UserService } from './services/user.service';
-import { CountryTipController } from 'src/modules/toolkits/controller/countrytip.controller';
-import { CountryTipService } from 'src/modules/toolkits/service/country-tip.service';
-import { CountryTipRepository } from '../toolkits/repository/country-tip.repository';
-import { SavedTipRepository } from '../toolkits/repository/saved-tip.repository';
 @Module({
   imports: [SharedModule, FlightModule, HotelModule],
-  controllers: [AuthController, UserController, AdminController, CountryTipController],
+  controllers: [AuthController, UserController, AdminController],
   providers: [
     UserRepository,
     AuthService,
@@ -29,9 +25,6 @@ import { SavedTipRepository } from '../toolkits/repository/saved-tip.repository'
     AdminService,
     VisaRepository,
     RentalRepository,
-    CountryTipRepository,
-    CountryTipService,
-    SavedTipRepository,
   ],
 })
 export class AuthModule {}
