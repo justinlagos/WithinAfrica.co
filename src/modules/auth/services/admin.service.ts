@@ -1,13 +1,8 @@
-import { Inject, Injectable, InternalServerErrorException, Logger, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, Logger, } from '@nestjs/common';
 import { UserRepository } from '../repository/user.repository';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
 import { RentalRepository } from 'src/modules/cars/repository/rental.repository';
-import { CreateBlogDto } from '../dto/create-blog.dto';
-import { BlogRepository } from '../repository/blog.repository';
-import { Blog } from '../entity/blog.entity';
-import { UpdateBlogDto } from '../dto/update-blog.dto';
-import { handleErrorCatch } from 'src/libs/common/helpers/util';
-import { PaginatedQuery } from 'src/libs/types/global-types';
+
 
 @Injectable()
 export class AdminService {
@@ -19,9 +14,6 @@ export class AdminService {
 
   @Inject()
   private userRepository: UserRepository;
-
-  @Inject()
-  private readonly blogRepository: BlogRepository;
 
   @Inject()
   private visaRepository: VisaRepository;
@@ -73,64 +65,6 @@ export class AdminService {
     } catch (error) {
       this.logger.error('Error fetching stats', error);
       throw new Error('Error fetching stats');
-    }
-  }
-    // BLOG
- async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
-    try {
-      const blog = this.blogRepository.create(createBlogDto);
-      return await this.blogRepository.save(blog);
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-   async findAllBlogsPaginated(
-    query: PaginatedQuery,
-  ): Promise<{
-    data: Blog[];
-    pagination: { total: number; page: number; size: number };
-  }> {
-    try {
-      const { data, pagination } = await this.blogRepository.findPaginated(
-        query,
-        { order: { date: 'DESC' } },
-      );
-      return { data, pagination };
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-  async findBlogById(id: string): Promise<Blog> {
-    try {
-      const blog = await this.blogRepository.findOne({ where: { id } });
-      if (!blog) {
-        throw new NotFoundException(`Blog with id ${id} not found`);
-      }
-      return blog;
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-  async updateBlog(id: string, updateBlogDto: UpdateBlogDto): Promise<Blog> {
-    try {
-      await this.blogRepository.findOneAndUpdate({ id }, updateBlogDto);
-      return await this.findBlogById(id);
-    } catch (err) {
-      handleErrorCatch(err);
-    }
-  }
-
-  async removeBlog(id: string): Promise<void> {
-    try {
-      const { status } = await this.blogRepository.delete({ id });
-      if (!status) {
-        throw new NotFoundException(`Blog with id ${id} not found`);
-      }
-    } catch (err) {
-      handleErrorCatch(err);
     }
   }
 }

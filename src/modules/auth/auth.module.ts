@@ -13,7 +13,6 @@ import { UserRepository } from './repository/user.repository';
 import { AdminService } from './services/admin.service';
 import { AuthService } from './services/auth.service';
 import { UserService } from './services/user.service';
-import { BlogRepository } from './repository/blog.repository';
 @Module({
   imports: [SharedModule, FlightModule, HotelModule],
   controllers: [AuthController, UserController, AdminController],
@@ -26,7 +25,6 @@ import { BlogRepository } from './repository/blog.repository';
     AdminService,
     VisaRepository,
     RentalRepository,
-    BlogRepository
   ],
 })
 export class AuthModule {}

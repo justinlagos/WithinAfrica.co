@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsDateString, IsNumber, Min, IsOptional } from 'class-validator';
+import { IsString, IsDateString, IsNumber, Min, } from 'class-validator';
 
 export class CreateBlogDto {
   @ApiProperty({ example: 'The Wonders of Wildlife in Africa' })

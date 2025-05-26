@@ -167,7 +167,6 @@ export class UserService {
         departureTime: b.departureTime.toISOString(),
       }));
 
-<<<<<<< HEAD
    
 
 
@@ -195,11 +194,6 @@ export class UserService {
     },
   });
       
-=======
-      const acceptedVisaCount = 4;
-      const rejectedVisaCount = 3;
-      const bookedHotelsCount = 2;
->>>>>>> main
 
       return {
         visaCount: visaCount || 0,
