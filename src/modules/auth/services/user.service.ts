@@ -8,6 +8,8 @@ import { User } from '../entity/user.entity';
 import { UserRepository } from '../repository/user.repository';
 import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
 import { FlightBookingRepository } from 'src/modules/flight/repository/flight-booking.repository';
+import { BookingStatus, VisaStatus } from 'src/libs/common';
+import { HotelRepository } from 'src/modules/hotel/repository/hotels.repository';
 
 @Injectable()
 export class UserService {
@@ -16,6 +18,10 @@ export class UserService {
   constructor() {
     this.logger = new Logger(UserService.name);
   }
+
+  
+  @Inject()
+  private readonly hotelRepository: HotelRepository;
 
   @Inject()
   private readonly userRepository: UserRepository;
@@ -165,20 +171,43 @@ export class UserService {
         }));
 
    
-      const acceptedVisaCount = 4;
-      const rejectedVisaCount = 3;
-      const bookedHotelsCount = 2;
+
+
+  // Accepted visa applications
+  const acceptedVisaCount = await this.visaRepository.count({
+    where: {
+      email: user.email,
+      status: VisaStatus.APPROVED,
+    },
+  });
+
+  //Rejected visa applications
+  const rejectedVisaCount = await this.visaRepository.count({
+    where: {
+      email: user.email,
+      status: VisaStatus.REJECTED,
+    },
+  });
+
+
+   const bookedHotelsCount = await this.hotelRepository.count({
+    where: {
+      userId: user.id,
+      status: BookingStatus.BOOKED,
+    },
+  });
+      
 
       return {
         visaCount: visaCount || 0,
-        acceptedVisaCount: acceptedVisaCount || 0,
-        rejectedVisaCount: rejectedVisaCount || 0,
+        acceptedVisaCount: acceptedVisaCount ,
+        rejectedVisaCount: rejectedVisaCount ,
         savedCountriesCount: userExist.savedCountries?.length || 0,
         flightsCount: totalFlights,
-        upComingVisaCount: visaCount || 0,
+        upComingVisaCount: visaCount ,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
-        bookedHotelsCount: bookedHotelsCount || 0,
+        bookedHotelsCount: bookedHotelsCount ,
         upcomingFlightsCount: upcomingFlights.length,
         upcomingFlights: upcomingFlightSummaries,
       };

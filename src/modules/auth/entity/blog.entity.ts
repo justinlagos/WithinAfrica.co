@@ -1,0 +1,25 @@
+import { BaseEntity } from 'src/libs/core/base/baseEntity';
+import { Entity, Column } from 'typeorm';
+
+
+@Entity('blogs')
+export class Blog extends BaseEntity {
+  @Column()
+  topic: string;
+
+  @Column({ type: 'date' })
+  date: string;
+
+  @Column('int')
+  readTimeMinutes: number;
+
+  @Column()
+  author: string;
+
+  @Column()
+  authorDetail: string;
+
+  @Column('text')
+  content: string;
+
+}

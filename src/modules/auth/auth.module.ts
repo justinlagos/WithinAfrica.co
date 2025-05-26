@@ -17,6 +17,7 @@ import { CountryTipController } from 'src/modules/toolkits/controller/countrytip
 import { CountryTipService } from 'src/modules/toolkits/service/country-tip.service';
 import { CountryTipRepository } from '../toolkits/repository/country-tip.repository';
 import { SavedTipRepository } from '../toolkits/repository/saved-tip.repository';
+import { BlogRepository } from './repository/blog.repository';
 @Module({
   imports: [SharedModule, FlightModule, HotelModule],
   controllers: [AuthController, UserController, AdminController, CountryTipController],
@@ -32,6 +33,7 @@ import { SavedTipRepository } from '../toolkits/repository/saved-tip.repository'
     CountryTipRepository,
     CountryTipService,
     SavedTipRepository,
+    BlogRepository
   ],
 })
 export class AuthModule {}
