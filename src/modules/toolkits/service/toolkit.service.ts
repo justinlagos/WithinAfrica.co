@@ -60,7 +60,6 @@ export class ToolkitService {
     const doc = new PDFDocument({
       margin: 50,
       size: 'A4',
-      bufferPages: true,
       info: {
         Title: `${toolkit.country} Travel Toolkit`,
         Author: 'Travel Services',
@@ -84,7 +83,8 @@ export class ToolkitService {
     this.addCoverPage(doc, toolkit);
     this.addTableOfContents(doc, toolkit);
     this.addSections(doc, toolkit);
-    this.addFooters(doc, toolkit);
+    // Temporarily removing footers to debug page count issue
+    // this.addFooters(doc, toolkit);
 
     // Finalize PDF
     doc.end();
@@ -245,7 +245,7 @@ export class ToolkitService {
       .lineWidth(3)
       .stroke(this.colors.accent);
 
-    let yPosition = 140;
+    let yPosition = 130;
     const sortedSections = [...toolkit.sections].sort(
       (a, b) => a.order - b.order,
     );
@@ -254,48 +254,48 @@ export class ToolkitService {
       const pageNumber = index + 3; // Account for cover + TOC pages
 
       // Section number circle
-      doc.circle(65, yPosition + 10, 12).fill(this.colors.secondary);
+      doc.circle(65, yPosition + 8, 10).fill(this.colors.secondary);
 
       doc
         .fillColor(this.colors.white)
-        .fontSize(10)
+        .fontSize(9)
         .font(this.fonts.bold)
-        .text((index + 1).toString(), 61, yPosition + 6);
+        .text((index + 1).toString(), 61, yPosition + 4);
 
       // Section title
       doc
         .fillColor(this.colors.text)
-        .fontSize(14)
+        .fontSize(13)
         .font(this.fonts.regular)
-        .text(section.title, 90, yPosition + 2);
+        .text(section.title, 85, yPosition);
 
       // Dotted line
-      const titleWidth = 90 + doc.widthOfString(section.title);
+      const titleWidth = 85 + doc.widthOfString(section.title);
       const dotsWidth = doc.page.width - titleWidth - 80;
       const dotCount = Math.floor(dotsWidth / 8);
 
       doc
         .fillColor(this.colors.border)
-        .fontSize(12)
-        .text('·'.repeat(dotCount), titleWidth + 10, yPosition + 2);
+        .fontSize(11)
+        .text('·'.repeat(dotCount), titleWidth + 10, yPosition);
 
       // Page number
       doc
         .fillColor(this.colors.secondary)
-        .fontSize(14)
+        .fontSize(13)
         .font(this.fonts.bold)
-        .text(pageNumber.toString(), doc.page.width - 70, yPosition + 2);
+        .text(pageNumber.toString(), doc.page.width - 70, yPosition);
 
-      yPosition += 32;
+      yPosition += 24;
 
-      // Add section description if available
-      if (section.description) {
+      // Add section description if available (smaller and more compact)
+      if (section.description && section.description.length < 100) {
         doc
           .fillColor(this.colors.textLight)
-          .fontSize(10)
+          .fontSize(9)
           .font(this.fonts.italic)
-          .text(section.description, 90, yPosition - 20, {
-            width: doc.page.width - 180,
+          .text(section.description, 85, yPosition - 12, {
+            width: doc.page.width - 165,
           });
       }
     });
@@ -309,6 +309,10 @@ export class ToolkitService {
     );
 
     sortedSections.forEach((section, sectionIndex) => {
+      // Start each section on a new page
+      if (sectionIndex > 0) {
+        doc.addPage();
+      }
       this.addSection(
         doc,
         section,
@@ -328,21 +332,22 @@ export class ToolkitService {
     const headerHeight = 70;
 
     // Header background with gradient effect
-    doc.rect(0, doc.y, doc.page.width, headerHeight).fill(this.colors.primary);
+    doc.rect(0, 50, doc.page.width, headerHeight).fill(this.colors.primary);
 
     // Section number badge
-    doc.circle(80, doc.y + 35, 18).fill(this.colors.accent);
+    doc.circle(80, 85, 18).fill(this.colors.accent);
 
     doc
       .fillColor(this.colors.white)
       .fontSize(16)
       .font(this.fonts.bold)
-      .text(sectionNumber.toString(), 74, doc.y + 27);
+      .text(sectionNumber.toString(), 74, 77);
 
     // Section title
-    doc.fontSize(20).text(section.title, 110, doc.y + 25);
+    doc.fontSize(20).text(section.title, 110, 75);
 
-    doc.y += headerHeight + 20;
+    // Move to content area
+    doc.y = 140;
 
     // Section description
     if (section.description) {
@@ -354,7 +359,7 @@ export class ToolkitService {
           width: doc.page.width - 100,
           lineGap: 4,
         });
-      doc.moveDown(1.5);
+      doc.moveDown(1);
     }
 
     // Section items
@@ -363,20 +368,6 @@ export class ToolkitService {
     sortedItems.forEach((item, itemIndex) => {
       this.addSectionItem(doc, item, itemIndex === sortedItems.length - 1);
     });
-
-    // Section separator
-    if (!isLastSection) {
-      doc.moveDown(2);
-
-      // Decorative separator
-      doc.rect(50, doc.y, doc.page.width - 100, 1).fill(this.colors.border);
-
-      doc.moveDown(2);
-
-      if (doc.y > doc.page.height - 150) {
-        doc.addPage();
-      }
-    }
   }
 
   private addSectionItem(
@@ -384,13 +375,10 @@ export class ToolkitService {
     item: any,
     isLastItem: boolean,
   ) {
-    // Check page space
-    if (doc.y > doc.page.height - 120) {
+    // Only break page if we're very close to the bottom
+    if (doc.y > doc.page.height - 80) {
       doc.addPage();
     }
-
-    // Item container with subtle background
-    const itemStartY = doc.y;
 
     // Item title with modern styling
     doc
@@ -402,18 +390,19 @@ export class ToolkitService {
     // Accent line under title
     const titleY = doc.y;
     doc
-      .moveTo(60, titleY + 20)
-      .lineTo(150, titleY + 20)
+      .moveTo(60, titleY + 18)
+      .lineTo(150, titleY + 18)
       .lineWidth(2)
       .stroke(this.colors.accent);
 
-    doc.y = titleY + 35;
+    doc.y = titleY + 28;
 
     // Item content with enhanced formatting
     if (Array.isArray(item.content)) {
       // Modern bullet list
       item.content.forEach((bullet, bulletIndex) => {
-        if (doc.y > doc.page.height - 80) {
+        // Only break if absolutely necessary
+        if (doc.y > doc.page.height - 70) {
           doc.addPage();
         }
 
@@ -426,10 +415,10 @@ export class ToolkitService {
           .font(this.fonts.regular)
           .text(bullet, 90, doc.y, {
             width: doc.page.width - 140,
-            lineGap: 4,
+            lineGap: 3,
           });
 
-        doc.moveDown(0.8);
+        doc.moveDown(0.4);
       });
     } else {
       // Regular text content
@@ -440,75 +429,89 @@ export class ToolkitService {
         .text(item.content, 60, doc.y, {
           width: doc.page.width - 110,
           align: 'justify',
-          lineGap: 5,
+          lineGap: 4,
         });
     }
 
-    doc.moveDown(1);
+    doc.moveDown(0.6);
 
-    // Item separator
+    // Item separator - lighter approach
     if (!isLastItem) {
       doc
         .moveTo(60, doc.y)
         .lineTo(doc.page.width - 60, doc.y)
         .lineWidth(0.5)
         .stroke(this.colors.border);
-      doc.moveDown(1);
+      doc.moveDown(0.6);
     }
   }
 
   private addFooters(doc: PDFKit.PDFDocument, toolkit: CountryToolkit) {
-    const range = doc.bufferedPageRange();
+    // Instead of using bufferedPageRange which might include extra pages,
+    // we'll add footers as we go and then do a final pass
+    let pageCount = 1; // Start at 1 for cover page
 
-    for (let i = range.start; i < range.start + range.count; i++) {
-      doc.switchToPage(i);
+    try {
+      // Count actual pages by trying to switch to them
+      while (true) {
+        try {
+          doc.switchToPage(pageCount);
+          pageCount++;
+        } catch (e) {
+          break; // No more pages
+        }
+      }
 
-      // Skip footer on cover page
-      if (i === 0) continue;
+      // Now add footers to the actual pages (pageCount - 1 is the last valid page)
+      const totalPages = pageCount - 1;
 
-      // Modern footer design
-      doc
-        .rect(0, doc.page.height - 60, doc.page.width, 60)
-        .fill(this.colors.background);
+      for (let pageNum = 1; pageNum < totalPages; pageNum++) {
+        // Skip cover page (0)
+        doc.switchToPage(pageNum);
 
-      // Footer line
-      doc
-        .moveTo(50, doc.page.height - 50)
-        .lineTo(doc.page.width - 50, doc.page.height - 50)
-        .lineWidth(1)
-        .stroke(this.colors.border);
+        // Simple footer line
+        doc
+          .moveTo(50, doc.page.height - 50)
+          .lineTo(doc.page.width - 50, doc.page.height - 50)
+          .lineWidth(1)
+          .stroke(this.colors.border);
 
-      // Footer content
-      doc
-        .fillColor(this.colors.textLight)
-        .fontSize(9)
-        .font(this.fonts.regular)
-        .text(`${toolkit.country} Travel Toolkit`, 50, doc.page.height - 35);
+        // Footer content - left side
+        doc
+          .fillColor(this.colors.textLight)
+          .fontSize(9)
+          .font(this.fonts.regular)
+          .text(`${toolkit.country} Travel Toolkit`, 50, doc.page.height - 35);
 
-      // Page indicator
-      doc
-        .fillColor(this.colors.primary)
-        .fontSize(9)
-        .font(this.fonts.bold)
-        .text(`${i} / ${range.count - 1}`, 0, doc.page.height - 35, {
-          width: doc.page.width - 50,
-          align: 'right',
-        });
+        // Page number - right side
+        doc
+          .fillColor(this.colors.primary)
+          .fontSize(9)
+          .font(this.fonts.bold)
+          .text(
+            `Page ${pageNum} of ${totalPages - 1}`,
+            doc.page.width - 150,
+            doc.page.height - 35,
+          );
 
-      // Generation timestamp
-      doc
-        .fillColor(this.colors.textLight)
-        .fontSize(8)
-        .font(this.fonts.regular)
-        .text(
-          `Generated: ${new Date().toLocaleDateString('en-US')} • Travel Services`,
-          0,
-          doc.page.height - 20,
-          {
-            width: doc.page.width,
-            align: 'center',
-          },
-        );
+        // Generation date - center
+        doc
+          .fillColor(this.colors.textLight)
+          .fontSize(8)
+          .font(this.fonts.regular)
+          .text(
+            `Generated: ${new Date().toLocaleDateString('en-US')}`,
+            0,
+            doc.page.height - 20,
+            {
+              width: doc.page.width,
+              align: 'center',
+            },
+          );
+      }
+    } catch (error) {
+      // If there's any error, fall back to a simpler approach
+      console.warn('Footer generation warning:', error);
     }
   }
 
@@ -586,7 +589,6 @@ export class ToolkitService {
       const doc = new PDFDocument({
         margin: 50,
         size: 'A4',
-        bufferPages: true,
         info: {
           Title: `${toolkit.country} Travel Toolkit`,
           Author: 'Travel Services',
@@ -604,7 +606,8 @@ export class ToolkitService {
       this.addCoverPage(doc, toolkit);
       this.addTableOfContents(doc, toolkit);
       this.addSections(doc, toolkit);
-      this.addFooters(doc, toolkit);
+      // Temporarily removing footers to debug page count issue
+      // this.addFooters(doc, toolkit);
 
       // Finalize PDF
       doc.end();
