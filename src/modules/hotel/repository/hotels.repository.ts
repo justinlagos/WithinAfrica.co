@@ -29,17 +29,25 @@ export class HotelRepository extends BaseRepository<Hotel> {
   async deleteById(id: string): Promise<{ status: boolean }> {
     return this.delete({ id } as FindOptionsWhere<Hotel>);
   }
-
-  async findPaginated(query: PaginatedQuery) {
-    return super.findPaginated({
-      page: query.page,
-      size: query.size,
-      order: query.order || 'desc',
-      orderBy: query.orderBy || 'createdAt',
-      filter: query.filter,
-      filterBy: query.filterBy,
-      from: query.from,
-      to: query.to,
-    });
+  async findPaginatedByUser(userId: string, query: PaginatedQuery & { status?: string }) {
+    const where: Record<string, any> = { userId };
+  
+    if (query.status) {
+      where.status = query.status;
+    }
+  
+    return this.findPaginated(
+      {
+        page: query.page,
+        size: query.size,
+        order: query.order || 'desc',
+        orderBy: query.orderBy || 'createdAt',
+        ...query,
+      },
+      {
+        where,
+      },
+    );
   }
+  
 }

@@ -118,22 +118,33 @@ export class HotelsController {
   return BaseResponse.successResponse(confirmation, 'Hotel booked successfully');
   }
 
-
   @Post('bookings')
   @HttpCode(200)
   @UseGuards(AuthGuard)
   async getBookingHistory(
-    @Body() body: HotelBookingQueryDto,
-    @CurrentUser() user: User,
-  ) {
-    const result = await this.service.getBookingsByUser(user.id, {
-      page: body.page,
-      size: body.size,
-      filterBy: 'status',
-      filter: body.status,
-    });
-    return PaginatedResponse.successResponse(result.data, result.pagination, 'Bookings fetched successfully');
-  }
+  @Body() body: HotelBookingQueryDto,
+  @CurrentUser() user: User,) {
+  const result = await this.service.getBookingsByUser(user.id, {
+    page: body.page,
+    size: body.size,
+    status: body.status,
+  });
+
+  const hasResults = result.data.length > 0;
+
+  const message = hasResults
+    ? 'Bookings fetched successfully'
+    : body.status
+      ? `No ${body.status.toUpperCase()} bookings found`
+      : 'No bookings found';
+
+  return PaginatedResponse.successResponse(
+    result.data,
+    result.pagination,
+    message,
+  );
+}
+
 
   @Post('cancel/:id')
   @HttpCode(200)

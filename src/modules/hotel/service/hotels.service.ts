@@ -169,21 +169,18 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-
-  async getBookingsByUser(userId: string, query: PaginatedQuery) {
+  
+  async getBookingsByUser(userId: string, query: PaginatedQuery & { status?: string }) {
     this.logger.log(`Fetching bookings for user: ${userId}`);
+  
     try {
-      return await this.hotelRepository.findPaginated({
-        ...query,
-        filterBy: 'userId',
-        filter: userId,
-      });
+      return await this.hotelRepository.findPaginatedByUser(userId, query);
     } catch (error) {
       this.logger.error('Error fetching user bookings', error);
       handleErrorCatch(error);
     }
   }
-
+  
   async cancelBooking(id: string, userId: string): Promise<Hotel> {
     this.logger.log(`Cancelling booking ID: ${id} for user: ${userId}`);
     try {
