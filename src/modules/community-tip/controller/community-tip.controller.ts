@@ -13,11 +13,9 @@ import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { User } from 'src/modules/auth/entity/user.entity';
-
 import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
 import { VoteorDownvoteCommunityTipsDto } from '../dto/vote-downvote-community-tips';
 import { CommunityTipService } from '../service/community-tips-service';
-import { CreatePersonalTipDto } from '../dto/create-user-personalized-tips-dto';
 
 @Controller({
   path: 'community-tips',
@@ -33,12 +31,15 @@ export class CommunityTipController {
     return BaseResponse.successResponse(tip, 'Tip shared successfully');
   }
 
+  //TODO endpoint that filter by query params eg Receent , Most Racted and Most Active
   @Get('all')
   async getAllTips(@Query('country') country?: string) {
     const tips = await this.service.getAllTips(country);
     console.log('Fetched tips:', tips);
     return BaseResponse.successResponse(tips, 'Tips retrieved successfully');
   }
+
+  //TODO ENDPOINT TO FILTER BY CATEGORY
 
   @UseGuards(AuthGuard)
   @Post('vote/:id')
@@ -64,39 +65,5 @@ export class CommunityTipController {
   async deleteTip(@Param('id') tipId: string, @CurrentUser() user: User) {
     await this.service.deleteTipByUser(tipId, user);
     return;
-  }
-
-  @UseGuards(AuthGuard)
-  @Post('create')
-  async createPersonalTip(
-    @CurrentUser() user: User,
-    @Body() dto: CreatePersonalTipDto,
-  ) {
-    const tip = await this.service.createPersonalTip(dto, user);
-    return BaseResponse.successResponse(
-      tip,
-      'Personal tip saved to your toolkit',
-    );
-  }
-
-  @UseGuards(AuthGuard)
-  @Post('save/:tipId')
-  async saveTip(@Param('tipId') tipId: string, @CurrentUser() user: User) {
-    const saved = await this.service.saveTipForUser(tipId, user);
-    return BaseResponse.successResponse(saved, 'Tip saved to your dashboard');
-  }
-
-  @UseGuards(AuthGuard)
-  @Get('saved')
-  async getSavedTips(@CurrentUser() user: User) {
-    const tips = await this.service.getSavedTips(user);
-    return BaseResponse.successResponse(tips, 'Saved tips retrieved');
-  }
-
-  @UseGuards(AuthGuard)
-  @Delete('unsave/:tipId')
-  async unsaveTip(@Param('tipId') tipId: string, @CurrentUser() user: User) {
-    await this.service.unsaveTip(tipId, user);
-    return BaseResponse.successResponse(null, 'Tip unsaved');
   }
 }
