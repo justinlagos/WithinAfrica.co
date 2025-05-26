@@ -98,10 +98,17 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async searchHotels(dto: HotelSearchDto): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
-    this.logger.log(`Starting hotel search for destination: ${dto.destination}`);
+  async searchHotels(
+    dto: HotelSearchDto,
+  ): Promise<{ hotels: HotelSearchResult[]; total: number; message?: string }> {
+    this.logger.log(
+      `Starting hotel search for destination: ${dto.destination}`,
+    );
     try {
-      if (dto.destination.length !== 3 || dto.destination !== dto.destination.toUpperCase()) {
+      if (
+        dto.destination.length !== 3 ||
+        dto.destination !== dto.destination.toUpperCase()
+      ) {
         this.logger.debug(`Resolving city: ${dto.destination}`);
         const cities = await this.autocompleteCity(dto.destination);
 
@@ -119,8 +126,10 @@ export class HotelsService implements BaseService<Hotel> {
         this.trawexService.searchHotels(dto),
       ]);
 
-      const hotelsA = amadeusResult.status === 'fulfilled' ? amadeusResult.value.hotels : [];
-      const hotelsB = trawexResult.status === 'fulfilled' ? trawexResult.value.hotels : [];
+      const hotelsA =
+        amadeusResult.status === 'fulfilled' ? amadeusResult.value.hotels : [];
+      const hotelsB =
+        trawexResult.status === 'fulfilled' ? trawexResult.value.hotels : [];
 
       const hotels = [...hotelsA, ...hotelsB];
       const total = hotels.length;
@@ -169,10 +178,13 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-  
-  async getBookingsByUser(userId: string, query: PaginatedQuery & { status?: string }) {
+
+  async getBookingsByUser(
+    userId: string,
+    query: PaginatedQuery & { status?: string },
+  ) {
     this.logger.log(`Fetching bookings for user: ${userId}`);
-  
+
     try {
       return await this.hotelRepository.findPaginatedByUser(userId, query);
     } catch (error) {
@@ -180,7 +192,7 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-  
+
   async cancelBooking(id: string, userId: string): Promise<Hotel> {
     this.logger.log(`Cancelling booking ID: ${id} for user: ${userId}`);
     try {
@@ -236,9 +248,9 @@ export class HotelsService implements BaseService<Hotel> {
   }
   async getHotelDetailsById(
     hotelId: string,
-    query: { 
-      checkInDate: string; 
-      checkOutDate: string; 
+    query: {
+      checkInDate: string;
+      checkOutDate: string;
       guests: {
         adults: number;
         children?: number;
@@ -246,33 +258,37 @@ export class HotelsService implements BaseService<Hotel> {
       }[];
       roomQuantity?: number;
       currency?: string;
-     },
+    },
   ) {
     this.logger.log(`Fetching hotel details by ID: ${hotelId}`);
-    
+
     try {
-      const checkInDate = query.checkInDate || new Date().toISOString().split('T')[0];
-      const checkOutDate = query.checkOutDate || new Date(Date.now() + 86400000).toISOString().split('T')[0];
-      const guests = query.guests?.length ? query.guests : [{ adults: 1}];
+      const checkInDate =
+        query.checkInDate || new Date().toISOString().split('T')[0];
+      const checkOutDate =
+        query.checkOutDate ||
+        new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      const guests = query.guests?.length ? query.guests : [{ adults: 1 }];
       const roomQuantity = query.roomQuantity || 1;
-    
-      const [detailsResponse, ratingsResponse, offersResponse] = await Promise.all([
-        this.amadeusService.getHotelById(hotelId),
-        this.amadeusService.getHotelRating(hotelId),
-        this.amadeusService.getHotelOffersById(hotelId, {
-          checkInDate,
-          checkOutDate,
-          guests,
-          roomQuantity,
-          currency: query.currency,
-        }),
-      ]);
-  
+
+      const [detailsResponse, ratingsResponse, offersResponse] =
+        await Promise.all([
+          this.amadeusService.getHotelById(hotelId),
+          this.amadeusService.getHotelRating(hotelId),
+          this.amadeusService.getHotelOffersById(hotelId, {
+            checkInDate,
+            checkOutDate,
+            guests,
+            roomQuantity,
+            currency: query.currency,
+          }),
+        ]);
+
       const hotel = detailsResponse?.[0];
       const rating = ratingsResponse?.[0];
-  
+
       if (!hotel) throw new Error('Hotel not found');
-  
+
       return {
         hotelId: hotel.hotelId,
         name: hotel.name,
@@ -290,7 +306,7 @@ export class HotelsService implements BaseService<Hotel> {
       handleErrorCatch(error);
     }
   }
-  
+
   async getHotelRooms(
     hotelId: string,
     query: {
@@ -308,13 +324,12 @@ export class HotelsService implements BaseService<Hotel> {
           children: query.children || 0,
         },
       ];
-  
+
       const rooms = await this.amadeusService.getHotelOffersById(hotelId, {
         checkInDate: query.checkInDate,
         checkOutDate: query.checkOutDate,
         guests,
       });
-
 
       return rooms;
     } catch (error) {
@@ -323,14 +338,15 @@ export class HotelsService implements BaseService<Hotel> {
     }
   }
 
-  async bookHotelOffer(offerId: string, dto: HotelBookingWrapperDto, user: User) {
+  async bookHotelOffer(
+    offerId: string,
+    dto: HotelBookingWrapperDto,
+    user: User,
+  ) {
     this.logger.log(`Booking hotel offer ID: ${offerId} for user: ${user.id}`);
     try {
-      const { amadeusConfirmation, localBooking } = await this.amadeusService.bookHotel(
-        offerId,
-        dto.data,
-        user,
-      );
+      const { amadeusConfirmation, localBooking } =
+        await this.amadeusService.bookHotel(offerId, dto.data, user);
 
       const saved = await this.hotelRepository.save(
         this.hotelRepository.create(localBooking),

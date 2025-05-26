@@ -20,7 +20,6 @@ import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { HotelsService } from '../service/hotels.service';
 import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { HotelBookingQueryDto } from '../dto/hotel-booking-type';
 import { ValidationPipe } from '@nestjs/common';
 import { HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
 import { AmadeusService } from '../service/amadeus.service';
@@ -149,25 +148,26 @@ export class HotelsController {
     );
   }
 
-  @Post('bookings')
+  @Get('bookings')
   @HttpCode(200)
   @UseGuards(AuthGuard)
   async getBookingHistory(
-    @Body() body: HotelBookingQueryDto,
+    @Query() query: PaginatedQuery,
+    @Query('status') status: string,
     @CurrentUser() user: User,
   ) {
     const result = await this.service.getBookingsByUser(user.id, {
-      page: body.page,
-      size: body.size,
-      status: body.status,
+      page: query.page,
+      size: query.size,
+      status: status,
     });
 
     const hasResults = result.data.length > 0;
 
     const message = hasResults
       ? 'Bookings fetched successfully'
-      : body.status
-        ? `No ${body.status.toUpperCase()} bookings found`
+      : status
+        ? `No ${status.toUpperCase()} bookings found`
         : 'No bookings found';
 
     return PaginatedResponse.successResponse(
