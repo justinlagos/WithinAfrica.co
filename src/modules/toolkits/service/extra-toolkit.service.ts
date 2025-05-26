@@ -6,7 +6,7 @@ import {
 } from 'src/libs/common/helpers/util';
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap  } from 'src/libs/common/helpers/util';
+import { countryToCurrencyMap } from 'src/libs/common/helpers/util';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -19,7 +19,6 @@ export class ExtraToolkitService {
       const location = country ? `${city},${country}` : city;
       const url = `http://api.weatherapi.com/v1/timezone.json?key=${apiKey}&q=${location}`;
       const { data } = await axios.get(url);
-  
       return {
         city: data.location.name,
         country: data.location.country,
@@ -30,39 +29,39 @@ export class ExtraToolkitService {
     } catch (error) {
       handleErrorCatch(error);
     }
-  } 
+  }
 
   async convertCurrency(from: string, to: string, amount: number) {
     try {
       const safeFrom = from.trim().toUpperCase();
       const safeTo = to.trim().toUpperCase();
       const safeAmount = Number(amount);
-  
+
       if (!safeFrom || !safeTo || isNaN(safeAmount) || safeAmount <= 0) {
         throw new Error('Invalid currency conversion input');
       }
-  
+
       const resolvedFrom = countryToCurrencyMap[safeFrom] || safeFrom;
       const resolvedTo = countryToCurrencyMap[safeTo] || safeTo;
-  
+
       const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
-  
+
       const url = `https://api.apilayer.com/exchangerates_data/convert?from=${resolvedFrom}&to=${resolvedTo}&amount=${safeAmount}`;
-  
+
       this.logger.log(
-        `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`
+        `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`,
       );
-  
+
       const { data } = await axios.get(url, {
         headers: {
           apikey: apiKey,
         },
       });
-  
+
       if (!data?.result) {
         throw new Error('Exchange rate API returned no result');
       }
-  
+
       return {
         from: resolvedFrom,
         to: resolvedTo,
@@ -77,7 +76,7 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  
+
   async getBudgetEstimate(params: {
     country: string;
     days: number;
@@ -121,7 +120,7 @@ export class ExtraToolkitService {
       const query = country ? `${city},${country}` : city;
       const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
       const { data } = await axios.get(url);
-  
+
       return {
         city: data.location.name,
         country: data.location.country,
@@ -133,7 +132,4 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-
-  
-  
 }

@@ -820,9 +820,12 @@ const regionMap: Record<string, string> = {
 export const getRegionFromCountryCode = (code: string): string => {
   return regionMap[code.toUpperCase()] || regionMap.DEFAULT;
 };
-export const countryToCurrencyMap = countries.reduce((map, country) => {
-  const code = country.alpha2?.toUpperCase();
-  const currency = country.currency?.toUpperCase();
-  if (code && currency) map[code] = currency;
-  return map;
-}, {} as Record<string, string>);
+export const countryToCurrencyMap = countries.reduce(
+  (map, country) => {
+    const code = country.alpha2?.toUpperCase();
+    const currency = country.currency?.toUpperCase();
+    if (code && currency) map[code] = currency;
+    return map;
+  },
+  {} as Record<string, string>,
+);
