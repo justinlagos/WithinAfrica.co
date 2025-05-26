@@ -1,4 +1,4 @@
-import { Controller,Body, Get, Query, BadRequestException ,Param,HttpCode,HttpStatus,Version,Post,Req,Res,  UseGuards,} from '@nestjs/common';
+import { Controller,Body, Get, Query, BadRequestException ,Param,HttpCode,HttpStatus,Version,Post,Req,Res,  UseGuards, NotFoundException,} from '@nestjs/common';
 import { FlightService }  from '../serice/flight.service';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { AirportService } from '../serice/airport.service';
@@ -18,6 +18,7 @@ import { PassengerDto } from '../dto/passenger.dto';
 import { TravelAddOnsDto } from '../dto/travel-addOns.dto';
 import { SeatSelectionDto } from '../dto/seat-selection.dto';
 import { ExtraOptionsDto } from '../dto/extra-options.dto';
+import { SeatMapRequestDto } from '../dto/seatMap.dto';
 
 
 
@@ -129,6 +130,26 @@ async selectFlight(
     'Flight selection recorded successfully',
   );
 }
+
+
+ @Get('raw/:sessionId/:offerId')
+   @UseGuards(AuthGuard)
+  async getRawOffer(
+    @Param('sessionId') sessionId: string,
+    @Param('offerId') offerId: string,
+  ) {
+    return this.flightService.getRawOfferBySessionAndId(sessionId, offerId );
+  }
+
+
+ @Get('mapper/:sessionId/:offerId')
+   @UseGuards(AuthGuard)
+  async getSeatMappp(
+    @Param('sessionId') sessionId: string,
+    @Param('offerId') offerId: string,
+  ) {
+    return this.flightService.getSeatMap(sessionId, offerId);
+  }
 
 }
  
