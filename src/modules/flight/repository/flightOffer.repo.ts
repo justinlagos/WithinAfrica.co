@@ -26,4 +26,8 @@ export class FlightOfferRepository extends BaseRepository<FlightOfferEntity> {
     return saved;
   }
 
+  async findBySessionAndOfferId(searchSessionId: string, offerId: string): Promise<FlightOfferEntity | null> {
+  return this.findOne({ where: { searchSessionId, offerId } });
+}
+
 }

@@ -1,7 +1,7 @@
 import { ToolkitCategory } from 'src/libs/common';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
-import { Column, Entity } from 'typeorm';
-
+import { Column, Entity, ManyToOne } from 'typeorm';
+import { User } from 'src/modules/auth/entity/user.entity';
 export interface ToolkitItem {
   title: string;
   content: string | string[];
@@ -38,4 +38,27 @@ export class CountryToolkit extends BaseEntity {
 
   @Column({ default: true })
   isActive: boolean;
+}
+@Entity('country_tips')
+export class CountryTip extends BaseEntity {
+  @Column()
+  country: string;
+
+  @Column({ nullable: true })
+  countryCode: string;
+
+  @Column()
+  content: string;
+
+  @Column({ default: false })
+  isPrivate: boolean;
+
+  @ManyToOne(() => User, (user) => user.tips, { eager: true })
+  author: User;
+
+  @Column({ default: 0 })
+  upvotes: number;
+
+  @Column({ default: 0 })
+  downvotes: number;
 }

@@ -1,4 +1,4 @@
-import { Injectable,Logger, NotFoundException ,BadRequestException} from '@nestjs/common';
+import { Injectable,Logger, NotFoundException ,BadRequestException, HttpException, InternalServerErrorException} from '@nestjs/common';
 import { GetFlightDto } from '../dto/tr_getFlight.dto';
 import { FlightOfferDto } from '../dto/flightOffer.dto';
 import { HttpService } from '@nestjs/axios';
@@ -162,7 +162,6 @@ const priced = res.data?.data?.flightOffers?.[0];
 
       return priced;
     } catch (err: any) {
-      // 3) Log errors in detail
       this.logger.error('Error pricing flight offer with Amadeus', {
         message: err.message,
         status: err.response?.status,
@@ -170,7 +169,6 @@ const priced = res.data?.data?.flightOffers?.[0];
         stack: err.stack,
       });
 
-      // Wrap or rethrow
       throw new BadRequestException(
         err.response?.data?.errors || err.message || 'Failed to price flight offer.'
       );
@@ -183,6 +181,7 @@ const priced = res.data?.data?.flightOffers?.[0];
     token: string,
   ): Promise<any> {
     // Build travelers and payload
+      const segments = pricedOffer.itineraries.flatMap(itinerary => itinerary.segments);
     const travelers = dto.passengerDetails.map((p, idx) => ({
       id: `${idx + 1}`,
       dateOfBirth: p.dateOfBirth,
@@ -206,8 +205,11 @@ const priced = res.data?.data?.flightOffers?.[0];
         nationality: p.nationality,
         holder: true,
       }],
-    }));
-
+      seatAssignments: segments.map(segment => ({
+      segmentId: segment.id,
+      seat: dto.seatSelection.selectedSeats[idx] || null,  
+  })),
+  }));
     const payload = {
       data: {
         type: 'flight-order',
@@ -223,7 +225,7 @@ const priced = res.data?.data?.flightOffers?.[0];
         },
       },
     };
-
+console.log("TRAVUUUUUU" , travelers);
     // 1) Log outgoing booking request
     this.logger.debug('Booking flight order: sending request to Amadeus', {
       endpoint: '/v1/booking/flight-orders',
@@ -321,12 +323,134 @@ public mapRawOfferToDto(raw: any): FlightOfferDto {
 
   /** Helper to turn Amadeus’s carriers dict into a map of “CODE → Airline Name” */
   private extractCarriers(carDict: Record<string,string>): Record<string,string> {
-    // carDict is e.g. { "LO": "LOT POLISH AIRLINES", ... }
     return { ...carDict };
   }
 
 
+    async getSeatMap(flightOrderId: string, token: string): Promise<any> {
+    try {
+      const res = await firstValueFrom(
+        this.http.get(
+          `https://test.api.amadeus.com/v1/booking/flight-orders/${flightOrderId}/seatmap`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        )
+      );
+      if (!res.data) {
+        throw new BadRequestException('No seat map returned by Amadeus');
+      }
+      return res.data;
+    } catch (err: any) {
+      throw new BadRequestException(
+        err.response?.data?.errors || err.message || 'Failed to fetch seat map'
+      );
+    }
+  }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  async getSeatMapBeforeBooking(rawOffer: any, token: string): Promise<any> {
+    console.log("WTAF" ,rawOffer);
+  const payload = { data: [ rawOffer ] };
+
+console.log("WTAF" ,payload);
+  try {
+    const res = await firstValueFrom(
+      this.http.post(
+        'https://test.api.amadeus.com/v1/shopping/seatmaps',
+        payload,
+        { headers: { 
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          } 
+        }
+      )
+    );
+    return res.data.data;
+  } catch (err: any) {
+    // if Amadeus returned a JSON error body, throw it verbatim
+    if (err.response?.data) {
+      throw new HttpException(
+        err.response.data,
+        err.response.status
+      );
+    }
+    // otherwise rethrow the message
+    throw new InternalServerErrorException(err.message);
+  }
+}
 
 
 }

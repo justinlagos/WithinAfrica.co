@@ -19,6 +19,8 @@ import { PassengerDto } from '../dto/passenger.dto';
 import { TravelAddOnsDto } from '../dto/travel-addOns.dto';
 import { SeatSelectionDto } from '../dto/seat-selection.dto';
 import { ExtraOptionsDto } from '../dto/extra-options.dto';
+import { firstValueFrom, lastValueFrom, map } from 'rxjs';
+import { FlightOfferEntity } from '../entity/flightOffer.entity';
 
 @Injectable()
 export class FlightService implements BaseService<FlightBooking> {
@@ -28,6 +30,8 @@ export class FlightService implements BaseService<FlightBooking> {
     private readonly bookingRepo: FlightBookingRepository,
     private readonly amadeusService: AmadeusService,
     private readonly offerRepo: FlightOfferRepository,
+        private readonly http: HttpService,
+
   ) {}
 
  async create(entity: FlightBooking): Promise<FlightBooking> {
@@ -144,6 +148,7 @@ async selectFlight(payload: SelectFlightDto):  Promise<BaseResponse<any>> {
     throw new BadRequestException('Selected offer not found in this session.');
   }
   const offer = found.rawOffer;
+
 const segment = offer.itineraries[0]?.segments[0];
 const pricing = offer.travelerPricings?.[0];
 const price = offer.price;
@@ -317,4 +322,47 @@ async getBookingWithDetails(
 
   return { flightDetails, passengerDetails, travelAddOns, seatSelection, extraOptions };
 }
+
+ 
+async getRawOfferBySessionAndId(sessionId: string, offerId: string): Promise<any> {
+  const offerEntity = await this.offerRepo.findOne({
+    where: { searchSessionId: sessionId, offerId },
+  });
+
+  if (!offerEntity) {
+    throw new NotFoundException(`Offer with ID ${offerId} in session ${sessionId} not found`);
+  }
+
+  return offerEntity.rawOffer; 
+}
+
+
+async getSeatMap(sessionId: string, offerId: string) {
+  const rawOffer = await this.offerRepo.findOne({ where: { searchSessionId: sessionId, offerId } });
+  if (!rawOffer) throw new NotFoundException('Flight offer not found');
+  const seatMapRequestPayload = {
+    data: [rawOffer.rawOffer], 
+  };
+
+  const token = await this.amadeusService.fetchToken();
+
+  try {
+    const response = await lastValueFrom(this.http.post(
+      'https://test.api.amadeus.com/v1/shopping/seatmaps',
+      seatMapRequestPayload,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    ));
+
+    return response.data;  
+  } catch (error: any) {
+    if (error.response) {
+      console.error('Amadeus API error data:', error.response.data);
+      throw new BadRequestException(error.response.data);
+    } else {
+      console.error('Axios error:', error.message);
+      throw new InternalServerErrorException('Unexpected error');
+    }
+  }}
 }
