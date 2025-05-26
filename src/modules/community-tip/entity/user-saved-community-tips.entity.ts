@@ -1,10 +1,10 @@
-import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { CountryTip } from './toolkit.entity';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { CommunityTips } from './community-tips.entity';
 
-@Entity('saved_tips')
-export class SavedTip extends BaseEntity {
+@Entity('user_saved_community_tips')
+export class UserSavedCommunityTip extends BaseEntity {
   @ManyToOne(() => User, (user) => user.savedTips, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
   user: User;
@@ -12,9 +12,9 @@ export class SavedTip extends BaseEntity {
   @Column()
   userId: string;
 
-  @ManyToOne(() => CountryTip, { eager: true, onDelete: 'CASCADE' })
+  @ManyToOne(() => CommunityTips, { eager: true, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'tipId' })
-  tip: CountryTip;
+  tip: CommunityTips;
 
   @Column()
   tipId: string;

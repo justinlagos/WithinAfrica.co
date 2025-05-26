@@ -598,7 +598,7 @@ async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
       throw new BadRequestException('This offer has already been booked.');
     }
 
-    // 🧾 4. Simulate booking
+    // 4. Simulate booking
     const fakeBookingRef = `DEMO-${Date.now()}`;
     const invoice = this.generateInvoice(
       {

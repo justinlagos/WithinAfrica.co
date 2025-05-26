@@ -1,12 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ToolkitCategory } from 'src/libs/common';
 import { OpenAiService } from 'src/modules/openai/service/openai.service';
-import {
-  CountryToolkit,
-  ToolkitItem,
-  ToolkitSection,
-} from '../entity/toolkit.entity';
+import { CountryToolkit } from '../entity/toolkit.entity';
 import { ToolkitRepository } from '../repository/toolkit.repository';
+import { ToolkitItem } from '../types/ToolKitItem';
+import { ToolkitSection } from '../types/ToolKitSection';
 
 @Injectable()
 export class ToolkitDataPopulator {

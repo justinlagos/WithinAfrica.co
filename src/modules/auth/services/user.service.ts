@@ -25,14 +25,12 @@ export class UserService {
 
   @Inject()
   private readonly userRepository: UserRepository;
-  
+
   @Inject()
   private readonly flightBookingRepo: FlightBookingRepository;
 
-
   @Inject()
   private readonly visaRepository: VisaRepository;
-
 
   async getAuthenticatedUser(user: User) {
     try {
@@ -149,27 +147,27 @@ export class UserService {
         where: { email: user.email },
       });
 
+      // Flights booked (total)
+      const totalFlights = await this.flightBookingRepo.count({
+        where: { userId: user.id },
+      });
 
-           // Flights booked (total)
-            const totalFlights = await this.flightBookingRepo.count({
-           where: { userId: user.id }
-          });
-
-        // Upcoming flights 
-         const allBookings = await this.flightBookingRepo.findAll({
-           where: { userId: user.id }
-          });
-        const now = new Date();
-         const upcomingFlights = allBookings.filter(b =>
-           b.departureTime instanceof Date && b.departureTime > now
-         );
+      // Upcoming flights
+      const allBookings = await this.flightBookingRepo.findAll({
+        where: { userId: user.id },
+      });
+      const now = new Date();
+      const upcomingFlights = allBookings.filter(
+        (b) => b.departureTime instanceof Date && b.departureTime > now,
+      );
 
       // extra display if needed :
-        const upcomingFlightSummaries = upcomingFlights.map(b => ({
-          bookingReference: b.bookingReference,
-          departureTime:    b.departureTime.toISOString(), 
-        }));
+      const upcomingFlightSummaries = upcomingFlights.map((b) => ({
+        bookingReference: b.bookingReference,
+        departureTime: b.departureTime.toISOString(),
+      }));
 
+<<<<<<< HEAD
    
 
 
@@ -197,6 +195,11 @@ export class UserService {
     },
   });
       
+=======
+      const acceptedVisaCount = 4;
+      const rejectedVisaCount = 3;
+      const bookedHotelsCount = 2;
+>>>>>>> main
 
       return {
         visaCount: visaCount || 0,

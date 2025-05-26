@@ -2,6 +2,7 @@ import { BookingStatus } from 'src/libs/common';
 import { ValidateNested } from 'class-validator';
 import { HotelBookingWrapperDto } from './hotel-booking.dto';
 import { Type } from 'class-transformer';
+import { IsEnum, IsOptional, IsNumber } from 'class-validator';
 export interface HotelSearchResult {
   id: string;
   name: string;
@@ -17,11 +18,16 @@ export interface HotelSearchResult {
   image?: string;
 }
 export class HotelBookingQueryDto {
+  @IsNumber()
   page: number;
+
+  @IsNumber()
   size: number;
+
+  @IsOptional()
+  @IsEnum(BookingStatus)
   status?: BookingStatus;
 }
-
 export class HotelBookingDtoType {
   travelAgentEmail: string;
 

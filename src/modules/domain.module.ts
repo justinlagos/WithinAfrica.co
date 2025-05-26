@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { SharedModule } from 'src/shared/shared.module';
 import { AuthModule } from './auth/auth.module';
 import { CarModule } from './cars/cars.module';
+import { CommunityTipModule } from './community-tip/community-tip.module';
 import { SavedCountryModule } from './countries/country.module';
 import { FlightModule } from './flight/flight.module';
 import { HotelModule } from './hotel/hotel.module';
@@ -24,6 +25,7 @@ import { VisaModule } from './visa/visa.module';
     OpenAiModule,
     NotificationModule,
     SavedCountryModule,
+    CommunityTipModule,
   ],
 })
 export class DomainModule {}
