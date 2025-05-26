@@ -13,6 +13,15 @@ export class CommunityTips extends BaseEntity {
   @Column()
   content: string;
 
+  @Column()
+  title: string;
+
+  @Column()
+  category: string;
+
+  @Column('simple-array', { nullable: true })
+  tags: string[]; // optional tags for categorization
+
   @Column({ default: false })
   isPrivate: boolean;
 

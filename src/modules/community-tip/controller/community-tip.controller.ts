@@ -14,12 +14,10 @@ import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { User } from 'src/modules/auth/entity/user.entity';
 
-import {
-  CreateCommunityTipDto,
-  CreatePersonalTipDto,
-} from '../dto/create-community-tips-dto';
+import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
 import { VoteorDownvoteCommunityTipsDto } from '../dto/vote-downvote-community-tips';
 import { CommunityTipService } from '../service/community-tips-service';
+import { CreatePersonalTipDto } from '../dto/create-user-personalized-tips-dto';
 
 @Controller({
   path: 'community-tips',

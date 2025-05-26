@@ -8,10 +8,8 @@ import { CommunityTipsRepository } from '../repository/community-tips-repository
 import { UserSavedCommunityTipRepository } from '../repository/user-saved-community-tips-repository';
 import { CommunityTips } from '../entity/community-tips.entity';
 import { USerSavedCommunityTip } from '../entity/user-saved-community-tips.entity';
-import {
-  CreateCommunityTipDto,
-  CreatePersonalTipDto,
-} from '../dto/create-community-tips-dto';
+import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
+import { CreatePersonalTipDto } from '../dto/create-user-personalized-tips-dto';
 
 @Injectable()
 export class CommunityTipService {

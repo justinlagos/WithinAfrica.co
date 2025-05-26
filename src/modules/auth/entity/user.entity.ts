@@ -8,6 +8,7 @@ import { Notification } from 'src/modules/notifications/entity/notifications.ent
 import { UserSavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
+
 @Entity('user')
 export class User extends BaseEntity {
   @Column({ unique: true, type: 'varchar' })
