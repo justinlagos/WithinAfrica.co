@@ -4,7 +4,7 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { CommunityTips } from './community-tips.entity';
 
 @Entity('user_saved_community_tips')
-export class USerSavedCommunityTip extends BaseEntity {
+export class UserSavedCommunityTip extends BaseEntity {
   @ManyToOne(() => User, (user) => user.savedTips, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
   user: User;
