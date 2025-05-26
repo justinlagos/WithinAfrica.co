@@ -2,12 +2,13 @@ import { Exclude } from 'class-transformer';
 import { UserRole } from 'src/libs/common/constants/constants';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { CommunityTips } from 'src/modules/community-tip/entity/community-tips.entity';
-import { USerSavedCommunityTip } from 'src/modules/community-tip/entity/user-saved-community-tips.entity';
+import { UserSavedCommunityTip } from 'src/modules/community-tip/entity/user-saved-community-tips.entity';
 import { SavedCountry } from 'src/modules/countries/entity/saved-countries.entity';
 import { Notification } from 'src/modules/notifications/entity/notifications.entity';
 import { UserSavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
+
 @Entity('user')
 export class User extends BaseEntity {
   @Column({ unique: true, type: 'varchar' })
@@ -84,8 +85,8 @@ export class User extends BaseEntity {
   @OneToMany(() => CommunityTips, (tip) => tip.author)
   tips: CommunityTips[];
 
-  @OneToMany(() => USerSavedCommunityTip, (saved) => saved.user)
-  savedTips: USerSavedCommunityTip[];
+  @OneToMany(() => UserSavedCommunityTip, (saved) => saved.user)
+  savedTips: UserSavedCommunityTip[];
 
   @Column({ type: 'simple-array', nullable: true })
   savedLocalTips: string[];

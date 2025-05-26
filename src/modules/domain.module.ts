@@ -11,6 +11,7 @@ import { NotificationModule } from './notifications/notifications.module';
 import { OpenAiModule } from './openai/openai.module';
 import { ToolkitModule } from './toolkits/toolkit.module';
 import { VisaModule } from './visa/visa.module';
+import { BlogModule } from './blog/blog.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { VisaModule } from './visa/visa.module';
     NotificationModule,
     SavedCountryModule,
     CommunityTipModule,
+    BlogModule,
   ],
 })
 export class DomainModule {}
