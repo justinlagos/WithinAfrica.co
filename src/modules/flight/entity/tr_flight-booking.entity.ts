@@ -49,4 +49,7 @@ export class FlightBooking extends BaseEntity {
 
   @Column({ type: 'timestamptz', nullable: true })
   arrivalTime: Date;
+
+  @Column({ nullable: true })
+  flightOrderId?: string;
 }
