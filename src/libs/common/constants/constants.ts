@@ -212,3 +212,8 @@ export enum NotificationStatus {
   READ = 'read',
   ARCHIVED = 'archived',
 }
+
+export enum VoteType {
+  UPVOTE = 'upvote',
+  DOWNVOTE = 'downvote',
+}

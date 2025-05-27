@@ -1,15 +1,16 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { In } from 'typeorm';
-import { ILike, FindOptionsWhere } from 'typeorm';
-import { NotFoundException, ForbiddenException } from '@nestjs/common';
+import { FindOptionsWhere, ILike, In } from 'typeorm';
 import { CommunityTipsRepository } from '../repository/community-tips-repository';
-import { UserSavedCommunityTipRepository } from '../repository/user-saved-community-tips-repository';
 import { CommunityTips } from '../entity/community-tips.entity';
-import { UserSavedCommunityTip } from '../entity/user-saved-community-tips.entity';
 import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
-import { CreatePersonalTipDto } from '../dto/create-user-personalized-tips-dto';
 
 @Injectable()
 export class CommunityTipService {
@@ -21,9 +22,6 @@ export class CommunityTipService {
 
   @Inject()
   private readonly tipRepository: CommunityTipsRepository;
-
-  @Inject()
-  private readonly savedTipRepo: UserSavedCommunityTipRepository;
 
   async create(entity: CommunityTips): Promise<CommunityTips> {
     try {
@@ -79,7 +77,6 @@ export class CommunityTipService {
       const tip = this.tipRepository.create({
         ...dto,
         author: user,
-        isPrivate: false,
         upvotes: 0,
         downvotes: 0,
       });
@@ -134,18 +131,17 @@ export class CommunityTipService {
     const conditions: FindOptionsWhere<CommunityTips>[] = [];
 
     // 1. Tips created by the user that are private (user-only)
-    conditions.push({ author: { id: user.id }, isPrivate: true });
+    conditions.push({ author: { id: user.id } });
 
     // 2. Public tips from user's saved countries
     if (savedCountryCodes.length > 0) {
-      conditions.push({ countryCode: In(savedCountryCodes), isPrivate: false });
+      conditions.push({ countryCode: In(savedCountryCodes) });
     }
 
     // 3. Public tips from user's nationality
     if (user.nationality) {
       conditions.push({
         countryCode: ILike(user.nationality),
-        isPrivate: false,
       });
     }
 
@@ -169,63 +165,5 @@ export class CommunityTipService {
     }
 
     await this.tipRepository.deleteById(tipId);
-  }
-
-  async createPersonalTip(
-    dto: CreatePersonalTipDto,
-    user: User,
-  ): Promise<CommunityTips> {
-    const tip = this.tipRepository.create({
-      ...dto,
-      author: user,
-      isPrivate: true,
-      upvotes: 0,
-      downvotes: 0,
-    });
-
-    return await this.tipRepository.save(tip);
-  }
-
-  async saveTipForUser(
-    tipId: string,
-    user: User,
-  ): Promise<UserSavedCommunityTip> {
-    const existing = await this.savedTipRepo.findOne({
-      where: { userId: user.id, tipId },
-    });
-
-    if (existing) return existing;
-
-    const tip = await this.tipRepository.findById(tipId);
-    if (!tip) throw new NotFoundException('Tip not found');
-
-    const saved = this.savedTipRepo.create({
-      tip,
-      tipId,
-      user,
-      userId: user.id,
-    });
-    return await this.savedTipRepo.save(saved);
-  }
-
-  async getSavedTips(user: User): Promise<CommunityTips[]> {
-    const saved = await this.savedTipRepo.findAll({
-      where: { userId: user.id },
-      relations: ['tip'],
-    });
-
-    return saved.map((s) => s.tip);
-  }
-
-  async unsaveTip(tipId: string, user: User): Promise<void> {
-    const existing = await this.savedTipRepo.findOne({
-      where: { userId: user.id, tipId },
-    });
-
-    if (!existing) {
-      throw new NotFoundException('Saved tip not found');
-    }
-
-    await this.savedTipRepo.delete({ id: existing.id });
   }
 }

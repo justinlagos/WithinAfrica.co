@@ -20,10 +20,7 @@ export class CommunityTips extends BaseEntity {
   category: string;
 
   @Column('simple-array', { nullable: true })
-  tags: string[]; // optional tags for categorization
-
-  @Column({ default: false })
-  isPrivate: boolean;
+  tags: string[];
 
   @ManyToOne(() => User, (user) => user.tips, { eager: true })
   author: User;
