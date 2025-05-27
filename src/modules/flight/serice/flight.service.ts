@@ -38,7 +38,7 @@ export class FlightService implements BaseService<FlightBooking> {
     try {
       return await this.bookingRepo.save(entity);
     } catch (err) {
-      handleErrorCatch(err);
+     return handleErrorCatch(err);
     }
   }
 
@@ -46,7 +46,7 @@ export class FlightService implements BaseService<FlightBooking> {
     try {
       return await this.bookingRepo.findAll();
     } catch (err) {
-      handleErrorCatch(err);
+     return handleErrorCatch(err);
     }
   }
 
@@ -55,7 +55,7 @@ export class FlightService implements BaseService<FlightBooking> {
     try {
       return await this.bookingRepo.findById(id);
     } catch (err) {
-      handleErrorCatch(err);
+     return handleErrorCatch(err);
     }
   }
 
@@ -74,112 +74,67 @@ export class FlightService implements BaseService<FlightBooking> {
     try {
       await this.bookingRepo.delete({ id });
     } catch (err) {
-      handleErrorCatch(err);
+     return handleErrorCatch(err);
     }
   }
 
 
 
-  async getFlight(dto: GetFlightDto):  Promise<{
-  data: FlightOfferDto[];
-  pagination: { total: number; page: number; size: number };
-}> {
-  Logger.debug('Searching flights via Amadeus', { dto });
+ async getFlight(dto: GetFlightDto): Promise<{ data: FlightOfferDto[]; pagination: { total: number; page: number; size: number } }> {
+    Logger.debug('Searching flights via Amadeus', { dto });
+    try {
+      const offers = await this.amadeusService.getFlightOffers(dto);
+      Logger.debug('Received flight offers', { count: offers.length });
+      const page = dto.page || 1;
+      const size = dto.size || 10;
+      const start = (page - 1) * size;
+      const end = start + size;
+      const paginated = offers.slice(start, end);
+      return { data: paginated, pagination: { total: offers.length, page, size } };
+    } catch (err) {
+      Logger.error('Amadeus API error', err);
+      if (err instanceof HttpException) throw err;
+      if (err.response?.status === 400) throw new BadRequestException(err.response.data || err.message);
+      if (err.response?.status === 404) throw new NotFoundException('No flights found');
+      throw new InternalServerErrorException(err.message);
+    }
+  }
+
+async selectFlight(payload: SelectFlightDto): Promise<any> {
   try {
-    const offers = await this.amadeusService.getFlightOffers(dto);
-    Logger.debug('Received flight offers', { count: offers.length });
-const page = dto.page || 1;
-    const size = dto.size || 10;
-    const start = (page - 1) * size;
-    const end = start + size;
+    const { sessionId, offerId } = payload;
+    if (!sessionId || !offerId) {
+      throw new BadRequestException('sessionId and offerId are required.');
+    }
 
-    const paginated = offers.slice(start, end);
-return {
-      data: paginated,
-      pagination: {
-        total: offers.length,
-        page,
-        size,
-      },
-    };
+    const offers = await this.offerRepo.findBySearchSessionId(sessionId);
+    if (!offers.length) {
+      throw new NotFoundException('No flight offers found for this session. Please search again.');
+    }
+
+    const found = offers.find(o => o.offerId === offerId);
+    if (!found) {
+      throw new BadRequestException('Selected offer not found in this session.');
+    }
+
+    const rawOffer      = found.rawOffer;
+    const locationsDict = found.locations;   
+    const carriersDict  = found.carriers;
+    const sid           = found.searchSessionId;
+
+    const dto = this.amadeusService.mapRawOfferToDto(
+      rawOffer,
+      sid,
+      locationsDict,
+      carriersDict
+    );
+
+    return dto ;
   } catch (err) {
-    Logger.error('Amadeus API error', {
-      status: err.response?.status,
-      data: err.response?.data,
-      message: err.message,
-      stack: err.stack,
-    });
-
-    // Rethrow Nest HttpExceptions
-    if (err instanceof HttpException) {
-      throw err;
-    }
-
-    // Map 400/404 from Axios into Nest exceptions:
-    if (err.response?.status === 400) {
-      throw new BadRequestException(err.response.data || err.message);
-    }
-    if (err.response?.status === 404) {
-      throw new NotFoundException('No flights found');
-    }
-
-    // For any other error, include the original message in the 500
-    throw new InternalServerErrorException(err.message);
+    return handleErrorCatch(err);
   }
 }
 
-async selectFlight(payload: SelectFlightDto):  Promise<BaseResponse<any>> {
-  const { sessionId, offerId } = payload;
-
-  // Basic validation
-  if (!sessionId || !offerId) {
-    throw new BadRequestException('sessionId and offerId are required.');
-  }
-
-  // Load all offers for that session
-  const offers = await this.offerRepo.findBySearchSessionId(sessionId);
-  if (!offers || offers.length === 0) {
-    throw new NotFoundException('No flight offers found for this session. Please search again.');
-  }
-
-  // Find the exact one the user selected
-  const found = offers.find(o => o.offerId === offerId);
-  if (!found) {
-    throw new BadRequestException('Selected offer not found in this session.');
-  }
-  const offer = found.rawOffer;
-
-const segment = offer.itineraries[0]?.segments[0];
-const pricing = offer.travelerPricings?.[0];
-const price = offer.price;
-  const code        = segment.operating?.carrierCode || segment.carrierCode;
-  const airlineName = found.carriers[code] || code;const tailoredResponse = {
-  sessionId: found.searchSessionId,
-  offerId: offer.id,
-  flightNumber: `${segment.carrierCode}${segment.number}`,
-  airlineCode: segment.carrierCode,
-  airlineName, 
-  flightOrigin: segment.departure.iataCode,
-  flightDestination: segment.arrival.iataCode,
-  originName: `${segment.departure.iataCode}`,
-  destinationName: `${segment.arrival.iataCode}`,
-  departureTime: segment.departure.at,
-  arrivalTime: segment.arrival.at,
-  duration: offer.itineraries[0]?.duration,
-  price: Number(price.total),
-  currency: price.currency,
-  availableSeats: offer.numberOfBookableSeats,
-  fareSourceCode:
-    offer.pricingOptions?.fareType?.[0] ||
-    pricing?.fareDetailsBySegment?.[0]?.fareBasis,
-};
-
-  return BaseResponse.successResponse(
-  tailoredResponse,
- 'Flight selection recorded successfully',
-  );
-
-}
 
  async findAllBookings(
   query: PaginatedQuery,
@@ -188,7 +143,7 @@ const price = offer.price;
   try {
       return await this.bookingRepo.findPaginated(query, { where: { userId } });
   } catch (err) {
-    handleErrorCatch(err);
+   return handleErrorCatch(err);
   }
 }
 
@@ -203,7 +158,7 @@ const price = offer.price;
       }
       return booking;
     } catch (err) {
-      handleErrorCatch(err);
+     return handleErrorCatch(err);
     }
   }
 
@@ -212,157 +167,124 @@ const price = offer.price;
 
 
 
-  async saveBooking(dto: FlightBookingDto, userId: string): Promise<BaseResponse<any>> {
-    // 1) Ensure sessionId & offerId exist
-    if (!dto.searchSessionId || !dto.offerId) {
-      throw new BadRequestException('searchSessionId and offerId are required.');
-    }
-
-    // 2) Load the raw offer from your DB
+ async saveBooking(dto: FlightBookingDto, userId: string): Promise<any> {
+    try {
+      if (!dto.searchSessionId || !dto.offerId) {
+        throw new BadRequestException('searchSessionId and offerId are required.');
+      }
     const offerEntity = await this.offerRepo.findOne({
       where: {
         searchSessionId: dto.searchSessionId,
-        offerId: dto.offerId,
+        offerId:         dto.offerId,
       },
     });
     if (!offerEntity) {
       throw new NotFoundException('Selected flight no longer available; please search again.');
     }
-
-    // 3) Fetch Amadeus token
-    const token = await this.amadeusService.fetchToken();
-
-    // 4) Re-price the offer
-    const pricedOffer = await this.amadeusService.priceFlightOffer(offerEntity.rawOffer, token);
-
-    // 5) Book the flight
-    const bookingConfirmation = await this.amadeusService.bookFlightOrder(
-      pricedOffer,
-      dto,
-      token,
-    );
-
+      const token = await this.amadeusService.fetchToken();
+      const pricedOffer = await this.amadeusService.priceFlightOffer(offerEntity.rawOffer, token);
+      const bookingConfirmation = await this.amadeusService.bookFlightOrder(pricedOffer, dto, token);
       const bookingReference = uuidv4();
       const firstOffer = bookingConfirmation.flightOffers?.[0];
       const firstLeg = firstOffer.itineraries?.[0]?.segments?.[0];
-
-  // Build a full entity object
-  const bookingToSave: Partial<FlightBooking> = {
-    bookingReference,
-    userId,
-    firstName: dto.passengerDetails[0].firstName,
-    lastName:  dto.passengerDetails[0].lastName,
-    email:     dto.passengerDetails[0].email,
-    phone:     dto.passengerDetails[0].phone,
-
-    passengerDetails: dto.passengerDetails,
-    travelAddOns:     dto.travelAddOns,
-    seatSelection:    dto.seatSelection,
-    extraOptions:     dto.extraOptions,
-
-    flightDetails:    bookingConfirmation,
- departureTime: firstLeg.departure.at,
-  arrivalTime:   firstLeg.arrival.at,
-  };
-
-  const saved = await this.bookingRepo.save(bookingToSave as FlightBooking);
-  console.log('Booking saved:', saved);
-
-  return BaseResponse.successResponse(
-    saved,
-    'Flight booked successfully via Amadeus',
-  );
-
-  
-  }
-
-
-  async findByIdForUser(id: string, userId: string): Promise<FlightBooking> {
-    const booking = await this.findById(id); 
-    if (booking.userId !== userId) {
-      throw new NotFoundException(`Booking ${id} not found for this user`);
+      const bookingToSave: Partial<FlightBooking> = {
+        sessionId: dto.searchSessionId,
+        offerId:   dto.offerId,
+        bookingReference,
+        userId,
+        firstName: dto.passengerDetails[0].firstName,
+        lastName: dto.passengerDetails[0].lastName,
+        email: dto.passengerDetails[0].email,
+        phone: dto.passengerDetails[0].phone,
+        passengerDetails: dto.passengerDetails,
+        travelAddOns: dto.travelAddOns,
+        seatSelection: dto.seatSelection,
+        extraOptions: dto.extraOptions,
+        flightDetails: bookingConfirmation,
+        departureTime: firstLeg.departure.at,
+        arrivalTime: firstLeg.arrival.at,
+      };
+      const saved = await this.bookingRepo.save(bookingToSave as FlightBooking);
+      return saved ;
+    } catch (err) {
+      return handleErrorCatch(err);
     }
-    return booking;
+  }
+
+
+   async findByIdForUser(id: string, userId: string): Promise<FlightBooking> {
+    try {
+      const booking = await this.bookingRepo.findById(id);
+      if (booking.userId !== userId) {
+        throw new NotFoundException(`Booking ${id} not found for this user`);
+      }
+      return booking;
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
   }
 
 
 
-async getBookingWithDetails(
-  bookingId: string,
-  userId: string,
-): Promise<{
-  flightDetails: FlightOfferDto;
-  passengerDetails: PassengerDto[];
-  travelAddOns: TravelAddOnsDto;
-  seatSelection: SeatSelectionDto;
-  extraOptions: ExtraOptionsDto;
-}> {
-  const booking = await this.findByIdForUser(bookingId, userId);
 
-  const { sessionId, offerId } = booking.flightDetails;
+async getBookingWithDetails(bookingId: string, userId: string) {
+  try {
+    const booking = await this.findByIdForUser(bookingId, userId);
 
-  const offerEntity = await this.offerRepo.findOne({
-    where: { searchSessionId: sessionId, offerId },
-  });
-  if (!offerEntity) {
-    throw new NotFoundException(
-      'Original flight offer not found; please search again.',
+    const { sessionId, offerId } = booking;
+
+    const offerEntity = await this.offerRepo.findOne({
+      where: { searchSessionId: sessionId, offerId },
+    });
+    if (!offerEntity) {
+      throw new NotFoundException('Original flight offer not found; please search again.');
+    }
+
+    const flightDetails = this.amadeusService.mapRawOfferToDto(
+      offerEntity.rawOffer,
+      sessionId,
+      offerEntity.locations,
+      offerEntity.carriers,
     );
+
+    const { passengerDetails, travelAddOns, seatSelection, extraOptions } = booking;
+    return { flightDetails, passengerDetails, travelAddOns, seatSelection, extraOptions };
+  } catch (err) {
+    return handleErrorCatch(err);
   }
-
-  const raw = offerEntity.rawOffer;
-  const flightDetails = this.amadeusService.mapRawOfferToDto(raw);
-
-  const {
-    passengerDetails,
-    travelAddOns,
-    seatSelection,
-    extraOptions,
-  } = booking;
-
-  return { flightDetails, passengerDetails, travelAddOns, seatSelection, extraOptions };
 }
+
+
 
  
-async getRawOfferBySessionAndId(sessionId: string, offerId: string): Promise<any> {
-  const offerEntity = await this.offerRepo.findOne({
-    where: { searchSessionId: sessionId, offerId },
-  });
-
-  if (!offerEntity) {
-    throw new NotFoundException(`Offer with ID ${offerId} in session ${sessionId} not found`);
+  async getRawOfferBySessionAndId(sessionId: string, offerId: string): Promise<any> {
+    try {
+      const offerEntity = await this.offerRepo.findOne({ where: { searchSessionId: sessionId, offerId } });
+      if (!offerEntity) throw new NotFoundException(`Offer with ID ${offerId} in session ${sessionId} not found`);
+      return offerEntity.rawOffer;
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
   }
-
-  return offerEntity.rawOffer; 
-}
 
 
 async getSeatMap(sessionId: string, offerId: string) {
-  const rawOffer = await this.offerRepo.findOne({ where: { searchSessionId: sessionId, offerId } });
-  if (!rawOffer) throw new NotFoundException('Flight offer not found');
-  const seatMapRequestPayload = {
-    data: [rawOffer.rawOffer], 
-  };
-
-  const token = await this.amadeusService.fetchToken();
-
-  try {
-    const response = await lastValueFrom(this.http.post(
-      'https://test.api.amadeus.com/v1/shopping/seatmaps',
-      seatMapRequestPayload,
-      {
-        headers: { Authorization: `Bearer ${token}` },
+    try {
+      const rawOffer = await this.offerRepo.findOne({ where: { searchSessionId: sessionId, offerId } });
+      if (!rawOffer) throw new NotFoundException('Flight offer not found');
+      const seatMapRequestPayload = { data: [rawOffer.rawOffer] };
+      const token = await this.amadeusService.fetchToken();
+      const response = await lastValueFrom(this.http.post(
+        'https://test.api.amadeus.com/v1/shopping/seatmaps',
+        seatMapRequestPayload,
+        { headers: { Authorization: `Bearer ${token}` } }
+      ));
+      return response.data;
+    } catch (err) {
+      if (err.response) {
+        return handleErrorCatch(err);
       }
-    ));
-
-    return response.data;  
-  } catch (error: any) {
-    if (error.response) {
-      console.error('Amadeus API error data:', error.response.data);
-      throw new BadRequestException(error.response.data);
-    } else {
-      console.error('Axios error:', error.message);
-      throw new InternalServerErrorException('Unexpected error');
+      return handleErrorCatch(err);
     }
-  }}
+  }
 }
