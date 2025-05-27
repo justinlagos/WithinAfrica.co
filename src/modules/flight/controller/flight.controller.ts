@@ -61,8 +61,11 @@ async searchFlights(
     @Body() dto: FlightBookingDto,
     @CurrentUser() user: User,
   ): Promise<BaseResponse<any>> {
-    return this.flightService.saveBooking(dto, user.id);
-  }
+    const data = await this.flightService.saveBooking(dto, user.id);
+  return BaseResponse.successResponse(
+    data,
+    'Booking Saved Succesfully'
+  );  }
 
 
 
@@ -138,8 +141,11 @@ async selectFlight(
     @Param('sessionId') sessionId: string,
     @Param('offerId') offerId: string,
   ) {
-    return this.flightService.getRawOfferBySessionAndId(sessionId, offerId );
-  }
+     const result = await this.flightService.getRawOfferBySessionAndId(sessionId, offerId );
+return BaseResponse.successResponse(
+    result,
+    'raw offer retrieved successfully',
+  );   }
 
 
  @Get('mapper/:sessionId/:offerId')
@@ -148,8 +154,11 @@ async selectFlight(
     @Param('sessionId') sessionId: string,
     @Param('offerId') offerId: string,
   ) {
-    return this.flightService.getSeatMap(sessionId, offerId);
-  }
+      const result = await this.flightService.getSeatMap(sessionId, offerId);
+return BaseResponse.successResponse(
+    result,
+    'Flight seat map retrieved successfully',
+  );  }
 
 }
  
