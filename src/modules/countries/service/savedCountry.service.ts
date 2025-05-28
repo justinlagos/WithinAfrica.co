@@ -9,7 +9,7 @@ import { User } from 'src/modules/auth/entity/user.entity';
 import { SavedCountryRepository } from '../repository/savedCountry.repository';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { SaveCountryDto } from '../dto/save-country-dto';
-import { countries } from 'src/libs/common/countries/countries';
+import { africanCountries } from 'src/libs/common/countries/african-countries';
 
 @Injectable()
 export class SavedCountryService {
@@ -37,7 +37,7 @@ export class SavedCountryService {
       }
 
       // Find country details from your country data
-      const countryDetails = countries.find(
+      const countryDetails = africanCountries.find(
         (country) =>
           country.code === saveCountryDto.countryCode ||
           country.alpha2 === saveCountryDto.countryCode ||
@@ -52,8 +52,12 @@ export class SavedCountryService {
 
       // Prepare metadata with additional country information
       const metadata = {
+        countryNames: countryDetails?.countryNames,
+        regions: countryDetails?.regions,
+        states: countryDetails?.states,
         alpha2: countryDetails?.alpha2,
         alpha3: countryDetails?.alpha3,
+        status: countryDetails?.status,
         numeric: countryDetails?.numeric,
         officialName: countryDetails?.officialName,
         nativeName: countryDetails?.nativeName,
@@ -78,6 +82,15 @@ export class SavedCountryService {
         unMember: countryDetails?.unMember,
         independent: countryDetails?.independent,
         landlocked: countryDetails?.landlocked,
+        region: countryDetails?.region,
+        flag: countryDetails?.emoji,
+        wikiLink: `https://en.wikipedia.org/wiki/${countryDetails.name.replace(
+          /\s+/g,
+          '_',
+        )}`,
+        populationDensity: countryDetails?.population
+          ? (countryDetails?.area / countryDetails?.population).toFixed(2)
+          : 'N/A',
       };
 
       // Create saved country with auto-populated details
