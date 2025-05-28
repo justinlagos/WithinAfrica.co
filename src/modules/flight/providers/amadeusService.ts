@@ -36,9 +36,9 @@ export class AmadeusService {
 
   async getFlightOffers(dto: GetFlightDto): Promise<FlightOfferDto[]> {
      const jt = dto.journeyType?.toLowerCase();
-    if (jt !== 'oneway' && !dto.returnDate) {
+    if (jt == 'roundtrip' && !dto.returnDate) {
       throw new BadRequestException(
-        'Return date is required for round-trip or multi-city journeys.'
+        'Return date is required for round-trip journeys.'
       );
     }
     // 1) Get OAuth token
@@ -51,10 +51,10 @@ export class AmadeusService {
           destinationLocationCode: dto.to,
           departureDate: dto.departureDate,
           returnDate: dto.returnDate,
-          adults: dto.adults || 1,
-          travelClass: dto.travelClass?.toUpperCase() || 'ECONOMY',
+          adults: dto.adults ,
+          travelClass: dto.travelClass?.toUpperCase(),
           nonStop: dto.nonStop || false,
-          currencyCode: dto.currency || 'USD',
+          currencyCode: dto.currency ,
         },
         headers: { Authorization: `Bearer ${token}` },
       })
@@ -277,38 +277,65 @@ console.log("TRAVUUUUUU" , travelers);
 
 
 
-public mapRawOfferToDto(raw: any): FlightOfferDto {
-    const itin = raw.itineraries[0];
-    const seg  = itin.segments[0];
-    const price= raw.price;
-    const dicts= raw.dictionaries || {};
-    const locations = this.extractLocations(dicts.locations || {});
-    const carriers  = this.extractCarriers(dicts.carriers || {});
+public mapRawOfferToDto(
+  raw: any,
+  sessionId: string,
+  locationsDict: Record<
+    string,
+    { cityCode?: string; countryCode?: string }
+  >,
+  carriersDict: Record<string, string>
+): FlightOfferDto {
+  // Pull out the first itinerary + segment
+  const itin = raw.itineraries[0];
+  const seg  = itin.segments[0];
 
-    const originCode = seg.departure.iataCode;
-    const destCode   = seg.arrival.iataCode;
+  // Price object
+  const price = raw.price;
 
-    return {
-      sessionId: raw.id,             
-      offerId:   raw.id,              
-      flightNumber: `${seg.carrierCode}${seg.number}`,
-      airlineCode:  seg.operating?.carrierCode || seg.carrierCode,
-      airlineName:  carriers[seg.operating?.carrierCode || seg.carrierCode],
-      flightOrigin: originCode,
-      flightDestination: destCode,
-      originName:   locations[originCode],
-      destinationName: locations[destCode],
-      departureTime:  seg.departure.at,
-      arrivalTime:    seg.arrival.at,
-      duration:       itin.duration,
-      price:          Number(price.total),
-      currency:       price.currency,
-      availableSeats: raw.numberOfBookableSeats,
-      fareSourceCode:
-        raw.pricingOptions?.fareType?.[0] ||
-        raw.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.fareBasis,
-    } as FlightOfferDto;
-  }
+  // Codes for lookups
+  const originCode = seg.departure.iataCode;
+  const destCode   = seg.arrival.iataCode;
+
+  // Build readable names, falling back to the IATA code
+  const originInfo = locationsDict[originCode] || {};
+  const destInfo   = locationsDict[destCode]   || {};
+  const originName = originInfo.cityCode
+    ? `${originInfo.cityCode}, ${originInfo.countryCode}`
+    : originCode;
+  const destinationName = destInfo.cityCode
+    ? `${destInfo.cityCode}, ${destInfo.countryCode}`
+    : destCode;
+
+  // Figure out the airline
+  const airlineCode = seg.operating?.carrierCode || seg.carrierCode;
+  const airlineName = carriersDict[airlineCode] || airlineCode;
+
+  // Fare‐basis / source code
+  const fareSourceCode =
+    raw.pricingOptions?.fareType?.[0] ||
+    raw.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.fareBasis;
+
+  return {
+    sessionId,           // YOUR search UUID
+    offerId: raw.id,     // Amadeus offer ID
+    flightNumber: `${seg.carrierCode}${seg.number}`,
+    airlineCode,
+    airlineName,
+    flightOrigin: originCode,
+    flightDestination: destCode,
+    originName,
+    destinationName,
+    departureTime: seg.departure.at,
+    arrivalTime:   seg.arrival.at,
+    duration:      itin.duration,
+    price:         Number(price.total),
+    currency:      price.currency,
+    availableSeats: raw.numberOfBookableSeats,
+    fareSourceCode,
+  } as FlightOfferDto;
+}
+
 
   /** Helper to turn Amadeus’s locations dict into a map of “IATA → ‘CITY, CC’” */
   private extractLocations(locDict: Record<string, { cityCode: string; countryCode: string }>): Record<string,string> {

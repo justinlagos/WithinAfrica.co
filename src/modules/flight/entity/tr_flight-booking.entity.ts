@@ -21,6 +21,12 @@ export class FlightBooking extends BaseEntity {
   firstName: string;
 
   @Column({ nullable: true })
+  sessionId: string;
+
+  @Column({ nullable: true })
+  offerId: string;
+
+  @Column({ nullable: true })
   lastName: string;
 
   @Column({ nullable: true })
