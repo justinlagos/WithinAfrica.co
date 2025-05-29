@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Res, UseGuards } from '@nestjs/common';
 import { UserService } from '../services/user.service';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
@@ -7,6 +7,9 @@ import { BaseResponse } from 'src/libs/core/base/base.response';
 import { UpdateUserDto } from '../dto/update-user-dto';
 import { ChangePasswordDto } from '../dto/change-password.dto';
 import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
+import { ToolkitDto } from '../dto/toolkit.dto';
+import { Response } from 'express';
+
 
 @Controller({
   path: 'user',
@@ -95,5 +98,66 @@ export class UserController {
       data,
       'User saved local tips retrieved successfully',
     );
+  }
+
+  @UseGuards(AuthGuard)
+  @Post('toolkits')
+  async createToolkit(
+    @CurrentUser() user: User,
+   @Body() dto: ToolkitDto,
+  ): Promise<BaseResponse<any>> {
+    const tk = await this.userService.createToolkit(user, dto);
+    return BaseResponse.successResponse(tk, 'Toolkit created');
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('toolkits')
+  async listToolkits(@CurrentUser() user: User): Promise<BaseResponse<any>> {
+    const list = await this.userService.listToolkits(user);
+    return BaseResponse.successResponse(list, 'All toolkits fetched');
+ }
+
+  @UseGuards(AuthGuard)
+  @Get('toolkits/:id')
+  async getToolkit(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+  ): Promise<BaseResponse<any>> {
+    const tk = await this.userService.getToolkit(user, id);
+    return BaseResponse.successResponse(tk, 'Toolkit details');
+  }
+
+ @UseGuards(AuthGuard)
+  @Get('toolkits/:id/download')
+  async downloadToolkit(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+    @Res() res: Response,
+  ) {
+    const url = await this.userService.getDownloadUrl(user, id);
+    if (!url) return res.status(204).send();
+    return res.redirect(url);
+  }
+
+
+  @UseGuards(AuthGuard)
+  @Patch('toolkits/:id')
+  async editToolkit(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+    @Body() dto: ToolkitDto,
+  ): Promise<BaseResponse<any>> {
+    const updated = await this.userService.updateToolkit(user, id, dto);
+    return BaseResponse.successResponse(updated, 'Toolkit updated');
+  }
+
+  @UseGuards(AuthGuard)
+  @Delete('toolkits/:id')
+  async removeToolkit(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+  ): Promise<BaseResponse<null>> {
+    await this.userService.deleteToolkit(user, id);
+    return BaseResponse.successResponse(null, 'Toolkit deleted');
   }
 }

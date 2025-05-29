@@ -10,6 +10,8 @@ import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dt
 import { FlightBookingRepository } from 'src/modules/flight/repository/flight-booking.repository';
 import { BookingStatus, VisaStatus } from 'src/libs/common';
 import { HotelRepository } from 'src/modules/hotel/repository/hotels.repository';
+import { UserToolkitRepository } from '../repository/user-toolkit.repository';
+import { ToolkitDto } from '../dto/toolkit.dto';
 
 @Injectable()
 export class UserService {
@@ -31,6 +33,9 @@ export class UserService {
 
   @Inject()
   private readonly visaRepository: VisaRepository;
+
+   @Inject()
+ private readonly tkRepo: UserToolkitRepository;
 
   async getAuthenticatedUser(user: User) {
     try {
@@ -285,6 +290,88 @@ export class UserService {
       return userExist.savedLocalTips;
     } catch (error) {
       handleErrorCatch(error);
+    }
+  }
+
+
+  /** Create a toolkit for the logged-in user */
+  async createToolkit(user: User, dto: ToolkitDto): Promise<any> {
+    try {
+      const ent = this.tkRepo.create({ ...dto, userId: user.id });
+      const saved = await this.tkRepo.save(ent);
+      const { id, title, type, description, downloadUrl } = saved;
+      return { id, title, type, description, downloadUrl };
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
+  }
+
+  /** List all the user’s toolkits */
+  async listToolkits(user: User): Promise<any> {
+    try {
+      const all = await this.tkRepo.findAll({ where: { userId: user.id } });
+      return all.map(k => ({
+        id:          k.id,
+        title:       k.title,
+        type:        k.type,
+        description: k.description,
+        downloadUrl: k.downloadUrl,
+      }));
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
+  }
+
+  /** Fetch one toolkit by its ID */
+  async getToolkit(user: User, id: string): Promise<any> {
+    try {
+      const k = await this.tkRepo.findOne({ where: { userId: user.id, id } });
+      if (!k) throw new NotFoundException('Toolkit not found');
+      const { title, type, description, downloadUrl } = k;
+      return { id: k.id, title, type, description, downloadUrl };
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
+  }
+
+  /** Return the raw downloadUrl (for redirect) */
+  async getDownloadUrl(user: User, id: string): Promise<string | null> {
+    try {
+      const k = await this.tkRepo.findOne({ where: { userId: user.id, id } });
+      if (!k) throw new NotFoundException('Toolkit not found');
+      return k.downloadUrl || null;
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
+  }
+
+  /** Update a toolkit */
+  async updateToolkit(
+    user: User,
+    id: string,
+    dto: ToolkitDto,
+  ): Promise<any> {
+    try {
+      const k = await this.tkRepo.findOne({ where: { userId: user.id, id } });
+      if (!k) throw new NotFoundException('Toolkit not found');
+      Object.assign(k, dto);
+      const saved = await this.tkRepo.save(k);
+      const { title, type, description, downloadUrl } = saved;
+      return { id: saved.id, title, type, description, downloadUrl };
+    } catch (err) {
+      return handleErrorCatch(err);
+    }
+  }
+
+  /** Delete a toolkit */
+  async deleteToolkit(user: User, id: string): Promise<void> {
+    try {
+      const { status } = await this.tkRepo.delete({ userId: user.id, id });
+      if (!status) {
+        throw new NotFoundException('Toolkit not found');
+      }
+    } catch (err) {
+      return handleErrorCatch(err);
     }
   }
 }
