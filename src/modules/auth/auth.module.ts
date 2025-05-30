@@ -13,6 +13,7 @@ import { UserRepository } from './repository/user.repository';
 import { AdminService } from './services/admin.service';
 import { AuthService } from './services/auth.service';
 import { UserService } from './services/user.service';
+import { UserToolkitRepository } from './repository/user-toolkit.repository';
 @Module({
   imports: [SharedModule, FlightModule, HotelModule],
   controllers: [AuthController, UserController, AdminController],
@@ -25,6 +26,7 @@ import { UserService } from './services/user.service';
     AdminService,
     VisaRepository,
     RentalRepository,
+    UserToolkitRepository,
   ],
 })
 export class AuthModule {}

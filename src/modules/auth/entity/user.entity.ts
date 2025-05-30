@@ -7,6 +7,7 @@ import { Notification } from 'src/modules/notifications/entity/notifications.ent
 import { UserSavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
+import { UserToolkit } from './user-toolkit.entity';
 
 @Entity('user')
 export class User extends BaseEntity {
@@ -86,4 +87,8 @@ export class User extends BaseEntity {
 
   @Column({ type: 'simple-array', nullable: true })
   savedLocalTips: string[];
+
+
+  @OneToMany(() => UserToolkit, (tk) => tk.user, { cascade: true })
+ toolkits: UserToolkit[];
 }
