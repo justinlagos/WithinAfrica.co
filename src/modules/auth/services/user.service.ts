@@ -21,7 +21,6 @@ export class UserService {
     this.logger = new Logger(UserService.name);
   }
 
-  
   @Inject()
   private readonly hotelRepository: HotelRepository;
 
@@ -34,8 +33,8 @@ export class UserService {
   @Inject()
   private readonly visaRepository: VisaRepository;
 
-   @Inject()
- private readonly tkRepo: UserToolkitRepository;
+  @Inject()
+  private readonly tkRepo: UserToolkitRepository;
 
   async getAuthenticatedUser(user: User) {
     try {
@@ -75,6 +74,10 @@ export class UserService {
         { id: user.id },
         data,
       );
+
+      if (!updatedUser) {
+        throw new Error('User not found or could not be updated');
+      }
 
       return {
         id: updatedUser.id,
@@ -172,44 +175,39 @@ export class UserService {
         departureTime: b.departureTime.toISOString(),
       }));
 
-   
+      // Accepted visa applications
+      const acceptedVisaCount = await this.visaRepository.count({
+        where: {
+          email: user.email,
+          status: VisaStatus.APPROVED,
+        },
+      });
 
+      //Rejected visa applications
+      const rejectedVisaCount = await this.visaRepository.count({
+        where: {
+          email: user.email,
+          status: VisaStatus.REJECTED,
+        },
+      });
 
-  // Accepted visa applications
-  const acceptedVisaCount = await this.visaRepository.count({
-    where: {
-      email: user.email,
-      status: VisaStatus.APPROVED,
-    },
-  });
-
-  //Rejected visa applications
-  const rejectedVisaCount = await this.visaRepository.count({
-    where: {
-      email: user.email,
-      status: VisaStatus.REJECTED,
-    },
-  });
-
-
-   const bookedHotelsCount = await this.hotelRepository.count({
-    where: {
-      userId: user.id,
-      status: BookingStatus.BOOKED,
-    },
-  });
-      
+      const bookedHotelsCount = await this.hotelRepository.count({
+        where: {
+          userId: user.id,
+          status: BookingStatus.BOOKED,
+        },
+      });
 
       return {
         visaCount: visaCount || 0,
-        acceptedVisaCount: acceptedVisaCount ,
-        rejectedVisaCount: rejectedVisaCount ,
+        acceptedVisaCount: acceptedVisaCount,
+        rejectedVisaCount: rejectedVisaCount,
         savedCountriesCount: userExist.savedCountries?.length || 0,
         flightsCount: totalFlights,
-        upComingVisaCount: visaCount ,
+        upComingVisaCount: visaCount,
         lastSearchedCountry: userExist.lastSearchedCountry,
         travelInterests: userExist.travelInterests,
-        bookedHotelsCount: bookedHotelsCount ,
+        bookedHotelsCount: bookedHotelsCount,
         upcomingFlightsCount: upcomingFlights.length,
         upcomingFlights: upcomingFlightSummaries,
       };
@@ -293,7 +291,6 @@ export class UserService {
     }
   }
 
-
   /** Create a toolkit for the logged-in user */
   async createToolkit(user: User, dto: ToolkitDto): Promise<any> {
     try {
@@ -310,10 +307,10 @@ export class UserService {
   async listToolkits(user: User): Promise<any> {
     try {
       const all = await this.tkRepo.findAll({ where: { userId: user.id } });
-      return all.map(k => ({
-        id:          k.id,
-        title:       k.title,
-        type:        k.type,
+      return all.map((k) => ({
+        id: k.id,
+        title: k.title,
+        type: k.type,
         description: k.description,
         downloadUrl: k.downloadUrl,
       }));
@@ -346,11 +343,7 @@ export class UserService {
   }
 
   /** Update a toolkit */
-  async updateToolkit(
-    user: User,
-    id: string,
-    dto: ToolkitDto,
-  ): Promise<any> {
+  async updateToolkit(user: User, id: string, dto: ToolkitDto): Promise<any> {
     try {
       const k = await this.tkRepo.findOne({ where: { userId: user.id, id } });
       if (!k) throw new NotFoundException('Toolkit not found');

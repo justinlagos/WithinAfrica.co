@@ -29,7 +29,7 @@ export abstract class BaseRepository<T extends BaseEntity> {
     return (await this.entity.save(data, options)) as T;
   }
 
-  async findOne(options: FindOneOptions<T>): Promise<T> {
+  async findOne(options: FindOneOptions<T>): Promise<T | null> {
     const entity = await this.entity.findOne(options);
     return entity;
   }
@@ -49,7 +49,7 @@ export abstract class BaseRepository<T extends BaseEntity> {
     where: FindOptionsWhere<T>,
     partialEntity: QueryDeepPartialEntity<T>,
     returnEntity = true,
-  ) {
+  ): Promise<T> {
     const updateResult = await this.entity.update(where, partialEntity);
 
     if (!updateResult.affected) {
@@ -58,11 +58,20 @@ export abstract class BaseRepository<T extends BaseEntity> {
     }
 
     if (returnEntity) {
-      const filter = { ...where, ...partialEntity } as
-        | FindOptionsWhere<T>
-        | FindOptionsWhere<T>[];
-      return await this.findOne({ where: filter });
+      // Use the original where clause to find the updated entity
+      const updatedEntity = await this.findOne({ where });
+
+      if (!updatedEntity) {
+        throw new NotFoundException('Updated entity not found.');
+      }
+
+      return updatedEntity;
     }
+
+    // This shouldn't happen in practice since returnEntity defaults to true
+    throw new Error(
+      'Method called with returnEntity=false but return type expects entity',
+    );
   }
 
   async updateAll(

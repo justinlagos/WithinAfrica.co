@@ -1,4 +1,14 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Res, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
 import { UserService } from '../services/user.service';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
@@ -9,7 +19,6 @@ import { ChangePasswordDto } from '../dto/change-password.dto';
 import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
 import { ToolkitDto } from '../dto/toolkit.dto';
 import { Response } from 'express';
-
 
 @Controller({
   path: 'user',
@@ -104,7 +113,7 @@ export class UserController {
   @Post('toolkits')
   async createToolkit(
     @CurrentUser() user: User,
-   @Body() dto: ToolkitDto,
+    @Body() dto: ToolkitDto,
   ): Promise<BaseResponse<any>> {
     const tk = await this.userService.createToolkit(user, dto);
     return BaseResponse.successResponse(tk, 'Toolkit created');
@@ -115,7 +124,7 @@ export class UserController {
   async listToolkits(@CurrentUser() user: User): Promise<BaseResponse<any>> {
     const list = await this.userService.listToolkits(user);
     return BaseResponse.successResponse(list, 'All toolkits fetched');
- }
+  }
 
   @UseGuards(AuthGuard)
   @Get('toolkits/:id')
@@ -127,7 +136,7 @@ export class UserController {
     return BaseResponse.successResponse(tk, 'Toolkit details');
   }
 
- @UseGuards(AuthGuard)
+  @UseGuards(AuthGuard)
   @Get('toolkits/:id/download')
   async downloadToolkit(
     @CurrentUser() user: User,
@@ -138,7 +147,6 @@ export class UserController {
     if (!url) return res.status(204).send();
     return res.redirect(url);
   }
-
 
   @UseGuards(AuthGuard)
   @Patch('toolkits/:id')

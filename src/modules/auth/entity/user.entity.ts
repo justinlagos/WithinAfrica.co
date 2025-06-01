@@ -88,7 +88,6 @@ export class User extends BaseEntity {
   @Column({ type: 'simple-array', nullable: true })
   savedLocalTips: string[];
 
-
   @OneToMany(() => UserToolkit, (tk) => tk.user, { cascade: true })
- toolkits: UserToolkit[];
+  toolkits: UserToolkit[];
 }

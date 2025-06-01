@@ -12893,3 +12893,26 @@ export const getCountriesByContinent = (
       (country) => country.continent.toLowerCase() === continent.toLowerCase(),
     );
 };
+
+export const getEmojiByCountryName = (countryName: string): string => {
+  const country = findCountryByName(countryName);
+  if (!country) {
+    return '';
+  }
+  console.log(`Emoji for ${countryName}: ${country.emoji}`);
+  return country.emoji;
+};
+
+export const getFlagSvgByCountryName = (countryName: string): string | null => {
+  const country = findCountryByName(countryName);
+  if (!country) {
+    return null;
+  }
+
+  // You can use services like:
+  // - https://flagcdn.com/ (provides SVG flags)
+  // - https://github.com/lipis/flag-icons (flag icon library)
+  // - Store flag SVGs locally in your assets
+
+  return `https://flagcdn.com/${country.alpha2.toLowerCase()}.svg`;
+};

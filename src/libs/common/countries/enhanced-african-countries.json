@@ -193,41 +193,25 @@
         "longitude": "13.17403480"
       }
     ],
-    "currencies": [
-      "AOA"
-    ],
+    "currencies": ["AOA"],
     "currencyName": "Angolan kwanza",
     "currency": "AOA",
     "currencySymbol": "AOA",
-    "languages": [
-      "Portuguese"
-    ],
+    "languages": ["Portuguese"],
     "capital": "Luanda",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": -12.5,
     "longitude": 18.5,
-    "latlng": [
-      -12.5,
-      18.5
-    ],
+    "latlng": [-12.5, 18.5],
     "area": 1246700,
     "population": null,
-    "countryCallingCodes": [
-      "+244"
-    ],
+    "countryCallingCodes": ["+244"],
     "ioc": "ANG",
-    "borders": [
-      "COG",
-      "COD",
-      "ZMB",
-      "NAM"
-    ],
+    "borders": ["COG", "COD", "ZMB", "NAM"],
     "timezones": [],
-    "tld": [
-      ".ao"
-    ],
+    "tld": [".ao"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -774,43 +758,25 @@
         "longitude": "-0.98206680"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Ouagadougou",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 13,
     "longitude": -2,
-    "latlng": [
-      13,
-      -2
-    ],
+    "latlng": [13, -2],
     "area": 272967,
     "population": null,
-    "countryCallingCodes": [
-      "+226"
-    ],
+    "countryCallingCodes": ["+226"],
     "ioc": "BUR",
-    "borders": [
-      "BEN",
-      "CIV",
-      "GHA",
-      "MLI",
-      "NER",
-      "TGO"
-    ],
+    "borders": ["BEN", "CIV", "GHA", "MLI", "NER", "TGO"],
     "timezones": [],
-    "tld": [
-      ".bf"
-    ],
+    "tld": [".bf"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -1011,41 +977,25 @@
         "longitude": "30.25127280"
       }
     ],
-    "currencies": [
-      "BIF"
-    ],
+    "currencies": ["BIF"],
     "currencyName": "Burundian franc",
     "currency": "BIF",
     "currencySymbol": "BIF",
-    "languages": [
-      "French",
-      "Kirundi"
-    ],
+    "languages": ["French", "Kirundi"],
     "capital": "Gitega",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -3.5,
     "longitude": 30,
-    "latlng": [
-      -3.5,
-      30
-    ],
+    "latlng": [-3.5, 30],
     "area": 27834,
     "population": null,
-    "countryCallingCodes": [
-      "+257"
-    ],
+    "countryCallingCodes": ["+257"],
     "ioc": "BDI",
-    "borders": [
-      "COD",
-      "RWA",
-      "TZA"
-    ],
+    "borders": ["COD", "RWA", "TZA"],
     "timezones": [],
-    "tld": [
-      ".bi"
-    ],
+    "tld": [".bi"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -1190,41 +1140,25 @@
         "longitude": "2.06651970"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Porto-Novo",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 9.5,
     "longitude": 2.25,
-    "latlng": [
-      9.5,
-      2.25
-    ],
+    "latlng": [9.5, 2.25],
     "area": 112622,
     "population": null,
-    "countryCallingCodes": [
-      "+229"
-    ],
+    "countryCallingCodes": ["+229"],
     "ioc": "BEN",
-    "borders": [
-      "BFA",
-      "NER",
-      "NGA",
-      "TGO"
-    ],
+    "borders": ["BFA", "NER", "NGA", "TGO"],
     "timezones": [],
-    "tld": [
-      ".bj"
-    ],
+    "tld": [".bj"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -1345,42 +1279,25 @@
         "longitude": null
       }
     ],
-    "currencies": [
-      "BWP"
-    ],
+    "currencies": ["BWP"],
     "currencyName": "Botswana pula",
     "currency": "BWP",
     "currencySymbol": "P",
-    "languages": [
-      "English",
-      "Tswana"
-    ],
+    "languages": ["English", "Tswana"],
     "capital": "Gaborone",
     "region": "Africa",
     "subregion": "Southern Africa",
     "continent": "Africa",
     "latitude": -22,
     "longitude": 24,
-    "latlng": [
-      -22,
-      24
-    ],
+    "latlng": [-22, 24],
     "area": 582000,
     "population": null,
-    "countryCallingCodes": [
-      "+267"
-    ],
+    "countryCallingCodes": ["+267"],
     "ioc": "BOT",
-    "borders": [
-      "NAM",
-      "ZAF",
-      "ZMB",
-      "ZWE"
-    ],
+    "borders": ["NAM", "ZAF", "ZMB", "ZWE"],
     "timezones": [],
-    "tld": [
-      ".bw"
-    ],
+    "tld": [".bw"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -1605,50 +1522,25 @@
         "longitude": "-78.18340600"
       }
     ],
-    "currencies": [
-      "CDF"
-    ],
+    "currencies": ["CDF"],
     "currencyName": "Congolese franc",
     "currency": "CDF",
     "currencySymbol": "CDF",
-    "languages": [
-      "French",
-      "Kikongo",
-      "Lingala",
-      "Tshiluba",
-      "Swahili"
-    ],
+    "languages": ["French", "Kikongo", "Lingala", "Tshiluba", "Swahili"],
     "capital": "Kinshasa",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": null,
     "longitude": 25,
-    "latlng": [
-      0,
-      25
-    ],
+    "latlng": [0, 25],
     "area": 2344858,
     "population": null,
-    "countryCallingCodes": [
-      "+243"
-    ],
+    "countryCallingCodes": ["+243"],
     "ioc": "COD",
-    "borders": [
-      "AGO",
-      "BDI",
-      "CAF",
-      "COG",
-      "RWA",
-      "SSD",
-      "TZA",
-      "UGA",
-      "ZMB"
-    ],
+    "borders": ["AGO", "BDI", "CAF", "COG", "RWA", "SSD", "TZA", "UGA", "ZMB"],
     "timezones": [],
-    "tld": [
-      ".cd"
-    ],
+    "tld": [".cd"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -1843,44 +1735,25 @@
         "longitude": "22.23840170"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "French",
-      "Sango"
-    ],
+    "languages": ["French", "Sango"],
     "capital": "Bangui",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 7,
     "longitude": 21,
-    "latlng": [
-      7,
-      21
-    ],
+    "latlng": [7, 21],
     "area": 622984,
     "population": null,
-    "countryCallingCodes": [
-      "+236"
-    ],
+    "countryCallingCodes": ["+236"],
     "ioc": "CAF",
-    "borders": [
-      "CMR",
-      "TCD",
-      "COD",
-      "COG",
-      "SSD",
-      "SDN"
-    ],
+    "borders": ["CMR", "TCD", "COD", "COG", "SSD", "SDN"],
     "timezones": [],
-    "tld": [
-      ".cf"
-    ],
+    "tld": [".cf"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -2025,44 +1898,25 @@
         "longitude": "15.40680790"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "French",
-      "Kikongo",
-      "Lingala"
-    ],
+    "languages": ["French", "Kikongo", "Lingala"],
     "capital": "Brazzaville",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": -1,
     "longitude": 15,
-    "latlng": [
-      -1,
-      15
-    ],
+    "latlng": [-1, 15],
     "area": 342000,
     "population": null,
-    "countryCallingCodes": [
-      "+242"
-    ],
+    "countryCallingCodes": ["+242"],
     "ioc": "CGO",
-    "borders": [
-      "AGO",
-      "CMR",
-      "CAF",
-      "COD",
-      "GAB"
-    ],
+    "borders": ["AGO", "CMR", "CAF", "COD", "GAB"],
     "timezones": [],
-    "tld": [
-      ".cg"
-    ],
+    "tld": [".cg"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -2349,42 +2203,25 @@
         "longitude": "-3.41955270"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Yamoussoukro",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 8,
     "longitude": -5,
-    "latlng": [
-      8,
-      -5
-    ],
+    "latlng": [8, -5],
     "area": 322463,
     "population": null,
-    "countryCallingCodes": [
-      "+225"
-    ],
+    "countryCallingCodes": ["+225"],
     "ioc": "CIV",
-    "borders": [
-      "BFA",
-      "GHA",
-      "GIN",
-      "LBR",
-      "MLI"
-    ],
+    "borders": ["BFA", "GHA", "GIN", "LBR", "MLI"],
     "timezones": [],
-    "tld": [
-      ".ci"
-    ],
+    "tld": [".ci"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -2509,44 +2346,25 @@
         "longitude": "-95.67059870"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "English",
-      "French"
-    ],
+    "languages": ["English", "French"],
     "capital": "Yaoundé",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 6,
     "longitude": 12,
-    "latlng": [
-      6,
-      12
-    ],
+    "latlng": [6, 12],
     "area": 475442,
     "population": null,
-    "countryCallingCodes": [
-      "+237"
-    ],
+    "countryCallingCodes": ["+237"],
     "ioc": "CMR",
-    "borders": [
-      "CAF",
-      "TCD",
-      "COG",
-      "GNQ",
-      "GAB",
-      "NGA"
-    ],
+    "borders": ["CAF", "TCD", "COG", "GNQ", "GAB", "NGA"],
     "timezones": [],
-    "tld": [
-      ".cm"
-    ],
+    "tld": [".cm"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -2785,36 +2603,25 @@
         "longitude": "-24.35494200"
       }
     ],
-    "currencies": [
-      "CVE"
-    ],
+    "currencies": ["CVE"],
     "currencyName": "Cape Verde escudo",
     "currency": "CVE",
     "currencySymbol": "CVE",
-    "languages": [
-      "Portuguese"
-    ],
+    "languages": ["Portuguese"],
     "capital": "Praia",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 16,
     "longitude": -24,
-    "latlng": [
-      16,
-      -24
-    ],
+    "latlng": [16, -24],
     "area": 4033,
     "population": null,
-    "countryCallingCodes": [
-      "+238"
-    ],
+    "countryCallingCodes": ["+238"],
     "ioc": "CPV",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".cv"
-    ],
+    "tld": [".cv"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -2895,41 +2702,25 @@
         "longitude": "42.39383750"
       }
     ],
-    "currencies": [
-      "DJF"
-    ],
+    "currencies": ["DJF"],
     "currencyName": "Djiboutian franc",
     "currency": "DJF",
     "currencySymbol": "DJF",
-    "languages": [
-      "Arabic",
-      "French"
-    ],
+    "languages": ["Arabic", "French"],
     "capital": "Djibouti",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 11.5,
     "longitude": 43,
-    "latlng": [
-      11.5,
-      43
-    ],
+    "latlng": [11.5, 43],
     "area": 23200,
     "population": null,
-    "countryCallingCodes": [
-      "+253"
-    ],
+    "countryCallingCodes": ["+253"],
     "ioc": "DJI",
-    "borders": [
-      "ERI",
-      "ETH",
-      "SOM"
-    ],
+    "borders": ["ERI", "ETH", "SOM"],
     "timezones": [],
-    "tld": [
-      ".dj"
-    ],
+    "tld": [".dj"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -3494,45 +3285,25 @@
         "longitude": "7.95928630"
       }
     ],
-    "currencies": [
-      "DZD"
-    ],
+    "currencies": ["DZD"],
     "currencyName": "Algerian dinar",
     "currency": "DZD",
     "currencySymbol": "DZD",
-    "languages": [
-      "Arabic"
-    ],
+    "languages": ["Arabic"],
     "capital": "Algiers",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 28,
     "longitude": 3,
-    "latlng": [
-      28,
-      3
-    ],
+    "latlng": [28, 3],
     "area": 2381741,
     "population": null,
-    "countryCallingCodes": [
-      "+213"
-    ],
+    "countryCallingCodes": ["+213"],
     "ioc": "ALG",
-    "borders": [
-      "TUN",
-      "LBY",
-      "NER",
-      "ESH",
-      "MRT",
-      "MLI",
-      "MAR"
-    ],
+    "borders": ["TUN", "LBY", "NER", "ESH", "MRT", "MLI", "MAR"],
     "timezones": [],
-    "tld": [
-      ".dz",
-      "الجزائر."
-    ],
+    "tld": [".dz", "الجزائر."],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -3835,40 +3606,25 @@
         "longitude": "32.17460500"
       }
     ],
-    "currencies": [
-      "EGP"
-    ],
+    "currencies": ["EGP"],
     "currencyName": "Egyptian pound",
     "currency": "EGP",
     "currencySymbol": "£",
-    "languages": [
-      "Arabic"
-    ],
+    "languages": ["Arabic"],
     "capital": "Cairo",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 27,
     "longitude": 30,
-    "latlng": [
-      27,
-      30
-    ],
+    "latlng": [27, 30],
     "area": 1002450,
     "population": null,
-    "countryCallingCodes": [
-      "+20"
-    ],
+    "countryCallingCodes": ["+20"],
     "ioc": "EGY",
-    "borders": [
-      "LBY",
-      "SDN"
-    ],
+    "borders": ["LBY", "SDN"],
     "timezones": [],
-    "tld": [
-      ".eg",
-      ".مصر"
-    ],
+    "tld": [".eg", ".مصر"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -3912,42 +3668,25 @@
       }
     ],
     "states": [],
-    "currencies": [
-      "MAD"
-    ],
+    "currencies": ["MAD"],
     "currencyName": "Moroccan dirham",
     "currency": "MAD",
     "currencySymbol": "MAD",
-    "languages": [
-      "Berber",
-      "Hassaniya",
-      "Spanish"
-    ],
+    "languages": ["Berber", "Hassaniya", "Spanish"],
     "capital": "El Aaiún",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 24.5,
     "longitude": -13,
-    "latlng": [
-      24.5,
-      -13
-    ],
+    "latlng": [24.5, -13],
     "area": 266000,
     "population": null,
-    "countryCallingCodes": [
-      "+212"
-    ],
+    "countryCallingCodes": ["+212"],
     "ioc": "",
-    "borders": [
-      "DZA",
-      "MRT",
-      "MAR"
-    ],
+    "borders": ["DZA", "MRT", "MAR"],
     "timezones": [],
-    "tld": [
-      ".eh"
-    ],
+    "tld": [".eh"],
     "unMember": false,
     "independent": null,
     "landlocked": false
@@ -4032,42 +3771,25 @@
         "longitude": "41.76064720"
       }
     ],
-    "currencies": [
-      "ERN"
-    ],
+    "currencies": ["ERN"],
     "currencyName": "Eritrean nakfa",
     "currency": "ERN",
     "currencySymbol": "ERN",
-    "languages": [
-      "Arabic",
-      "English",
-      "Tigrinya"
-    ],
+    "languages": ["Arabic", "English", "Tigrinya"],
     "capital": "Asmara",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 15,
     "longitude": 39,
-    "latlng": [
-      15,
-      39
-    ],
+    "latlng": [15, 39],
     "area": 117600,
     "population": null,
-    "countryCallingCodes": [
-      "+291"
-    ],
+    "countryCallingCodes": ["+291"],
     "ioc": "ERI",
-    "borders": [
-      "DJI",
-      "ETH",
-      "SDN"
-    ],
+    "borders": ["DJI", "ETH", "SDN"],
     "timezones": [],
-    "tld": [
-      ".er"
-    ],
+    "tld": [".er"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -4202,43 +3924,25 @@
         "longitude": "38.31657250"
       }
     ],
-    "currencies": [
-      "ETB"
-    ],
+    "currencies": ["ETB"],
     "currencyName": "Ethiopian birr",
     "currency": "ETB",
     "currencySymbol": "ETB",
-    "languages": [
-      "Amharic"
-    ],
+    "languages": ["Amharic"],
     "capital": "Addis Ababa",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 8,
     "longitude": 38,
-    "latlng": [
-      8,
-      38
-    ],
+    "latlng": [8, 38],
     "area": 1104300,
     "population": null,
-    "countryCallingCodes": [
-      "+251"
-    ],
+    "countryCallingCodes": ["+251"],
     "ioc": "ETH",
-    "borders": [
-      "DJI",
-      "ERI",
-      "KEN",
-      "SOM",
-      "SSD",
-      "SDN"
-    ],
+    "borders": ["DJI", "ERI", "KEN", "SOM", "SSD", "SDN"],
     "timezones": [],
-    "tld": [
-      ".et"
-    ],
+    "tld": [".et"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -4353,40 +4057,25 @@
         "longitude": "11.44669140"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Libreville",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": -1,
     "longitude": 11.75,
-    "latlng": [
-      -1,
-      11.75
-    ],
+    "latlng": [-1, 11.75],
     "area": 267668,
     "population": null,
-    "countryCallingCodes": [
-      "+241"
-    ],
+    "countryCallingCodes": ["+241"],
     "ioc": "GAB",
-    "borders": [
-      "CMR",
-      "COG",
-      "GNQ"
-    ],
+    "borders": ["CMR", "COG", "GNQ"],
     "timezones": [],
-    "tld": [
-      ".ga"
-    ],
+    "tld": [".ga"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -4571,40 +4260,25 @@
         "longitude": "-2.80000000"
       }
     ],
-    "currencies": [
-      "GHS"
-    ],
+    "currencies": ["GHS"],
     "currencyName": "Ghanaian cedi",
     "currency": "GHS",
     "currencySymbol": "GHS",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Accra",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 8,
     "longitude": -2,
-    "latlng": [
-      8,
-      -2
-    ],
+    "latlng": [8, -2],
     "area": 238533,
     "population": null,
-    "countryCallingCodes": [
-      "+233"
-    ],
+    "countryCallingCodes": ["+233"],
     "ioc": "GHA",
-    "borders": [
-      "BFA",
-      "CIV",
-      "TGO"
-    ],
+    "borders": ["BFA", "CIV", "TGO"],
     "timezones": [],
-    "tld": [
-      ".gh"
-    ],
+    "tld": [".gh"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -4689,38 +4363,25 @@
         "longitude": "116.07542880"
       }
     ],
-    "currencies": [
-      "GMD"
-    ],
+    "currencies": ["GMD"],
     "currencyName": "Gambian dalasi",
     "currency": "GMD",
     "currencySymbol": "GMD",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Banjul",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 13.46666666,
     "longitude": -16.56666666,
-    "latlng": [
-      13.46666666,
-      -16.56666666
-    ],
+    "latlng": [13.46666666, -16.56666666],
     "area": 10689,
     "population": null,
-    "countryCallingCodes": [
-      "+220"
-    ],
+    "countryCallingCodes": ["+220"],
     "ioc": "GAM",
-    "borders": [
-      "SEN"
-    ],
+    "borders": ["SEN"],
     "timezones": [],
-    "tld": [
-      ".gm"
-    ],
+    "tld": [".gm"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -5017,43 +4678,25 @@
         "longitude": "-9.25915710"
       }
     ],
-    "currencies": [
-      "GNF"
-    ],
+    "currencies": ["GNF"],
     "currencyName": "Guinean franc",
     "currency": "GNF",
     "currencySymbol": "GNF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Conakry",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 11,
     "longitude": -10,
-    "latlng": [
-      11,
-      -10
-    ],
+    "latlng": [11, -10],
     "area": 245857,
     "population": null,
-    "countryCallingCodes": [
-      "+224"
-    ],
+    "countryCallingCodes": ["+224"],
     "ioc": "GUI",
-    "borders": [
-      "CIV",
-      "GNB",
-      "LBR",
-      "MLI",
-      "SEN",
-      "SLE"
-    ],
+    "borders": ["CIV", "GNB", "LBR", "MLI", "SEN", "SLE"],
     "timezones": [],
-    "tld": [
-      ".gn"
-    ],
+    "tld": [".gn"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -5160,41 +4803,25 @@
         "longitude": "11.07117580"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "French",
-      "Portuguese",
-      "Spanish"
-    ],
+    "languages": ["French", "Portuguese", "Spanish"],
     "capital": "Malabo",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 2,
     "longitude": 10,
-    "latlng": [
-      2,
-      10
-    ],
+    "latlng": [2, 10],
     "area": 28051,
     "population": null,
-    "countryCallingCodes": [
-      "+240"
-    ],
+    "countryCallingCodes": ["+240"],
     "ioc": "GEQ",
-    "borders": [
-      "CMR",
-      "GAB"
-    ],
+    "borders": ["CMR", "GAB"],
     "timezones": [],
-    "tld": [
-      ".gq"
-    ],
+    "tld": [".gq"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -5321,40 +4948,25 @@
         "longitude": "-14.98561760"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "Portuguese",
-      "Upper Guinea Creole"
-    ],
+    "languages": ["Portuguese", "Upper Guinea Creole"],
     "capital": "Bissau",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 12,
     "longitude": -15,
-    "latlng": [
-      12,
-      -15
-    ],
+    "latlng": [12, -15],
     "area": 36125,
     "population": null,
-    "countryCallingCodes": [
-      "+245"
-    ],
+    "countryCallingCodes": ["+245"],
     "ioc": "GBS",
-    "borders": [
-      "GIN",
-      "SEN"
-    ],
+    "borders": ["GIN", "SEN"],
     "timezones": [],
-    "tld": [
-      ".gw"
-    ],
+    "tld": [".gw"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -5382,36 +4994,25 @@
       }
     ],
     "states": [],
-    "currencies": [
-      "USD"
-    ],
+    "currencies": ["USD"],
     "currencyName": "United States dollar",
     "currency": "USD",
     "currencySymbol": "$",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Diego Garcia",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -6,
     "longitude": 71.5,
-    "latlng": [
-      -6,
-      71.5
-    ],
+    "latlng": [-6, 71.5],
     "area": 60,
     "population": null,
-    "countryCallingCodes": [
-      "+246"
-    ],
+    "countryCallingCodes": ["+246"],
     "ioc": "",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".io"
-    ],
+    "tld": [".io"],
     "unMember": false,
     "independent": null,
     "landlocked": false
@@ -5906,43 +5507,25 @@
         "longitude": "35.39050460"
       }
     ],
-    "currencies": [
-      "KES"
-    ],
+    "currencies": ["KES"],
     "currencyName": "Kenyan shilling",
     "currency": "KES",
     "currencySymbol": "KSh",
-    "languages": [
-      "English",
-      "Swahili"
-    ],
+    "languages": ["English", "Swahili"],
     "capital": "Nairobi",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 1,
     "longitude": 38,
-    "latlng": [
-      1,
-      38
-    ],
+    "latlng": [1, 38],
     "area": 580367,
     "population": null,
-    "countryCallingCodes": [
-      "+254"
-    ],
+    "countryCallingCodes": ["+254"],
     "ioc": "KEN",
-    "borders": [
-      "ETH",
-      "SOM",
-      "SSD",
-      "TZA",
-      "UGA"
-    ],
+    "borders": ["ETH", "SOM", "SSD", "TZA", "UGA"],
     "timezones": [],
-    "tld": [
-      ".ke"
-    ],
+    "tld": [".ke"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -5997,38 +5580,25 @@
         "longitude": "43.73340890"
       }
     ],
-    "currencies": [
-      "KMF"
-    ],
+    "currencies": ["KMF"],
     "currencyName": "Comoro franc",
     "currency": "KMF",
     "currencySymbol": "KMF",
-    "languages": [
-      "Arabic",
-      "French",
-      "Comorian"
-    ],
+    "languages": ["Arabic", "French", "Comorian"],
     "capital": "Moroni",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -12.16666666,
     "longitude": 44.25,
-    "latlng": [
-      -12.16666666,
-      44.25
-    ],
+    "latlng": [-12.16666666, 44.25],
     "area": 1862,
     "population": null,
-    "countryCallingCodes": [
-      "+269"
-    ],
+    "countryCallingCodes": ["+269"],
     "ioc": "COM",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".km"
-    ],
+    "tld": [".km"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -6203,40 +5773,25 @@
         "longitude": "-8.66005860"
       }
     ],
-    "currencies": [
-      "LRD"
-    ],
+    "currencies": ["LRD"],
     "currencyName": "Liberian dollar",
     "currency": "LRD",
     "currencySymbol": "$",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Monrovia",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 6.5,
     "longitude": -9.5,
-    "latlng": [
-      6.5,
-      -9.5
-    ],
+    "latlng": [6.5, -9.5],
     "area": 111369,
     "population": null,
-    "countryCallingCodes": [
-      "+231"
-    ],
+    "countryCallingCodes": ["+231"],
     "ioc": "LBR",
-    "borders": [
-      "GIN",
-      "CIV",
-      "SLE"
-    ],
+    "borders": ["GIN", "CIV", "SLE"],
     "timezones": [],
-    "tld": [
-      ".lr"
-    ],
+    "tld": [".lr"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -6361,40 +5916,25 @@
         "longitude": "28.60897520"
       }
     ],
-    "currencies": [
-      "LSL",
-      "ZAR"
-    ],
+    "currencies": ["LSL", "ZAR"],
     "currencyName": "Lesotho loti",
     "currency": "LSL",
     "currencySymbol": "LSL",
-    "languages": [
-      "English",
-      "Sotho"
-    ],
+    "languages": ["English", "Sotho"],
     "capital": "Maseru",
     "region": "Africa",
     "subregion": "Southern Africa",
     "continent": "Africa",
     "latitude": -29.5,
     "longitude": 28.5,
-    "latlng": [
-      -29.5,
-      28.5
-    ],
+    "latlng": [-29.5, 28.5],
     "area": 30355,
     "population": null,
-    "countryCallingCodes": [
-      "+266"
-    ],
+    "countryCallingCodes": ["+266"],
     "ioc": "LES",
-    "borders": [
-      "ZAF"
-    ],
+    "borders": ["ZAF"],
     "timezones": [],
-    "tld": [
-      ".ls"
-    ],
+    "tld": [".ls"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -6633,43 +6173,25 @@
         "longitude": "12.73649620"
       }
     ],
-    "currencies": [
-      "LYD"
-    ],
+    "currencies": ["LYD"],
     "currencyName": "Libyan dinar",
     "currency": "LYD",
     "currencySymbol": "LYD",
-    "languages": [
-      "Arabic"
-    ],
+    "languages": ["Arabic"],
     "capital": "Tripoli",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 25,
     "longitude": 17,
-    "latlng": [
-      25,
-      17
-    ],
+    "latlng": [25, 17],
     "area": 1759540,
     "population": null,
-    "countryCallingCodes": [
-      "+218"
-    ],
+    "countryCallingCodes": ["+218"],
     "ioc": "LBA",
-    "borders": [
-      "DZA",
-      "TCD",
-      "EGY",
-      "NER",
-      "SDN",
-      "TUN"
-    ],
+    "borders": ["DZA", "TCD", "EGY", "NER", "SDN", "TUN"],
     "timezones": [],
-    "tld": [
-      ".ly"
-    ],
+    "tld": [".ly"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -7264,41 +6786,25 @@
         "longitude": "-5.89871390"
       }
     ],
-    "currencies": [
-      "MAD"
-    ],
+    "currencies": ["MAD"],
     "currencyName": "Moroccan dirham",
     "currency": "MAD",
     "currencySymbol": "MAD",
-    "languages": [
-      "Arabic",
-      "Berber"
-    ],
+    "languages": ["Arabic", "Berber"],
     "capital": "Rabat",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 32,
     "longitude": -5,
-    "latlng": [
-      32,
-      -5
-    ],
+    "latlng": [32, -5],
     "area": 446550,
     "population": null,
-    "countryCallingCodes": [
-      "+212"
-    ],
+    "countryCallingCodes": ["+212"],
     "ioc": "MAR",
-    "borders": [
-      "DZA",
-      "ESH"
-    ],
+    "borders": ["DZA", "ESH"],
     "timezones": [],
-    "tld": [
-      ".ma",
-      "المغرب."
-    ],
+    "tld": [".ma", "المغرب."],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -7383,37 +6889,25 @@
         "longitude": "43.68549360"
       }
     ],
-    "currencies": [
-      "MGA"
-    ],
+    "currencies": ["MGA"],
     "currencyName": "Malagasy ariary",
     "currency": "MGA",
     "currencySymbol": "MGA",
-    "languages": [
-      "French",
-      "Malagasy"
-    ],
+    "languages": ["French", "Malagasy"],
     "capital": "Antananarivo",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -20,
     "longitude": 47,
-    "latlng": [
-      -20,
-      47
-    ],
+    "latlng": [-20, 47],
     "area": 587041,
     "population": null,
-    "countryCallingCodes": [
-      "+261"
-    ],
+    "countryCallingCodes": ["+261"],
     "ioc": "MAD",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".mg"
-    ],
+    "tld": [".mg"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -7548,44 +7042,25 @@
         "longitude": "-3.74350900"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Bamako",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 17,
     "longitude": -4,
-    "latlng": [
-      17,
-      -4
-    ],
+    "latlng": [17, -4],
     "area": 1240192,
     "population": null,
-    "countryCallingCodes": [
-      "+223"
-    ],
+    "countryCallingCodes": ["+223"],
     "ioc": "MLI",
-    "borders": [
-      "DZA",
-      "BFA",
-      "GIN",
-      "CIV",
-      "MRT",
-      "NER",
-      "SEN"
-    ],
+    "borders": ["DZA", "BFA", "GIN", "CIV", "MRT", "NER", "SEN"],
     "timezones": [],
-    "tld": [
-      ".ml"
-    ],
+    "tld": [".ml"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -7760,41 +7235,25 @@
         "longitude": "-14.65878210"
       }
     ],
-    "currencies": [
-      "MRO"
-    ],
+    "currencies": ["MRO"],
     "currencyName": "Mauritanian ouguiya",
     "currency": "MRO",
     "currencySymbol": "MRO",
-    "languages": [
-      "Arabic"
-    ],
+    "languages": ["Arabic"],
     "capital": "Nouakchott",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 20,
     "longitude": -12,
-    "latlng": [
-      20,
-      -12
-    ],
+    "latlng": [20, -12],
     "area": 1030700,
     "population": null,
-    "countryCallingCodes": [
-      "+222"
-    ],
+    "countryCallingCodes": ["+222"],
     "ioc": "MTN",
-    "borders": [
-      "DZA",
-      "MLI",
-      "SEN",
-      "ESH"
-    ],
+    "borders": ["DZA", "MLI", "SEN", "ESH"],
     "timezones": [],
-    "tld": [
-      ".mr"
-    ],
+    "tld": [".mr"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -7985,38 +7444,25 @@
         "longitude": "57.49383550"
       }
     ],
-    "currencies": [
-      "MUR"
-    ],
+    "currencies": ["MUR"],
     "currencyName": "Mauritian rupee",
     "currency": "MUR",
     "currencySymbol": "₨",
-    "languages": [
-      "English",
-      "French",
-      "Mauritian Creole"
-    ],
+    "languages": ["English", "French", "Mauritian Creole"],
     "capital": "Port Louis",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -20.28333333,
     "longitude": 57.55,
-    "latlng": [
-      -20.28333333,
-      57.55
-    ],
+    "latlng": [-20.28333333, 57.55],
     "area": 2040,
     "population": null,
-    "countryCallingCodes": [
-      "+230"
-    ],
+    "countryCallingCodes": ["+230"],
     "ioc": "MRI",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".mu"
-    ],
+    "tld": [".mu"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -8329,41 +7775,25 @@
         "longitude": "35.33565180"
       }
     ],
-    "currencies": [
-      "MWK"
-    ],
+    "currencies": ["MWK"],
     "currencyName": "Malawian kwacha",
     "currency": "MWK",
     "currencySymbol": "MWK",
-    "languages": [
-      "English",
-      "Chewa"
-    ],
+    "languages": ["English", "Chewa"],
     "capital": "Lilongwe",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -13.5,
     "longitude": 34,
-    "latlng": [
-      -13.5,
-      34
-    ],
+    "latlng": [-13.5, 34],
     "area": 118484,
     "population": null,
-    "countryCallingCodes": [
-      "+265"
-    ],
+    "countryCallingCodes": ["+265"],
     "ioc": "MAW",
-    "borders": [
-      "MOZ",
-      "TZA",
-      "ZMB"
-    ],
+    "borders": ["MOZ", "TZA", "ZMB"],
     "timezones": [],
-    "tld": [
-      ".mw"
-    ],
+    "tld": [".mw"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -8498,43 +7928,25 @@
         "longitude": "36.60939260"
       }
     ],
-    "currencies": [
-      "MZN"
-    ],
+    "currencies": ["MZN"],
     "currencyName": "Mozambican metical",
     "currency": "MZN",
     "currencySymbol": "MT",
-    "languages": [
-      "Portuguese"
-    ],
+    "languages": ["Portuguese"],
     "capital": "Maputo",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -18.25,
     "longitude": 35,
-    "latlng": [
-      -18.25,
-      35
-    ],
+    "latlng": [-18.25, 35],
     "area": 801590,
     "population": null,
-    "countryCallingCodes": [
-      "+258"
-    ],
+    "countryCallingCodes": ["+258"],
     "ioc": "MOZ",
-    "borders": [
-      "MWI",
-      "ZAF",
-      "SWZ",
-      "TZA",
-      "ZMB",
-      "ZWE"
-    ],
+    "borders": ["MWI", "ZAF", "SWZ", "TZA", "ZMB", "ZWE"],
     "timezones": [],
-    "tld": [
-      ".mz"
-    ],
+    "tld": [".mz"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -8699,10 +8111,7 @@
         "longitude": "23.95364660"
       }
     ],
-    "currencies": [
-      "NAD",
-      "ZAR"
-    ],
+    "currencies": ["NAD", "ZAR"],
     "currencyName": "Namibian dollar",
     "currency": "NAD",
     "currencySymbol": "$",
@@ -8723,26 +8132,14 @@
     "continent": "Africa",
     "latitude": -22,
     "longitude": 17,
-    "latlng": [
-      -22,
-      17
-    ],
+    "latlng": [-22, 17],
     "area": 825615,
     "population": null,
-    "countryCallingCodes": [
-      "+264"
-    ],
+    "countryCallingCodes": ["+264"],
     "ioc": "NAM",
-    "borders": [
-      "AGO",
-      "BWA",
-      "ZAF",
-      "ZMB"
-    ],
+    "borders": ["AGO", "BWA", "ZAF", "ZMB"],
     "timezones": [],
-    "tld": [
-      ".na"
-    ],
+    "tld": [".na"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -8841,44 +8238,25 @@
         "longitude": "10.26001250"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Niamey",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 16,
     "longitude": 8,
-    "latlng": [
-      16,
-      8
-    ],
+    "latlng": [16, 8],
     "area": 1267000,
     "population": null,
-    "countryCallingCodes": [
-      "+227"
-    ],
+    "countryCallingCodes": ["+227"],
     "ioc": "NIG",
-    "borders": [
-      "DZA",
-      "BEN",
-      "BFA",
-      "TCD",
-      "LBY",
-      "MLI",
-      "NGA"
-    ],
+    "borders": ["DZA", "BEN", "BFA", "TCD", "LBY", "MLI", "NGA"],
     "timezones": [],
-    "tld": [
-      ".ne"
-    ],
+    "tld": [".ne"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -9273,41 +8651,25 @@
         "longitude": "6.22358190"
       }
     ],
-    "currencies": [
-      "NGN"
-    ],
+    "currencies": ["NGN"],
     "currencyName": "Nigerian naira",
     "currency": "NGN",
     "currencySymbol": "₦",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Abuja",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 10,
     "longitude": 8,
-    "latlng": [
-      10,
-      8
-    ],
+    "latlng": [10, 8],
     "area": 923768,
     "population": null,
-    "countryCallingCodes": [
-      "+234"
-    ],
+    "countryCallingCodes": ["+234"],
     "ioc": "NGR",
-    "borders": [
-      "BEN",
-      "CMR",
-      "TCD",
-      "NER"
-    ],
+    "borders": ["BEN", "CMR", "TCD", "NER"],
     "timezones": [],
-    "tld": [
-      ".ng"
-    ],
+    "tld": [".ng"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -9334,36 +8696,25 @@
       }
     ],
     "states": [],
-    "currencies": [
-      "EUR"
-    ],
+    "currencies": ["EUR"],
     "currencyName": "Euro",
     "currency": "EUR",
     "currencySymbol": "€",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Saint-Denis",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -21.15,
     "longitude": 55.5,
-    "latlng": [
-      -21.15,
-      55.5
-    ],
+    "latlng": [-21.15, 55.5],
     "area": 2511,
     "population": null,
-    "countryCallingCodes": [
-      "+262"
-    ],
+    "countryCallingCodes": ["+262"],
     "ioc": "",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".re"
-    ],
+    "tld": [".re"],
     "unMember": false,
     "independent": null,
     "landlocked": false
@@ -9438,43 +8789,25 @@
         "longitude": null
       }
     ],
-    "currencies": [
-      "RWF"
-    ],
+    "currencies": ["RWF"],
     "currencyName": "Rwandan franc",
     "currency": "RWF",
     "currencySymbol": "RWF",
-    "languages": [
-      "English",
-      "French",
-      "Kinyarwanda"
-    ],
+    "languages": ["English", "French", "Kinyarwanda"],
     "capital": "Kigali",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -2,
     "longitude": 30,
-    "latlng": [
-      -2,
-      30
-    ],
+    "latlng": [-2, 30],
     "area": 26338,
     "population": null,
-    "countryCallingCodes": [
-      "+250"
-    ],
+    "countryCallingCodes": ["+250"],
     "ioc": "RWA",
-    "borders": [
-      "BDI",
-      "COD",
-      "TZA",
-      "UGA"
-    ],
+    "borders": ["BDI", "COD", "TZA", "UGA"],
     "timezones": [],
-    "tld": [
-      ".rw"
-    ],
+    "tld": [".rw"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -9743,38 +9076,25 @@
         "longitude": "-1.22177270"
       }
     ],
-    "currencies": [
-      "SCR"
-    ],
+    "currencies": ["SCR"],
     "currencyName": "Seychelles rupee",
     "currency": "SCR",
     "currencySymbol": "₨",
-    "languages": [
-      "Seychellois Creole",
-      "English",
-      "French"
-    ],
+    "languages": ["Seychellois Creole", "English", "French"],
     "capital": "Victoria",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -4.58333333,
     "longitude": 55.66666666,
-    "latlng": [
-      -4.58333333,
-      55.66666666
-    ],
+    "latlng": [-4.58333333, 55.66666666],
     "area": 452,
     "population": null,
-    "countryCallingCodes": [
-      "+248"
-    ],
+    "countryCallingCodes": ["+248"],
     "ioc": "SEY",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".sc"
-    ],
+    "tld": [".sc"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -9979,45 +9299,25 @@
         "longitude": "31.46153000"
       }
     ],
-    "currencies": [
-      "SDG"
-    ],
+    "currencies": ["SDG"],
     "currencyName": "Sudanese pound",
     "currency": "SDG",
     "currencySymbol": "SDG",
-    "languages": [
-      "Arabic",
-      "English"
-    ],
+    "languages": ["Arabic", "English"],
     "capital": "Khartoum",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 15,
     "longitude": 30,
-    "latlng": [
-      15,
-      30
-    ],
+    "latlng": [15, 30],
     "area": 1886068,
     "population": null,
-    "countryCallingCodes": [
-      "+249"
-    ],
+    "countryCallingCodes": ["+249"],
     "ioc": "SUD",
-    "borders": [
-      "CAF",
-      "TCD",
-      "EGY",
-      "ERI",
-      "ETH",
-      "LBY",
-      "SSD"
-    ],
+    "borders": ["CAF", "TCD", "EGY", "ERI", "ETH", "LBY", "SSD"],
     "timezones": [],
-    "tld": [
-      ".sd"
-    ],
+    "tld": [".sd"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -10053,37 +9353,25 @@
       }
     ],
     "states": [],
-    "currencies": [
-      "SHP"
-    ],
+    "currencies": ["SHP"],
     "currencyName": "Saint Helena pound",
     "currency": "SHP",
     "currencySymbol": "£",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Jamestown",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": -15.95,
     "longitude": -5.72,
-    "latlng": [
-      -15.95,
-      -5.72
-    ],
+    "latlng": [-15.95, -5.72],
     "area": 394,
     "population": null,
-    "countryCallingCodes": [
-      "+290"
-    ],
+    "countryCallingCodes": ["+290"],
     "ioc": "",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".sh",
-      ".ac"
-    ],
+    "tld": [".sh", ".ac"],
     "unMember": false,
     "independent": null,
     "landlocked": false
@@ -10148,39 +9436,25 @@
         "longitude": "-80.24554440"
       }
     ],
-    "currencies": [
-      "SLL"
-    ],
+    "currencies": ["SLL"],
     "currencyName": "Sierra Leonean leone",
     "currency": "SLL",
     "currencySymbol": "SLL",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Freetown",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 8.5,
     "longitude": -11.5,
-    "latlng": [
-      8.5,
-      -11.5
-    ],
+    "latlng": [8.5, -11.5],
     "area": 71740,
     "population": null,
-    "countryCallingCodes": [
-      "+232"
-    ],
+    "countryCallingCodes": ["+232"],
     "ioc": "SLE",
-    "borders": [
-      "GIN",
-      "LBR"
-    ],
+    "borders": ["GIN", "LBR"],
     "timezones": [],
-    "tld": [
-      ".sl"
-    ],
+    "tld": [".sl"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -10345,42 +9619,25 @@
         "longitude": "-16.26398250"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Dakar",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 14,
     "longitude": -14,
-    "latlng": [
-      14,
-      -14
-    ],
+    "latlng": [14, -14],
     "area": 196722,
     "population": null,
-    "countryCallingCodes": [
-      "+221"
-    ],
+    "countryCallingCodes": ["+221"],
     "ioc": "SEN",
-    "borders": [
-      "GMB",
-      "GIN",
-      "GNB",
-      "MLI",
-      "MRT"
-    ],
+    "borders": ["GMB", "GIN", "GNB", "MLI", "MRT"],
     "timezones": [],
-    "tld": [
-      ".sn"
-    ],
+    "tld": [".sn"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -10573,41 +9830,25 @@
         "longitude": "45.29938620"
       }
     ],
-    "currencies": [
-      "SOS"
-    ],
+    "currencies": ["SOS"],
     "currencyName": "Somali shilling",
     "currency": "SOS",
     "currencySymbol": "S",
-    "languages": [
-      "Arabic",
-      "Somali"
-    ],
+    "languages": ["Arabic", "Somali"],
     "capital": "Mogadishu",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 10,
     "longitude": 49,
-    "latlng": [
-      10,
-      49
-    ],
+    "latlng": [10, 49],
     "area": 637657,
     "population": null,
-    "countryCallingCodes": [
-      "+252"
-    ],
+    "countryCallingCodes": ["+252"],
     "ioc": "SOM",
-    "borders": [
-      "DJI",
-      "ETH",
-      "KEN"
-    ],
+    "borders": ["DJI", "ETH", "KEN"],
     "timezones": [],
-    "tld": [
-      ".so"
-    ],
+    "tld": [".so"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -10732,43 +9973,25 @@
         "longitude": "28.29943500"
       }
     ],
-    "currencies": [
-      "SSP"
-    ],
+    "currencies": ["SSP"],
     "currencyName": "South Sudanese pound",
     "currency": "SSP",
     "currencySymbol": "SSP",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Juba",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 7,
     "longitude": 30,
-    "latlng": [
-      7,
-      30
-    ],
+    "latlng": [7, 30],
     "area": 619745,
     "population": null,
-    "countryCallingCodes": [
-      "+211"
-    ],
+    "countryCallingCodes": ["+211"],
     "ioc": "SSD",
-    "borders": [
-      "CAF",
-      "COD",
-      "ETH",
-      "KEN",
-      "SDN",
-      "UGA"
-    ],
+    "borders": ["CAF", "COD", "ETH", "KEN", "SDN", "UGA"],
     "timezones": [],
-    "tld": [
-      ".ss"
-    ],
+    "tld": [".ss"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -10813,36 +10036,25 @@
         "longitude": "6.73334300"
       }
     ],
-    "currencies": [
-      "STD"
-    ],
+    "currencies": ["STD"],
     "currencyName": "São Tomé and Príncipe dobra",
     "currency": "STD",
     "currencySymbol": "STD",
-    "languages": [
-      "Portuguese"
-    ],
+    "languages": ["Portuguese"],
     "capital": "São Tomé",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 1,
     "longitude": 7,
-    "latlng": [
-      1,
-      7
-    ],
+    "latlng": [1, 7],
     "area": 964,
     "population": null,
-    "countryCallingCodes": [
-      "+239"
-    ],
+    "countryCallingCodes": ["+239"],
     "ioc": "STP",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".st"
-    ],
+    "tld": [".st"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -10907,40 +10119,25 @@
         "longitude": "31.35416310"
       }
     ],
-    "currencies": [
-      "SZL"
-    ],
+    "currencies": ["SZL"],
     "currencyName": "Swazi lilangeni",
     "currency": "SZL",
     "currencySymbol": "SZL",
-    "languages": [
-      "English",
-      "Swazi"
-    ],
+    "languages": ["English", "Swazi"],
     "capital": "Lobamba",
     "region": "Africa",
     "subregion": "Southern Africa",
     "continent": "Africa",
     "latitude": -26.5,
     "longitude": 31.5,
-    "latlng": [
-      -26.5,
-      31.5
-    ],
+    "latlng": [-26.5, 31.5],
     "area": 17364,
     "population": null,
-    "countryCallingCodes": [
-      "+268"
-    ],
+    "countryCallingCodes": ["+268"],
     "ioc": "SWZ",
-    "borders": [
-      "MOZ",
-      "ZAF"
-    ],
+    "borders": ["MOZ", "ZAF"],
     "timezones": [],
-    "tld": [
-      ".sz"
-    ],
+    "tld": [".sz"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -11191,44 +10388,25 @@
         "longitude": "21.47528510"
       }
     ],
-    "currencies": [
-      "XAF"
-    ],
+    "currencies": ["XAF"],
     "currencyName": "CFA franc BEAC",
     "currency": "XAF",
     "currencySymbol": "XAF",
-    "languages": [
-      "Arabic",
-      "French"
-    ],
+    "languages": ["Arabic", "French"],
     "capital": "N'Djamena",
     "region": "Africa",
     "subregion": "Middle Africa",
     "continent": "Africa",
     "latitude": 15,
     "longitude": 19,
-    "latlng": [
-      15,
-      19
-    ],
+    "latlng": [15, 19],
     "area": 1284000,
     "population": null,
-    "countryCallingCodes": [
-      "+235"
-    ],
+    "countryCallingCodes": ["+235"],
     "ioc": "CHA",
-    "borders": [
-      "CMR",
-      "CAF",
-      "LBY",
-      "NER",
-      "NGA",
-      "SDN"
-    ],
+    "borders": ["CMR", "CAF", "LBY", "NER", "NGA", "SDN"],
     "timezones": [],
-    "tld": [
-      ".td"
-    ],
+    "tld": [".td"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -11303,40 +10481,25 @@
         "longitude": "0.52578230"
       }
     ],
-    "currencies": [
-      "XOF"
-    ],
+    "currencies": ["XOF"],
     "currencyName": "CFA franc BCEAO",
     "currency": "XOF",
     "currencySymbol": "XOF",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Lomé",
     "region": "Africa",
     "subregion": "Western Africa",
     "continent": "Africa",
     "latitude": 8,
     "longitude": 1.16666666,
-    "latlng": [
-      8,
-      1.16666666
-    ],
+    "latlng": [8, 1.16666666],
     "area": 56785,
     "population": null,
-    "countryCallingCodes": [
-      "+228"
-    ],
+    "countryCallingCodes": ["+228"],
     "ioc": "TOG",
-    "borders": [
-      "BEN",
-      "BFA",
-      "GHA"
-    ],
+    "borders": ["BEN", "BFA", "GHA"],
     "timezones": [],
-    "tld": [
-      ".tg"
-    ],
+    "tld": [".tg"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -11591,39 +10754,25 @@
         "longitude": "10.14231720"
       }
     ],
-    "currencies": [
-      "TND"
-    ],
+    "currencies": ["TND"],
     "currencyName": "Tunisian dinar",
     "currency": "TND",
     "currencySymbol": "TND",
-    "languages": [
-      "Arabic"
-    ],
+    "languages": ["Arabic"],
     "capital": "Tunis",
     "region": "Africa",
     "subregion": "Northern Africa",
     "continent": "Africa",
     "latitude": 34,
     "longitude": 9,
-    "latlng": [
-      34,
-      9
-    ],
+    "latlng": [34, 9],
     "area": 163610,
     "population": null,
-    "countryCallingCodes": [
-      "+216"
-    ],
+    "countryCallingCodes": ["+216"],
     "ioc": "TUN",
-    "borders": [
-      "DZA",
-      "LBY"
-    ],
+    "borders": ["DZA", "LBY"],
     "timezones": [],
-    "tld": [
-      ".tn"
-    ],
+    "tld": [".tn"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -11938,46 +11087,25 @@
         "longitude": "39.25832930"
       }
     ],
-    "currencies": [
-      "TZS"
-    ],
+    "currencies": ["TZS"],
     "currencyName": "Tanzanian shilling",
     "currency": "TZS",
     "currencySymbol": "TSh",
-    "languages": [
-      "English",
-      "Swahili"
-    ],
+    "languages": ["English", "Swahili"],
     "capital": "Dodoma",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -6,
     "longitude": 35,
-    "latlng": [
-      -6,
-      35
-    ],
+    "latlng": [-6, 35],
     "area": 945087,
     "population": null,
-    "countryCallingCodes": [
-      "+255"
-    ],
+    "countryCallingCodes": ["+255"],
     "ioc": "TAN",
-    "borders": [
-      "BDI",
-      "COD",
-      "KEN",
-      "MWI",
-      "MOZ",
-      "RWA",
-      "UGA",
-      "ZMB"
-    ],
+    "borders": ["BDI", "COD", "KEN", "MWI", "MOZ", "RWA", "UGA", "ZMB"],
     "timezones": [],
-    "tld": [
-      ".tz"
-    ],
+    "tld": [".tz"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -13072,43 +12200,25 @@
         "longitude": "30.94173680"
       }
     ],
-    "currencies": [
-      "UGX"
-    ],
+    "currencies": ["UGX"],
     "currencyName": "Ugandan shilling",
     "currency": "UGX",
     "currencySymbol": "USh",
-    "languages": [
-      "English",
-      "Swahili"
-    ],
+    "languages": ["English", "Swahili"],
     "capital": "Kampala",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": 1,
     "longitude": 32,
-    "latlng": [
-      1,
-      32
-    ],
+    "latlng": [1, 32],
     "area": 241550,
     "population": null,
-    "countryCallingCodes": [
-      "+256"
-    ],
+    "countryCallingCodes": ["+256"],
     "ioc": "UGA",
-    "borders": [
-      "COD",
-      "KEN",
-      "RWA",
-      "SSD",
-      "TZA"
-    ],
+    "borders": ["COD", "KEN", "RWA", "SSD", "TZA"],
     "timezones": [],
-    "tld": [
-      ".ug"
-    ],
+    "tld": [".ug"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -13200,36 +12310,25 @@
       }
     ],
     "states": [],
-    "currencies": [
-      "EUR"
-    ],
+    "currencies": ["EUR"],
     "currencyName": "Euro",
     "currency": "EUR",
     "currencySymbol": "€",
-    "languages": [
-      "French"
-    ],
+    "languages": ["French"],
     "capital": "Mamoudzou",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -12.83333333,
     "longitude": 45.16666666,
-    "latlng": [
-      -12.83333333,
-      45.16666666
-    ],
+    "latlng": [-12.83333333, 45.16666666],
     "area": 374,
     "population": null,
-    "countryCallingCodes": [
-      "+262"
-    ],
+    "countryCallingCodes": ["+262"],
     "ioc": "",
     "borders": [],
     "timezones": [],
-    "tld": [
-      ".yt"
-    ],
+    "tld": [".yt"],
     "unMember": false,
     "independent": null,
     "landlocked": false
@@ -13344,9 +12443,7 @@
         "longitude": "21.85685860"
       }
     ],
-    "currencies": [
-      "ZAR"
-    ],
+    "currencies": ["ZAR"],
     "currencyName": "South African rand",
     "currency": "ZAR",
     "currencySymbol": "R",
@@ -13369,28 +12466,14 @@
     "continent": "Africa",
     "latitude": -29,
     "longitude": 24,
-    "latlng": [
-      -29,
-      24
-    ],
+    "latlng": [-29, 24],
     "area": 1221037,
     "population": null,
-    "countryCallingCodes": [
-      "+27"
-    ],
+    "countryCallingCodes": ["+27"],
     "ioc": "RSA",
-    "borders": [
-      "BWA",
-      "LSO",
-      "MOZ",
-      "NAM",
-      "SWZ",
-      "ZWE"
-    ],
+    "borders": ["BWA", "LSO", "MOZ", "NAM", "SWZ", "ZWE"],
     "timezones": [],
-    "tld": [
-      ".za"
-    ],
+    "tld": [".za"],
     "unMember": true,
     "independent": true,
     "landlocked": false
@@ -13515,45 +12598,25 @@
         "longitude": "80.00877460"
       }
     ],
-    "currencies": [
-      "ZMW"
-    ],
+    "currencies": ["ZMW"],
     "currencyName": "Zambian kwacha",
     "currency": "ZMW",
     "currencySymbol": "ZMW",
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "capital": "Lusaka",
     "region": "Africa",
     "subregion": "Eastern Africa",
     "continent": "Africa",
     "latitude": -15,
     "longitude": 30,
-    "latlng": [
-      -15,
-      30
-    ],
+    "latlng": [-15, 30],
     "area": 752612,
     "population": null,
-    "countryCallingCodes": [
-      "+260"
-    ],
+    "countryCallingCodes": ["+260"],
     "ioc": "ZAM",
-    "borders": [
-      "AGO",
-      "BWA",
-      "COD",
-      "MWI",
-      "MOZ",
-      "NAM",
-      "TZA",
-      "ZWE"
-    ],
+    "borders": ["AGO", "BWA", "COD", "MWI", "MOZ", "NAM", "TZA", "ZWE"],
     "timezones": [],
-    "tld": [
-      ".zm"
-    ],
+    "tld": [".zm"],
     "unMember": true,
     "independent": true,
     "landlocked": true
@@ -13678,13 +12741,7 @@
         "longitude": "29.60354950"
       }
     ],
-    "currencies": [
-      "USD",
-      "ZAR",
-      "BWP",
-      "GBP",
-      "EUR"
-    ],
+    "currencies": ["USD", "ZAR", "BWP", "GBP", "EUR"],
     "currencyName": "United States dollar",
     "currency": "USD",
     "currencySymbol": "$",
@@ -13711,26 +12768,14 @@
     "continent": "Africa",
     "latitude": -20,
     "longitude": 30,
-    "latlng": [
-      -20,
-      30
-    ],
+    "latlng": [-20, 30],
     "area": 390757,
     "population": null,
-    "countryCallingCodes": [
-      "+263"
-    ],
+    "countryCallingCodes": ["+263"],
     "ioc": "ZIM",
-    "borders": [
-      "BWA",
-      "MOZ",
-      "ZAF",
-      "ZMB"
-    ],
+    "borders": ["BWA", "MOZ", "ZAF", "ZMB"],
     "timezones": [],
-    "tld": [
-      ".zw"
-    ],
+    "tld": [".zw"],
     "unMember": true,
     "independent": true,
     "landlocked": true
