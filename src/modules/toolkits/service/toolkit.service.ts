@@ -34,7 +34,7 @@ export class ToolkitService {
   // Asset paths
   private readonly logoPath = path.join(
     process.cwd(),
-    'assets/withinafricalogo.jpg',
+    'src/assets/withinafricalogo.png',
   );
   private readonly flagsDir = path.join(process.cwd(), 'assets/flags');
 
@@ -138,11 +138,16 @@ export class ToolkitService {
           height: logoHeight,
           fit: [logoWidth, logoHeight],
         });
+        console.log('Logo loaded successfully from:', this.logoPath);
       } else {
         this.addTextLogo(doc, x, y, color, logoWidth, logoHeight);
+        console.warn(
+          'Logo file not found, using text fallback:',
+          this.logoPath,
+        );
       }
     } catch (error) {
-      console.warn('Logo loading failed, using text fallback:', error);
+      console.log('Logo loading failed, using text fallback:', error);
       this.addTextLogo(doc, x, y, color, logoWidth, logoHeight);
     }
   }
