@@ -325,11 +325,11 @@ export class ToolkitService {
 
     doc.rect(0, 0, doc.page.width, doc.page.height).fill(coverGradient);
 
-    // WithinAfrica logo area - BLACK logo without background
-    this.addLogo(doc, 50, 50, this.colors.black, 130, 45);
+    // WithinAfrica logo area - moved down from corner (was 50, 50)
+    this.addLogo(doc, 50, 80, this.colors.white, 130, 45);
 
-    // Country flag (moved further from corners)
-    await this.addFlag(doc, doc.page.width - 90, 50, toolkit.country, 35, 22);
+    // Country flag - moved down from corner (was doc.page.width - 90, 50)
+    await this.addFlag(doc, doc.page.width - 90, 80, toolkit.country, 35, 22);
 
     // Main title section (moved down more)
     const titleY = 280;
