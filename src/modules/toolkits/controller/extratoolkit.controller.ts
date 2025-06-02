@@ -59,4 +59,19 @@ async getTimezone(
     );
     return BaseResponse.successResponse(result, 'Currency converted');
   }
+
+  @Get('planner/converted-budget')
+async getConvertedBudgetPerDay(
+  @Query('passport') passportCountryCode: string,
+  @Query('destination') destinationCountryCode: string,
+  @Query('people') people?: string,
+) {
+  const result = await this.extraToolkitService.getConvertedBudgetPerDay({
+    passportCountryCode,
+    destinationCountryCode,
+    people: people ? parseInt(people, 10) : 0,
+  });
+  return BaseResponse.successResponse(result, 'Budget per day calculated');
+}
+
 }

@@ -6,7 +6,7 @@ import {
 } from 'src/libs/common/helpers/util';
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap } from 'src/libs/common/helpers/util';
+import { countryToCurrencyMap, countryMetaMap } from 'src/libs/common/helpers/util';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -129,6 +129,77 @@ export class ExtraToolkitService {
         icon: data.current.condition.icon,
       };
     } catch (error) {
+      handleErrorCatch(error);
+    }
+  }
+
+  async getConvertedBudgetPerDay(params: {
+    passportCountryCode: string;
+    destinationCountryCode: string;
+    people?: number;
+  }) {
+    try {
+      const {
+        passportCountryCode,
+        destinationCountryCode,
+        people = 0, // default to 0 if not provided
+      } = params;
+  
+      const passportCode = passportCountryCode.trim().toUpperCase();
+      const destinationCode = destinationCountryCode.trim().toUpperCase();
+  
+      
+      const destinationMeta = countryMetaMap[destinationCode];
+      if (!destinationMeta) {
+        throw new Error(`Unsupported destination country: ${destinationCode}`);
+      }
+  
+      const destinationCurrency = countryToCurrencyMap[destinationCode];
+      const passportCurrency = countryToCurrencyMap[passportCode];
+  
+      if (!destinationCurrency || !passportCurrency) {
+        throw new Error(`Missing currency mapping for one of the countries`);
+      }
+  
+      const styleKeys: TravelStyle[] = [
+        TravelStyle.BUDGET,
+        TravelStyle.MID,
+        TravelStyle.LUXURY,
+      ];
+  
+      const results = [];
+  
+      for (const style of styleKeys) {
+        const key = style.toLowerCase() as keyof typeof destinationMeta.costs;
+        const originalDaily = destinationMeta.costs[key];
+        const conversion = await this.convertCurrency(
+          destinationCurrency,
+          passportCurrency,
+          originalDaily,
+        );
+  
+        results.push({
+          travelStyle: style,
+          originalDailyCost: `${originalDaily} ${destinationCurrency}`,
+          convertedDailyCost: `${conversion.convertedAmount.toFixed(2)} ${passportCurrency}`,
+          totalForPeople:
+            people > 0
+              ? `${(conversion.convertedAmount * people).toFixed(2)} ${passportCurrency}`
+              : null,
+          rate: conversion.rate,
+        });
+      }
+  
+      return {
+        passportCountry: passportCode,
+        destinationCountry: destinationMeta.name,
+        currency: passportCurrency,
+        people,
+        pricingPerDay: results,
+        provider: 'ExchangeRate.host (premium)',
+      };
+    } catch (error) {
+      this.logger.error('Budget per day conversion failed', error);
       handleErrorCatch(error);
     }
   }
