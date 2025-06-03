@@ -7,6 +7,7 @@ import {
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
 import { countryToCurrencyMap, countryMetaMap } from 'src/libs/common/helpers/util';
+import { BadRequestException } from '@nestjs/common';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -114,25 +115,42 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  async getWeather(city: string, country?: string) {
-    try {
-      const apiKey = this.configService.get<string>('WEATHER_API_KEY');
-      const query = country ? `${city},${country}` : city;
-      const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
-      const { data } = await axios.get(url);
 
-      return {
-        city: data.location.name,
-        country: data.location.country,
-        temperature: data.current.temp_c,
-        condition: data.current.condition.text,
-        icon: data.current.condition.icon,
-      };
+  async getWeatherForCities(city1?: string, city2?: string, country?: string) {
+    try {
+      const cities = [city1, city2].filter(Boolean); // remove undefined/null
+  
+      if (cities.length === 0) {
+        throw new BadRequestException('At least one city must be provided');
+      }
+  
+      const apiKey = this.configService.get<string>('WEATHER_API_KEY');
+  
+      const queries = cities.map((city) =>
+        country ? `${city},${country}` : city,
+      );
+  
+      const results = await Promise.all(
+        queries.map(async (query) => {
+          const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
+          const { data } = await axios.get(url);
+          return {
+            city: data.location.name,
+            country: data.location.country,
+            temperature: data.current.temp_c,
+            condition: data.current.condition.text,
+            icon: data.current.condition.icon,
+          };
+        }),
+      );
+  
+      return results;
     } catch (error) {
+      this.logger.error('Weather fetch failed', error);
       handleErrorCatch(error);
     }
   }
-
+  
   async getConvertedBudgetPerDay(params: {
     passportCountryCode: string;
     destinationCountryCode: string;
@@ -142,7 +160,7 @@ export class ExtraToolkitService {
       const {
         passportCountryCode,
         destinationCountryCode,
-        people = 0, // default to 0 if not provided
+        people = 0, 
       } = params;
   
       const passportCode = passportCountryCode.trim().toUpperCase();
