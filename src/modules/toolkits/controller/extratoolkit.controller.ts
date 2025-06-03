@@ -73,4 +73,11 @@ async getConvertedBudgetPerDay(
   return BaseResponse.successResponse(result, 'Budget per day calculated');
 }
 
+  @Get('planner/travel-meta')
+  async getTravelMeta(@Query('country') country: string) {
+  const result = await this.extraToolkitService.getTravelMeta(country);
+  return BaseResponse.successResponse(result, 'Travel meta data fetched');
+}
+
+
 }

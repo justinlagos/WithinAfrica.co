@@ -16,12 +16,11 @@ import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
 export class CommunityTipService {
   private logger: Logger;
 
-  constructor() {
+  constructor(
+    private readonly tipRepository: CommunityTipsRepository,
+  ) {
     this.logger = new Logger(CommunityTipService.name);
   }
-
-  @Inject()
-  private readonly tipRepository: CommunityTipsRepository;
 
   async create(entity: CommunityTips): Promise<CommunityTips> {
     try {
@@ -34,16 +33,13 @@ export class CommunityTipService {
 
   async findAll(): Promise<CommunityTips[]> {
     try {
-      return await this.tipRepository.findAll(); // ✅ updated
+      return await this.tipRepository.findAll();
     } catch (error) {
       handleErrorCatch(error);
     }
   }
 
-  async update(
-    id: string,
-    entity: Partial<CommunityTips>,
-  ): Promise<CommunityTips> {
+  async update(id: string, entity: Partial<CommunityTips>): Promise<CommunityTips> {
     try {
       await this.tipRepository.findOneAndUpdate({ id }, entity);
       return await this.findById(id.toString());
@@ -85,6 +81,7 @@ export class CommunityTipService {
       handleErrorCatch(error);
     }
   }
+
   async getAllTips(country?: string): Promise<CommunityTips[]> {
     try {
       if (country) {
@@ -102,27 +99,10 @@ export class CommunityTipService {
       return [];
     }
   }
-
-  async vote(
-    id: string,
-    voteType: 'upvote' | 'downvote',
-  ): Promise<CommunityTips> {
-    try {
-      const tip = await this.tipRepository.findById(id);
-      if (!tip) throw new Error('Tip not found');
-
-      if (voteType === 'upvote') {
-        tip.upvotes += 1;
-      } else {
-        tip.downvotes += 1;
-      }
-
-      await this.update(id, tip);
-      return tip;
-    } catch (error) {
-      handleErrorCatch(error);
-    }
+  async vote(id: string, voteType: 'upvote' | 'downvote', user: User): Promise<CommunityTips> {
+    return this.tipRepository.recordVote(id, user, voteType);
   }
+  
 
   async getPersonalizedTips(user: User): Promise<CommunityTips[]> {
     const savedCountryCodes =
@@ -130,35 +110,29 @@ export class CommunityTipService {
 
     const conditions: FindOptionsWhere<CommunityTips>[] = [];
 
-    // 1. Tips created by the user that are private (user-only)
     conditions.push({ author: { id: user.id } });
 
-    // 2. Public tips from user's saved countries
     if (savedCountryCodes.length > 0) {
       conditions.push({ countryCode: In(savedCountryCodes) });
     }
 
-    // 3. Public tips from user's nationality
     if (user.nationality) {
       conditions.push({
         countryCode: ILike(user.nationality),
       });
     }
 
-    const tips = await this.tipRepository.findAll({
-      where: conditions, // acts as OR group
+    return await this.tipRepository.findAll({
+      where: conditions,
       order: { createdAt: 'DESC' },
       relations: ['author'],
     });
-
-    return tips;
   }
+
   async deleteTipByUser(tipId: string, user: User): Promise<void> {
     const tip = await this.tipRepository.findById(tipId);
 
-    if (!tip) {
-      throw new NotFoundException('Tip not found');
-    }
+    if (!tip) throw new NotFoundException('Tip not found');
 
     if (tip.author?.id !== user.id) {
       throw new ForbiddenException('You are not allowed to delete this tip');
