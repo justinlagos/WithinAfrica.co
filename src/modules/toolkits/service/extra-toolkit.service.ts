@@ -6,7 +6,7 @@ import {
 } from 'src/libs/common/helpers/util';
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap, countryMetaMap } from 'src/libs/common/helpers/util';
+import { countryToCurrencyMap, countryMetaMap, travelMetaMap } from 'src/libs/common/helpers/util';
 import { BadRequestException } from '@nestjs/common';
 @Injectable()
 export class ExtraToolkitService {
@@ -221,4 +221,34 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
+  async getTravelMeta(input: string) {
+    try {
+      const code = input.trim().toUpperCase();
+      const name = input.trim().toLowerCase();
+  
+      // Try direct ISO code match first
+      let entry = travelMetaMap[code];
+  
+      // If not found, try matching by name
+      if (!entry) {
+        const matchedEntry = Object.entries(travelMetaMap).find(
+          ([_, value]) => value.name.toLowerCase() === name,
+        );
+        if (matchedEntry) {
+          entry = matchedEntry[1];
+        }
+      }
+  
+      if (!entry) {
+        throw new Error(`No travel meta found for '${input}'`);
+      }
+  
+      return entry;
+    } catch (error) {
+      this.logger.error('Travel meta lookup failed', error);
+      handleErrorCatch(error);
+    }
+  }
+  
+  
 }

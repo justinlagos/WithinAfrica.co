@@ -40,17 +40,18 @@ export class CommunityTipController {
   }
 
   //TODO ENDPOINT TO FILTER BY CATEGORY
-
   @UseGuards(AuthGuard)
   @Post('vote/:id')
   @HttpCode(200)
   async vote(
-    @Param('id') tipId: string,
-    @Body() dto: VoteorDownvoteCommunityTipsDto,
-  ) {
-    const updated = await this.service.vote(tipId, dto.voteType);
-    return BaseResponse.successResponse(updated, 'Vote recorded');
-  }
+  @Param('id') tipId: string,
+  @Body() dto: VoteorDownvoteCommunityTipsDto,
+  @CurrentUser() user: User,
+) {
+  const updated = await this.service.vote(tipId, dto.voteType, user);
+  return BaseResponse.successResponse(updated, 'Vote recorded');
+}
+
 
   @UseGuards(AuthGuard)
   @Get('personalized')
