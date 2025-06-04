@@ -87,7 +87,26 @@ export class ExtraToolkitService {
     style: TravelStyle;
   }) {
     try {
+      console.log('Calculating budget estimate with params:', params);
       const region = getRegionFromCountryCode(params.country);
+      if (!region || region === 'Unknown') {
+        throw new BadRequestException(
+          `Unsupported country code: ${params.country}`,
+        );
+      }
+      console.log('Resolved region:', region);
+
+      if (params.days <= 0 || params.people <= 0) {
+        throw new BadRequestException(
+          'Days and people must be greater than zero',
+        );
+      }
+
+      if (!Object.values(TravelStyle).includes(params.style)) {
+        throw new BadRequestException(
+          `Unsupported travel style: ${params.style}`,
+        );
+      }
       const costMatrix = {
         Africa: { budget: 30, mid: 60, luxury: 120 },
         Europe: { budget: 50, mid: 100, luxury: 200 },
@@ -96,7 +115,9 @@ export class ExtraToolkitService {
         'South America': { budget: 35, mid: 75, luxury: 140 },
         Oceania: { budget: 60, mid: 110, luxury: 220 },
       };
-
+      console.log('Cost matrix:', costMatrix);
+      console.log('Selected region:', region);
+      console.log('Selected style:', params.style);
       const dailyCost = costMatrix[region]?.[params.style];
       if (!dailyCost) {
         throw new Error(
@@ -241,6 +262,16 @@ export class ExtraToolkitService {
 
       return {
         name: country.name,
+        code: country.code,
+        alpha2: country.alpha2,
+        alpha3: country.alpha3,
+        region: country.region,
+        subregion: country.subregion,
+        population: country.population,
+        area: country.area,
+        emoji: country.emoji,
+        timezones: country.timezones,
+        continent: country.continent,
         capital: country.capital,
         currencyCode: country.currency,
         currencySymbol: country.currencySymbol || country.currency,

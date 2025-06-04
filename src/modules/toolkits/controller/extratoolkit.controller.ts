@@ -95,6 +95,7 @@ export class ExtraToolkitController {
 
     // ✅ Use capital city only
     const city1 = travelMeta.capital;
+    const city2 = travelMeta.states?.[1] || null;
 
     // Execute all services with individual error handling
     const [
@@ -105,12 +106,12 @@ export class ExtraToolkitController {
       convertedBudgetPerDay,
     ] = await Promise.allSettled([
       this.extraToolkitService.getBudgetEstimate({
-        country,
+        country: travelMeta.code || country,
         days: 5,
         people: 1,
         style: TravelStyle.MID,
       }),
-      this.extraToolkitService.getWeatherForCities(city1, undefined, country),
+      this.extraToolkitService.getWeatherForCities(city1, city2, country),
       this.extraToolkitService.getTimezone(city1, country),
       this.extraToolkitService.convertCurrency(
         passport || 'USD',
@@ -118,8 +119,8 @@ export class ExtraToolkitController {
         100,
       ),
       this.extraToolkitService.getConvertedBudgetPerDay({
-        passportCountryCode: passport || 'USD',
-        destinationCountryCode: country,
+        passportCountryCode: passport || travelMeta.code || 'USD',
+        destinationCountryCode: travelMeta.code || country,
         people: 1,
       }),
     ]);
