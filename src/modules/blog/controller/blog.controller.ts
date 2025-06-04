@@ -12,8 +12,7 @@ import { PaginatedQuery } from 'src/libs/types/global-types';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BlogService } from '../services/blog.service';
 
-@UseGuards(AuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN)
+
 @Controller({
   path: 'admin',
   version: '1',
@@ -23,6 +22,8 @@ export class BlogController {
 
 
 @Post('blogs')
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN)
   async createBlog(
     @Body() createBlogDto: CreateBlogDto,
   ): Promise<BaseResponse<Blog>> {
@@ -51,6 +52,8 @@ export class BlogController {
   }
 
   @Put('blogs/:id')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
   async updateBlog(
     @Param('id') id: string,
     @Body() updateBlogDto: UpdateBlogDto,
@@ -59,7 +62,9 @@ export class BlogController {
     return BaseResponse.successResponse(updated, 'Blog updated successfully');
   }
 
-  @Delete('blogs/:id')
+@Delete('blogs/:id')
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN)
   async removeBlog(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.blogService.removeBlog(id);
     return BaseResponse.successResponse(null, 'Blog deleted successfully');
