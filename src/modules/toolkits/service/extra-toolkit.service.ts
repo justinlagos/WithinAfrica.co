@@ -8,6 +8,8 @@ import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
 import { countryToCurrencyMap, countryMetaMap, travelMetaMap } from 'src/libs/common/helpers/util';
 import { BadRequestException } from '@nestjs/common';
+import { africanCountries } from 'src/libs/common/countries/african-countries';
+
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -226,29 +228,32 @@ export class ExtraToolkitService {
       const code = input.trim().toUpperCase();
       const name = input.trim().toLowerCase();
   
-      // Try direct ISO code match first
-      let entry = travelMetaMap[code];
+      const country = africanCountries.find(
+        (c) =>
+          c.code === code ||
+          c.alpha2 === code ||
+          c.alpha3 === code ||
+          c.name.toLowerCase() === name
+      );
   
-      // If not found, try matching by name
-      if (!entry) {
-        const matchedEntry = Object.entries(travelMetaMap).find(
-          ([_, value]) => value.name.toLowerCase() === name,
-        );
-        if (matchedEntry) {
-          entry = matchedEntry[1];
-        }
-      }
-  
-      if (!entry) {
+      if (!country) {
         throw new Error(`No travel meta found for '${input}'`);
       }
   
-      return entry;
+      return {
+        name: country.name,
+        capital: country.capital,
+        currencyCode: country.currency,
+        currencySymbol: country.currencySymbol || country.currency,
+        languages: country.languages,
+        topCities: [country.capital], // fallback, update later if needed
+        regions: country.regions,
+        states: country.states,
+      };
     } catch (error) {
       this.logger.error('Travel meta lookup failed', error);
       handleErrorCatch(error);
     }
   }
-  
   
 }
