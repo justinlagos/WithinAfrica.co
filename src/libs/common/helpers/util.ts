@@ -829,3 +829,580 @@ export const countryToCurrencyMap = countries.reduce(
   },
   {} as Record<string, string>,
 );
+export const countryMetaMap = {
+  AO: { name: 'Angola', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  BI: { name: 'Burundi', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  BJ: { name: 'Benin', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  BF: { name: 'Burkina Faso', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  BW: { name: 'Botswana', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CF: { name: 'Central African Republic', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CI: { name: "Côte d'Ivoire", region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CM: { name: 'Cameroon', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CD: { name: 'Congo, The Democratic Republic of the', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CG: { name: 'Congo', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  CV: { name: 'Cabo Verde', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  DJ: { name: 'Djibouti', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  DZ: { name: 'Algeria', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  EG: { name: 'Egypt', region: 'Africa', costs: { budget: 1410, mid: 2820, luxury: 5640 } },
+  EH: { name: 'Western Sahara', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ER: { name: 'Eritrea', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ET: { name: 'Ethiopia', region: 'Africa', costs: { budget: 1710, mid: 3420, luxury: 6840 } },
+  GA: { name: 'Gabon', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  GH: { name: 'Ghana', region: 'Africa', costs: { budget: 450, mid: 900, luxury: 1800 } },
+  GM: { name: 'Gambia', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  GN: { name: 'Guinea', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  GQ: { name: 'Equatorial Guinea', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  GW: { name: 'Guinea-Bissau', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  KE: { name: 'Kenya', region: 'Africa', costs: { budget: 3900, mid: 7800, luxury: 15600 } },
+  KM: { name: 'Comoros', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  LR: { name: 'Liberia', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  LS: { name: 'Lesotho', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  LY: { name: 'Libya', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  MG: { name: 'Madagascar', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ML: { name: 'Mali', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  MR: { name: 'Mauritania', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  MU: { name: 'Mauritius', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  MA: { name: 'Morocco', region: 'Africa', costs: { budget: 300, mid: 600, luxury: 1200 } },
+  MW: { name: 'Malawi', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  MZ: { name: 'Mozambique', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  NA: { name: 'Namibia', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  NE: { name: 'Niger', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  NG: { name: 'Nigeria', region: 'Africa', costs: { budget: 45000, mid: 90000, luxury: 180000 } },
+  RW: { name: 'Rwanda', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SC: { name: 'Seychelles', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SD: { name: 'Sudan', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SL: { name: 'Sierra Leone', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SN: { name: 'Senegal', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SO: { name: 'Somalia', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SS: { name: 'South Sudan', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ST: { name: 'Sao Tome and Principe', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  SZ: { name: 'Eswatini', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  TD: { name: 'Chad', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  TG: { name: 'Togo', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  TN: { name: 'Tunisia', region: 'Africa', costs: { budget: 93, mid: 186, luxury: 372 } },
+  TZ: { name: 'Tanzania', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  UG: { name: 'Uganda', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ZA: { name: 'South Africa', region: 'Africa', costs: { budget: 540, mid: 1080, luxury: 2160 } },
+  ZM: { name: 'Zambia', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+  ZW: { name: 'Zimbabwe', region: 'Africa', costs: { budget: 18000, mid: 36000, luxury: 72000 } },
+};
+export const travelMetaMap = {
+  BJ: {
+    name: 'Benin',
+    bestTime: 'November to February',
+    climate: 'Benin experiences Tropical climate with ideal conditions during these months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Apr–Oct',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 35,
+      meal: 6,
+      transport: 4,
+      activities: 20
+    }
+  },
+  NG: {
+    name: 'Nigeria',
+    bestTime: 'December to February',
+    climate: 'Nigeria has a tropical climate ideal for travel during the harmattan and dry season.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Apr–Oct',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 50,
+      meal: 10,
+      transport: 5,
+      activities: 30
+    }
+  },
+  GH: {
+    name: 'Ghana',
+    bestTime: 'November to March',
+    climate: 'Ghana is best visited during the dry season when conditions are ideal for outdoor travel.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Apr–Oct',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 40,
+      meal: 8,
+      transport: 3,
+      activities: 15
+    }
+  },
+  KE: {
+    name: 'Kenya',
+    bestTime: 'June to October',
+    climate: 'Kenya’s dry season is perfect for safaris and wildlife viewing.',
+    drySeason: 'Jun–Oct',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 60,
+      meal: 12,
+      transport: 6,
+      activities: 25
+    }
+  },
+  ZA: {
+    name: 'South Africa',
+    bestTime: 'May to September',
+    climate: 'Cool and dry conditions ideal for wildlife and scenic travel.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Oct–Apr',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 70,
+      meal: 15,
+      transport: 7,
+      activities: 35
+    }
+  },
+  DZ: {
+    name: 'Algeria',
+    bestTime: 'March to May',
+    climate: 'Mediterranean climate, best visited during spring.',
+    drySeason: 'Mar–May',
+    rainySeason: 'Oct–Feb',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 60,
+      meal: 10,
+      transport: 5,
+      activities: 25
+    }
+  },
+  AO: {
+    name: 'Angola',
+    bestTime: 'May to October',
+    climate: 'Dry season is ideal for exploring Angola’s natural beauty.',
+    drySeason: 'May–Oct',
+    rainySeason: 'Nov–Apr',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 45,
+      meal: 7,
+      transport: 4,
+      activities: 20
+    }
+  },
+  BW: {
+    name: 'Botswana',
+    bestTime: 'May to September',
+    climate: 'Cool and dry months are perfect for safaris and wildlife.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Oct–Apr',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 75,
+      meal: 14,
+      transport: 7,
+      activities: 40
+    }
+  },
+  BF: {
+    name: 'Burkina Faso',
+    bestTime: 'November to February',
+    climate: 'Travel is best during the dry, cooler season.',
+    drySeason: 'Nov–Feb',
+    rainySeason: 'Jun–Oct',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 30,
+      meal: 5,
+      transport: 3,
+      activities: 15
+    }
+  },
+  BI: {
+    name: 'Burundi',
+    bestTime: 'June to August',
+    climate: 'Mild dry season offers the best travel conditions.',
+    drySeason: 'Jun–Aug',
+    rainySeason: 'Sep–May',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 25,
+      meal: 4,
+      transport: 2,
+      activities: 12
+    }
+  },
+  CM: {
+    name: 'Cameroon',
+    bestTime: 'December to February',
+    climate: 'Dry season offers easier travel conditions.',
+    drySeason: 'Dec–Feb',
+    rainySeason: 'Mar–Nov',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 50,
+      meal: 8,
+      transport: 4,
+      activities: 20
+    }
+  },
+  CV: {
+    name: 'Cape Verde',
+    bestTime: 'November to June',
+    climate: 'Pleasant dry weather ideal for beach activities.',
+    drySeason: 'Nov–Jun',
+    rainySeason: 'Jul–Oct',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 55,
+      meal: 9,
+      transport: 4,
+      activities: 22
+    }
+  },
+  TD: {
+    name: 'Chad',
+    bestTime: 'November to February',
+    climate: 'Travel is easiest during the cooler dry season.',
+    drySeason: 'Nov–Feb',
+    rainySeason: 'May–Oct',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 30,
+      meal: 6,
+      transport: 3,
+      activities: 15
+    }
+  },
+  KM: {
+    name: 'Comoros',
+    bestTime: 'May to October',
+    climate: 'Dry and cooler weather ideal for tourism.',
+    drySeason: 'May–Oct',
+    rainySeason: 'Nov–Apr',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 35,
+      meal: 6,
+      transport: 3,
+      activities: 18
+    }
+  },
+  CD: {
+    name: 'DR Congo',
+    bestTime: 'June to August',
+    climate: 'The dry season is best for travel and exploration.',
+    drySeason: 'Jun–Aug',
+    rainySeason: 'Sep–May',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 40,
+      meal: 7,
+      transport: 4,
+      activities: 19
+    }
+  },
+  DJ: {
+    name: 'Djibouti',
+    bestTime: 'November to February',
+    climate: 'Cooler months make travel more comfortable.',
+    drySeason: 'Nov–Feb',
+    rainySeason: 'Mar–Oct',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 50,
+      meal: 10,
+      transport: 5,
+      activities: 23
+    }
+  },
+  EG: {
+    name: 'Egypt',
+    bestTime: 'October to April',
+    climate: 'Mild temperatures ideal for historical tourism.',
+    drySeason: 'Oct–Apr',
+    rainySeason: 'May–Sep',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 60,
+      meal: 12,
+      transport: 6,
+      activities: 28
+    }
+  },
+  GQ: {
+    name: 'Equatorial Guinea',
+    bestTime: 'December to February',
+    climate: 'Best weather for sightseeing and travel.',
+    drySeason: 'Dec–Feb',
+    rainySeason: 'Mar–Nov',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 65,
+      meal: 13,
+      transport: 6,
+      activities: 30
+    }
+  },
+  ER: {
+    name: 'Eritrea',
+    bestTime: 'December to February',
+    climate: 'Cool and dry climate makes it easier to explore.',
+    drySeason: 'Dec–Feb',
+    rainySeason: 'Jun–Sep',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 40,
+      meal: 6,
+      transport: 3,
+      activities: 17
+    }
+  },
+  SZ: {
+    name: 'Eswatini',
+    bestTime: 'May to September',
+    climate: 'Ideal wildlife viewing and travel months.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Oct–Apr',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 50,
+      meal: 9,
+      transport: 5,
+      activities: 20
+    }
+  },
+  ET: {
+    name: 'Ethiopia',
+    bestTime: 'October to February',
+    climate: 'Dry and sunny, best for hiking and cultural visits.',
+    drySeason: 'Oct–Feb',
+    rainySeason: 'Mar–Sep',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 38,
+      meal: 7,
+      transport: 3,
+      activities: 18
+    }
+  },
+  GA: {
+    name: 'Gabon',
+    bestTime: 'June to August',
+    climate: 'Short dry season with fewer rains.',
+    drySeason: 'Jun–Aug',
+    rainySeason: 'Sep–May',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 55,
+      meal: 11,
+      transport: 5,
+      activities: 25
+    }
+  },
+  GM: {
+    name: 'Gambia',
+    bestTime: 'November to May',
+    climate: 'Dry season is ideal for beach tourism.',
+    drySeason: 'Nov–May',
+    rainySeason: 'Jun–Oct',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 35,
+      meal: 6,
+      transport: 3,
+      activities: 15
+    }
+  },
+  GN: {
+    name: 'Guinea',
+    bestTime: 'December to February',
+    climate: 'Cool dry season provides best travel conditions.',
+    drySeason: 'Dec–Feb',
+    rainySeason: 'Mar–Nov',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 30,
+      meal: 5,
+      transport: 3,
+      activities: 14
+    }
+  },
+  LY: {
+    name: 'Libya',
+    bestTime: 'October to March',
+    climate: 'Libya has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 39,
+      meal: 20,
+      transport: 9,
+      activities: 20
+    }
+  },
+  LS: {
+    name: 'Lesotho',
+    bestTime: 'May to September',
+    climate: 'Lesotho has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 32,
+      meal: 9,
+      transport: 3,
+      activities: 40
+    }
+  },
+  LR: {
+    name: 'Liberia',
+    bestTime: 'May to September',
+    climate: 'Liberia has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Oct–Feb',
+    rainySeason: 'May–Nov',
+    costOfLiving: {
+      level: 'High',
+      hotel: 87,
+      meal: 14,
+      transport: 8,
+      activities: 21
+    }
+  },
+  MG: {
+    name: 'Madagascar',
+    bestTime: 'May to September',
+    climate: 'Madagascar has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Sep–Dec',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 57,
+      meal: 15,
+      transport: 9,
+      activities: 26
+    }
+  },
+  MW: {
+    name: 'Malawi',
+    bestTime: 'December to February',
+    climate: 'Malawi has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 62,
+      meal: 6,
+      transport: 6,
+      activities: 16
+    }
+  },
+  ML: {
+    name: 'Mali',
+    bestTime: 'December to February',
+    climate: 'Mali has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Oct–Feb',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Low',
+      hotel: 88,
+      meal: 18,
+      transport: 7,
+      activities: 21
+    }
+  },
+  MR: {
+    name: 'Mauritania',
+    bestTime: 'October to March',
+    climate: 'Mauritania has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'High',
+      hotel: 91,
+      meal: 18,
+      transport: 5,
+      activities: 33
+    }
+  },
+  MU: {
+    name: 'Mauritius',
+    bestTime: 'October to March',
+    climate: 'Mauritius has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Apr–Oct',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 34,
+      meal: 10,
+      transport: 4,
+      activities: 25
+    }
+  },
+  MA: {
+    name: 'Morocco',
+    bestTime: 'December to February',
+    climate: 'Morocco has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Oct–Feb',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'High',
+      hotel: 60,
+      meal: 10,
+      transport: 8,
+      activities: 29
+    }
+  },
+  MZ: {
+    name: 'Mozambique',
+    bestTime: 'December to February',
+    climate: 'Mozambique has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Nov–Mar',
+    rainySeason: 'Mar–May',
+    costOfLiving: {
+      level: 'Moderate',
+      hotel: 63,
+      meal: 20,
+      transport: 10,
+      activities: 39
+    }
+  },
+  NA: {
+    name: 'Namibia',
+    bestTime: 'May to September',
+    climate: 'Namibia has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'Oct–Feb',
+    rainySeason: 'Sep–Dec',
+    costOfLiving: {
+      level: 'High',
+      hotel: 51,
+      meal: 18,
+      transport: 8,
+      activities: 17
+    }
+  },
+  NE: {
+    name: 'Niger',
+    bestTime: 'October to March',
+    climate: 'Niger has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Apr–Oct',
+    costOfLiving: {
+      level: 'High',
+      hotel: 63,
+      meal: 14,
+      transport: 5,
+      activities: 20
+    }
+  },
+  RW: {
+    name: 'Rwanda',
+    bestTime: 'December to February',
+    climate: 'Rwanda has a climate with distinct dry and rainy seasons, best visited in dry months.',
+    drySeason: 'May–Sep',
+    rainySeason: 'Sep–Dec',
+    costOfLiving: {
+      level: 'High',
+      hotel: 34,
+      meal: 9,
+      transport: 8,
+      activities: 25
+    }
+  }
+};

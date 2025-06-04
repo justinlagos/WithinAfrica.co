@@ -6,7 +6,8 @@ import {
 } from 'src/libs/common/helpers/util';
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap } from 'src/libs/common/helpers/util';
+import { countryToCurrencyMap, countryMetaMap, travelMetaMap } from 'src/libs/common/helpers/util';
+import { BadRequestException } from '@nestjs/common';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -114,22 +115,140 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  async getWeather(city: string, country?: string) {
-    try {
-      const apiKey = this.configService.get<string>('WEATHER_API_KEY');
-      const query = country ? `${city},${country}` : city;
-      const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
-      const { data } = await axios.get(url);
 
-      return {
-        city: data.location.name,
-        country: data.location.country,
-        temperature: data.current.temp_c,
-        condition: data.current.condition.text,
-        icon: data.current.condition.icon,
-      };
+  async getWeatherForCities(city1?: string, city2?: string, country?: string) {
+    try {
+      const cities = [city1, city2].filter(Boolean); // remove undefined/null
+  
+      if (cities.length === 0) {
+        throw new BadRequestException('At least one city must be provided');
+      }
+  
+      const apiKey = this.configService.get<string>('WEATHER_API_KEY');
+  
+      const queries = cities.map((city) =>
+        country ? `${city},${country}` : city,
+      );
+  
+      const results = await Promise.all(
+        queries.map(async (query) => {
+          const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
+          const { data } = await axios.get(url);
+          return {
+            city: data.location.name,
+            country: data.location.country,
+            temperature: data.current.temp_c,
+            condition: data.current.condition.text,
+            icon: data.current.condition.icon,
+          };
+        }),
+      );
+  
+      return results;
     } catch (error) {
+      this.logger.error('Weather fetch failed', error);
       handleErrorCatch(error);
     }
   }
+  
+  async getConvertedBudgetPerDay(params: {
+    passportCountryCode: string;
+    destinationCountryCode: string;
+    people?: number;
+  }) {
+    try {
+      const {
+        passportCountryCode,
+        destinationCountryCode,
+        people = 0, 
+      } = params;
+  
+      const passportCode = passportCountryCode.trim().toUpperCase();
+      const destinationCode = destinationCountryCode.trim().toUpperCase();
+  
+      
+      const destinationMeta = countryMetaMap[destinationCode];
+      if (!destinationMeta) {
+        throw new Error(`Unsupported destination country: ${destinationCode}`);
+      }
+  
+      const destinationCurrency = countryToCurrencyMap[destinationCode];
+      const passportCurrency = countryToCurrencyMap[passportCode];
+  
+      if (!destinationCurrency || !passportCurrency) {
+        throw new Error(`Missing currency mapping for one of the countries`);
+      }
+  
+      const styleKeys: TravelStyle[] = [
+        TravelStyle.BUDGET,
+        TravelStyle.MID,
+        TravelStyle.LUXURY,
+      ];
+  
+      const results = [];
+  
+      for (const style of styleKeys) {
+        const key = style.toLowerCase() as keyof typeof destinationMeta.costs;
+        const originalDaily = destinationMeta.costs[key];
+        const conversion = await this.convertCurrency(
+          destinationCurrency,
+          passportCurrency,
+          originalDaily,
+        );
+  
+        results.push({
+          travelStyle: style,
+          originalDailyCost: `${originalDaily} ${destinationCurrency}`,
+          convertedDailyCost: `${conversion.convertedAmount.toFixed(2)} ${passportCurrency}`,
+          totalForPeople:
+            people > 0
+              ? `${(conversion.convertedAmount * people).toFixed(2)} ${passportCurrency}`
+              : null,
+          rate: conversion.rate,
+        });
+      }
+  
+      return {
+        passportCountry: passportCode,
+        destinationCountry: destinationMeta.name,
+        currency: passportCurrency,
+        people,
+        pricingPerDay: results,
+        provider: 'ExchangeRate.host (premium)',
+      };
+    } catch (error) {
+      this.logger.error('Budget per day conversion failed', error);
+      handleErrorCatch(error);
+    }
+  }
+  async getTravelMeta(input: string) {
+    try {
+      const code = input.trim().toUpperCase();
+      const name = input.trim().toLowerCase();
+  
+      // Try direct ISO code match first
+      let entry = travelMetaMap[code];
+  
+      // If not found, try matching by name
+      if (!entry) {
+        const matchedEntry = Object.entries(travelMetaMap).find(
+          ([_, value]) => value.name.toLowerCase() === name,
+        );
+        if (matchedEntry) {
+          entry = matchedEntry[1];
+        }
+      }
+  
+      if (!entry) {
+        throw new Error(`No travel meta found for '${input}'`);
+      }
+  
+      return entry;
+    } catch (error) {
+      this.logger.error('Travel meta lookup failed', error);
+      handleErrorCatch(error);
+    }
+  }
+  
+  
 }

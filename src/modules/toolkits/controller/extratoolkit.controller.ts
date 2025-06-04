@@ -27,17 +27,16 @@ export class ExtraToolkitController {
   }
 
   @Get('weather')
-async getWeather(
-  @Query('city') city: string,
-  @Query('country') country?: string,
-) {
-  const result = await this.extraToolkitService.getWeather(city, country);
+  async getWeather(
+  @Query('city1') city1?: string,
+  @Query('city2') city2?: string,
+  @Query('country') country?: string,) {
+  const result = await this.extraToolkitService.getWeatherForCities(city1, city2, country);
   return BaseResponse.successResponse(result, 'Weather data fetched');
 }
 
-
   @Get('timezone')
-async getTimezone(
+  async getTimezone(
   @Query('city') city: string,
   @Query('country') country?: string,
 ) {
@@ -59,4 +58,26 @@ async getTimezone(
     );
     return BaseResponse.successResponse(result, 'Currency converted');
   }
+
+  @Get('planner/converted-budget')
+async getConvertedBudgetPerDay(
+  @Query('passport') passportCountryCode: string,
+  @Query('destination') destinationCountryCode: string,
+  @Query('people') people?: string,
+) {
+  const result = await this.extraToolkitService.getConvertedBudgetPerDay({
+    passportCountryCode,
+    destinationCountryCode,
+    people: people ? parseInt(people, 10) : 0,
+  });
+  return BaseResponse.successResponse(result, 'Budget per day calculated');
+}
+
+  @Get('planner/travel-meta')
+  async getTravelMeta(@Query('country') country: string) {
+  const result = await this.extraToolkitService.getTravelMeta(country);
+  return BaseResponse.successResponse(result, 'Travel meta data fetched');
+}
+
+
 }
