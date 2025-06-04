@@ -10,6 +10,7 @@ import {
 import { plainToInstance, serialize } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
 import { countries } from '../countries/countries';
+import { africanCountries } from 'src/libs/common/countries/african-countries';
 /**
  * Error code mapping object for better maintainability
  * Contains SQL Server error codes and their descriptions
@@ -1406,3 +1407,29 @@ export const travelMetaMap = {
     }
   }
 };
+
+export function getTravelMeta(input: string) {
+  const code = input.trim().toUpperCase();
+  const name = input.trim().toLowerCase();
+
+  const country = africanCountries.find(
+    c =>
+      c.code === code ||
+      c.alpha2 === code ||
+      c.alpha3 === code ||
+      c.name.toLowerCase() === name
+  );
+
+  if (!country) return null;
+
+  return {
+    name: country.name,
+    capital: country.capital,
+    currencyCode: country.currency,
+    currencySymbol: country.currencySymbol || country.currency,
+    languages: country.languages,
+    topCities: [country.capital], // default fallback
+    regions: country.regions,
+    states: country.states,
+  };
+}
