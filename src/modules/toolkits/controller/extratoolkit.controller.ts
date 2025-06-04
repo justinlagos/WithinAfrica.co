@@ -32,7 +32,11 @@ export class ExtraToolkitController {
     @Query('city2') city2?: string,
     @Query('country') country?: string,
   ) {
-    const result = await this.extraToolkitService.getWeatherForCities(city1, city2, country);
+    const result = await this.extraToolkitService.getWeatherForCities(
+      city1,
+      city2,
+      country,
+    );
     return BaseResponse.successResponse(result, 'Weather data fetched');
   }
 
@@ -80,56 +84,97 @@ export class ExtraToolkitController {
   }
 
   @Get('planner/summary')
-async getPlannerSummary(
-  @Query('country') country: string,
-  @Query('passport') passport?: string,
-) {
-  const travelMeta = await this.extraToolkitService.getTravelMeta(country);
-  if (!travelMeta) {
-    throw new NotFoundException(`No travel meta found for '${country}'`);
-  }
+  async getPlannerSummary(
+    @Query('country') country: string,
+    @Query('passport') passport?: string,
+  ) {
+    const travelMeta = await this.extraToolkitService.getTravelMeta(country);
+    if (!travelMeta) {
+      throw new NotFoundException(`No travel meta found for '${country}'`);
+    }
 
-  // ✅ Use capital city only
-  const city1 = travelMeta.capital;
+    // ✅ Use capital city only
+    const city1 = travelMeta.capital;
 
-  const [
-    budgetEstimate,
-    weather,
-    timezone,
-    currencyConversion,
-    convertedBudgetPerDay,
-  ] = await Promise.all([
-    this.extraToolkitService.getBudgetEstimate({
-      country,
-      days: 5,
-      people: 1,
-      style: TravelStyle.MID,
-    }),
-    this.extraToolkitService.getWeatherForCities(city1, undefined, country),
-    this.extraToolkitService.getTimezone(city1, country),
-    this.extraToolkitService.convertCurrency(
-      passport || 'USD',
-      travelMeta.currencyCode,
-      100,
-    ),
-    this.extraToolkitService.getConvertedBudgetPerDay({
-      passportCountryCode: passport || 'USD',
-      destinationCountryCode: country,
-      people: 1,
-    }),
-  ]);
-
-  return BaseResponse.successResponse(
-    {
-      travelMeta,
+    // Execute all services with individual error handling
+    const [
       budgetEstimate,
       weather,
       timezone,
-      currencyConversion,
+      convertedCurrency,
       convertedBudgetPerDay,
-    },
-    'Planner summary fetched successfully',
-  );
-}
+    ] = await Promise.allSettled([
+      this.extraToolkitService.getBudgetEstimate({
+        country,
+        days: 5,
+        people: 1,
+        style: TravelStyle.MID,
+      }),
+      this.extraToolkitService.getWeatherForCities(city1, undefined, country),
+      this.extraToolkitService.getTimezone(city1, country),
+      this.extraToolkitService.convertCurrency(
+        passport || 'USD',
+        travelMeta.currencyCode,
+        100,
+      ),
+      this.extraToolkitService.getConvertedBudgetPerDay({
+        passportCountryCode: passport || 'USD',
+        destinationCountryCode: country,
+        people: 1,
+      }),
+    ]);
 
+    // Extract successful results or set to null if failed
+    const response = {
+      travelMeta,
+      budgetEstimate:
+        budgetEstimate.status === 'fulfilled' ? budgetEstimate.value : null,
+      weather: weather.status === 'fulfilled' ? weather.value : null,
+      timezone: timezone.status === 'fulfilled' ? timezone.value : null,
+      convertedCurrency:
+        convertedCurrency.status === 'fulfilled'
+          ? convertedCurrency.value
+          : null,
+      convertedBudgetPerDay:
+        convertedBudgetPerDay.status === 'fulfilled'
+          ? convertedBudgetPerDay.value
+          : null,
+      errors: {
+        budgetEstimate:
+          budgetEstimate.status === 'rejected'
+            ? budgetEstimate.reason?.message || 'Service unavailable'
+            : null,
+        weather:
+          weather.status === 'rejected'
+            ? weather.reason?.message || 'Service unavailable'
+            : null,
+        timezone:
+          timezone.status === 'rejected'
+            ? timezone.reason?.message || 'Service unavailable'
+            : null,
+        convertedCurrency:
+          convertedCurrency.status === 'rejected'
+            ? convertedCurrency.reason?.message || 'Service unavailable'
+            : null,
+        convertedBudgetPerDay:
+          convertedBudgetPerDay.status === 'rejected'
+            ? convertedBudgetPerDay.reason?.message || 'Service unavailable'
+            : null,
+      },
+    };
+
+    // Filter out null errors for cleaner response
+    const filteredErrors = Object.fromEntries(
+      Object.entries(response.errors).filter(([, value]) => value !== null),
+    );
+
+    return BaseResponse.successResponse(
+      {
+        ...response,
+        errors:
+          Object.keys(filteredErrors).length > 0 ? filteredErrors : undefined,
+      },
+      'Planner summary fetched successfully',
+    );
+  }
 }

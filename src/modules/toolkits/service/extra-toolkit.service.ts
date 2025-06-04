@@ -1,14 +1,14 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import axios from 'axios';
+import { TravelStyle } from 'src/libs/common';
+import { africanCountries } from 'src/libs/common/countries/african-countries';
 import {
+  countryMetaMap,
+  countryToCurrencyMap,
   getRegionFromCountryCode,
   handleErrorCatch,
 } from 'src/libs/common/helpers/util';
-import axios from 'axios';
-import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap, countryMetaMap, travelMetaMap } from 'src/libs/common/helpers/util';
-import { BadRequestException } from '@nestjs/common';
-import { africanCountries } from 'src/libs/common/countries/african-countries';
 
 @Injectable()
 export class ExtraToolkitService {
@@ -121,17 +121,17 @@ export class ExtraToolkitService {
   async getWeatherForCities(city1?: string, city2?: string, country?: string) {
     try {
       const cities = [city1, city2].filter(Boolean); // remove undefined/null
-  
+
       if (cities.length === 0) {
         throw new BadRequestException('At least one city must be provided');
       }
-  
+
       const apiKey = this.configService.get<string>('WEATHER_API_KEY');
-  
+
       const queries = cities.map((city) =>
         country ? `${city},${country}` : city,
       );
-  
+
       const results = await Promise.all(
         queries.map(async (query) => {
           const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
@@ -145,14 +145,14 @@ export class ExtraToolkitService {
           };
         }),
       );
-  
+
       return results;
     } catch (error) {
       this.logger.error('Weather fetch failed', error);
       handleErrorCatch(error);
     }
   }
-  
+
   async getConvertedBudgetPerDay(params: {
     passportCountryCode: string;
     destinationCountryCode: string;
@@ -162,33 +162,32 @@ export class ExtraToolkitService {
       const {
         passportCountryCode,
         destinationCountryCode,
-        people = 0, 
+        people = 0,
       } = params;
-  
+
       const passportCode = passportCountryCode.trim().toUpperCase();
       const destinationCode = destinationCountryCode.trim().toUpperCase();
-  
-      
+
       const destinationMeta = countryMetaMap[destinationCode];
       if (!destinationMeta) {
         throw new Error(`Unsupported destination country: ${destinationCode}`);
       }
-  
+
       const destinationCurrency = countryToCurrencyMap[destinationCode];
       const passportCurrency = countryToCurrencyMap[passportCode];
-  
+
       if (!destinationCurrency || !passportCurrency) {
         throw new Error(`Missing currency mapping for one of the countries`);
       }
-  
+
       const styleKeys: TravelStyle[] = [
         TravelStyle.BUDGET,
         TravelStyle.MID,
         TravelStyle.LUXURY,
       ];
-  
+
       const results = [];
-  
+
       for (const style of styleKeys) {
         const key = style.toLowerCase() as keyof typeof destinationMeta.costs;
         const originalDaily = destinationMeta.costs[key];
@@ -197,7 +196,7 @@ export class ExtraToolkitService {
           passportCurrency,
           originalDaily,
         );
-  
+
         results.push({
           travelStyle: style,
           originalDailyCost: `${originalDaily} ${destinationCurrency}`,
@@ -209,7 +208,7 @@ export class ExtraToolkitService {
           rate: conversion.rate,
         });
       }
-  
+
       return {
         passportCountry: passportCode,
         destinationCountry: destinationMeta.name,
@@ -227,26 +226,26 @@ export class ExtraToolkitService {
     try {
       const code = input.trim().toUpperCase();
       const name = input.trim().toLowerCase();
-  
+
       const country = africanCountries.find(
         (c) =>
           c.code === code ||
           c.alpha2 === code ||
           c.alpha3 === code ||
-          c.name.toLowerCase() === name
+          c.name.toLowerCase() === name,
       );
-  
+
       if (!country) {
         throw new Error(`No travel meta found for '${input}'`);
       }
-  
+
       return {
         name: country.name,
         capital: country.capital,
         currencyCode: country.currency,
         currencySymbol: country.currencySymbol || country.currency,
         languages: country.languages,
-        topCities: [country.capital], // fallback, update later if needed
+        topCities: [country.capital],
         regions: country.regions,
         states: country.states,
       };
@@ -255,5 +254,4 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  
 }
