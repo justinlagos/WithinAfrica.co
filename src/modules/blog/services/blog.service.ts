@@ -10,6 +10,7 @@ import { CreateBlogDto } from '../dto/create-blog.dto';
 import { Blog } from '../entity/blog.entity';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { UpdateBlogDto } from '../dto/update-blog.dto';
+import { BlogFilterDto } from '../dto/blog-filter.dto';
 
 
 
@@ -33,18 +34,52 @@ async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
     }
   }
 
-   async findAllBlogsPaginated(
-    query: PaginatedQuery,
-  ): Promise<{
-    data: Blog[];
-    pagination: { total: number; page: number; size: number };
-  }> {
+  async findAllWithFilters(
+    filters: BlogFilterDto,
+  ): Promise<{ data: Blog[]; count: number }> {
     try {
-      const { data, pagination } = await this.blogRepository.findPaginated(
-        query,
-        { order: { date: 'DESC' } },
-      );
-      return { data, pagination };
+      const {
+        category,
+        feature,
+        search,
+        limit = 10,
+        offset = 0,
+      } = filters;
+
+      //QueryBuilder on Blog
+      const qb = this.blogRepository.createQueryBuilder('blog');
+
+      // If category is provided, filter by exact match
+      if (category) {
+        qb.andWhere('blog.category = :category', { category });
+      }
+
+      //  If feature is provided, filter by exact boolean
+      if (feature !== undefined) {
+        qb.andWhere('blog.feature = :feature', { feature });
+      }
+
+      //  If search is provided, partial match
+      if (search) {
+        qb.andWhere(
+          '(LOWER(blog.topic) LIKE LOWER(:search) OR LOWER(blog.content) LIKE LOWER(:search))',
+          { search: `%${search}%` },
+        );
+      }
+
+      //  Order by date descending
+      qb.orderBy('blog.date', 'DESC');
+
+      //  Count total 
+      const count = await qb.getCount();
+
+      //  Apply limit/offset for pagination
+      qb.skip(offset).take(limit);
+
+      //  Fetch actual data
+      const data: Blog[] = await qb.getMany();
+
+      return { data, count };
     } catch (err) {
       handleErrorCatch(err);
     }

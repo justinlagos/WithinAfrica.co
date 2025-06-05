@@ -11,6 +11,7 @@ import { UpdateBlogDto } from '../dto/update-blog.dto';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BlogService } from '../services/blog.service';
+import { BlogFilterDto } from '../dto/blog-filter.dto';
 
 
 @Controller({
@@ -31,16 +32,13 @@ export class BlogController {
     return BaseResponse.successResponse(blog, 'Blog created successfully');
   }
 
-  @Get('blogs')
+ @Get('blogs')
   async findAllBlogs(
-    @Query() query: PaginatedQuery,
-  ): Promise<PaginatedResponse<Blog[]>> {
-    const { data, pagination } = await this.blogService.findAllBlogsPaginated(
-      query,
-    );
-    return PaginatedResponse.successResponse(
-      data,
-      pagination,
+    @Query() filters: BlogFilterDto,
+  ): Promise<BaseResponse<{ data: Blog[]; count: number }>> {
+    const { data, count } = await this.blogService.findAllWithFilters(filters);
+    return BaseResponse.successResponse(
+      { data, count },
       'Blogs retrieved successfully',
     );
   }

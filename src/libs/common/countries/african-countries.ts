@@ -193,7 +193,7 @@ export const africanCountries = [
         longitude: '13.17403480',
       },
     ],
-    Embassies : [
+    embassies : [
      {   
         name : "Algeria" ,
         Address : "Rua Houari Boumedienne Nr 118, Miramar Luanda" ,
@@ -890,7 +890,7 @@ export const africanCountries = [
         longitude: '-0.98206680',
       },
     ],
-     Embassies : [
+     embassies : [
       [
   {
     name: "Algeria",
@@ -1182,7 +1182,7 @@ export const africanCountries = [
         longitude: '30.25127280',
       },
     ],
-    Embassies : [
+    embassies : [
   {
     name: "Democratic Republic of the Congo",
     address: "2-4, Avenue De La R.D. Congo B.P. 872 Bujumbura Burundi",
@@ -1400,7 +1400,7 @@ export const africanCountries = [
         longitude: '2.06651970',
       },
     ],
-  Embassies : [
+  embassies : [
       {
     name: "Algeria",
     address: "15 Lago Sul Cotonou Benin",
@@ -1601,7 +1601,7 @@ export const africanCountries = [
         longitude: null,
       },
     ],
-    Embassies :[
+    embassies :[
       {
     name: "Angola",
     address: "Plot 13232, Khama Crescent, Nelson Mandela Road, P/Bag Br 11, Gaborone, Botswana",
@@ -1892,7 +1892,7 @@ export const africanCountries = [
         longitude: '-78.18340600',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     address: "50-52, Ave. Colonel Ebeya Km 01 Gombe Bp 12 798 Kinshasa Congo Democratic Republic",
@@ -2242,7 +2242,7 @@ export const africanCountries = [
         longitude: '22.23840170',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Cameroon",
     address: "Rue Du Languedoc, Bp 935, Bangui, Central Africa Republic",
@@ -2463,7 +2463,7 @@ export const africanCountries = [
         longitude: '15.40680790',
       },
     ],
-    Embassies : [
+    embassies : [
       {
     name: "Algeria",
     address: "Avenue Monseigneur Augouard Quartire Cathédrale Or Av. Du Colonel Brisset B.P. 2100 Brazzaville Congo",
@@ -2882,7 +2882,7 @@ export const africanCountries = [
         longitude: '-3.41955270',
       },
     ],
-Embassies:[
+embassies:[
       {
     name: "Algeria",
     address: "53 Bd Clozel /01 Bp 1015 Abidjan 01 Rci Abidjan Ivory Coast",
@@ -3180,7 +3180,7 @@ Embassies:[
         longitude: '-95.67059870',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     location: "Yaounde",
@@ -3559,7 +3559,7 @@ Embassies:[
         longitude: '-24.35494200',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Angola",
     address: "Rua Dr. Manuel Duarte nº13, Bairro da Prainha, C.P. 78 A, Praia, Cape Verde",
@@ -3681,7 +3681,7 @@ Embassies:[
         longitude: '42.39383750',
       },
     ],
-    Embassies : [
+    embassies : [
    {
     name: "Egypt",
     address: "Cité du Héron, Lot No. 49, P.O. Box 1989, Djibouti Ville, Djibouti",
@@ -4286,7 +4286,7 @@ Embassies:[
         longitude: '7.95928630',
       },
     ],
-    Emabassies : [
+    embassies : [
        {
     name: "Angola",
     address: "90 Domaine Ben Haddadi Said Dar Diaf, Cheraga El Biar, Algiers Algeria",
@@ -4810,7 +4810,7 @@ Embassies:[
         longitude: '32.17460500',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     address: "14, Brazil St, Zamalek Cairo Egypt",
@@ -5135,7 +5135,7 @@ Embassies:[
       },
     ],
     states: [],
-    Embassies:[],
+    embassies:[],
     currencies: ['MAD'],
     currencyName: 'Moroccan dirham',
     currency: 'MAD',
@@ -5239,7 +5239,7 @@ Embassies:[
         longitude: '41.76064720',
       },
     ],
-    Emabassies : [
+    embassies : [
       {
     name: "Djibouti",
     address: "38 Zeriyacob Street Asmara Eritrea",
@@ -5420,7 +5420,7 @@ Embassies:[
         longitude: '38.31657250',
       },
     ],
-    Emabassies:[],
+    embassies:[],
     currencies: ['ETB'],
     currencyName: 'Ethiopian birr',
     currency: 'ETB',
@@ -5554,7 +5554,7 @@ Embassies:[
         longitude: '11.44669140',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     address: "B.P. 4008 Libreville Gabon",
@@ -5888,7 +5888,7 @@ Embassies:[
         longitude: '-2.80000000',
       },
     ],
-    Emabssies:[
+    embassies:[
         {
     name: "Algeria",
     address: "22 Josif Broz Tito Avenue Cantonments P.O. Box 2747 Accra Ghana",
@@ -6113,7 +6113,7 @@ Embassies:[
         longitude: '116.07542880',
       },
     ],
-Embassies:[
+embassies:[
 {
 name: "Ghana",
 address: "18 Mosque Road Latrikunda Banjul Gambia",
@@ -6461,7 +6461,7 @@ fax: "+220 422 9814"
         longitude: '-9.25915710',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     address: "Cité Des Nations Quartiers Kaloum Bp 1004 Conakry Guinea",
@@ -6659,7 +6659,7 @@ fax: "+220 422 9814"
         longitude: '11.07117580',
       },
     ],
-    Emabssies : [
+    embassies : [
       {
     name: "Angola",
     address: "Malabo Equatorial Guinea"
@@ -6922,7 +6922,7 @@ fax: "+220 422 9814"
         longitude: '-14.98561760',
       },
     ],
-    Embassies : [  {
+    embassies : [  {
     name: "Angola",
     address: "Ex Palace Hotel Caixa Postal: 132, Or Av. Francisco Mendes 13 Bissau Guinea-Bissau",
     phone: "+245 69 132 525",
@@ -7008,6 +7008,7 @@ fax: "+220 422 9814"
       },
     ],
     states: [],
+    embassies :[],
     currencies: ['USD'],
     currencyName: 'United States dollar',
     currency: 'USD',
@@ -7521,7 +7522,7 @@ fax: "+220 422 9814"
         longitude: '35.39050460',
       },
     ],
-    Embassies:[
+    embassies:[
       {
     name: "Algeria",
     address: "37 Muthaiga Road P.O. Box 64140 Mobil Plaza Nairobi Kenya",
@@ -7770,7 +7771,7 @@ fax: "+220 422 9814"
         longitude: '43.73340890',
       },
     ],
-    Embassies:[
+    embassies:[
       {
         name: "Libya",
         address: "B.P. 1787 Moroni Comoros",
@@ -7971,7 +7972,7 @@ fax: "+220 422 9814"
         longitude: '-8.66005860',
       },
     ],
-    Embassies : [
+    embassies : [
        {
     name: "Cameroon",
     address: "22 Dorset Street Monrovia Liberia",
@@ -8185,7 +8186,7 @@ fax: "+220 422 9814"
         longitude: '28.60897520',
       },
     ],
-    Embassies:[
+    embassies:[
       {
         name: "Libya",
         city: "Maseru",
@@ -8451,6 +8452,149 @@ fax: "+220 422 9814"
         latitude: '32.76302820',
         longitude: '12.73649620',
       },
+    ],
+    embassies:[
+       {
+    name: "Algeria (Tripoli)",
+    address: "12 Rue El Kiraoune Bp 51 Tripoli Libya",
+    phone: "+218 21 444 00 25 ; +218 21 444 70 42",
+    fax: "+218 21 333 46 31",
+    email: "ambalg.trip@libyamail.net"
+  },
+  {
+    name: "Algeria (Sabha)",
+    address: "Sabha Libya",
+    phone: "+218 21 444 00 25",
+    email: "ambalg.trip@libyamail.net"
+  },
+  {
+    name: "Benin",
+    address: "254, Rue Oumaween City Ec Analous Route De Guergareh B.P. 6676 Tripoli Libya",
+    phone: "+218-21-483 7663 and +218-21-483 6845",
+    fax: "+218-21-483 8602",
+    email: "chabilafia@hot-shot.com"
+  },
+  {
+    name: "Burkina Faso",
+    address: "P.O. Box 81 902, Tripoli, Libya",
+    phone: "+218 21 477 1221",
+    fax: "+218 21 477 8037",
+    email: "ambafasolibye@yahoo.fr"
+  },
+  {
+    name: "Chad",
+    address: "Abdulrahman Obis St. - Al Dahra P.O. Box 2449 Tripoli Libya",
+    phone: "+218-21-3331518 and +218-21-4443955",
+    fax: "+218-21-4443312"
+  },
+  {
+    name: "Comoros",
+    address: "45, Bukhoro Street Tripoli Libya",
+    phone: "+218-444-9502",
+    fax: "+218 25 356 007"
+  },
+  {
+    name: "Côte d'Ivoire",
+    address: "Ben Ashour P.O. Box 1401 Tripoli Libya",
+    phone: "+218 21 340 0646",
+    fax: "+218 21 490 8279",
+    email: "ambassadeacitripoli@gmail.fr"
+  },
+  {
+    name: "Egypt (Benghazi)",
+    address: "31 El Gazaer Street Hassan P.O. Box 423 Benghazi Libya",
+    phone: "+218 61 2223099; +218 61 2222798, 2232522",
+    fax: "+218 61 2232523"
+  },
+  {
+    name: "Egypt (Tripoli)",
+    address: "Zawiyat Al Dahmani St, Tripoli, Libya",
+    phone: "+218 214448909",
+    fax: "+218 21 4449262",
+    email: "egyemblib@hotmail.com"
+  },
+  {
+    name: "Eritrea",
+    address: "P.O. Box 91279 Tripoli Libya",
+    phone: "+218-21-477-3568",
+    fax: "+218-21-478-0152"
+  },
+  {
+    name: "Ghana",
+    address: "P.O. Box 4169 Tripoli Libya",
+    phone: "+218-21-477-2534",
+    fax: "+218-21-477-3557",
+    email: "ghanemb@all-computers.com and tripolimission@ghaembtri.ly"
+  },
+  {
+    name: "Guinea",
+    address: "70 Sir Adrian Dingli Street Tripoli Libya",
+    phone: "+218 21 444 3936 and +218 914 651 868",
+    fax: "+218 21 444 3035",
+    email: "embaguitp@gmail.fr and ambassadeaguinetripoli@gmail.fr"
+  },
+  {
+    name: "Lesotho",
+    address: "Tripoli, Libya",
+    phone: "+218 21 4835502",
+    fax: "+218 21 4837741",
+    email: "esothotripoli@yahoo.com"
+  },
+  {
+    name: "Mali",
+    address: "Zawia Dahamani Po Box 2008 Tripoli Libya",
+    phone: "+218 21 484 4380 and +218 21 340 6204",
+    fax: "+218 21 340 6203",
+    email: "maliambatrp@yahoo.fr"
+  },
+  {
+    name: "Mauritania",
+    address: "Dahra, Rue Issa El Wakwak P.O. Box 4664 Tripoli Libya",
+    phone: "+218 21 444 3646",
+    fax: "+218 21 444 3223",
+    email: "ambarimtripoli@yahoo.fr"
+  },
+  {
+    name: "Morocco (Benghazi)",
+    address: "20, Avenue Oumair Ben Aiouakass, Quartier Tabalino Benghazi Libya",
+    phone: "+218 61 224 1112",
+    fax: "+218 61 223 2980",
+    email: "benghazicg@maec.gov.ma"
+  },
+  {
+    name: "Morocco (Tripoli)",
+    address: "Rue Ouahchi Ben Harb, Av. Ben Achour Tripoli Libya",
+    phone: "+218 21 3617 808 and +218 21 3617 809",
+    fax: "+218 21 3614 752",
+    email: "sifmatripo@hotmail.com"
+  },
+  {
+    name: "Nigeria",
+    address: "Shara'A Narjis, Hai Al-Zuhoor P.O.Box 4417 Tripoli Libya",
+    phone: "+218-21-4443036; +218-21-4443037",
+    fax: "+218-21-4443035, +218-21-4443038",
+    email: "nigeria@nigeriantripoli.org",
+    website: "http://www.nigeriantripoli.org/"
+  },
+  {
+    name: "Republic of the Congo",
+    address: "Lobito Crescent Plot 447 Wuse Ii Pmb 540 Garki Tripoli Libya",
+    phone: "(+218) 762 349 39/ (+218) 667 227 69",
+    fax: "(+218) 214 772 208",
+    email: "ambassadeacolibye@gmail.fr"
+  },
+  {
+    name: "Sierra Leone",
+    address: "Tripoli Libya",
+    phone: "021 483.9809; +218.21.483.9809"
+  },
+  {
+    name: "South Africa",
+    address: "Po Box 1230 Tripoli",
+    phone: "+218 21 333 7006 and +218 21 444 7225",
+    fax: "+218 21 334 0432",
+    email: "satripoli@hotmail.com"
+  }
     ],
     currencies: ['LYD'],
     currencyName: 'Libyan dinar',
@@ -9065,6 +9209,235 @@ fax: "+220 422 9814"
         longitude: '-5.89871390',
       },
     ],
+    embassies : [
+  { 
+    name: "Algeria", 
+    address: "Rue Ghiata, Av. Mohammed Vi, Souissi Rabat Morocco", 
+    phone: "+212 537 75 54 42", 
+    fax: "+212 537 75 69 18", 
+    email: "contact@ambalg.ma" 
+  },
+  { 
+    name: "Algeria", 
+    address: "11 Boulevard Bir Anzarane B.P. 444 60000 Oujda Morocco", 
+    phone: "+212 536 71 04 52", 
+    fax: "+212 536 70 04 16", 
+    email: "consalg_oujda@yahoo.fr" 
+  },
+  { 
+    name: "Algeria", 
+    address: "701 Boulevard Modibo Keïta Casablanca Morocco", 
+    phone: "+212 522 282 156 / 7", 
+    fax: "+212 522 801 913" 
+  },
+  { 
+    name: "Angola", 
+    address: "53, Rue Ahmed Rifai, Souissi P.O.Box: 10000, Rabat, Morocco", 
+    phone: "+212 537 659 239", 
+    fax: "+212 537 659 238", 
+    email: "amb.angola@iam.net.na" 
+  },
+  { 
+    name: "Benin", 
+    address: "Avenue Mehdi Ben Barka, Rabat, Morocco", 
+    phone: "+212 537 75 41 58", 
+    fax: "+212 537 75 41 56", 
+    email: "benin@menara.ma" 
+  },
+  {
+     name: "Burkina Faso", 
+     address: "7, Rue Albouziri P.O.Box: 10101, Rabat, Morocco", 
+     phone: "+212 5376 75512", 
+     fax: "+212 537 675 517", 
+     email: "ambfrba@smirt.net.ma"
+  },
+  { 
+    name: "Burkina Faso", 
+    address: "7, Rue Albouziri P.O.Box: 10101, Rabat, Morocco", 
+    phone: "+212 5376 75512", 
+    fax: "+212 537 675 517", 
+    email: "ambfrba@smirt.net.ma" 
+  },
+  { 
+    name: "Burundi", 
+    address: "Laayoune Morocco", 
+    phone: "+212 (0) 32 92 985 45" 
+  },
+  { 
+    name: "Burundi", 
+    address: "Voshollei, 20 10000 Rabat Morocco", 
+    phone: "+212 081 497 7155", 
+    email: "rabat.bdi@hotmail.com" 
+  },
+  { 
+    name: "Cameroon", 
+    address: "30, Avenue Mehdi Ben Berka B.P. 5187 10105 Souissi Rabat Morocco", 
+    phone: "+212 (537) 75 41 94", 
+    fax: "+212 (537) 75 05 40", 
+    email: "ambassadeacamrabat@ifrance.com" 
+  },
+  { 
+    name: "Central African Republic", 
+    address: "Avenue Souss Villa N° 4 Cité Saada Quartier Administratif B.P. 770 Agdal, Rabat Morocco", 
+    phone: "+212 537 63 16 54", 
+    fax: "+212 537 63 16 55", 
+    email: "centrafricaine@iam.com.ma" 
+  },
+  { 
+    name: "Chad", 
+    address: "Villa 13, Secteur 4, Avenue Mehdi Ben Barka, Rabat, Morocco", 
+    phone: "+212 537 632 102", 
+    fax: "+212 537 634 354", 
+    email: "ambassadetchad@memara.ma" 
+  },
+  { 
+    name: "Comoros", 
+    address: "Apt 18, 48 Res Al Alaouiyine Rue Al Alaouiyine, Hassan, Rabat", 
+    phone: "+212 5 37 70 85 24", 
+    email: "moroccoworldnews@gmail.com"
+   },
+  { name: 
+    "Côte d'Ivoire", 
+    address: "21, Rue De Tedders B.P. 192 Rabat Morocco", 
+    phone: "+212 537 655 637",
+     fax: "+212 537 655 680", 
+     email: "info@maroc.diplomatie.gouv.ci and ambaci_maroc@yahoo.fr" 
+    },
+  {
+     name: "Democratic Republic of the Congo",
+      address: "34, Avenue De La Victoire B.P. 553 Rabat - Chellah Morocco", 
+      phone: "(+212) (537) 26 22 80", 
+      fax: "(+212) (537) 20 74 07",
+       email: "missionrdcrabat5@gmail.com / ambardcrabat60@yahoo.fr" 
+      },
+  { name: "Djibouti",
+     address: "28, Rue Bani Boufrah Lotissement Ghandouri Suissi Rabat Morocco", 
+     phone: "+212 537 754 900 and +212 537 754 527", 
+     fax: "+212 537-75-7479", 
+     email: "amb.dj.ma@gmail.com"
+     },
+  { 
+    name: "Egypt", 
+    address: "Bureau Mauritanien De Consultation Et De Representation Rabat Morocco", 
+    phone: "+212 537 731833 / 4", 
+    fax: "+212 537 706821",
+     email: "embegypt@mtds.com" 
+    },
+  { 
+    name: "Equatorial Guinea",
+     address: "Villa \"Sidna\" Av. Le President Roosevelt Rue D'Agadir No. 9 Rabat Morocco", 
+     phone: "+212 (537) 76 94 54",
+      fax: "+212 (537) 76 94 54"
+     },
+  {
+     name: "Ethiopia", 
+     address: "Souissi No 10 Angle Rue Mernissa Et Rue Mohamed El Ghazi La Pinede Rabat Morocco",
+      phone: "+212 5 37 65 99 38",
+       fax: "+212 5 37 65 36 28",
+        email: "ethembrabat@gmail.com" 
+      },
+  { 
+    name: "Gabon", 
+    address: "Km. 3,5, Route Des Zaers B.P. 1239, Souissi Rabat Morocco", 
+    phone: "+212 (537) 67 41 48", 
+    fax: "+212 (537) 67 41 48; +212 (537) 67 25 13" 
+  },
+  {
+     name: "Gambia", 
+     address: "17, Rue Al Kadi Lass, 2Nd Floor Quartier Maarif Casablanca Morocco", 
+     phone: "+212 522 98 66 55", 
+     fax: "+212 522 98 66 56",
+      email: "aghzadir@gmail.com"
+     },
+  {
+     name: "Gambia",
+      address: "11, Rue Cadi Ben Hammadi Senhadji I Souiss Rabat Morocco",
+       phone: "+212-537-638 045", 
+       fax: "+212-537-752 908", 
+       email: "gambiaembassy.rabat@yahoo.com and gambie@menara.ma"
+       },
+  {
+     name: "Ghana",
+      address: "27, Rue Ghomara، La Pinede-Souissi، Rabat, Morocco",
+       phone: "+212 537 757 620", 
+       fax: "+212 537 757 630",
+        email: "information@ghanaembassymorocco.com" 
+      },
+  {
+     name: "Guinea", 
+     address: "15, Rue Hamza Agdal - Rabat Morocco",
+      phone: "+212 537 67 41 48", 
+      fax: "+212 537 67 50 70",
+       email: "ambaguirabat@gmail.com" 
+      },
+  {
+     name: "Guinea-Bissau", 
+     address: "Bloc J, No. 5 Secteur 11 5 Avenue Annakhil Quartier Hay Ryad 10100 Rabat Morocco", 
+     phone: "+212 20 618 1786 and +212 53 757 2144", 
+     fax: "+212 20 683 2540", 
+     email: "embaguibismamaroc@gmail.com and embaguibismamaroc@yahoo.com" 
+    },
+  {
+     name: "Liberia", 
+     address: "Lotissement No 7, Napabia 15, Rue Ouked Frej Souissi, Rabat Morocco", 
+     phone: "+212 537 63 84 26", 
+     fax: "+212 533 30 07 90", 
+     email: "liberianmissioninrabat@yahoo.com" 
+    },
+  { 
+    name: "Libya", 
+    address: "Av. Des F.A.R., Imm. Habouss, 2Nd Floor Casablanca Morocco", 
+    phone: "+212 522 54 15 05", 
+    fax: "+212 522 54 15 14" 
+  },
+  { 
+    name: "Mali", 
+    address: "7, Rue Thami Lambaouar Souissi Rabat Morocco", 
+    phone: "+212 537 75 91 21 and +212 660 08 46 31", 
+    fax: "+212 537 75 47 42", 
+    email: "ambamalirabat@gmail.com and amba-mali@gmail.com" 
+  },
+  { 
+    name: "Mauritania",
+     address: "6 Rue Thami Lamdouar، Rabat, Morocco",
+      phone: "+212 537 656 678", 
+      fax: "+212 537 656 679", 
+      email: "ambarim_rabat@menara.com" 
+    },
+  {
+     name: "Nigeria", 
+     address: "70, Ave. Omar. Ibn El. Khattab Agdat Rabat Morocco",
+      phone: "+212-37-671857; +212-37-673856", 
+      fax: "+212-37-672739", 
+      email: "nigerianrabat@menara.ma" 
+    },
+  {
+     name: "Republic of the Congo", 
+     address: "Av. General Abbendbi Britel 197 Lotissement Olm Soussi Ii Bp 8166 Rabat Morocco", 
+     phone: "(+212) (537) 65 99 66", 
+     fax: "(+212) (537) 65 99 59",
+      email: "chancel_congoma@yahoo.com"
+     },
+  {
+     name: "South Africa", 
+     address: "34 Rue Des Saadiens Quartier Hassan Rabat 10100 Morocco", 
+     phone: "+ 212 537 68 9159", 
+     fax: "+ 212 537 70 6756", 
+     email: "safricamissionrabat@gmail.com" 
+    },
+  {
+     name: "Sudan", 
+     address: "5 Rue Ghomara, Rabat 10000, Morocco", 
+     phone: "+212 537 75 28 63", fax: "+212 537 75 28 65", 
+     email: "sudanirab@3sinfo.com" 
+    },
+  { 
+    name: "Tunisia", 
+    address: "1 Avenue Abdelkarim Benjelloun, Rabat,Morocco", 
+    phone: "+212 537730576", 
+    fax: "+212 537 73 06 37" 
+  }
+],
     currencies: ['MAD'],
     currencyName: 'Moroccan dirham',
     currency: 'MAD',
@@ -9167,6 +9540,68 @@ fax: "+220 422 9814"
         latitude: '-23.35161910',
         longitude: '43.68549360',
       },
+    ],
+    embassies : [
+      { 
+    name: "Algeria", 
+    address: "Rue Reverend Pere Callet Behoririka Antananarivo Madagascar", 
+    phone: "+261 20 22 228 64; +261 20 22 221 55", 
+    fax: "+261 20 22 622 55", 
+    email: "ambalg.tnr@moov.mg" 
+  },
+  { 
+    name: "Comoros", 
+    address: "Rue Reverend Pere Callet Behoririka Antananarivo Madagascar", 
+    phone: "+261 20 22 249 82 and +261 20 22 658 19", 
+    fax: "+261 32-08 865-57", 
+    email: "amba.comores_tana@yahoo.fr" 
+  },
+  { 
+    name: "Comoros", 
+    address: "Mahajanga Madagascar", 
+    phone: "+261 320 460 507", 
+    fax: "+261 20 22 420 53" 
+  },
+  { 
+    name: "Egypt", 
+    address: "Lot Md 378 - Ambalatokana - Mandrosoa - Ivato Antananarivo Madagascar", 
+    phone: "+261 20 2245497", 
+    fax: "+261 20 2245379", 
+    email: "embassy.antananarivo@mfa.gov.eg" 
+  },
+  { 
+    name: "Libya", 
+    address: "Lot Ii B, 37A Route Circulaire Ampandrana-Ouest Antananarivo 101 Madagascar", 
+    phone: "+261 20 222 1892" 
+  },
+  { 
+    name: "Mauritius", 
+    address: "Office No 1105, Lot Ii J 172 B, Rue Ranaivo Paul, Ivantry 101 Antananarivo Madagascar", 
+    phone: "+261 20 22 538 42 and +261 20 22 538 44", 
+    fax: "+261 20 22 538 43 and +261 20 22 218 61", 
+    email: "memad@moov.mg and tanaemb@govmu.org" 
+  },
+  { 
+    name: "Morocco", 
+    address: "Villa Mylène, Lotissement Bonnet, Ivandry Bp 12 104 Antananarivo Madagascar", 
+    phone: "+261 20 222 1347 and +261 20 224 2053", 
+    fax: "+261 20 222 1124", 
+    email: "ambmaroctana@gmail.com and amar_med@hotmail.com" 
+  },
+  { 
+    name: "Sierra Leone", 
+    address: "Lalana Havana, Antananarivo, Madagascar", 
+    phone: "+261 20 22 633 02", 
+    fax: "+261 20 222 39 12", 
+    email: "conseymada@simicro.mg" 
+  },
+  { 
+    name: "South Africa", 
+    address: "Bp 12101-05, Zoom Ankorondrano 101 Antananarivo Republic Of Madagascar", 
+    phone: "+261 20 224 3350", 
+    fax: "+261 20 22 9512", 
+    email: "antananarivo.admin@dirco.gov.za" 
+  }
     ],
     currencies: ['MGA'],
     currencyName: 'Malagasy ariary',
@@ -9320,6 +9755,20 @@ fax: "+220 422 9814"
         latitude: '21.05267060',
         longitude: '-3.74350900',
       },
+    ],
+    embassies :[
+{ name: "Algeria", address: "Avenue De L'Oua Daoudabougou B.P. 02 Bamako Mali", phone: "+223 20 20 18 83 and +223 20 20 45 72", fax: "+223 20 22 93 74", email: "ambasabmko@gmail.com" },
+{ name: "Algeria", address: "Aljanabandia B.P. 138 Gao Mali", phone: "+223 20 20 18 83", fax: "+223 21 82 09 65", email: "consgaoal@yahoo.fr" },
+{ name: "Burkina Faso", address: "Quartier Hyppodrome Bp 9022 Bamako Mali", phone: "+226 25 49 66 10", email: "ambfaso@datatech.toolnet.org" },
+{ name: "Côte d'Ivoire", address: "Square Patrice Lumumba : Immeuble Cnar 3Eme Etage B.P. E 3644 Bamako Mali", phone: "+223-222289", fax: "+223-211376", email: "ambassadeacibko@gmail.fr" },
+{ name: "Egypt", address: "Badalabougou P.O. Box 44 Bamako Mali", phone: "+223 20 22 89 71", fax: "+223 2220891" },
+{ name: "Ghana", address: "Aci 2000 Hamdallaye B. P. 3161 Bamako Mali", phone: "+223 20 29 6083 and +223 20 29 0938", fax: "+223 20 29 6084", email: "ambghana@orangemali.net" },
+{ name: "Guinea", address: "Magnambougou Faso Kanu, Rue 37, Poste 494 B.P. 118 Bamako Mali", phone: "+223 20 20 20 36", fax: "+223 79 90 00 45", email: "ambaguibamako@mae.gov.gn" },
+{ name: "Libya", address: "Zone Aci 2000 Bamako Mali", phone: "+223 20 22 25 18", fax: "+223 20 22 34 96", email: "ambassadelibyebamako@gmail.com" },
+{ name: "Mauritania", address: "Rue 218 Porte 667 Hippodrome B.P. 135 Bamako Mali", phone: "+223 20 21 48 15 and +223 20 21 58 81", fax: "+223 20 21 49 08", email: "ambarim@afribone.net.ml and ambasrimbko@yahoo.fr" },
+{ name: "Morocco", address: "Bamakobadalabougou - Est Rue 25, Porte 80 B.P. 2013 Bamako Mali", phone: "+223 2022 2123", fax: "+223 2022 7787", email: "sifamali@afribone.net.ml" },
+{ name: "Nigeria", address: "Rue 218 Porte 667 Hippodrome Bamako Mali", phone: "+223 20 21 53 28", fax: "+223 20 21 64 62", email: "nigeria.bamako@foreignaffair.gov.ng" },
+{ name: "South Africa", address: "Batiment Diarra Hamdallaye Aci-2000 Bamako Mali", phone: "+ 223 2029 4740", fax: "+ 223 2029 2926", email: "bamako@dirco.gov.za" }
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -9514,6 +9963,16 @@ fax: "+220 422 9814"
         longitude: '-14.65878210',
       },
     ],
+    embassies :[{ name: "Algeria", address: "Ilot A, Tevragh Zeina Bp 625 Nouakchott Mauritania", phone: "+222 4525-3569; +222 4525-4007", fax: "+222 4525-4777", email: "ambalg@opt.mr" },
+{ name: "Democratic Republic of the Congo", address: "Tevragh Zeina Nouakchott Mauritania", phone: "(+222) 45 25 28 36", fax: "(+222) 45 25 50 53", email: "ambardc.rim@caramail.com" },
+{ name: "Egypt", address: "Villa No. 468 Tvragh - Zeina P.O. Box 176 Nouakchott Mauritania", phone: "+222 5252192 ; +222 5255065", fax: "+222 5255384" },
+{ name: "Gambia", address: "P.O. Box 1202 Nouakchott Mauritania", phone: "+222 4529 8032", fax: "+222 4529 8033", email: "gambia.embassy-nktt@hotmail.com and gambia.embassy@hotmail.com" },
+{ name: "Libya", address: "Tevragh Zeona Bp 673 Nouakchott Mauritania", phone: "+222 525 52 02 and +222 525 25 84", fax: "+222 525 50 53" },
+{ name: "Mali", address: "Tevragh Zeona Bp 5371 Nouakchott Mauritania", phone: "+222 45 25 40 78", fax: "+222 45 25 40 83", email: "ambmali15@yahoo.fr and ambmali@hotmail.com" },
+{ name: "Morocco", address: "Avenue Du General, De Gaulle Tavragh Zeina Nouakchott Mauritania", phone: "+222 4525 1327 and +222 4525 1411", fax: "+222 4529 8227", email: "sifmanktt@gmail.com" },
+{ name: "Morocco", address: "Avenue Maritime، Bp 233, Nouadhibou, Mauritania", phone: "+222 4574 5084", fax: "+222 4574 6517", email: "cons.ndb@maec.gov.ma" },
+{ name: "Nigeria", address: "Nouakchott Po Box 367 Nouakchott Mauritania", phone: "+222-52314,-52304, 52346" },
+{ name: "Tunisia", address: "Tevragh Zeïna Bp 681 Nouakchott Mauritania", phone: "+222 525 28 71", fax: "+222 525 18 27" }],
     currencies: ['MRO'],
     currencyName: 'Mauritanian ouguiya',
     currency: 'MRO',
@@ -9722,6 +10181,18 @@ fax: "+220 422 9814"
         latitude: '-20.29840260',
         longitude: '57.49383550',
       },
+    ],
+    embassies :[
+      { name: "Comoros", address: "299, Royal Road Port Louis Mauritius", phone: "+230 454 9334 ; +230 464 5377", fax: "+230 464 7053", email: "gloryfortune@int.net.mu" },
+{ name: "Egypt", address: "Ebène Cybercity, Quatre Bornes, Mauritius", phone: "+230 468 1722", fax: "+230 213 1768", email: "egyembasy@int.net.mu" },
+{ name: "Eswatini", address: "No. 1 Residence Les Colophanes Queen Mary Ave Floreal Port Louis Mauritius", phone: "+230 586 3815", fax: "+230 686 7662", email: "avi0000@servihoo.com" },
+{ name: "Gabon", address: "Villa Bella Vista Impasse Curepipe Port Louis Mauritius", phone: "+230 675 0655 ; +230 675 066" },
+{ name: "Ghana", address: "1St Floor, Hennessy Tower Building Lot 26, 23B, Pope Hennessy Street Port Louis Mauritius", phone: "+230 214 3326", fax: "+230 214 3327", email: "consulateghpl@gmail.com" },
+{ name: "Libya", address: "John Kennedy Avenue - Floreal - Mauritius", phone: "+230 686 1801 and +230 686 2517", fax: "+230 686 2101", email: "libyambass@orange.mu" },
+{ name: "Madagascar", address: "Rue Guiot Pasceau Floreal Port Louis Mauritius", phone: "+230 686 5015 and +230 686 5016", fax: "+230 686 7040", email: "secretariat@ambamadmaurice.org and madmail@intnet.mu" },
+{ name: "Rwanda", address: "2Nd Floor, Fairfax House 21, Mgr. Gonin Street Port Louis Mauritius", phone: "+230 212 0202 / 727 6889", fax: "+230 212 9473", email: "sirbhin@intnet.mu" },
+{ name: "Sierra Leone", address: "616, St James Court St Denis Street Port Louis Mauritius", phone: "+230 211 16 88", fax: "+230 233 45 26", email: "gfok@int.net.mu" },
+{ name: "Zimbabwe", address: "Iks Cargo Marine Road Quay D Port Louis Mauritius", phone: "+230 241 5531 ; +230 242 8177", fax: "+230 240 5305 ; +230 242 8178" }
     ],
     currencies: ['MUR'],
     currencyName: 'Mauritian rupee',
@@ -10054,6 +10525,60 @@ fax: "+220 422 9814"
         longitude: '35.33565180',
       },
     ],
+    embassies:[ {
+    name: "Egypt",
+    address: "Tsoka Road P.O. Box 30451 Lilongwe Malawi",
+    phone: "+265 1 780 668",
+    fax: "+265 1 780 691"
+  },
+  {
+    name: "Mozambique",
+    address: "Masauko Chipembere Highway Nunes Building P.O.Box 5364 - Limbe Blantyre Malawi",
+    phone: "+265 1 643 189 ; +265 1 640 945",
+    fax: "+265 1 644 907",
+    email: "mozcons@malawi.net mozamcons@malawi.net"
+  },
+  {
+    name: "Mozambique",
+    address: "P.O. Box 30579 Lilongwe 3 Malawi",
+    phone: "+265 1 784100; +265 1 784696",
+    fax: "+265 1 781342",
+    email: "mozambassadeique@mallawi.net"
+  },
+  {
+    name: "Nigeria",
+    address: "Plot No 12/529, New Area 12 Along Mlambe Lodge P.O. Box 31259 Lilongwe Malawi",
+    phone: "+265 731 178 175 and +265 21 267 42 99",
+    fax: "+265 1 456-7890",
+    email: "nigeria.lilongwe@hotmail.com and nigeria.lilongwe@gmail.com"
+  },
+  {
+    name: "South Africa",
+    address: "3Rd Floor, Kang' Ombe House Robert Mugabe Crescent P. O. Box 30043 Lilongwe 3 Malawi",
+    phone: "+265 1 773 722",
+    fax: "+265 1 772 571",
+    email: "sahc@malawi.net"
+  },
+  {
+    name: "Tanzania",
+    address: "P.O Box 922 Capital City Lilongwe 3 Malawi",
+    phone: "+265 3 3425 4531",
+    fax: "+265 3 3425 7844",
+    email: "tanzaniahighcom@tz.lilongwe.mw"
+  },
+  {
+    name: "Zambia",
+    address: "P.O. Box 30138 Lilongwe Malawi",
+    phone: "+265 1 782 635",
+    fax: "+265 1 784 349"
+  },
+  {
+    name: "Zimbabwe",
+    address: "Presidential Way, Lilongwe, Malawi",
+    phone: "+265 1 784 988",
+    fax: "+265 1 782 382",
+    email: "zimhighcomllw@malawi.net"
+  }],
     currencies: ['MWK'],
     currencyName: 'Malawian kwacha',
     currency: 'MWK',
@@ -10206,6 +10731,104 @@ fax: "+220 422 9814"
         latitude: '-16.56389870',
         longitude: '36.60939260',
       },
+    ],
+    embassies:[
+      {
+    name: "Algeria",
+    address: "Embassy Of Algeria In Maputo, Mozambique",
+    phone: "+258 21 492 070",
+    fax: "+258 21 485 067",
+    email: "ambalgmaputo@tvcabo.co.mz"
+  },
+  {
+    name: "Angola",
+    address: "783 Av. Kenneth Kaunda, Maputo, Mozambique",
+    phone: "+258 21 493 139",
+    fax: "+258 21 493 930",
+    email: "embaixada.angola@tvcabo.co.mz"
+  },
+  {
+    name: "Botswana",
+    address: "3812 Julius Nyerere Sommershield Maputo Mozambique",
+    phone: "+258 21 243 800 and +258 21 494 918",
+    fax: "+258 21 494 917",
+    email: "botmoz@gov.bw"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "Av. Kenneth Kaunda, 127 C.P. 2407 Maputo Mozambique",
+    phone: "(+258) 21 490 206 / (+258) 82 313 3820",
+    fax: "(+258) 21 494 929",
+    email: "ambardc@tvcabo.net.mz"
+  },
+  {
+    name: "Egypt",
+    address: "Maputo Mozambique",
+    phone: "+258 1 491118 ; +258 1 491287",
+    fax: "+258 1 491489"
+  },
+  {
+    name: "Eswatini",
+    address: "Rua 1269, Maputo, Mozambique",
+    phone: "+258 21 491 601",
+    fax: "+258 21 492117"
+  },
+  {
+    name: "Libya",
+    address: "Rua Pereira Marinho, 274 Caixa Postal 4434 Maputo Mozambique",
+    phone: "+258 21 490 662",
+    fax: "+258 21 492 450"
+  },
+  {
+    name: "Malawi",
+    address: "Av. Kenneth Kaunda, Maputo, Mozambique",
+    phone: "+258 21 492676",
+    fax: "+258 21 490224"
+  },
+  {
+    name: "Nigeria",
+    address: "No 821 Avenida Kenneth Kaunda P.O. Box 4693 Maputo Mozambique",
+    phone: "+258-1-492-457; +258-1-490-105",
+    fax: "+258-1-490-991"
+  },
+  {
+    name: "Sierra Leone",
+    address: "Av. Mártires Dá Machava #1463 Maputo , Mozambique",
+    phone: "(+258) 84 311 9480",
+    email: "sierraleone.consul.moz@gmail.com"
+  },
+  {
+    name: "South Africa",
+    address: "Caixa Postal 1120, Maputo, Mozambique",
+    phone: "+258 2 1243 000",
+    fax: "+258 2 1493 029",
+    email: "consular@tropical.co.mz"
+  },
+  {
+    name: "Tanzania",
+    address: "Av. Dos Mártires Da Machava, Maputo, Mozambique",
+    phone: "+258 21 490 110",
+    fax: "+258 1 494782",
+    email: "Ujamaa@zebra.eum.mz"
+  },
+  {
+    name: "Zambia",
+    address: "Av. Do Zimbabwe, 1586 Maputo Mozambique",
+    phone: "+258 21492452; +258) 21491307",
+    fax: "+258 21491893"
+  },
+  {
+    name: "Zimbabwe",
+    address: "Av. Mártires Da Machava, 1657 Caixa Postal 743 Maputo Mozambique",
+    phone: "+258 21 490404; +258 21 488877",
+    fax: "+258 21 492237"
+  },
+  {
+    name: "Zimbabwe",
+    address: "76 Blvd Du 30 Juin Bp 16599 Beira Mozambique",
+    phone: "+258 3 372950; +258 3 327942",
+    fax: "+258 3 328942"
+  }
     ],
     currencies: ['MZN'],
     currencyName: 'Mozambican metical',
@@ -10390,6 +11013,90 @@ fax: "+220 422 9814"
         longitude: '23.95364660',
       },
     ],
+    embassies : [
+      {
+    name: "Algeria",
+    address: "96 Joseph Mukwayu Ithana Street P.O.Box 3079 Windhoek Namibia",
+    phone: "+264 (61) 221 507",
+    fax: "+264 (61) 236 376",
+    email: "info@embassyofalgeria-namibia.org"
+  },
+  {
+    name: "Angola",
+    address: "3 Dr. Agostinho Neto Street Private Bag 1220, Ausspann Platz Windhoek Namibia",
+    phone: "+264 (61) 227 535",
+    fax: "+264 (61) 221 498",
+    email: "embangol.nam@gmail.com and embaixada.namibia@mirex.gov.ao"
+  },
+  {
+    name: "Angola",
+    address: "Dr. Agostinho Neto Road Erf 009, Oshakati West Private Bag 5541 Oshakati Namibia",
+    phone: "+264 (65) 221 798 and +264 (65) 221 799",
+    fax: "+264 (65) 222 050",
+    email: "consuladogeral.oshakati@yahoo.com.br"
+  },
+  {
+    name: "Angola",
+    address: "Dr. Agostinho Neto Street P.O. Box 1279 Rundu Namibia",
+    phone: "+264 (66) 255 782",
+    fax: "+264 (66) 255 372",
+    email: "consulado.ang.rundu@hotmail.com and consuladorundu@hotmail.com"
+  },
+  {
+    name: "Botswana",
+    address: "101 Nelson Mandela Avenue P. O. Box 20359 Windhoek Namibia",
+    phone: "+264 (61) 221 941",
+    fax: "+264 (61) 236 034",
+    email: "botnam@gov.bw"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "56 Bismarck Street Eros P.O. Box 9064 Windhoek Namibia",
+    phone: "(+264) (61) 256 287",
+    fax: "(+264) (61) 256 286",
+    email: "missionrdcwindhoekdeux@gmail.com / missionrdcwindhoek@gmail.com"
+  },
+  {
+    name: "Egypt",
+    address: "10 Berg Street, Windhoek, Namibia",
+    phone: "+264 61 221 501",
+    fax: "+264 61 228856"
+  },
+  {
+    name: "Libya",
+    address: "8 Conrad Rust Street, Ludwigsdorf P.O. Box 124 Windhoek Namibia",
+    phone: "+264 61 234 454 and +264 61 234 464",
+    fax: "+264 61 234 471",
+    email: "libya.emb.na@gmail.com"
+  },
+  {
+    name: "Malawi",
+    address: "49 Bismarck Street, Windhoek, Namibia",
+    phone: "+264 61 221 391",
+    fax: "+264 61 227 056"
+  },
+  {
+    name: "Nigeria",
+    address: "8 Conrad Rust Street, Ludwigsdorf Windhoek Namibia",
+    phone: "+264 (61) 237 610 / 1",
+    fax: "+264 (61) 228 162",
+    email: "nigeria.windhoek@foreignaffair.gov.ng"
+  },
+  {
+    name: "Republic of the Congo",
+    address: "9 Körner Street P.O. Box 22970 Windhoek Namibia",
+    phone: "(+264) (61) 257 517",
+    fax: "(+264) (61) 240 796",
+    email: "missionrtcwindhoekeu@gmail.com / embcongo@iway.na"
+  },
+  {
+    name: "South Africa",
+    address: "Rsa House, Cnr Nelson Mandela Avenue And Jan Jonker Street Po Box: 23100 Windhoek Namibia",
+    phone: "+264 61 205 7111",
+    fax: "+264 61 22 7771",
+    email: "bitzere@dirco.gov.za"
+  }
+    ],
     currencies: ['NAD', 'ZAR'],
     currencyName: 'Namibian dollar',
     currency: 'NAD',
@@ -10516,6 +11223,82 @@ fax: "+220 422 9814"
         latitude: '15.17188810',
         longitude: '10.26001250',
       },
+    ],
+    embassies:[
+      {
+    name: "Algeria (Agadez)",
+    address: "Bp 175 Agadez Niger",
+    phone: "+227 20 44 01 17; +227 20 44 04 83",
+    fax: "+227 20 44 04 83"
+  },
+  {
+    name: "Algeria (Niamey)",
+    address: "Rue Des Ambassades Bp 142 Niamey Niger",
+    phone: "+227-72-3583; +227-72-4247",
+    fax: "+227-72-3593",
+    email: "ambalg@intnet.ne"
+  },
+  {
+    name: "Benin",
+    address: "Boulevard Des Ambassades B.P. 11 544 Niamey Niger",
+    phone: "+227 20 72 28 60 and +227 94 25 74 30",
+    fax: "+227 20 72 48 95",
+    email: "ambaben@yahoo.fr"
+  },
+  {
+    name: "Burkina Faso",
+    address: "House No. 10, St No. 4, F-8/3 Niamey Niger",
+    phone: "+227 2 338 965",
+    fax: "+227 777 20 777",
+    email: "consbfnmey@gmail.fr"
+  },
+  {
+    name: "Chad",
+    address: "Ave. Du Presidence B.P. 12820 Niamey Niger",
+    phone: "+227 20 75 34 64 and +227 20 77 34 64",
+    fax: "+227 20 72 43 61",
+    email: "minaffec@intnet.te"
+  },
+  {
+    name: "Egypt",
+    address: "Terminus Rond Point Grand Hotel P.O. Box 254 Niamey Niger",
+    phone: "+227 733355",
+    fax: "+227 722594; +227 733891"
+  },
+  {
+    name: "Libya",
+    address: "B.P. 683 Niamey Niger",
+    phone: "+227 20 72 40 19 and +227 20 73 24 10",
+    fax: "+227 20 73 35 00",
+    email: "amblibye@intnet.ne"
+  },
+  {
+    name: "Mali",
+    address: "Off Boulevard Des Ambassades B.P. 10115 Niamey Niger",
+    phone: "+227 20 75 42 90 and +227 20 75 41 88",
+    fax: "+227 20 75 43 69",
+    email: "consmali@intenet.ne"
+  },
+  {
+    name: "Mauritania",
+    address: "Koura Kano, Rue 29 B.P. 12519 Niamey Niger",
+    phone: "+227 20 75 38 43 and +227 20 72 36 73",
+    fax: "+227 20 75 39 45"
+  },
+  {
+    name: "Morocco",
+    address: "Avenue Du President Lubke, N°446 B.P. 12403 Niamey Niger",
+    phone: "+227 2073 4084 and +227 2073 4085",
+    fax: "+227 2073 8027",
+    email: "ambmang@intnet.ne"
+  },
+  {
+    name: "Nigeria",
+    address: "Route De Goudel Niamey Niger",
+    phone: "+227 20 72 21 98",
+    fax: "+227 20 72 21 98",
+    email: "nigeria.niamey@foreignaffair.gov.ng"
+  }
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -10930,7 +11713,7 @@ fax: "+220 422 9814"
         longitude: '6.22358190',
       },
     ],
-     Embassies : [
+     embassies : [
      {   
         name : "Algeria" ,
         Address : "Plot 09, Cadastral Zone A4 P.O.Box 10739, Garki Abuja Nigeria" ,
@@ -11228,6 +12011,22 @@ fax: "+220 422 9814"
       },
     ],
     states: [],
+    embassies:[
+      {
+    name: "Madagascar",
+    address: "29 Rue St Joseph Ouvrier 97400 Saint-Denis Reunion",
+    phone: "+262 72 07 38",
+    fax: "+262 30 49 24",
+    email: "consulat-madrun@wanadoo.fr"
+  },
+  {
+    name: "Sierra Leone",
+    address: "Rue De Kerveguen 97430 Le Tampon Reunion",
+    phone: "+262 57 26 38",
+    fax: "+262 25 20 42",
+    email: "hrop@wanadoo.fr"
+  }
+    ],
     currencies: ['EUR'],
     currencyName: 'Euro',
     currency: 'EUR',
@@ -11320,6 +12119,92 @@ fax: "+220 422 9814"
         latitude: null,
         longitude: null,
       },
+    ],
+    embassies:[
+      {
+    name: "Algeria",
+    address: "Algerian Embassy In Kigali, Rwanda",
+    phone: "+250 252 58 29 27",
+    fax: "+250 252 58 29 26",
+    email: "missiondialgki@gmail.com"
+  },
+  {
+    name: "Angola",
+    address: "Kubaho Plaza, Kg 7 Ave, Kigali, Rwanda"
+  },
+  {
+    name: "Burundi",
+    address: "Kg 7 Ave, Kigali, Rwanda",
+    phone: "+250 575 010"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "Kn16 Av 26 Kiyovu, Nyarugenge Kigali Rwanda",
+    phone: "+250 788 414 819 / +250 252 575 999",
+    email: "ambardckigali@yahoo.fr"
+  },
+  {
+    name: "Egypt",
+    address: "Kg 7 Ave, Kigali, Rwanda",
+    phone: "+250 587560",
+    fax: "+250 587510"
+  },
+  {
+    name: "Ethiopia",
+    address: "Kigali City Gasabo District Kinyinya Kg15 Ave, House No 11 Kigali Rwanda",
+    phone: "+250 252 601 057 and +250 785 019 367",
+    fax: "+250 252 660 0740",
+    email: "ethiopiaembrw@gmail.com",
+    website: "www.kigali.mfa.gov.et"
+  },
+  {
+    name: "Libya",
+    address: "8, Rue Cyahafi P.O. Box 1152 Kigali Rwanda",
+    phone: "+250 252 572 309 and +250 780 653 177",
+    fax: "+250 252 572 347",
+    email: "libya_emb_rw@foreign.gov.ly and libyanembassyrwanda@gmail.com"
+  },
+  {
+    name: "Morocco",
+    address: "Career Center Building, Kg 541 St, Kigali, Rwanda",
+    phone: "+250 788 179 700",
+    fax: "+250 728 876 655",
+    email: "amb.maroc.kigali@gmail.com"
+  },
+  {
+    name: "Nigeria",
+    address: "Kg 294 St., Kibagabaga Kigali Rwanda",
+    phone: "+250 3-5766-1150; +250 3-5766-1151",
+    fax: "+250 3-5766-1151",
+    email: "nigeriankigali@hotmail.com; nigeria.rwanda@foreignaffair.gov.ng"
+  },
+  {
+    name: "Republic of the Congo",
+    address: "Kg 230 Street, No 23 Gasabo Kigali Rwanda",
+    phone: "+250 789 920 474",
+    email: "ambacokigali@gmail.com"
+  },
+  {
+    name: "South Africa",
+    address: "1370 Blvd De N Umuganda, Po Box 6563, Kacyiru-Sud",
+    phone: "+250 583 185",
+    fax: "+250 511 760",
+    email: "saemkgl@rwanda1.com",
+    website: "http://www.saembassy-kigali.org.rw"
+  },
+  {
+    name: "Tanzania",
+    address: "Kg 9 Ave, Kigali, Rwanda",
+    phone: "+250 756567",
+    email: "tanzarep@rwandatell.rwandal.com"
+  },
+  {
+    name: "Uganda",
+    address: "Route 75, Kacyiru Via Minagri, Kg 569 Street, Kigali, Rwanda",
+    phone: "+250 782 114 802",
+    fax: "+250 782 576 854",
+    email: "ugaemb@rwanda1.com"
+  }
     ],
     currencies: ['RWF'],
     currencyName: 'Rwandan franc',
@@ -11608,6 +12493,20 @@ fax: "+220 422 9814"
         longitude: '-1.22177270',
       },
     ],
+    embassies:[
+        {
+    name: "Libya",
+    address: "Transvaal House, Beau Vallon P.O. Box 1177 Victoria, Mahe Seychelles",
+    phone: "+248 462 0667 and +248 462 0661",
+    fax: "+248 462 0444",
+    email: "libyanembassy_sey@yahoo.com"
+  },
+  {
+    name: "Madagascar",
+    address: "B.P. 68 Mahe Seychelles",
+    phone: "+248-340 30"
+  }
+    ],
     currencies: ['SCR'],
     currencyName: 'Seychelles rupee',
     currency: 'SCR',
@@ -11831,6 +12730,119 @@ fax: "+220 422 9814"
         longitude: '31.46153000',
       },
     ],
+    embassies:[
+       {
+    name: "Algeria",
+    address: "Boulevard El-Mechtel Eriad Khartoum Sudan",
+    phone: "+249-183-233-212; +249-183-234-773",
+    email: "algerie@sudanmail.net"
+  },
+  {
+    name: "Burkina Faso",
+    address: "El Nugumi St, Khartoum, Sudan",
+    phone: "+249 15 513 0045",
+    fax: "+249 15 567 930"
+  },
+  {
+    name: "Central African Republic",
+    address: "Madani St, Khartoum, Sudan",
+    phone: "+249 15 522 9562",
+    fax: "+249 15 512 9222",
+    email: "centrafrique.khartoum@gmail.fr and carembassy.sd@yahoo.fr"
+  },
+  {
+    name: "Chad",
+    address: "57Th St, Khartoum, Sudan",
+    phone: "+249 183 471 084 and +249 183 242 545",
+    fax: "+249 183 242 415"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "Arkoweit, Jamie Qubab Street, Block 59, Plot No 324 Near Police Station \"Amne Mujtamaa\" Khartoum Sudan",
+    phone: "+249 155 125 046",
+    email: "ambardc_khartoum@yahoo.fr"
+  },
+  {
+    name: "Djibouti",
+    address: "Khartoum, Sudan",
+    phone: "+249 18 325 1950"
+  },
+  {
+    name: "Egypt (Khartoum)",
+    address: "Al-Mugran University Street P.O. Box 1126 Khartoum Sudan",
+    phone: "+249 11 777646; +249 11 778747, 772836",
+    fax: "+249 11 778741"
+  },
+  {
+    name: "Egypt (Port Sudan)",
+    address: "Airport District, Plot # 80 Port Sudan Sudan",
+    phone: "+249 311 842 992",
+    fax: "+249 311 842 991",
+    email: "egyptianembassy.khartoum@gmail.com"
+  },
+  {
+    name: "Eritrea",
+    address: "Riyadh District P.O. Box 11618 Khartoum Sudan",
+    phone: "+249 12 789 9957 and +249 183-521 000",
+    fax: "+249 183-521 001",
+    email: "erenainsudan@yahoo.com"
+  },
+  {
+    name: "Ethiopia",
+    address: "Near Farouq Cemetry, Plot No. 04, Block 384Bc Khartoum Sudan",
+    phone: "+249 11 471156 and +249 183 471379",
+    fax: "+249-11-471141",
+    email: "ethioembassysudan@gmail.com"
+  },
+  {
+    name: "Kenya",
+    address: "Plot No. 516 Block 1,West Giraif, P.O. Box 8242 Khartoum Sudan",
+    phone: "+249 155 772 800 and +249 920 579 426",
+    fax: "+249 155 772 802",
+    email: "khartoum@mfa.go.ke and amb.khartoum@mfa.go.ke"
+  },
+  {
+    name: "Libya",
+    address: "Block 18 P.O. Box 1526 Khartoum Sudan",
+    phone: "+249 183 222 457 and +249 99 005 1841",
+    fax: "+249 183 227 319"
+  },
+  {
+    name: "Mali",
+    address: "El Gerif Khartoum Sudan",
+    phone: "+249 183 245 743",
+    fax: "+249 183 245 745",
+    email: "consulmalikhartoum@hotmail.fr"
+  },
+  {
+    name: "Morocco",
+    address: "2 Avenue 7 Al Amarat Street, Villa 24, Lot 11 Khartoum Sudan",
+    phone: "+249 183 471 603 and +249 183 473 068",
+    fax: "+249 183 47 1053",
+    email: "sifmasoud@sudan.mail.net"
+  },
+  {
+    name: "Nigeria",
+    address: "12 Elias Odeh Street Khartoum Sudan",
+    phone: "+249 155-772-800 / 1; +249 920 579 426",
+    fax: "+249 155-772-802",
+    email: "nigeriankhartoum@gmail.com; eemail@nigeriankhartoum.gov.ng"
+  },
+  {
+    name: "South Africa",
+    address: "Street 11, B9, House 16 Al Amarat Khartoum Republic Of Sudan",
+    phone: "+249 183 585 301",
+    fax: "+249 183 585 082",
+    email: "khartoum@dirco.gov.za"
+  },
+  {
+    name: "Uganda",
+    address: "P O Box 2676 Khartoum Sudan",
+    phone: "+249 797869",
+    fax: "+24) 797868",
+    email: "ugembkht@hotmail.com"
+  }
+    ],
     currencies: ['SDG'],
     currencyName: 'Sudanese pound',
     currency: 'SDG',
@@ -11885,6 +12897,7 @@ fax: "+220 422 9814"
       },
     ],
     states: [],
+    embassies:[],
     currencies: ['SHP'],
     currencyName: 'Saint Helena pound',
     currency: 'SHP',
@@ -11967,6 +12980,46 @@ fax: "+220 422 9814"
         latitude: '40.25459690',
         longitude: '-80.24554440',
       },
+    ],
+    embassies:[
+       {
+    name: "Egypt",
+    address: "P.O. Box 30025 Sunnyside 0132 Freetown Sierra Leone",
+    phone: "+232 22 231245",
+    fax: "+232 22 234297 or +232 22 272231"
+  },
+  {
+    name: "Ghana", 
+    address: "13 Walpole Street Freetown Sierra Leone",
+    phone: "+232 22 223461",
+    fax: "+232 22 227043"
+  },
+  {
+    name: "Guinea",
+    address: "6 Wilkinson Road Freetown Sierra Leone", 
+    phone: "+232 76 624 520 and +232 22 232 644",
+    fax: "+232-22-232496",
+    email: "ambaguifreetown@gmail.com"
+  },
+  {
+    name: "Liberia",
+    address: "Spur Road Wilberforce Freetown Sierra Leone",
+    phone: "+232 22 230 991 and +232 79 855 338", 
+    fax: "+232 76 606 180",
+    email: "freetownmission@ymail.com and freetownmission2018@gmail.com"
+  },
+  {
+    name: "Libya",
+    address: "1A & 1B P. Z. Compound Wilberforce Freetown Sierra Leone",
+    phone: "+232 22 235 231 and +232 22 235 233",
+    fax: "+232 22 234 514"
+  },
+  {
+    name: "Nigeria", 
+    address: "1A & 1B P. Z. Compound Wilberforce Freetown Sierra Leone",
+    phone: "+232 22 224229; +232 22 224224",
+    fax: "+232 22 224219"
+  }
     ],
     currencies: ['SLL'],
     currencyName: 'Sierra Leonean leone',
@@ -12150,6 +13203,146 @@ fax: "+220 422 9814"
         latitude: '12.56414790',
         longitude: '-16.26398250',
       },
+    ],
+    embassies:[
+      {
+    name: "Algeria",
+    address: "5, Rue Mermoz, Plateau, B.P. 3233, Dakar, Senegal",
+    phone: "+221 (33) 849 5701",
+    fax: "+221 (33) 849 5700",
+    website: "http://ambalgdakar.org"
+  },
+  {
+    name: "Angola", 
+    address: "42, Rue Paul Holle Bp 2 207 Dakar Senegal",
+    phone: "+221-821-4326",
+    fax: "+221-821-7974"
+  },
+  {
+    name: "Benin",
+    address: "Dakar, Senegal",
+    phone: "+221 864 12 22",
+    fax: "+221 864 12 22"
+  },
+  {
+    name: "Burkina Faso",
+    address: "Ave Cheikh Anta Diop, Dakar, Senegal",
+    phone: "+221 33 860 42 80",
+    fax: "+221 864.58.23",
+    email: "ambabf@sentoo.sn"
+  },
+  {
+    name: "Cameroon",
+    address: "157-159, Street Joseph Gomis Dakar Senegal",
+    phone: "+221-849-0292 and +221 33 823 3396",
+    fax: "+221-823-3396"
+  },
+  {
+    name: "Cape Verde",
+    address: "3, Avenue El-Hadjily Mbaye B.P. 11. 269 Dakar Senegal",
+    phone: "+221-3382-11873 and +221-3382-13936",
+    fax: "+221-3382-10697",
+    email: "acvc.sen@metissacana.sn"
+  },
+  {
+    name: "Comoros",
+    address: "9 Rue Du Mal Gallieni, Dakar, Senega",
+    phone: "+221 33 842 02 60",
+    fax: "+221 33 842 76 77 and +221 33 889 89 66",
+    email: "mariamasaidhalidi@gmail.com"
+  },
+  {
+    name: "Côte d'Ivoire",
+    address: "Avenue Birago Diop Ou Seydou Nourou Tall Angle \" G \" Villa N. 4252 Point \" E \" B.P. N.359 Dakar Senegal",
+    phone: "+221-869-02 70",
+    fax: "+221-825-21 15",
+    email: "cmrci@ambaci-dakar.org",
+    website: "www.ambaci-dakar.org"
+  },
+  {
+    name: "Egypt",
+    address: "45, Boulevard De La Republique Immeuble Sorano P.O. Box 474 Dakar Senegal",
+    phone: "+221 33 869 55 44",
+    fax: "+221 821 8993",
+    email: "ambassadegydk@telecomplus.sn"
+  },
+  {
+    name: "Ghana",
+    address: "Route De L'Aeroport, Dakar, Senegal",
+    phone: "+221 33 869 19 90",
+    fax: "+221 33 825 43 11"
+  },
+  {
+    name: "Liberia",
+    address: "Point E, Rue De Fatick, Villa En Face De La Direction General De Crédit Mutual Bp 5845, Fann Dakar Senegal",
+    phone: "+221 33 869 4019",
+    fax: "+221 33 865 3605",
+    email: "libemdkr1@yahoo.com"
+  },
+   {
+    name: "Madagascar",
+    address: "Villa No 104 Sotrac Mermoz Bp 25395 Dakar Senegal",
+    phone: "+221 860 29 87",
+    fax: "+221 860 29 95",
+    email: "ambassadeamad@sentoo.sn",
+    website: "www.ambamad.sn"
+  },
+  {
+    name: "Mali",
+    address: "Fann Residence Corniche Ouest N° 23 B.P. 478 Dakar Senegal",
+    phone: "+221 33 824 62 50 and +221 33 824 62 52",
+    fax: "+221 33 825 94 71",
+    email: "ambamali@orange.sn"
+  },
+  {
+    name: "Mauritania", 
+    address: "37, Boulevard General De Gaulle Dakar Senegal",
+    phone: "+221 33 823 5344 and +221 33 889 5080",
+    fax: "+221 33 823 5311 and +221 33 822 6268",
+    email: "ambarimdakar@gmail.com"
+  },
+  {
+    name: "Morocco",
+    address: "Avenue Cheikh Anta Diop,Route De Ouakam, Bp 490 Dakar Senegal",
+    phone: "+221 33 824 6927 and +221 33 824 3836",
+    fax: "+221 33 825 7021",
+    email: "ambmadk@orange.sn and sifamadk@orange.sn"
+  },
+  {
+    name: "Nigeria",
+    address: "Avenue Cheikh Anta Diop B.P.3129 Dakar Senegal",
+    phone: "+221-33-869-8600",
+    fax: "+221-33-825-8136",
+    email: "info@nigeriandakar.sn",
+    website: "http://www.nigeriandakar.sn/"
+  },
+  {
+    name: "South Africa",
+    address: "Mermoz Sud, Lotissement Ecole De Police, Postal Add: P. O. Box 21010, Dakar- Ponty, Senegal",
+    phone: "+ 221 33 865 1959",
+    fax: "+ 221 33 864 2359",
+    email: "ambafsud@orange.sn",
+    website: "http://www.saesenegal.info/"
+  },
+  {
+    name: "Sudan",
+    address: "31, Route De La Pyrotechnie Mermoz Bp 15033 Dakar Senegal",
+    phone: "+221 824.98.53",
+    fax: "+221 824.98.52",
+    email: "sudembse@sentoo.sn",
+    website: "www.embassysoudansenegal.org"
+  },
+  {
+    name: "Togo",
+    address: "Rue Iv, Dakar, Senegal",
+    phone: "+221 33 825 82 06",
+    fax: "+221 825 82 06"
+  },
+  {
+    name: "Tunisia",
+    address: "Rue El Hadi Seydow Nourou Tall, Dakar, Senegal",
+    phone: "+221 77 355 47 19"
+  }
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -12362,6 +13555,54 @@ fax: "+220 422 9814"
         longitude: '45.29938620',
       },
     ],
+    embassies:[
+      {
+    name: "Burundi",
+    address: "Michael F. Ewings Shipping Ltd. 15-19 Corporation Square Mogadishu Somalia",
+    phone: "+252 (12) 66 95 448",
+    email: "emogadishu@gmail.com"
+  },
+  {
+    name: "Djibouti",
+    address: "Mogadishu Somalia",
+    phone: "+252 5930 477",
+    fax: "+252 1227 710",
+    email: "ambassadesomalie@int.net.dj"
+  },
+  {
+    name: "Egypt",
+    address: "P.O.Box 76, Kilom. #7، Makkah Elmokarramh Avenue, Mogadishu, Somalia",
+    phone: "+252 61 874 1762",
+    fax: "+252 20 381 060",
+    email: "embassy.mogadishu@mfa.gov.eg"
+  },
+  {
+    name: "Ethiopia (Garowe)",
+    address: "Garowe, Puntland - Somalia",
+    phone: "+252 5 846 967",
+    fax: "+252 5 847 148",
+    email: "fdrecgpuntland@yahoo.com"
+  },
+  {
+    name: "Ethiopia (Mogadishu)",
+    address: "Mogadishu, Somalia",
+    phone: "+252 61 530 1351",
+    website: "http://www.mogadishu.mfa.gov.et/"
+  },
+  {
+    name: "Ethiopia (Hargeisa)",
+    address: "Shaabka Area (Near The Presidency) Hargeisa Somaliland",
+    phone: "+252 2 518685 and +252 2 518684",
+    fax: "+252 2 518663",
+    email: "etohargeisa@yahoo.com"
+  },
+  {
+    name: "Kenya",
+    address: "Dagmada Waaberi, Mogadishu, Somalia",
+    phone: "+252 20 224 2376",
+    fax: "+252 20 224 2384"
+  }
+    ],
     currencies: ['SOS'],
     currencyName: 'Somali shilling',
     currency: 'SOS',
@@ -12505,6 +13746,42 @@ fax: "+220 422 9814"
         longitude: '28.29943500',
       },
     ],
+    embassies:[
+       {
+    name: "Egypt",
+    address: "Wezarat Street, Or Ministries Road, Near The Presidential Palace Juba South Sudan",
+    phone: "+211 955 277 596 and +211 811 823 700",
+    fax: "+211 922 069 797",
+    website: "www.mfa.gov.eg/juba_emb"
+  },
+  {
+    name: "Eritrea",
+    address: "Cinema Road, Hai-Malakal Juba South Sudan",
+    phone: "+211 928-598-938",
+    fax: "+211 922-486-806",
+    email: "eriembajuba@yahoo.com"
+  },
+  {
+    name: "Ethiopia",
+    address: "Atlabara Or Hai Malakal Juba South Sudan",
+    phone: "+211 955 906 358 and +211 811- 82 3870",
+    fax: "+211 811-82 3871"
+  },
+  {
+    name: "Kenya",
+    address: "P. O. Box 208 Juba South Sudan",
+    phone: "+211 959 099 900 and +211 954 898 147",
+    fax: "+211 956 324 286",
+    email: "juba@mfa.go.ke and amb.juba@mfa.go.ke"
+  },
+  {
+    name: "Uganda",
+    address: "General P. O. Box 66 Juba",
+    phone: "+211 955 503 330",
+    fax: "+249 811821585",
+    email: "consulugajuba@yahoo.com"
+  }
+    ],
     currencies: ['SSP'],
     currencyName: 'South Sudanese pound',
     currency: 'SSP',
@@ -12567,6 +13844,41 @@ fax: "+220 422 9814"
         latitude: '0.33019240',
         longitude: '6.73334300',
       },
+    ],
+    embassies : [
+      {
+    name: "Angola",
+    address: "Avenida Kwame N'Kruma, São Tomé, São Tomé & Príncipe",
+    phone: "+239 222 376",
+    fax: "+239 221 362"
+  },
+  {
+    name: "Cape Verde",
+    address: "Rua Damão São Tomé Sao Tome And Principe",
+    phone: "+239 221 954 and +239 222 728",
+    fax: "+239 221 939",
+    email: "consulcvde@cstome.net"
+  },
+  {
+    name: "Equatorial Guinea",
+    address: "Vila Maria, Estrada Nova Rua Ex-Adriano Moreira São Tomé Sao Tome And Principe",
+    phone: "+239 225 427",
+    fax: "+239 226 875"
+  },
+  {
+    name: "Gabon",
+    address: "R. Damão, São Tomé, São Tomé Và Príncipe",
+    phone: "+239 224 434",
+    fax: "+239 223 531",
+    email: "ambagabon@cstome.net"
+  },
+  {
+    name: "Nigeria",
+    address: "Rua Damão C.P. 394 São Tomé Sao Tome And Principe",
+    phone: "+239 225 404",
+    fax: "+239 225 406",
+    email: "nigeria@cstome.net"
+  }
     ],
     currencies: ['STD'],
     currencyName: 'São Tomé and Príncipe dobra',
@@ -12650,6 +13962,28 @@ fax: "+220 422 9814"
         latitude: '-26.98275770',
         longitude: '31.35416310',
       },
+    ],
+    embassies : [
+       {
+    name: "Mozambique",
+    address: "Princess Drive Road P.O. Box 1212 Mbabane Eswatini",
+    phone: "+268 404 3700 ; +268 404 1296/7",
+    fax: "+268 404 8402 ; +268 404 3692",
+    email: "moz.high@swazi.net"
+  },
+  {
+    name: "South Africa",
+    address: "The New Mall 2Nd Floor Dr Sishayi Road Mbabane Swaziland",
+    phone: "+ 268 2404 4651",
+    fax: "268 2404 4335",
+    email: "sahc@africaonline.co.sz"
+  },
+  {
+    name: "Tanzania",
+    address: "Mbabane Eswatini",
+    phone: "(+268) 76044567, (+268) 2404 1063",
+    email: "urtz.consul@swazi.com"
+  }
     ],
     currencies: ['SZL'],
     currencyName: 'Swazi lilangeni',
@@ -12920,6 +14254,103 @@ fax: "+220 422 9814"
         longitude: '21.47528510',
       },
     ],
+    embassies : [
+      {
+    name: "Algeria",
+    address: "Bp 178 N'Djamena Chad",
+    phone: "+235 52 38 15 and +235 52 35 92",
+    fax: "+235 52 37 92",
+    email: "amb.algerie@intnet.td"
+  },
+  {
+    name: "Cameroon",
+    address: "Rue Des Poids Lourds , B.P. 58 , Ndjamena, Chad",
+    phone: "+235 52-28-94",
+    fax: "+235 52-34-73"
+  },
+  {
+    name: "Central African Republic",
+    address: "Rue De Béguinage Bp 490 N'Djamena Chad",
+    phone: "+235 52-25-75",
+    fax: "+235 52-32-06"
+  },
+  {
+    name: "Côte d'Ivoire",
+    address: "B.P. 1943 Ndjamena Chad",
+    phone: "+235 2251 00 60",
+    fax: "+235 2251 00 53"
+  },
+  {
+    name: "Democratic Republic of the Congo (Consulate Moundou)",
+    address: "Moundou Chad",
+    phone: "(+235) 22 51 74 26 / (+235) 66 29 51 22",
+    email: "alifamamar@yahoo.fr"
+  },
+  {
+    name: "Democratic Republic of the Congo (Embassy Ndjamena)",
+    address: "Avenue Du 20 Août B.P. 910 N'Djamena Chad",
+    phone: "(+235) 22-52-21-83 / (+235) 22-52-29-35"
+  },
+  {
+    name: "Egypt",
+    address: "N'Djamena, Chad",
+    phone: "+235 510972",
+    fax: "+235 510972",
+    email: "ambassadegyndj@africamail.com; am.egypte@int.net.td"
+  },
+  {
+    name: "Equatorial Guinea",
+    address: "Rue Parcha Millezi 2, Section 2 N'Djamena Chad",
+    phone: "+235 2 252 1498",
+    fax: "+235 2 252 7472"
+  },
+  {
+    name: "Libya",
+    address: "Rue De Mazieras B.P. 1096 N'Djamena Chad",
+    phone: "+235 22-51-92-89",
+    fax: "+235 22-52-39-79",
+    email: "alibya1@intnet.td and alibya2@intnet.td"
+  },
+  {
+    name: "Morocco",
+    address: "Rue Général Kérim Nassour, Porte 351, Quartier Gouvernemental N'Djamena Chad",
+    phone: "+235 22 52 20 33",
+    email: "ambamarndj.sercons@gmail.com"
+  },
+  {
+    name: "Nigeria",
+    address: "35 Ave Chales De Gaulle Bp 752 N'Djamena Chad",
+    phone: "+235 52-24-98; +235 52-26-47",
+    fax: "+235 52-30-92",
+    email: "nigndjam@int.net.td"
+  },
+  {
+    name: "Republic of the Congo",
+    address: "Secteur 1 Lot 43 Adresse : Lot 12 Rond Point Sonasut Quartier Hille Rouge Bp 5805 N'Djamena Chad",
+    phone: "(+235) 252 42 42 33 / (+235) 633 38 10",
+    email: "ambacobtchad@yahoo.fr"
+  },
+  {
+    name: "South Africa",
+    address: "Quartier Mardjan Daffac 1124 Rue 3035 Avenue Gaourang B P 1243 N'Djamena Chad",
+    phone: "+235 2252 4006",
+    fax: "+235 2252 2259",
+    email: "ndjamena@dirco.gov.za"
+  },
+  {
+    name: "Sudan",
+    address: "N'Djamena Chad",
+    phone: "+235 52-43-59; +235 52-50-10 / 52-39-88",
+    email: "ambassadesoudan@int.net.td"
+  },
+  {
+    name: "Togo",
+    address: "B.P. 1233 N'Djamena Chad",
+    phone: "+235 52 31 16",
+    fax: "+235 52 31 16",
+    email: "egbt@int.net.td"
+  }
+    ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
     currency: 'XAF',
@@ -13012,6 +14443,49 @@ fax: "+220 422 9814"
         latitude: '10.52917810',
         longitude: '0.52578230',
       },
+    ],
+    embassies:[
+      {
+    name: "Angola",
+    address: "Missão 58 Boulevard Du 13 Janvier Boccovi Lomé Togo",
+    phone: "+228 2221 7211 and +228 2221 5952",
+    fax: "+228 2221 8051"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "Lomé Togo",
+    phone: "(+228) 2220 991 / (+228) 2221 4233 / (+228) 221-5155"
+  },
+  {
+    name: "Egypt",
+    address: "1163 Rue De L Ocam P.O. Box 8 Lomé Togo",
+    phone: "+228 2212443 ; +228 2200321",
+    fax: "+228 2211022"
+  },
+  {
+    name: "Gabon",
+    address: "Lome, Togo",
+    phone: "+228 22 26 75 63",
+    fax: "+228 2221892"
+  },
+  {
+    name: "Ghana",
+    address: "8 Rue Paulin Eklou Tokoin-Ouest Bp 92 Lome Togo",
+    phone: "+228 2213194",
+    fax: "+228 2217736"
+  },
+  {
+    name: "Libya",
+    address: "Boulevard Du 13 Janvier Bp 4872 Lome Togo",
+    phone: "+228 2261 4708 and +228 2261 4709",
+    fax: "+228 2261 4710"
+  },
+  {
+    name: "Nigeria",
+    address: "311 Blvd Du 13 Janvier Bp 1189 Lomé Togo",
+    phone: "+228 221-5976",
+    fax: "+228 221-5976"
+  }
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -13285,6 +14759,145 @@ fax: "+220 422 9814"
         latitude: '36.40911880',
         longitude: '10.14231720',
       },
+    ],
+    embassies:[
+      {
+    name: "Algeria (Embassy Tunis)",
+    address: "Rue Du Lac D'Annecy Les Berges Du Lac B.P. 75, 1053 Tunis 1002 Belvédère Tunisia",
+    phone: "+216 71 962 028",
+    fax: "+216 71 961 929",
+    email: "ambdztn@yahoo.fr",
+    website: "www.ambdz.tn"
+  },
+  {
+    name: "Algeria (Consulate Le Kef)",
+    address: "# 3 Rue El Hedi Chaker 7100 Le Kef Tunisia",
+    phone: "+216 78.200.169; +216 78.203.880",
+    fax: "+216 78.200.905",
+    email: "kefconalg@yahoo.fr",
+    website: "www.consalgkef.tn"
+  },
+  {
+    name: "Algeria (Consulate Gafsa)",
+    address: "Algerian Consulate In Gafsa, Tunisia Rue De Leirak 2100 Gafsa Tunisia",
+    phone: "+216 76.221.36.6 ; +216 76.222.66.6",
+    fax: "+216 76.226.66.2"
+  },
+  {
+    name: "Burkina Faso",
+    address: "Rruga. Skënderbeg\"\" 1053, Tunis Tunisia",
+    phone: "+216 71.275.752",
+    fax: "+216 71.275.354",
+    email: "ambassadea.bf.tunis@planet.tn"
+  },
+  {
+    name: "Cameroon",
+    address: "24, Angle Rues Hadi Chaker & Habib Thameur 2016 Carthage Byrsa Tunis",
+    phone: "+216-712-75752",
+    fax: "+216-712-75354",
+    email: "ambacamtunis@topnet.tn",
+    website: "http://www.ambacamtunis.com/fr/index.php?option=com_content&view=article&id=12&Itemid=15"
+  },
+  {
+    name: "Côte d'Ivoire",
+    address: "7, Rue Fatma El Ferhia, 1002 Mutuelleville Belvedre Tunis Tunisia",
+    phone: "+216 71 755 911 and +216 71 788 888",
+    fax: "+216 71 755 901",
+    email: "ambassadeacitunis@gmail.com",
+    website: "www.tunisie.diplomatique.gouv.ci"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "03 Rue D'Elmenzah, El Menzah 1 Tunis 1004, Or 45, Avenue D'Afrique El Menzah 7 2037 Tunis Belvédère Tunisia",
+    phone: "(+216) 70.741.725 / (+216) 71.766.518 / (+216) 71.754.208",
+    fax: "(+216) 71.766.665",
+    email: "ambardctunisie@yahoo.fr",
+    website: "www.ambardcongotunisie.com"
+  },
+  {
+    name: "Egypt",
+    address: "Street Avenue Mohamed V، 8007, Cité Monplaisir Et Borgel, Tunisia",
+    phone: "+216 71 800 447",
+    fax: "+21671904389",
+    email: "egyptembassytunis@hotmail.com",
+    website: "www.mfa.gov.eg/Tunis_Emb"
+  },
+  {
+    name: "Equatorial Guinea",
+    address: "03 Rue Tertullien Notre Dame Tunis Tunisia",
+    phone: "+216 71 794 105",
+    fax: "+216 71 794 103",
+    email: "ambaguineetunisie@gmail.com"
+  },
+  {
+    name: "Gabon",
+    address: "7,Rue De L'Il De Rhodes - Les Jardins Du Lac Ii 1053- Tunis، Tunis 1053, Tunisia",
+    phone: "+216 71 197 216",
+    fax: "+216 71 197 217",
+    email: "ambassadedugabonentunisie@gmail.com and kakalaemily@yahoo.fr"
+  },
+  {
+    name: "Libya (Embassy Tunis)",
+    address: "48 Bis Rue Du Ler Juin Tunis Tunisia",
+    phone: "+216 71 780 866",
+    fax: "+216 71 783 097",
+    email: "libya_emb_tn@foreign.gov.ly"
+  },
+  {
+    name: "Libya (Consulate General Sfax)",
+    address: "35 Rue Alexander Dumas, Sfax, Tunisia",
+    phone: "+216 74 22 33 32",
+    fax: "+216 74 29 80 45"
+  },
+  {
+    name: "Madagascar",
+    address: "Rue 7312, No. 50 1013 El Menzah Tunisia",
+    phone: "+216-7187-4393",
+    fax: "+216-7123-6262"
+  },
+  {
+    name: "Mali",
+    address: "Impasse Abou Al Atahia Tunis Tunisia",
+    phone: "+216 71 792 589 and +216 1 70 88 36",
+    fax: "+216 71 787 276 and +216 1 70 84 94",
+    email: "ambamali@planet.tn"
+  },
+  {
+    name: "Mauritania",
+    address: "83, Avenue Jugurtha 1004 Tunis Tunisia",
+    phone: "+216 71 233 634",
+    fax: "+216 71 233 834"
+  },
+  {
+    name: "Morocco",
+    address: "39, Rue Du 1Er Juin, Mutuelle Ville 1002 Tunis Tunisia",
+    phone: "+216 71 100 420 and +216 71 783 801",
+    fax: "+216 71 787 103",
+    email: "info@sifamatunis.org and ambamaroc@sifamatunis.net"
+  },
+  {
+    name: "Nigeria",
+    address: "17, Rue Fatma Ennachi El Menzah V 2092 Tunis Tunisia",
+    phone: "+216 71.792.589; +216 71.787.276",
+    fax: "+216 71.791.453",
+    email: "nigerian.embasy@gnet.tn",
+    website: "www.nigeriaembassytunis.org"
+  },
+  {
+    name: "Seychelles",
+    address: "26, Avenue Bourguiba 2013 Ben Arous Tunisia",
+    phone: "+216 (1) 38 32 66",
+    fax: "+216 (1) 38 22 57",
+    email: "CIGVHQ@planet.tn"
+  },
+  {
+    name: "South Africa",
+    address: "7, Rue Achtart - Nord-Hilton Tunis",
+    phone: "+ 216 71 800 311",
+    fax: "+ 216 71 796 742",
+    email: "sa@emb-safrica.intl.tn",
+    website: "www.southafrica.intl.tn"
+  }
     ],
     currencies: ['TND'],
     currencyName: 'Tunisian dinar',
@@ -13619,6 +15232,119 @@ fax: "+220 422 9814"
         longitude: '39.25832930',
       },
     ],
+    embassies : [{
+    name: "Algeria",
+    address: "34, Ali Hassan Mwinyi Road P.O. Box 2963 Dar-Es-Salaam Tanzania",
+    phone: "+255 22 211 7619; (+255) 22 260 1541",
+    fax: "+255 22 211 7620",
+    email: "algembdar@yahoo.com ; algemb@cats-net.com"
+  },
+  {
+    name: "Angola",
+    address: "Plot No. 1016, Buzwagi Street, Msasani Peninsula Kinondoni Dar Es Salaam Tanzania",
+    phone: "+255 22 260 2684 and +255-22-2601035",
+    fax: "+255-22-260 1855",
+    email: "info@angola.or.tz"
+  },
+  {
+    name: "Burundi (Kigoma)",
+    address: "Opposite Aqua Lodge - Bangwe Road, Plot No.38. P.O Box 130 - Kigoma - Tanzania",
+    phone: "+255 282 802 865",
+    fax: "+255 282 802 499",
+    email: "consbdi2010@hotmail.com"
+  },
+  {
+    name: "Burundi (Dar es Salaam)",
+    address: "Lugalo Road House No. 1007, Upanga Dar Es Salaam Tanzania",
+    phone: "+255-22-212-6827 and +255 22 212 7007",
+    fax: "+255-22-211-5923",
+    email: "burundemb@raha.com"
+  },
+  {
+    name: "Comoros",
+    address: "540 Arguello Boulevard Dar-Es-Salaam Tanzania",
+    phone: "+255 22 222 1204",
+    fax: "+255 22 666 62 020"
+  },
+  {
+    name: "Democratic Republic of the Congo (Kigoma)",
+    address: "Kigoma Tanzania",
+    phone: "(+255) 22 215 2388 (embassy in Dar-es-Salaam)",
+    email: "contact@ambardc-tz.org (embassy in Dar-es-Salaam)"
+  },
+  {
+    name: "Democratic Republic of the Congo (Dar es Salaam)",
+    address: "Malik Road #438 Upanga B.P. 975 Dar Es Salaam Tanzania",
+    phone: "(+255) 22 215 2388",
+    fax: "255 22 215 3341",
+    email: "rdc@telecom.net.et / contact@ambardc-tz.org"
+  },
+  {
+    name: "Egypt (Zanzibar)",
+    address: "13 Shangani St. Vuga District Stone Town P.O. Box 3569 Zanzibar Tanzania",
+    phone: "+255 24 2230726; +255 24 2230630",
+    fax: "+255 24 2230892",
+    email: "egyptmiss@zanzinet.com"
+  },
+  {
+    name: "Egypt (Dar es Salaam)",
+    address: "24 Garden Avenue, Dar Es Salaam, Tanzania",
+    phone: "+255 22 211 1716",
+    email: "egypt.emb.tz@Cats-net.com"
+  },
+  {
+    name: "Ethiopia",
+    address: "Yasser Arafat Road Plot Number 230, Dar Es Salaam, Tanzania",
+    phone: "+255 22 266 8991",
+    email: "ambassador.daressalaam@mfa.gov.et"
+  },
+  {
+    name: "Libya",
+    address: "Mtitu Street No. 386 P.O. Box 9413 Dar-Es-Salaam Tanzania",
+    phone: "+255 22 215 0166 and +255 22 215 0188",
+    fax: "+255 22 215 0068",
+    email: "libymbt@gmail.com"
+  },
+  {
+    name: "Malawi",
+    address: "326 Rose Garden Rd, Dar Es Salaam, Tanzania",
+    phone: "+255 22 277 4220",
+    fax: "+255 22 113 239"
+  },
+  {
+    name: "Mozambique (Zanzibar)",
+    address: "Mapinduzi Rd, Zanzibar, Tanzania",
+    phone: "+255 54 30049",
+    fax: "+255 54 32759",
+    email: "btshombe@yahoo.com.br"
+  },
+  {
+    name: "Nigeria",
+    address: "Ali Hassan Mwinyi / Kaunda Drive Junction Dar-Es-Salaam Tanzania",
+    phone: "+255 21.040.220",
+    fax: "+255 406 06 158 Emergencies only",
+    email: "nhcdsm@gmail.com"
+  },
+  {
+    name: "Seychelles",
+    address: "P.O. Box 32100 Osman Towers, 1St Floor Zanaki Street Dar Es Salaam Tanzania",
+    phone: "+255 (222) 11 80 23; +255 (222) 11 80 24",
+    fax: "+255 (222) 21 27 445",
+    email: "digitalgraphics@catsnet.com; midnightcactus@hotmail.com"
+  },
+  {
+    name: "South Africa",
+    address: "Plot No. 218/50 And 219/50 Corner Garden Avenue And Shabani Robert Street Dar Es Salaam Tanzania",
+    phone: "+ 255 22 221 8500",
+    email: "daressalaam.dha@dirco.gov.za"
+  },
+  {
+    name: "Uganda",
+    address: "Msasani Rd, Dar Es Salaam, Tanzania",
+    phone: "+255 22 266 7391",
+    fax: "+255 222667224",
+    email: "ugadar@intafrica.com"
+  }],
     currencies: ['TZS'],
     currencyName: 'Tanzanian shilling',
     currency: 'TZS',
@@ -14732,6 +16458,96 @@ fax: "+220 422 9814"
         longitude: '30.94173680',
       },
     ],
+    embassies : [
+      {
+    name: "Algeria",
+    address: "Pmpt 14 Acacia Avenue Kololo Kampala Uganda",
+    phone: "+312-265-212; +312-265-213",
+    fax: "+312-265-214",
+    email: "ambalgka@mtninternet.co.ug"
+  },
+  {
+    name: "Burundi",
+    address: "P.O.Box 29214 Kintu Road, Kampala, Uganda",
+    phone: "+256 41 4235850"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "Philip Rd, Kampala, Uganda",
+    phone: "+256 41 4250099"
+  },
+  {
+    name: "Djibouti",
+    address: "Opposite Kisementi Kampala Uganda",
+    phone: "+256 41-346458 ; +256 41-346459"
+  },
+  {
+    name: "Egypt",
+    address: "P.O.Box 4280 Kololo Hill Dr, Kampala, Uganda",
+    phone: "+256 41 4254525",
+    fax: "+256 41232103",
+    email: "egyembug@utlonlines.com.ug"
+  },
+  {
+    name: "Eritrea",
+    address: "111, Kampala, Uganda",
+    phone: "+256 781 185832"
+  },
+  {
+    name: "Ethiopia",
+    address: "Off Kira Road, Plot No. 3L P.O. Box: 7745 Kampala Uganda",
+    phone: "+256 41-434 8340 and +256 41-434 1881",
+    fax: "+256-41-434 1885",
+    email: "ethiokam@utlonline.co.ug"
+  },
+  {
+    name: "Ghana",
+    address: "Plot 6, Kalekezi Close, Kololo Hill Drive P. O. Box 73302 Kampala Uganda",
+    phone: "+254 20 8025265",
+    email: "ghanaconsulatekampala@gmail.com"
+  },
+  {
+    name: "Libya",
+    address: "Plot 26, Kololo Hill Drive P.O. Box 6079 Kampala Uganda",
+    phone: "+256 41 4344 924 and +256 41 7700 700",
+    fax: "+256 41 4344 969 and +256 41 4344 237",
+    email: "libyaembassy172@yahoo.com and libyaembakampala@yahoo.com"
+  },
+  {
+    name: "Nigeria",
+    address: "Echelon Square Kampala Uganda",
+    phone: "+256 41-233691; +256 41-233692",
+    fax: "+256 41-232543",
+    email: "nighicomsgu@africaonlines.com.ug"
+  },
+  {
+    name: "Rwanda",
+    address: "Plot No. 2, Nakaima Road Next To Uganda National Museum P.O. Box. 2468 Kampala Uganda",
+    phone: "+256 41 4344045",
+    fax: "+256 41258547"
+  },
+  {
+    name: "South Africa",
+    address: "15A Nakasero Road Kampala Uganda",
+    phone: "+ 256 41 770 2100",
+    fax: "+ 256 41 434 8216",
+    email: "kampala.dha@dirco.gov.za"
+  },
+  {
+    name: "Sudan",
+    address: "6, Kagera Road Nakasero P O Box 5750 Kampala Uganda",
+    phone: "+256 41-230001; +256 41-346583",
+    fax: "+256 41-346573",
+    email: "sudankampala@africaonlines.com.ug"
+  },
+  {
+    name: "Tanzania",
+    address: "Clement Hill Road, Kampala, Uganda",
+    phone: "+256 773 43 0603",
+    fax: "+256 41 34 3973",
+    email: "tzrepkla@utlonline.co.ug"
+  }
+    ],
     currencies: ['UGX'],
     currencyName: 'Ugandan shilling',
     currency: 'UGX',
@@ -14842,6 +16658,7 @@ fax: "+220 422 9814"
       },
     ],
     states: [],
+    embassies:[],
     currencies: ['EUR'],
     currencyName: 'Euro',
     currency: 'EUR',
@@ -14974,6 +16791,280 @@ fax: "+220 422 9814"
         latitude: '-33.22779180',
         longitude: '21.85685860',
       },
+    ],
+    embassies:[
+       {
+    name: "Algeria",
+    address: "230 Antares Water Kloof Rdge 0181 Pretoria South Africa",
+    phone: "+27-12-342-5074",
+    fax: "+27-12-342-1744",
+    email: "safa@mweb.co.za"
+  },
+  {
+    name: "Angola - Johannesburg",
+    address: "2026, 15 Zulberg Cl, Bruma, Johannesburg, 2026, South Africa",
+    phone: "+27 11 622 6025",
+    fax: "+27 11 333 1082"
+  },
+  {
+    name: "Angola - Durban",
+    address: "54 Mitchell Cres, Windermere, Durban, 4001, South Africa",
+    phone: "+27 31 309 2112",
+    fax: "+27 31 303 8503"
+  },
+  {
+    name: "Angola - Pretoria",
+    address: "1037 Pretorius St, Arcadia, Pretoria, 0083, South Africa",
+    phone: "+27 12 342 0049",
+    fax: "+27 12 342 7039"
+  },
+  {
+    name: "Angola - Cape Town",
+    address: "109 Hertzog Blvd, Foreshore, Cape Town, 8001, South Africa",
+    phone: "+27 21 425 8700",
+    fax: "+27 21 425 8705"
+  },
+  {
+    name: "Benin",
+    address: "900 Park St, Arcadia, Pretoria, 0083, South Africa",
+    phone: "+27 12 342 6978",
+    fax: "+27 12 342 1823",
+    email: "embbenin@yebo.co.za"
+  },
+  {
+    name: "Botswana - Cape Town",
+    address: "4Th Floor, Southern Life Centre, 8 Riebeeck Street, St Georges, 8000, P O Box 3288, Cape Town, 8000, South Africa",
+    phone: "+27 21 421 1045",
+    fax: "+27 21 421 1046"
+  },
+  {
+    name: "Botswana - Johannesburg",
+    address: "66 Jorissen St, Johannesburg, 2001, South Africa",
+    phone: "+27 11 403 3748",
+    fax: "+27 11 403 1384"
+  },
+  {
+    name: "Botswana - Pretoria",
+    address: "24 Amos Street Colbyn, Hatfield, 0083, Pretoria South Africa",
+    phone: "+27 12 430 9640",
+    fax: "+27 12 342 1845"
+  },
+  {
+    name: "Burkina Faso",
+    address: "767 Justice Mahomed St, Menlo Park, Pretoria, 0181, South Africa",
+    phone: "+27 95 423 28 19",
+    fax: "+27 95 423 79 25",
+    email: "ambassadeabfpretoria00@hotmail.com"
+  },
+  {
+    name: "Burundi",
+    address: "318 Albert St, Waterkloof, Pretoria, 0145, South Africa",
+    phone: "+27 12 342 4881",
+    fax: "+27 12 342 4885",
+    email: "ambabusa@mweb.co.za"
+  },
+  {
+    name: "Cameroon",
+    address: "800 Duncan Street Brooklyn, 0083 P O Box 13790 Hatfield, 0028 Pretoria South Africa",
+    phone: "+27 12 362 4731",
+    fax: "+27 12 362 4732",
+    email: "hicocam@cameroon.com.za"
+  },
+  {
+    name: "Central African Republic",
+    address: "209 Eastwood St, Arcadia, Pretoria, 0083, South Africa",
+    phone: "+27 7 1520 2822",
+    fax: "+27 7 4683 6376",
+    email: "carembassysa@gmail.com"
+  },
+  {
+    name: "Chad",
+    address: "157 Banket Rd, Waterkloof, Pretoria, 0181, South Africa",
+    phone: "+27 12 460 1596",
+    fax: "+27 12 346 6054",
+    email: "chadembassy@telkomsa.net"
+  },
+  {
+    name: "Comoros",
+    address: "960 Arcadia Street P O Box 40427 Arcadia, 0007 Pretoria South Africa",
+    phone: "+27 12 343 9483",
+    fax: "+27 12 343 9483"
+  },
+  {
+    name: "Côte d'Ivoire",
+    address: "48 Florence Street Colbyn Pretoria South Africa",
+    phone: "+12-342-6913",
+    fax: "+12-342-6713",
+    email: "ambassadeacr.pre@frenchdoor.com.za"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "791 Francis Baard Street Arcadia, 0083 Sunnyside 0132 P.O. Box 28795 Pretoria South Africa",
+    phone: "(+27) 12 343 24 55",
+    fax: "(+27) 12 344 40 10",
+    email: "rdcongo@lantic.net"
+  },
+  {
+    name: "Egypt",
+    address: "270 Bourke St, Sunnyside, Pretoria, 0002, South Africa",
+    phone: "+27 12 343 1590",
+    fax: "+27 495 5040721",
+    email: "egyptembasy@global.com.za"
+  },
+  {
+    name: "Equatorial Guinea",
+    address: "48 Florence St, Colbyn, Pretoria, 0083, South Africa",
+    phone: "+27 12 342 9945",
+    fax: "+27 12 342 7250"
+  },
+  {
+    name: "Eritrea",
+    address: "1281 Cobham Rd, Queenswood, Pretoria, 0186, South Africa",
+    phone: "+27 12 333 1302",
+    fax: "+27 12 333 2330",
+    email: "eremb@lantic.co.za"
+  },
+   {
+    name: "Eswatini - Pretoria",
+    address: "715 Government Ave, Arcadia, Pretoria, 0007, South Africa",
+    phone: "+27 12 344 1910",
+    fax: "+27 12 343 0455"
+  },
+  {
+    name: "Eswatini - Johannesburg",
+    address: "23 Jorissen St, Johannesburg, 2000, South Africa",
+    phone: "+27 11 403 7472",
+    fax: "+27 11 403 7473"
+  },
+  {
+    name: "Ethiopia",
+    address: "47 Justice Mahomed St, Bailey`S Muckleneuk, Pretoria, 0181, South Africa",
+    phone: "+27 12 346 4067",
+    fax: "+27 12 346 3867",
+    email: "ethiopiapta@iburst.co.za"
+  },
+  {
+    name: "Gabon",
+    address: "921 Schoeman St, Arcadia, Pretoria, 0007,South Africa",
+    phone: "+27 12 342 4376",
+    fax: "+27 12 342 4375"
+  },
+  {
+    name: "Ghana",
+    address: "1038 Arcadia St, Hatfield, Pretoria, 0083, South Africa",
+    phone: "+27 12 342 5847",
+    fax: "+27 12 342 5863",
+    email: "ghcom27@icon.co.za"
+  },
+  {
+    name: "Guinea",
+    address: "Pretoria South Africa",
+    phone: "+27 83 461 6559",
+    fax: "+27 11 787 6407",
+    email: "ambaguipretoria@mae.gov.gn"
+  },
+  {
+    name: "Lesotho - Johannesburg",
+    address: "20 Neser Street, Santam Building, 1St Floor, Klerksdorp 2571, South Africa",
+    phone: "+27 18 462 6910",
+    fax: "+27 18 462 7554",
+    email: "lesotho-klerksdorp@foreign.gov.ls"
+  },
+  {
+    name: "Lesotho - Welkom",
+    address: "8 Elizabeth St, Welkom Central, Welkom, 9460, South Africa",
+    phone: "+27 57 352 1371",
+    fax: "+27 57 352 3271"
+  },
+  {
+    name: "Lesotho - Durban",
+    address: "Old Mutual Properties, 2Nd Floor Westguard House, 303 Corner West & Gardiner Street, Durban, South Africa",
+    phone: "+27 31 307 2168",
+    fax: "+27 31 307 5852",
+    email: "lesotho-durban@foreign.gov.ls"
+  },
+  {
+    name: "Liberia",
+    address: "743 Park Street Clydesdale, Arcadia Pretoria 0083 South Africa",
+    phone: "+27 12 342 2733",
+    fax: "+27 12 342 2737",
+    email: "libempret@yahoo.com"
+  },
+  {
+    name: "Libya",
+    address: "884 Stanza Bopape St, Arcadia, Pretoria, 0083, South Africa",
+    phone: "+27 12 342 3902",
+    fax: "+27 12 342 3904",
+    email: "libyasa@telkomsa.net"
+  },
+  {
+    name: "Madagascar - Pretoria",
+    address: "90B Tait Street Colbyn 0186 Pretoria South Africa",
+    phone: "+27 12 342 0983",
+    fax: "+27 12 342 0995",
+    email: "ambamad.pta@infodoor.co.za"
+  },
+  {
+    name: "Madagascar - Cape Town",
+    address: "77, Newlands Avenue P. O. Box 44612 Claremont, 7735 Cape Town South Africa",
+    phone: "+27 21 674 7238",
+    fax: "+27 21 674 6716",
+    email: "madaconsgen@infodoor.co.za"
+  },
+  {
+    name: "Malawi - Pretoria",
+    address: "770 Government Ave, Eastcliff, Pretoria, 0007, South Africa",
+    phone: "+27 12 342 0146",
+    fax: "+27 12 342 0146"
+  },
+  {
+    name: "Mali",
+    address: "876 Pretorius St, Booysens, Pretoria, 0082, South Africa",
+    phone: "+27 12 342 0676",
+    fax: "+27 12 342 0670",
+    email: "malipta@iafrica.com"
+  },
+  {
+    name: "Morocco",
+    address: "799 Francis Baard St, Arcadia, Pretoria, 0083, South Africa",
+    phone: "+27 12 343 0230",
+    fax: "+27 12 343 0613",
+    email: "sifmapre@mwebbiz.co.za"
+  },
+  {
+    name: "Mozambique - Johannesburg",
+    address: "252, Jeppe Street Cnr. Nugget Street Cape York Building, 7Th & 8Th Floors P O Box 2295 Joubert Park, 2044 Johannesburg South Africa",
+    phone: "+27 (11) 327 2938",
+    fax: "+27 (11) 336 9921",
+    email: "consulatgeneraleral@intekom.com.za"
+  },
+  {
+    name: "Mozambique - Cape Town",
+    address: "45 Castle Street, 7Th Floors Cape Town 8000 South Africa",
+    phone: "+27 (21) 426 2944",
+    fax: "+27 (21) 426 2944"
+  },
+  { name: "Mozambique", address: "19 Hope St, Nelspruit, 1200, South Africa", phone: "+27 13 753 2089", fax: "+27 13 755 1207", email: "mozconns@mweb.co.za" },
+{ name: "Mozambique", address: "Suite No. 9, Sutton Square, 306/310 Mathews Meyiwa Rd, Windermere, Durban, 4001, South Africa", phone: "+27 31 303 7130", fax: "+27 31 304 0774", email: "mozamcon@mweb.co.za" },
+{ name: "Mozambique", address: "529 Edmond Street, Arcadia. 0083 Pretoria", phone: "+27 12 401 0300", fax: "(+27) (12) 3266388", email: "albertinamabuiangue@yahoo.com", website: "http://www.embamoc.co.za" },
+{ name: "Namibia", address: "197 Blackwood St, Arcadia, Pretoria, 0083, South Africa", phone: "+27 12 481 9100", fax: "+27 12 481 9100" },
+{ name: "Namibia", address: "21St Triangle House 22 Riebeeck Street 8000 Cape Town South Africa", phone: "+27 21 419 2810", fax: "+27 21 418 1517 and +27 21 418 1472", email: "info@namibiaconsulate.co.za", website: "namibiaconsulate.co.za" },
+{ name: "Nigeria", address: "No 6, Bolton Road Cnr Newport Parkwood, 2193 P O Box 1014, Saxonwold, 2132 Johannesburg South Africa", phone: "+27 11 442 3620", fax: "+27 11 442 3841", email: "nigcon@iafrica.com" },
+{ name: "Nigeria", address: "971 Schoeman Street Arcadia, 0083 P O Box 27332 Sunnyside, 0132 Pretoria South Africa", phone: "+27 12 342 0805 / 0663; +27 12 342 0668 / 0642", fax: "+27 12 342 1668", email: "nhep@iafrica.com; nigeria.pretoria@foreignaffair.gov.ng" },
+{ name: "Republic of the Congo", address: "960 Arcadia Street P. O. Box 40427 Arcadia, 0007 Pretoria South Africa", phone: "(+27) 12 342 5507 / 8", fax: "(+27) 12 342 5510", email: "pretoria@embassyofcongo.co.za", website: "embassyofcongo.co.za" },
+{ name: "Rwanda", address: "983 Schoeman St, Arcadia, Pretoria, 0181, South Africa", phone: "+27 12 342 6536", fax: "+27 12 342 7106", email: "rwasap@rwanda1.com" },
+{ name: "São Tomé and Príncipe", address: "33 Long Street P O Box 28 Franschoek, 7690 Cape Town South Africa", phone: "+27 21 876 2494", fax: "+27 21 876 3237" },
+{ name: "Seychelles", address: "West End Office Park, 81 William Nicol Drive, Bryanston, Sandton P O Box 1548, Ferndale 2160, Johannesburg, South Africa", phone: "+27 11 70 68 720", fax: "+27 11 46 38 891", email: "seyconsulate@mweb.co.za" },
+{ name: "Seychelles", address: "P.O. Box 44910, Claremont 7735 Cape Town South Africa", phone: "+27 (21) 713 1583", fax: "+27 (21) 713 1623", email: "gessler@netactive.co.za" },
+{ name: "Sudan", address: "1203 Pretorius St, Hatfield, Pretoria, 0028, South Africa", phone: "+27 12 342 4538", fax: "+27 12 342 4539", email: "embassy@sudani.co.za", website: "www.sudani.co.za" },
+{ name: "Tanzania", address: "822 George Storrar St, Eastwood, Pretoria, 0001, South Africa", phone: "+27 12 342 4393", fax: "+27 12 430 4383", email: "tanzania@cis.co.za", website: "www.tanzania.org.za" },
+{ name: "Tunisia", address: "706 Stanza Bopape St, Arcadia, Pretoria, 0083, South Africa", phone: "+27 12 342 6282", fax: "+27 12 342 6284" },
+{ name: "Tunisia", address: "40 Fifth Avenue Rondebosch East Cape Town South Africa", phone: "+27 21 697 0293" },
+{ name: "Uganda", address: "882 Stanza Bopape St, Arcadia, Pretoria, 0083, South Africa", phone: "+27 12 342 6031", fax: "+27 12 3426206", email: "ugacomer@mweb.co.za" },
+{ name: "Zambia", address: "570 Ziervogel St, Arcadia, Pretoria, 0007, South Africa", phone: "+27 12 326 1854", fax: "+27 12 326 2140", email: "zahpta@mweb.co.za" },
+{ name: "Zimbabwe", address: "798 Merton Ave, Eastwood, Pretoria, 0083, South Africa", phone: "+27 12 342 5125", fax: "+27 12 342 5126" },
+{ name: "Zimbabwe", address: "13A Boeing W Rd, Bedfordview, Johannesburg, 2007, South Africa", phone: "+27 11 615 5879", fax: "+27 11 838 5620" },
+{ name: "Zimbabwe", address: "55 Kuyper St, Zonnebloem, Cape Town, 7925, South Africa", phone: "+27 71 756 0811", fax: "+27 21 461 4896" }
     ],
     currencies: ['ZAR'],
     currencyName: 'South African rand',
@@ -15130,6 +17221,21 @@ fax: "+220 422 9814"
         longitude: '80.00877460',
       },
     ],
+    embassies:[
+      { name: "Algeria", address: "Algerian Embassy In Lusaka, Zambia", phone: "+260 954 26 10 86", fax: "+260 211 269 104", email: "alglusaka@yahoo.fr" },
+{ name: "Angola", address: "Mumada Road 66 60 Olympia Park P.O. Box 31595 Lusaka Zambia", phone: "+260-211-292 277", fax: "+260-211-292 163", email: "embaixada.zambia@mirex.gov.ao", website: "angolanembassy.org.zm" },
+{ name: "Botswana", address: "5201 Pandit Nehru Road Diplomatic Triangle P.O. Box 31910 Lusaka Zambia", phone: "+260 211 250 555 and +260 211 250 804", fax: "+260 211 253 895" },
+{ name: "Burundi", address: "Lusaka Zambia", phone: "+260 97 97 21 34", fax: "+260 211 258 810", email: "ambassadeabulskabi@hotmail.com" },
+{ name: "Democratic Republic of the Congo", address: "1124 Parirenyatwa Road, Fairview P. O. Box 31287 10101 Lusaka Zambia", phone: "(+260) 211 23 56 79 / (+260) 22 90 45", fax: "(+260) 211 25 56 79", email: "congodr@zamnet.zm / missionrdclusa@gmail.com" },
+{ name: "Egypt", address: "252 Pandit Nehru Rd, Lusaka, Zambia", phone: "+2601250229", fax: "+2601 252213" },
+{ name: "Libya", address: "4900 Bretwood Drive P.O. Box 35319 Lusaka Zambia", phone: "+260 211 253 055 and +260 211 255 388", fax: "+260 211 251 239", email: "libya-zambia@yahoo.com and lib_emb_zm@foreign.gov.ly" },
+{ name: "Malawi", address: "5207 United Nation Avenue Lusaka 10101 Zambia", phone: "+260 (211) 253 055 ; +260 (211) 255 388 / 250 239", fax: "+260 (211) 251 239", email: "mhcom@iwayafrica.com" },
+{ name: "Mozambique", address: "9592 Kacha Rd, Lusaka, Zambia", phone: "+260 220333", fax: "+260 220345", email: "mozhclsk@zamnet.zm" },
+{ name: "Namibia", address: "Mutende Rd, Lusaka, Zambia", phone: "+260 21 125 2250", fax: "+260 21 125 2497" },
+{ name: "Nigeria", address: "28 Bwinjimfumu Road Lusaka Zambia", phone: "+260 211 261 873", fax: "+260 211 261 876", email: "nigeriahclusaka@zam.net.zm; nigeria.lusaka@foreignaffair.gov.ng" },
+{ name: "South Africa", address: "26D Cheetah Road Kabulonga Lusaka Zambia", phone: "+260 1 26 0999", fax: "+260 1 26 3001", email: "lusaka.admin@dirco.gov.za" },
+{ name: "Tanzania", address: "Ujamaa House 5200 Un Avenue Box 31219 10101 Lusaka Zambia", phone: "+260 1 227698; +260 1 227702", fax: "+260 1 254861", email: "tzreplsk@zam.net.zm" }
+    ], 
     currencies: ['ZMW'],
     currencyName: 'Zambian kwacha',
     currency: 'ZMW',
@@ -15272,6 +17378,117 @@ fax: "+220 422 9814"
         latitude: '-19.05520090',
         longitude: '29.60354950',
       },
+    ],
+    embassies:[
+       {
+    name: "Algeria",
+    address: "8 Pascoe Avenue Belgravia Harare Harare Zimbabwe",
+    phone: "+263-479-1791; +263-479-1773",
+    fax: "+263-470-1125",
+    email: "offambalch@utande.co.zw"
+  },
+  {
+    name: "Angola",
+    address: "26 Speke Avenue, Doncaster House 3950 Harare Zimbabwe",
+    phone: "+263-4-790-070 and +263 242 770 075",
+    fax: "+263-4-790-077",
+    email: "zimangoembassy@gmail.com"
+  },
+  {
+    name: "Botswana",
+    address: "22 Phillips Avenue, Belgravia P.O. Box 563 Harare Zimbabwe",
+    phone: "+263 (242) 794 645 and +263 (242) 745 179",
+    fax: "+263 (242) 793 030 and +263 (242) 793 416",
+    email: "botzim@gov.bw",
+    website: "www.botswanaembassy.co.zw"
+  },
+  {
+    name: "Democratic Republic of the Congo",
+    address: "5 Pevensey Road, Highlands Harare Zimbabwe",
+    phone: "(+263) 242 496 421",
+    fax: "(+263) 242 496 421",
+    email: "embcongo@yahoo.fr / harare@embadrcongo.co.zw"
+  },
+  {
+    name: "Egypt",
+    address: "Cite Du Heron, Lote No. 49 P.O. Box 1989 Harare Zimbabwe",
+    phone: "+263 4 303445",
+    fax: "+263 4 303115"
+  },
+  {
+    name: "Ethiopia",
+    address: "14, Lanark Road Belgravia P.O. Box: 2745 Harare Zimbabwe",
+    phone: "+263-4-701514 and +263-4-701515",
+    fax: "+263-4-701516",
+    email: "ethioembassy@comone.co.zw"
+  },
+  {
+    name: "Ghana",
+    address: "11 Downie Avenue, Belgravia P. O. Box 4445 Harare – Zimbabwe",
+    phone: "+263 242 252 604",
+    fax: "+263 242 701 099",
+    email: "info@ghanaembassyharare.org and consular@ghanaembassyharare.org"
+  },
+  {
+    name: "Kenya",
+    address: "95 Park Lane P.O. Box 4069 Harare Zimbabwe",
+    phone: "+263-4-704-820 +263-4-704-833",
+    fax: "+263-4-723-042",
+    email: "harare@mfa.go.ke and amb.harare@mfa.go.ke"
+  },
+  {
+    name: "Libya",
+    address: "124 Harare Street P. O. Box 4310 Harare Zimbabwe",
+    phone: "+263 4 774 885",
+    fax: "+263 4 774 887"
+  },
+  {
+    name: "Malawi",
+    address: "9-11 Duthie Road Alexandra Park P. O. Box 321 Harare Zimbabwe",
+    phone: "+263 242 799 0055",
+    fax: "+263 242 799 006"
+  },
+  {
+    name: "Mozambique (Mutare)",
+    address: "11 Riverside Drive P.O. Box 290 Mutare Zimbabwe",
+    phone: "+263 22 061 627",
+    fax: "+263 22 064 523",
+    email: "emba9083@gmail.com"
+  },
+  {
+    name: "Mozambique (Harare)",
+    address: "Herbert Chitepo Ave, Harare, Zimbabwe",
+    phone: "+263 4 253 871",
+    fax: "+263 4 253 875",
+    email: "embamoc@embamoc.org.zw"
+  },
+  {
+    name: "Namibia",
+    address: "Lot 1 Of 7A, Borrowdale Estates, 69 Borrowdale Road",
+    phone: "+263 242 885 841",
+    fax: "+263 242 885 800"
+  },
+  {
+    name: "Nigeria",
+    address: "124 Harare Street Harare Zimbabwe",
+    phone: "+263 242 794 330 - 1",
+    fax: "+263 242 252 817",
+    email: "nigerianharare@hotmail.com; information@nigerianembassyco.zw"
+  },
+  {
+    name: "South Africa",
+    address: "7 Elcombe Road Belgravia Harare Zimbabwe",
+    phone: "263 4 760 404",
+    fax: "+ 263 4 75 7908",
+    email: "admin@saembassy.co.zw"
+  },
+  {
+    name: "Tanzania",
+    address: "Ujamaa House, 23 Baines Ave, Harare, Zimbabwe",
+    phone: "+263 4 721 870",
+    fax: "+263 4792747",
+    email: "tanrep@icon.co.zw"
+  }
     ],
     currencies: ['USD', 'ZAR', 'BWP', 'GBP', 'EUR'],
     currencyName: 'United States dollar',
