@@ -7,6 +7,7 @@ import {
   countryMetaMap,
   countryToCurrencyMap,
   getRegionFromCountryCode,
+  resolveCountryCode,
   handleErrorCatch,
 } from 'src/libs/common/helpers/util';
 
@@ -180,35 +181,35 @@ export class ExtraToolkitService {
     people?: number;
   }) {
     try {
-      const {
-        passportCountryCode,
-        destinationCountryCode,
-        people = 0,
-      } = params;
-
-      const passportCode = passportCountryCode.trim().toUpperCase();
-      const destinationCode = destinationCountryCode.trim().toUpperCase();
-
-      const destinationMeta = countryMetaMap[destinationCode];
+      const { passportCountryCode, destinationCountryCode, people = 0 } = params;
+  
+      const passportCode = resolveCountryCode(passportCountryCode);
+      const destinationCode = resolveCountryCode(destinationCountryCode);
+  
+      if (!passportCode || !destinationCode) {
+        throw new Error(`Invalid country input: ${passportCountryCode} / ${destinationCountryCode}`);
+      }
+  
+      const destinationMeta = countryMetaMap[destinationCode.toUpperCase()];
       if (!destinationMeta) {
         throw new Error(`Unsupported destination country: ${destinationCode}`);
       }
-
+  
       const destinationCurrency = countryToCurrencyMap[destinationCode];
       const passportCurrency = countryToCurrencyMap[passportCode];
-
+  
       if (!destinationCurrency || !passportCurrency) {
         throw new Error(`Missing currency mapping for one of the countries`);
       }
-
+  
       const styleKeys: TravelStyle[] = [
         TravelStyle.BUDGET,
         TravelStyle.MID,
         TravelStyle.LUXURY,
       ];
-
+  
       const results = [];
-
+  
       for (const style of styleKeys) {
         const key = style.toLowerCase() as keyof typeof destinationMeta.costs;
         const originalDaily = destinationMeta.costs[key];
@@ -217,7 +218,7 @@ export class ExtraToolkitService {
           passportCurrency,
           originalDaily,
         );
-
+  
         results.push({
           travelStyle: style,
           originalDailyCost: `${originalDaily} ${destinationCurrency}`,
@@ -229,8 +230,12 @@ export class ExtraToolkitService {
           rate: conversion.rate,
         });
       }
-
+  
       return {
+        input: {
+          passportInput: passportCountryCode,
+          destinationInput: destinationCountryCode,
+        },
         passportCountry: passportCode,
         destinationCountry: destinationMeta.name,
         currency: passportCurrency,
@@ -243,6 +248,7 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
+  
   async getTravelMeta(input: string) {
     try {
       const code = input.trim().toUpperCase();

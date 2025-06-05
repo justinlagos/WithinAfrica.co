@@ -2,6 +2,7 @@ import { Controller, Get, Query, NotFoundException } from '@nestjs/common';
 import { TravelStyle } from 'src/libs/common';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { ExtraToolkitService } from '../service/extra-toolkit.service';
+import { resolveCountryCode, countryToCurrencyMap } from 'src/libs/common/helpers/util'; // adjust path as needed
 
 @Controller({
   path: 'toolkit',
@@ -114,7 +115,7 @@ export class ExtraToolkitController {
       this.extraToolkitService.getWeatherForCities(city1, city2, country),
       this.extraToolkitService.getTimezone(city1, country),
       this.extraToolkitService.convertCurrency(
-        passport || 'USD',
+        countryToCurrencyMap[resolveCountryCode(passport || 'USD')] || 'USD',
         travelMeta.currencyCode,
         100,
       ),
