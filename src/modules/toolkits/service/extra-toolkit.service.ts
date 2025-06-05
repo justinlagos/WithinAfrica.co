@@ -8,6 +8,7 @@ import {
   countryToCurrencyMap,
   getRegionFromCountryCode,
   resolveCountryCode,
+  travelMetaMap,
   handleErrorCatch,
 } from 'src/libs/common/helpers/util';
 
@@ -248,12 +249,11 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  
   async getTravelMeta(input: string) {
     try {
       const code = input.trim().toUpperCase();
       const name = input.trim().toLowerCase();
-
+  
       const country = africanCountries.find(
         (c) =>
           c.code === code ||
@@ -261,34 +261,38 @@ export class ExtraToolkitService {
           c.alpha3 === code ||
           c.name.toLowerCase() === name,
       );
-
+  
       if (!country) {
         throw new Error(`No travel meta found for '${input}'`);
       }
-
-      return {
+  
+      const uiMeta = travelMetaMap[country.alpha2] || {
         name: country.name,
-        code: country.code,
-        alpha2: country.alpha2,
-        alpha3: country.alpha3,
-        region: country.region,
-        subregion: country.subregion,
-        population: country.population,
-        area: country.area,
-        emoji: country.emoji,
-        timezones: country.timezones,
-        continent: country.continent,
+        bestTime: 'Year-round',
+        climate: 'Varies by region',
+        drySeason: 'N/A',
+        rainySeason: 'N/A',
+        costOfLiving: {
+          level: 'Moderate',
+          hotel: null,
+          meal: null,
+          transport: null,
+          activities: null,
+        },
+      };
+  
+      return {
+        ...country,
         capital: country.capital,
         currencyCode: country.currency,
         currencySymbol: country.currencySymbol || country.currency,
-        languages: country.languages,
         topCities: [country.capital],
-        regions: country.regions,
-        states: country.states,
+        travelMeta: uiMeta, // ✅ inject enriched data for UI
       };
     } catch (error) {
       this.logger.error('Travel meta lookup failed', error);
       handleErrorCatch(error);
     }
   }
+  
 }
