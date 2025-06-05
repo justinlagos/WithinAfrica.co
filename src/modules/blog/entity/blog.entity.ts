@@ -22,4 +22,9 @@ export class Blog extends BaseEntity {
   @Column('text')
   content: string;
 
+  @Column({nullable :true}) 
+  category: string;
+
+  @Column({ default: false })
+  feature: boolean;
 }
