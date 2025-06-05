@@ -1688,3 +1688,24 @@ export function getTravelMeta(input: string) {
     },
   };
 }
+export function resolveCountryCode(input: string): string | null {
+  const normalized = input.trim().toUpperCase();
+
+  // Try exact match by ISO code
+  const matchByCode = africanCountries.find(
+    (c) =>
+      c.code === normalized ||
+      c.alpha2 === normalized ||
+      c.alpha3 === normalized,
+  );
+  if (matchByCode) return matchByCode.alpha2;
+
+  // Try name match (case-insensitive)
+  const lowerInput = input.trim().toLowerCase();
+  const matchByName = africanCountries.find(
+    (c) => c.name.toLowerCase() === lowerInput,
+  );
+  if (matchByName) return matchByName.alpha2;
+
+  return null;
+}
