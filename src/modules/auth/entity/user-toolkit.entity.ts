@@ -1,14 +1,12 @@
-// src/modules/auth/entity/user-toolkit.entity.ts
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
 import { User } from './user.entity';
 
-
 export enum ToolkitType {
-  CHECKLIST      = 'Check List',
-  TRAVEL_GUIDE   = 'Travel Guide',
-  MAPS           = 'Maps',
-  LOCAL_TIPS     = 'Local Tips',
+  CHECKLIST = 'Check List',
+  TRAVEL_GUIDE = 'Travel Guide',
+  MAPS = 'Maps',
+  LOCAL_TIPS = 'Local Tips',
   LANGUAGE_GUIDE = 'Language Guide',
 }
 
@@ -26,7 +24,7 @@ export class UserToolkit extends BaseEntity {
   @Column({ nullable: true })
   downloadUrl?: string;
 
-  @ManyToOne(() => User, (user) => user.toolkits, { onDelete: 'CASCADE' })
+  @ManyToOne(() => User, (user) => user.userToolkits, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user: User;
 

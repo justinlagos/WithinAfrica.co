@@ -1,24 +1,21 @@
 import {
   ForbiddenException,
-  Inject,
   Injectable,
   Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { FindOptionsWhere, ILike, In } from 'typeorm';
-import { CommunityTipsRepository } from '../repository/community-tips-repository';
-import { CommunityTips } from '../entity/community-tips.entity';
+import { ILike } from 'typeorm';
 import { CreateCommunityTipDto } from '../dto/create-community-tips-dto';
+import { CommunityTips } from '../entity/community-tips.entity';
+import { CommunityTipsRepository } from '../repository/community-tips-repository';
 
 @Injectable()
 export class CommunityTipService {
   private logger: Logger;
 
-  constructor(
-    private readonly tipRepository: CommunityTipsRepository,
-  ) {
+  constructor(private readonly tipRepository: CommunityTipsRepository) {
     this.logger = new Logger(CommunityTipService.name);
   }
 
@@ -39,7 +36,10 @@ export class CommunityTipService {
     }
   }
 
-  async update(id: string, entity: Partial<CommunityTips>): Promise<CommunityTips> {
+  async update(
+    id: string,
+    entity: Partial<CommunityTips>,
+  ): Promise<CommunityTips> {
     try {
       await this.tipRepository.findOneAndUpdate({ id }, entity);
       return await this.findById(id.toString());
@@ -99,34 +99,12 @@ export class CommunityTipService {
       return [];
     }
   }
-  async vote(id: string, voteType: 'upvote' | 'downvote', user: User): Promise<CommunityTips> {
+  async vote(
+    id: string,
+    voteType: 'upvote' | 'downvote',
+    user: User,
+  ): Promise<CommunityTips> {
     return this.tipRepository.recordVote(id, user, voteType);
-  }
-  
-
-  async getPersonalizedTips(user: User): Promise<CommunityTips[]> {
-    const savedCountryCodes =
-      user.savedCountries?.map((c) => c.countryCode.toUpperCase()) || [];
-
-    const conditions: FindOptionsWhere<CommunityTips>[] = [];
-
-    conditions.push({ author: { id: user.id } });
-
-    if (savedCountryCodes.length > 0) {
-      conditions.push({ countryCode: In(savedCountryCodes) });
-    }
-
-    if (user.nationality) {
-      conditions.push({
-        countryCode: ILike(user.nationality),
-      });
-    }
-
-    return await this.tipRepository.findAll({
-      where: conditions,
-      order: { createdAt: 'DESC' },
-      relations: ['author'],
-    });
   }
 
   async deleteTipByUser(tipId: string, user: User): Promise<void> {

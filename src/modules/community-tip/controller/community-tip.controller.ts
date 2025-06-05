@@ -44,20 +44,12 @@ export class CommunityTipController {
   @Post('vote/:id')
   @HttpCode(200)
   async vote(
-  @Param('id') tipId: string,
-  @Body() dto: VoteorDownvoteCommunityTipsDto,
-  @CurrentUser() user: User,
-) {
-  const updated = await this.service.vote(tipId, dto.voteType, user);
-  return BaseResponse.successResponse(updated, 'Vote recorded');
-}
-
-
-  @UseGuards(AuthGuard)
-  @Get('personalized')
-  async getPersonalized(@CurrentUser() user: User) {
-    const data = await this.service.getPersonalizedTips(user);
-    return { message: 'Personalized tips retrieved successfully', data };
+    @Param('id') tipId: string,
+    @Body() dto: VoteorDownvoteCommunityTipsDto,
+    @CurrentUser() user: User,
+  ) {
+    const updated = await this.service.vote(tipId, dto.voteType, user);
+    return BaseResponse.successResponse(updated, 'Vote recorded');
   }
 
   @UseGuards(AuthGuard)
