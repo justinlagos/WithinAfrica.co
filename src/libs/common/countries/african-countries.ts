@@ -892,77 +892,82 @@ export const africanCountries = [
     ],
      embassies : [
       [
-  {
-    name: "Algeria",
-    address: "Avenue Babanguida Porte N° 295, Zone Du Bois Secteur 13, 01 Bp 3893, Ouagadougou 01, Burkina Faso",
-    phone: "(+226) 50 36 81 81,2",
-    fax: "(+226) 50 36 81 79",
-    email: "ambalouaga@fasonet.bf,residalg@liptinfor.bf"
-  },
-  {
-    name: "Chad",
-    address: "Ouaga 2000, Ouagadougou, Burkina Faso",
-    phone: "+226 50 30 09 79 and +226 25 37 65 06",
-    fax: "+226 25 37 65 81",
-    email: "ambassadetchadburkina@gmail.fr"
-  },
-  {
-    name: "Côte d'Ivoire",
-    address: "Place Des Nations Unies 01 Bp 20 Ouagadougou Burkina Faso",
-    phone: "+226-50-318228",
-    fax: "+226-50-318230",
-    email: "ambassadebfaso@aviso.ci"
-  },
-  {
-    name: "Egypt",
-    address: "Ouaga 2000, Ouagadougou, Burkina Faso",
-    phone: "+226 25 37 58 44",
-    fax: "+226 50 313836",
-    email: "egyptianembasy@liptinfor.bf; ambassadegypte@cenatrin.bf"
-  },
-  {
-    name: "Ghana",
-    address: "Avenue Du Capitaine Thomas Sankara, Paspanga, Ouagadougou, Burkina Faso",
-    phone: "+226 50 30 76 35",
-    fax: "+226 50 30 17 01",
-    email: "ambagna@fasonet.bf"
-  },
-  {
-    name: "Libya",
-    address: "Avenue Pascal Zagre 01 Bp 1601 Ouagadougou Burkina Faso",
-    phone: "+226 50 37 48 51",
-    fax: "+226 50 37 48 52"
-  },
-  {
-    name: "Mali",
-    address: "2569 Avenue Bassawarga 01 Bp 1911 Ouagadougou 01 Burkina Faso",
-    phone: "+226 50 38 19 22",
-    fax: "+226 50 38 19 23",
-    email: "amba.mali.ouaga@fasonet.bf"
-  },
-  {
-    name: "Morocco",
-    address: "Villa B 04, Place De La Cotiore Bp 3438 Ouagadougou 01 Burkina Faso",
-    phone: "+226 2537 4016 and +226 2537 4170",
-    fax: "+226 2537 4172",
-    email: "maroc1@fasonet.bf"
-  },
-  {
-    name: "Nigeria",
-    address: "Villa B 04, Place De La Côtière Bp 3438 Ouagadougou 01 Burkina Faso",
-    phone: "+226 50 30 66 67; +226 50 36 30 15",
-    fax: "+226 50 30 66 68",
-    email: "embnig@faso.net.bf"
-  },
-  {
-    name: "South Africa",
-    address: "Avenue Pascal Zagre Villa No 149 Rue De Badnogo Ouaga 2000",
-    phone: "+ 226 253 760 98",
-    fax: "+ 226 253 760 97",
-    email: "saemb.ouaga@dirco.gov.za"
-  }
-]
-     ],
+        {
+          name: 'Algeria',
+          address:
+            'Avenue Babanguida Porte N° 295, Zone Du Bois Secteur 13, 01 Bp 3893, Ouagadougou 01, Burkina Faso',
+          phone: '(+226) 50 36 81 81,2',
+          fax: '(+226) 50 36 81 79',
+          email: 'ambalouaga@fasonet.bf,residalg@liptinfor.bf',
+        },
+        {
+          name: 'Chad',
+          address: 'Ouaga 2000, Ouagadougou, Burkina Faso',
+          phone: '+226 50 30 09 79 and +226 25 37 65 06',
+          fax: '+226 25 37 65 81',
+          email: 'ambassadetchadburkina@gmail.fr',
+        },
+        {
+          name: "Côte d'Ivoire",
+          address: 'Place Des Nations Unies 01 Bp 20 Ouagadougou Burkina Faso',
+          phone: '+226-50-318228',
+          fax: '+226-50-318230',
+          email: 'ambassadebfaso@aviso.ci',
+        },
+        {
+          name: 'Egypt',
+          address: 'Ouaga 2000, Ouagadougou, Burkina Faso',
+          phone: '+226 25 37 58 44',
+          fax: '+226 50 313836',
+          email: 'egyptianembasy@liptinfor.bf; ambassadegypte@cenatrin.bf',
+        },
+        {
+          name: 'Ghana',
+          address:
+            'Avenue Du Capitaine Thomas Sankara, Paspanga, Ouagadougou, Burkina Faso',
+          phone: '+226 50 30 76 35',
+          fax: '+226 50 30 17 01',
+          email: 'ambagna@fasonet.bf',
+        },
+        {
+          name: 'Libya',
+          address: 'Avenue Pascal Zagre 01 Bp 1601 Ouagadougou Burkina Faso',
+          phone: '+226 50 37 48 51',
+          fax: '+226 50 37 48 52',
+        },
+        {
+          name: 'Mali',
+          address:
+            '2569 Avenue Bassawarga 01 Bp 1911 Ouagadougou 01 Burkina Faso',
+          phone: '+226 50 38 19 22',
+          fax: '+226 50 38 19 23',
+          email: 'amba.mali.ouaga@fasonet.bf',
+        },
+        {
+          name: 'Morocco',
+          address:
+            'Villa B 04, Place De La Cotiore Bp 3438 Ouagadougou 01 Burkina Faso',
+          phone: '+226 2537 4016 and +226 2537 4170',
+          fax: '+226 2537 4172',
+          email: 'maroc1@fasonet.bf',
+        },
+        {
+          name: 'Nigeria',
+          address:
+            'Villa B 04, Place De La Côtière Bp 3438 Ouagadougou 01 Burkina Faso',
+          phone: '+226 50 30 66 67; +226 50 36 30 15',
+          fax: '+226 50 30 66 68',
+          email: 'embnig@faso.net.bf',
+        },
+        {
+          name: 'South Africa',
+          address: 'Avenue Pascal Zagre Villa No 149 Rue De Badnogo Ouaga 2000',
+          phone: '+ 226 253 760 98',
+          fax: '+ 226 253 760 97',
+          email: 'saemb.ouaga@dirco.gov.za',
+        },
+      ],
+    ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
     currency: 'XOF',
@@ -1402,65 +1407,66 @@ export const africanCountries = [
     ],
   embassies : [
       {
-    name: "Algeria",
-    address: "15 Lago Sul Cotonou Benin",
-    phone: "+229 61 22 45 45",
-    email: "ambalgcotonou@yahoo.fr"
-  },
-  {
-    name: "Chad",
-    address: "1035 Les Berges Du Lac Cotonou Benin",
-    phone: "+229 2133 2956 and +229 2133 0613",
-    fax: "+229 2133 1306",
-    email: "consulatchad@yahoo.fr"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "Carré N° 221 Ayélawadjè Cotonou Benin",
-    phone: "(+229) 21 30 91 78 / 80",
-    fax: "(+229) 21 30 91 79",
-    email: "ambardc-cotonou@yahoo.fr"
-  },
-  {
-    name: "Egypt",
-    address: "Nouveau Bastos Rue 1828 , No. 712 P.O. Box 809 Cotonou Benin",
-    phone: "+229 2 5296 1474 ; +229 2 5296 4462",
-    fax: "+229 2 5296 7791"
-  },
-  {
-    name: "Ghana",
-    address: "Route De L'Aéroport Lot F, Les Cocotiers B.P. 488 Cotonou Benin",
-    phone: "+229 21-30-07-46",
-    fax: "+229 21-30-92-50",
-    email: "cotonou@mfa.gov.gh; ghcotonou@yahoo.com",
-    website: "www.ghanaembassybenin.com"
-  },
-  {
-    name: "Libya",
-    address: "Lot 36 Patte Dooie B. P. 405 Cotonou Benin",
-    phone: "+229 21 30 04 52 and +229 21 30 65 29",
-    fax: "+229 21 30 03 01",
-    email: "libya.emb.bj@gmail.com and busheha2015@gmail.com"
-  },
-  {
-    name: "Morocco",
-    address: "Haie Vive Cotonou Benin",
-    phone: "+229 64 38 54 54",
-    email: "ambmacoo.benin@gmail.com"
-  },
-  {
-    name: "Nigeria",
-    address: "Avenue De France, Marina Bp 2019 Cotonou 1 Benin",
-    phone: "+229 301 142, +229 301 879",
-    fax: "+229 301 113"
-  },
-  {
-    name: "South Africa",
-    address: "Rue Imp 12 050 Maison No 5 Les Cototiers Cotonou",
-    phone: "+ 229 21 30 72 17",
-    fax: "+ 229 21 30 68 65",
-    email: "cotonou.dha@dirco.gov.za"
-  }
+        name: 'Algeria',
+        address: '15 Lago Sul Cotonou Benin',
+        phone: '+229 61 22 45 45',
+        email: 'ambalgcotonou@yahoo.fr',
+      },
+      {
+        name: 'Chad',
+        address: '1035 Les Berges Du Lac Cotonou Benin',
+        phone: '+229 2133 2956 and +229 2133 0613',
+        fax: '+229 2133 1306',
+        email: 'consulatchad@yahoo.fr',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address: 'Carré N° 221 Ayélawadjè Cotonou Benin',
+        phone: '(+229) 21 30 91 78 / 80',
+        fax: '(+229) 21 30 91 79',
+        email: 'ambardc-cotonou@yahoo.fr',
+      },
+      {
+        name: 'Egypt',
+        address: 'Nouveau Bastos Rue 1828 , No. 712 P.O. Box 809 Cotonou Benin',
+        phone: '+229 2 5296 1474 ; +229 2 5296 4462',
+        fax: '+229 2 5296 7791',
+      },
+      {
+        name: 'Ghana',
+        address:
+          "Route De L'Aéroport Lot F, Les Cocotiers B.P. 488 Cotonou Benin",
+        phone: '+229 21-30-07-46',
+        fax: '+229 21-30-92-50',
+        email: 'cotonou@mfa.gov.gh; ghcotonou@yahoo.com',
+        website: 'www.ghanaembassybenin.com',
+      },
+      {
+        name: 'Libya',
+        address: 'Lot 36 Patte Dooie B. P. 405 Cotonou Benin',
+        phone: '+229 21 30 04 52 and +229 21 30 65 29',
+        fax: '+229 21 30 03 01',
+        email: 'libya.emb.bj@gmail.com and busheha2015@gmail.com',
+      },
+      {
+        name: 'Morocco',
+        address: 'Haie Vive Cotonou Benin',
+        phone: '+229 64 38 54 54',
+        email: 'ambmacoo.benin@gmail.com',
+      },
+      {
+        name: 'Nigeria',
+        address: 'Avenue De France, Marina Bp 2019 Cotonou 1 Benin',
+        phone: '+229 301 142, +229 301 879',
+        fax: '+229 301 113',
+      },
+      {
+        name: 'South Africa',
+        address: 'Rue Imp 12 050 Maison No 5 Les Cototiers Cotonou',
+        phone: '+ 229 21 30 72 17',
+        fax: '+ 229 21 30 68 65',
+        email: 'cotonou.dha@dirco.gov.za',
+      },
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -1603,51 +1609,55 @@ export const africanCountries = [
     ],
     embassies :[
       {
-    name: "Angola",
-    address: "Plot 13232, Khama Crescent, Nelson Mandela Road, P/Bag Br 11, Gaborone, Botswana",
-    phone: "+267 390 0204",
-    fax: "+267 397 5089"
-  },
-  {
-    name: "Ghana",
-    address: "55393 Phakalane, Segodi Park P.O. Box 80258 Gaborone Botswana",
-    phone: "+267 39 75 299; +267 72 111 605",
-    fax: "+267 39 75 299",
-    email: "opakumi@global.bw"
-  },
-  {
-    name: "Namibia",
-    address: "P.O. Box 987, Plot 186 Morara Closemorara, Gaborone, Botswana",
-    phone: "+267 390 2181",
-    fax: "+267 390 2181"
-  },
-  {
-    name: "Nigeria",
-    address: "Nigerian High Commission In Gaborone, Botswana - Plot 1086/92 - Queens Road - The Mall - P.O. Box 274 - Gaborone - Botswana",
-    phone: "+267 391 3561",
-    fax: "+267 391 51965",
-    email: "Nigeria.gaborone@foreignaffairs.gov.ng",
-    website: "nigerianhcgaborone.gov.ng"
-  },
-  {
-    name: "South Africa",
-    address: "Plot 29 Queens Road Gaborone Botswana",
-    phone: "+ 267 3904 800",
-    fax: "+ 267 390 5501",
-    email: "gaborone.dha@dirco.gov.za"
-  },
-  {
-    name: "Zambia",
-    address: "Pob 362 Gaborone Botswana",
-    phone: "+267 39 51951",
-    fax: "+267 39 53952"
-  },
-  {
-    name: "Zimbabwe",
-    address: "Plot 8850 Pob 1232 Gaborone Botswana",
-    phone: "+267 73 787 307",
-    fax: "+267 39 05863"
-  }
+        name: 'Angola',
+        address:
+          'Plot 13232, Khama Crescent, Nelson Mandela Road, P/Bag Br 11, Gaborone, Botswana',
+        phone: '+267 390 0204',
+        fax: '+267 397 5089',
+      },
+      {
+        name: 'Ghana',
+        address:
+          '55393 Phakalane, Segodi Park P.O. Box 80258 Gaborone Botswana',
+        phone: '+267 39 75 299; +267 72 111 605',
+        fax: '+267 39 75 299',
+        email: 'opakumi@global.bw',
+      },
+      {
+        name: 'Namibia',
+        address:
+          'P.O. Box 987, Plot 186 Morara Closemorara, Gaborone, Botswana',
+        phone: '+267 390 2181',
+        fax: '+267 390 2181',
+      },
+      {
+        name: 'Nigeria',
+        address:
+          'Nigerian High Commission In Gaborone, Botswana - Plot 1086/92 - Queens Road - The Mall - P.O. Box 274 - Gaborone - Botswana',
+        phone: '+267 391 3561',
+        fax: '+267 391 51965',
+        email: 'Nigeria.gaborone@foreignaffairs.gov.ng',
+        website: 'nigerianhcgaborone.gov.ng',
+      },
+      {
+        name: 'South Africa',
+        address: 'Plot 29 Queens Road Gaborone Botswana',
+        phone: '+ 267 3904 800',
+        fax: '+ 267 390 5501',
+        email: 'gaborone.dha@dirco.gov.za',
+      },
+      {
+        name: 'Zambia',
+        address: 'Pob 362 Gaborone Botswana',
+        phone: '+267 39 51951',
+        fax: '+267 39 53952',
+      },
+      {
+        name: 'Zimbabwe',
+        address: 'Plot 8850 Pob 1232 Gaborone Botswana',
+        phone: '+267 73 787 307',
+        fax: '+267 39 05863',
+      },
     ],
     currencies: ['BWP'],
     currencyName: 'Botswana pula',
@@ -1894,140 +1904,153 @@ export const africanCountries = [
     ],
     embassies:[
       {
-    name: "Algeria",
-    address: "50-52, Ave. Colonel Ebeya Km 01 Gombe Bp 12 798 Kinshasa Congo Democratic Republic",
-    phone: "+243 818 803 717",
-    fax: "+243 813 010 577",
-    email: "kinambalg@yahoo.fr"
-  },
-  {
-    name: "Angola",
-    address: "Boulevard Du 30 Juin, Kinshasa, Congo - Kinshasa",
-    phone: "+243 12 32415"
-  },
-  {
-    name: "Benin",
-    address: "3990 Ave Des Cliniques Bp 3265 Kinshasa-Gombe Congo (Democratic Republic)",
-    phone: "+243-98-128-659",
-    email: "abkin@raga.net"
-  },
-  {
-    name: "Burundi",
-    address: "Av. De La Revolution 49 Kinshasa Congo",
-    phone: "+243 22 2127 007 and +243-822-863682",
-    fax: "+243 22 2121 499",
-    email: "ambassadeabukinshasa@gmail.fr"
-  },
-  {
-    name: "Cameroon",
-    address: "179 Blvd Du 30 Juin Bp 9516 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 (12) 34787"
-  },
-  {
-    name: "Central African Republic",
-    address: "11 Ave Pumbu Bp 7769 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 (12) 30417"
-  },
-  {
-    name: "Chad",
-    address: "67-69 Ave Du Cercle Bp 9097 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 12 22 358 and +243 993 802 772",
-    fax: "+243 817 105 975",
-    email: "tchadrdc@gmail.com"
-  },
-  {
-    name: "Côte d'Ivoire",
-    address: "68 Ave. De La Justice Kinshasa Congo Republic",
-    phone: "+243-21-028",
-    fax: "+243-24-626"
-  },
-  {
-    name: "Egypt",
-    address: "Colea Corniche Sud P.O. Box 389 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 51 10137 or +243 12 34368",
-    fax: "+243 88 03728"
-  },
-  {
-    name: "Gabon",
-    address: "167, Avenue Colonel Mondjiba Zone De Kintambo B.P. 9592 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 99 931 689",
-    fax: "+243 59 551 456",
-    email: "ambaga.rdc@diplomatie.gouv.ga and ambagab_rdc@yahoo.fr"
-  },
-  {
-    name: "Ghana",
-    address: "206, Av. Pierre - Mulele Bp 7955 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 81 700 8795",
-    fax: "+243 81 346 4048",
-    email: "mails@ghanaembkin.org and ghanaemkin@yahoo.com",
-    website: "ghanaembkin.org"
-  },
-  {
-    name: "Guinea",
-    address: "Qanatir An Numan Kinshasa Congo (Democratic Republic)",
-    phone: "+243 1 513 459 and +243 847 499 950",
-    fax: "+243 1 513 175 and +243 822 108 306",
-    email: "ambaguikinshasa@mae.gov.gn"
-  },
-  {
-    name: "Kenya",
-    address: "4002 Avenue De Louganda, Zone Degombe Po Box 9667 Kinshasa Congo Democratic Republic",
-    phone: "+243-815-565935 and +243-815-565936",
-    fax: "+243-815-565939",
-    email: "kinshasa@mfa.go.ke",
-    website: "http://kenyaembassy.cd/v2/index.php"
-  },
-  {
-    name: "Libya",
-    address: "Av. Du Fleuve, C/Gombe Kinshasa 1 Congo (Democratic Republic)",
-    phone: "+243 12 34766 and +243 12 33880",
-    fax: "+243 88 44396 and +243 88 44993"
-  },
-  {
-    name: "Morocco",
-    address: "5, Avenue De Louganda Gombe, Kinshasa Congo (Democratic Republic)",
-    phone: "+243 8 1700 7089",
-    fax: "+243 8 1555 4302",
-    email: "ambamarocongo@yahoo.fr"
-  },
-  {
-    name: "Namibia",
-    address: "138 Boulevard Du 30 Juin Po Box 8934 Kinshasa Congo (Democratic Republic)",
-    phone: "+243 81 555 9840 and +243 81 555 9841",
-    fax: "+243 81 555 9842",
-    email: "kinshasa@mirco.gov.na"
-  },
-  {
-    name: "Nigeria",
-    address: "Poto-Poto Brazzaville Congo (Republic)",
-    phone: "+242 06 924 14 07",
-    fax: "+242 01 924 14 07",
-    email: "nigeria.brazzavile@foreignaffair.gov.ng"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "179 Blvd Du 30 Juin Bp 9516 Kinshasa 1 Congo (Democratic Republic)",
-    phone: "(+243) (12) 30220 /(+243) (12) 34028",
-    email: "ambacokin@yahoo.fr"
-  },
-  {
-    name: "South Africa",
-    address: "77 Avenue Ngongo Lutete Gombe Kinshasa , Congo",
-    phone: "+243 81 556 6589",
-    fax: "+243 81 556 6613",
-    email: "rsaembassydrc@gmail.com"
-  },
-  {
-    name: "Togo",
-    address: "Ave De Coteaux, Kinshasa, Congo - Kinshasa",
-    phone: "+243 12 30666"
-  },
-  {
-    name: "Zimbabwe",
-    address: "617 Rua Francisco Dechange Almeida Ponde Geo P 0 Box 649 Kinshasa - Gombe Congo (Democratic Republic)",
-    phone: "+243 88 03557",
-    fax: "+243 88 03610"
-  }
+        name: 'Algeria',
+        address:
+          '50-52, Ave. Colonel Ebeya Km 01 Gombe Bp 12 798 Kinshasa Congo Democratic Republic',
+        phone: '+243 818 803 717',
+        fax: '+243 813 010 577',
+        email: 'kinambalg@yahoo.fr',
+      },
+      {
+        name: 'Angola',
+        address: 'Boulevard Du 30 Juin, Kinshasa, Congo - Kinshasa',
+        phone: '+243 12 32415',
+      },
+      {
+        name: 'Benin',
+        address:
+          '3990 Ave Des Cliniques Bp 3265 Kinshasa-Gombe Congo (Democratic Republic)',
+        phone: '+243-98-128-659',
+        email: 'abkin@raga.net',
+      },
+      {
+        name: 'Burundi',
+        address: 'Av. De La Revolution 49 Kinshasa Congo',
+        phone: '+243 22 2127 007 and +243-822-863682',
+        fax: '+243 22 2121 499',
+        email: 'ambassadeabukinshasa@gmail.fr',
+      },
+      {
+        name: 'Cameroon',
+        address:
+          '179 Blvd Du 30 Juin Bp 9516 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 (12) 34787',
+      },
+      {
+        name: 'Central African Republic',
+        address: '11 Ave Pumbu Bp 7769 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 (12) 30417',
+      },
+      {
+        name: 'Chad',
+        address:
+          '67-69 Ave Du Cercle Bp 9097 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 12 22 358 and +243 993 802 772',
+        fax: '+243 817 105 975',
+        email: 'tchadrdc@gmail.com',
+      },
+      {
+        name: "Côte d'Ivoire",
+        address: '68 Ave. De La Justice Kinshasa Congo Republic',
+        phone: '+243-21-028',
+        fax: '+243-24-626',
+      },
+      {
+        name: 'Egypt',
+        address:
+          'Colea Corniche Sud P.O. Box 389 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 51 10137 or +243 12 34368',
+        fax: '+243 88 03728',
+      },
+      {
+        name: 'Gabon',
+        address:
+          '167, Avenue Colonel Mondjiba Zone De Kintambo B.P. 9592 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 99 931 689',
+        fax: '+243 59 551 456',
+        email: 'ambaga.rdc@diplomatie.gouv.ga and ambagab_rdc@yahoo.fr',
+      },
+      {
+        name: 'Ghana',
+        address:
+          '206, Av. Pierre - Mulele Bp 7955 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 81 700 8795',
+        fax: '+243 81 346 4048',
+        email: 'mails@ghanaembkin.org and ghanaemkin@yahoo.com',
+        website: 'ghanaembkin.org',
+      },
+      {
+        name: 'Guinea',
+        address: 'Qanatir An Numan Kinshasa Congo (Democratic Republic)',
+        phone: '+243 1 513 459 and +243 847 499 950',
+        fax: '+243 1 513 175 and +243 822 108 306',
+        email: 'ambaguikinshasa@mae.gov.gn',
+      },
+      {
+        name: 'Kenya',
+        address:
+          '4002 Avenue De Louganda, Zone Degombe Po Box 9667 Kinshasa Congo Democratic Republic',
+        phone: '+243-815-565935 and +243-815-565936',
+        fax: '+243-815-565939',
+        email: 'kinshasa@mfa.go.ke',
+        website: 'http://kenyaembassy.cd/v2/index.php',
+      },
+      {
+        name: 'Libya',
+        address:
+          'Av. Du Fleuve, C/Gombe Kinshasa 1 Congo (Democratic Republic)',
+        phone: '+243 12 34766 and +243 12 33880',
+        fax: '+243 88 44396 and +243 88 44993',
+      },
+      {
+        name: 'Morocco',
+        address:
+          '5, Avenue De Louganda Gombe, Kinshasa Congo (Democratic Republic)',
+        phone: '+243 8 1700 7089',
+        fax: '+243 8 1555 4302',
+        email: 'ambamarocongo@yahoo.fr',
+      },
+      {
+        name: 'Namibia',
+        address:
+          '138 Boulevard Du 30 Juin Po Box 8934 Kinshasa Congo (Democratic Republic)',
+        phone: '+243 81 555 9840 and +243 81 555 9841',
+        fax: '+243 81 555 9842',
+        email: 'kinshasa@mirco.gov.na',
+      },
+      {
+        name: 'Nigeria',
+        address: 'Poto-Poto Brazzaville Congo (Republic)',
+        phone: '+242 06 924 14 07',
+        fax: '+242 01 924 14 07',
+        email: 'nigeria.brazzavile@foreignaffair.gov.ng',
+      },
+      {
+        name: 'Republic of the Congo',
+        address:
+          '179 Blvd Du 30 Juin Bp 9516 Kinshasa 1 Congo (Democratic Republic)',
+        phone: '(+243) (12) 30220 /(+243) (12) 34028',
+        email: 'ambacokin@yahoo.fr',
+      },
+      {
+        name: 'South Africa',
+        address: '77 Avenue Ngongo Lutete Gombe Kinshasa , Congo',
+        phone: '+243 81 556 6589',
+        fax: '+243 81 556 6613',
+        email: 'rsaembassydrc@gmail.com',
+      },
+      {
+        name: 'Togo',
+        address: 'Ave De Coteaux, Kinshasa, Congo - Kinshasa',
+        phone: '+243 12 30666',
+      },
+      {
+        name: 'Zimbabwe',
+        address:
+          '617 Rua Francisco Dechange Almeida Ponde Geo P 0 Box 649 Kinshasa - Gombe Congo (Democratic Republic)',
+        phone: '+243 88 03557',
+        fax: '+243 88 03610',
+      },
     ],
     currencies: ['CDF'],
     currencyName: 'Congolese franc',
@@ -2244,61 +2267,65 @@ export const africanCountries = [
     ],
     embassies:[
       {
-    name: "Cameroon",
-    address: "Rue Du Languedoc, Bp 935, Bangui, Central Africa Republic",
-    phone: "+236 661-1857",
-    fax: "+236 661-1687"
-  },
-  {
-    name: "Cameroon (Consulate)",
-    address: "Avenue De L'Indépendance Bouar Central African Republic",
-    phone: "+236 21 478 230 and +236 82 589 1122",
-    fax: "+236 21 477 163"
-  },
-  {
-    name: "Chad",
-    address: "Avenue Boganda Bp 1447 Bangui Central African Republic",
-    phone: "+236-661-4677 and +236-661-6214",
-    fax: "+236 2161-6244"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "B. P. 989 Bangui Central African Republic",
-    phone: "( +236) 2161-3344"
-  },
-  {
-    name: "Egypt",
-    address: "Intersecssion Avenue Leopold Sedad Senghor Et La Rue Emil Gentil Bangui Central African Republic",
-    phone: "+236-2161-4688",
-    fax: "+236-2161-3545",
-    email: "embassy.bangui@mfa.gov.eg",
-    website: "http://www.mfa.gov.eg /Bangui_Emb"
-  },
-  {
-    name: "Libya",
-    address: "Bangui Central African Republic",
-    phone: "+236 2161 4662",
-    fax: "+236 2161 1279"
-  },
-  {
-    name: "Morocco",
-    address: "Avenue Du L'Independence Bp 1609 Bangui Central African Republic",
-    phone: "+236 2661 3951",
-    fax: "+236 2661 3522",
-    email: "sifama-bg@intnet.cf and sifamabg@intnet.cf"
-  },
-  {
-    name: "Nigeria",
-    address: "6, Basem Al-Kateb Street (Johainy Street) Dokki Bangui Central African Republic",
-    phone: "+236 661-4097"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "Av. Barthélemy Boganda B.P. 1414 Bangui Central African Republic",
-    phone: "(+236) 2161-1877",
-    fax: "(+236) 2161-0309",
-    email: "diplobrazzabangui@yahoo.fr"
-  }
+        name: 'Cameroon',
+        address: 'Rue Du Languedoc, Bp 935, Bangui, Central Africa Republic',
+        phone: '+236 661-1857',
+        fax: '+236 661-1687',
+      },
+      {
+        name: 'Cameroon (Consulate)',
+        address: "Avenue De L'Indépendance Bouar Central African Republic",
+        phone: '+236 21 478 230 and +236 82 589 1122',
+        fax: '+236 21 477 163',
+      },
+      {
+        name: 'Chad',
+        address: 'Avenue Boganda Bp 1447 Bangui Central African Republic',
+        phone: '+236-661-4677 and +236-661-6214',
+        fax: '+236 2161-6244',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address: 'B. P. 989 Bangui Central African Republic',
+        phone: '( +236) 2161-3344',
+      },
+      {
+        name: 'Egypt',
+        address:
+          'Intersecssion Avenue Leopold Sedad Senghor Et La Rue Emil Gentil Bangui Central African Republic',
+        phone: '+236-2161-4688',
+        fax: '+236-2161-3545',
+        email: 'embassy.bangui@mfa.gov.eg',
+        website: 'http://www.mfa.gov.eg /Bangui_Emb',
+      },
+      {
+        name: 'Libya',
+        address: 'Bangui Central African Republic',
+        phone: '+236 2161 4662',
+        fax: '+236 2161 1279',
+      },
+      {
+        name: 'Morocco',
+        address:
+          "Avenue Du L'Independence Bp 1609 Bangui Central African Republic",
+        phone: '+236 2661 3951',
+        fax: '+236 2661 3522',
+        email: 'sifama-bg@intnet.cf and sifamabg@intnet.cf',
+      },
+      {
+        name: 'Nigeria',
+        address:
+          '6, Basem Al-Kateb Street (Johainy Street) Dokki Bangui Central African Republic',
+        phone: '+236 661-4097',
+      },
+      {
+        name: 'Republic of the Congo',
+        address:
+          'Av. Barthélemy Boganda B.P. 1414 Bangui Central African Republic',
+        phone: '(+236) 2161-1877',
+        fax: '(+236) 2161-0309',
+        email: 'diplobrazzabangui@yahoo.fr',
+      },
     ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
@@ -2465,117 +2492,125 @@ export const africanCountries = [
     ],
     embassies : [
       {
-    name: "Algeria",
-    address: "Avenue Monseigneur Augouard Quartire Cathédrale Or Av. Du Colonel Brisset B.P. 2100 Brazzaville Congo",
-    phone: "+242 05 736 1712",
-    fax: "+242 22 281 54 77",
-    email: "ambalgbzv@gmail.com"
-  },
-  {
-    name: "Angola",
-    address: "Avenue Lucien Fourneau B.P. 388 Brazzaville Congo (Republic)",
-    phone: "(+242) 05 506 32 17 / (+242) 22 281 47 21",
-    fax: "(+242) 22 283 52 98",
-    email: "midangolacg@yahoo.fr"
-  },
-  {
-    name: "Cameroon",
-    address: "Avenue Bayardelle B.P. 2136 Brazzaville Congo (Republic)",
-    phone: "(+242) 06 675 57 26",
-    fax: "(+242) 05 551 46 74",
-    email: "ambacambrazza@yahoo.fr",
-    website: "ambacambrazza.webs.com"
-  },
-  {
-    name: "Cameroon (Consulate)",
-    address: "Ouésso Congo (Republic)",
-    phone: "(+242) 06 675 57 26 (embassy in Brazzaville)",
-    email: "consulacamouesso@gmail.com"
-  },
-  {
-    name: "Central African Republic",
-    address: "Rue Fournier, In Front Of Paroisse St-François B.P. 10 Brazzaville",
-    phone: "(+242) 06 656 69 02 / 05 578 16 20",
-    email: "mcfayanga@yahoo.fr"
-  },
-  {
-    name: "Chad",
-    address: "Rue Des Ecoles (Derrière Le Ccf) B.P. 14501 Brazzaville",
-    phone: "(+242) 22.281.02.69",
-    fax: "(+242) 22.281.27.06",
-    email: "madjikalzeubeta@yahoo.fr"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "130 Avenue De L'Indépendance Rd Point De La Coupole B.P. 2457 Brazzaville Congo",
-    phone: "+242 22 281 30 52",
-    email: "ambardcbrazza1@yahoo.fr"
-  },
-  {
-    name: "Egypt",
-    address: "519 Avenue Ouganda Gombe P.O. Box 8388 Brazzaville Congo (Republic)",
-    phone: "+242 810794",
-    fax: "+242 811533"
-  },
-  {
-    name: "Equatorial Guinea",
-    address: "Avenue Chaillu, Après La Maison D'Arrêt Près De La Messe Des Officiers Brazzaville Congo (Republic)",
-    phone: "(+242) 04-058-59-96 / (+242) 06-871-66-47",
-    email: "embaregecongo@gmail.com"
-  },
-  {
-    name: "Gabon",
-    address: "40, Avenue Du Maréchal Lyautey Or 33 Av. Lucien Fourneau Brazzaville Congo (Republic)",
-    phone: "(+242) 22 281 56 20",
-    fax: "(+242) 22 281 07 96",
-    email: "ambagaboncongo@diplomatie.gouv.ga"
-  },
-  {
-    name: "Libya",
-    address: "Derrière Marché Du Plateau Ville, Centre Ville B.P. 1164 Brazzaville Congo (Republic)",
-    phone: "(+242) 22 281 56 35",
-    fax: "(+242) 22 281 17 24",
-    email: "ambalibyabz@yahoo.com"
-  },
-  {
-    name: "Namibia",
-    address: "Av. De La 12Em Division Blindée 6E Impasse No 6 Centre Ville Brazzaville Congo (Republic)",
-    phone: "(+242) 06 436 66 68",
-    email: "namibiaembassycongo@gmail.com"
-  },
-  {
-    name: "Nigeria",
-    address: "11, Avenue Lyautey B.P. 790 Brazzaville Congo (Republic)",
-    phone: "(+242) 22 281 10 22",
-    fax: "(+242) 22 281 10 55",
-    email: "nigeria.brazzaville@foreignaffairs.gov.ng"
-  },
-  {
-    name: "Rwanda",
-    address: "Rue Des 1Ers Jeux Africains Brazzaville Congo (Republic)",
-    phone: "(+242) 22 613 3039",
-    email: "ambabrazza@minaffet.gov.rw"
-  },
-  {
-    name: "Senegal",
-    address: "Brazzaville Congo (Republic)",
-    phone: "(+242) 06 499 02 02 / (+242) 06 495 42 22",
-    fax: "(+242) 06 818 08 36",
-    email: "ambassencongo@gmail.com /ambassencon@wavestelecoms.com"
-  },
-  {
-    name: "Senegal (Consulate)",
-    address: "B.P. 2291 Pointe Noire Congo (Republic)",
-    phone: "(+242) 22 294 98 86",
-    fax: "(+242) 22 294 23 70",
-    email: "ambassencongo@gmail.com (embassy in Brazzaville)"
-  },
-  {
-    name: "South Africa",
-    address: "82 Avenue Maréchal Lyautey Brazzaville Congo (Republic)",
-    phone: "(+242) 06 669 2411",
-    email: "mokoenadm@dirco.gov.za"
-  }
+        name: 'Algeria',
+        address:
+          'Avenue Monseigneur Augouard Quartire Cathédrale Or Av. Du Colonel Brisset B.P. 2100 Brazzaville Congo',
+        phone: '+242 05 736 1712',
+        fax: '+242 22 281 54 77',
+        email: 'ambalgbzv@gmail.com',
+      },
+      {
+        name: 'Angola',
+        address: 'Avenue Lucien Fourneau B.P. 388 Brazzaville Congo (Republic)',
+        phone: '(+242) 05 506 32 17 / (+242) 22 281 47 21',
+        fax: '(+242) 22 283 52 98',
+        email: 'midangolacg@yahoo.fr',
+      },
+      {
+        name: 'Cameroon',
+        address: 'Avenue Bayardelle B.P. 2136 Brazzaville Congo (Republic)',
+        phone: '(+242) 06 675 57 26',
+        fax: '(+242) 05 551 46 74',
+        email: 'ambacambrazza@yahoo.fr',
+        website: 'ambacambrazza.webs.com',
+      },
+      {
+        name: 'Cameroon (Consulate)',
+        address: 'Ouésso Congo (Republic)',
+        phone: '(+242) 06 675 57 26 (embassy in Brazzaville)',
+        email: 'consulacamouesso@gmail.com',
+      },
+      {
+        name: 'Central African Republic',
+        address:
+          'Rue Fournier, In Front Of Paroisse St-François B.P. 10 Brazzaville',
+        phone: '(+242) 06 656 69 02 / 05 578 16 20',
+        email: 'mcfayanga@yahoo.fr',
+      },
+      {
+        name: 'Chad',
+        address: 'Rue Des Ecoles (Derrière Le Ccf) B.P. 14501 Brazzaville',
+        phone: '(+242) 22.281.02.69',
+        fax: '(+242) 22.281.27.06',
+        email: 'madjikalzeubeta@yahoo.fr',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address:
+          "130 Avenue De L'Indépendance Rd Point De La Coupole B.P. 2457 Brazzaville Congo",
+        phone: '+242 22 281 30 52',
+        email: 'ambardcbrazza1@yahoo.fr',
+      },
+      {
+        name: 'Egypt',
+        address:
+          '519 Avenue Ouganda Gombe P.O. Box 8388 Brazzaville Congo (Republic)',
+        phone: '+242 810794',
+        fax: '+242 811533',
+      },
+      {
+        name: 'Equatorial Guinea',
+        address:
+          "Avenue Chaillu, Après La Maison D'Arrêt Près De La Messe Des Officiers Brazzaville Congo (Republic)",
+        phone: '(+242) 04-058-59-96 / (+242) 06-871-66-47',
+        email: 'embaregecongo@gmail.com',
+      },
+      {
+        name: 'Gabon',
+        address:
+          '40, Avenue Du Maréchal Lyautey Or 33 Av. Lucien Fourneau Brazzaville Congo (Republic)',
+        phone: '(+242) 22 281 56 20',
+        fax: '(+242) 22 281 07 96',
+        email: 'ambagaboncongo@diplomatie.gouv.ga',
+      },
+      {
+        name: 'Libya',
+        address:
+          'Derrière Marché Du Plateau Ville, Centre Ville B.P. 1164 Brazzaville Congo (Republic)',
+        phone: '(+242) 22 281 56 35',
+        fax: '(+242) 22 281 17 24',
+        email: 'ambalibyabz@yahoo.com',
+      },
+      {
+        name: 'Namibia',
+        address:
+          'Av. De La 12Em Division Blindée 6E Impasse No 6 Centre Ville Brazzaville Congo (Republic)',
+        phone: '(+242) 06 436 66 68',
+        email: 'namibiaembassycongo@gmail.com',
+      },
+      {
+        name: 'Nigeria',
+        address: '11, Avenue Lyautey B.P. 790 Brazzaville Congo (Republic)',
+        phone: '(+242) 22 281 10 22',
+        fax: '(+242) 22 281 10 55',
+        email: 'nigeria.brazzaville@foreignaffairs.gov.ng',
+      },
+      {
+        name: 'Rwanda',
+        address: 'Rue Des 1Ers Jeux Africains Brazzaville Congo (Republic)',
+        phone: '(+242) 22 613 3039',
+        email: 'ambabrazza@minaffet.gov.rw',
+      },
+      {
+        name: 'Senegal',
+        address: 'Brazzaville Congo (Republic)',
+        phone: '(+242) 06 499 02 02 / (+242) 06 495 42 22',
+        fax: '(+242) 06 818 08 36',
+        email: 'ambassencongo@gmail.com /ambassencon@wavestelecoms.com',
+      },
+      {
+        name: 'Senegal (Consulate)',
+        address: 'B.P. 2291 Pointe Noire Congo (Republic)',
+        phone: '(+242) 22 294 98 86',
+        fax: '(+242) 22 294 23 70',
+        email: 'ambassencongo@gmail.com (embassy in Brazzaville)',
+      },
+      {
+        name: 'South Africa',
+        address: '82 Avenue Maréchal Lyautey Brazzaville Congo (Republic)',
+        phone: '(+242) 06 669 2411',
+        email: 'mokoenadm@dirco.gov.za',
+      },
     ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
@@ -2884,158 +2919,172 @@ export const africanCountries = [
     ],
 embassies:[
       {
-    name: "Algeria",
-    address: "53 Bd Clozel /01 Bp 1015 Abidjan 01 Rci Abidjan Ivory Coast",
-    phone: "+225-2021-2340; +225-2021-4854",
-    fax: "+225-2022-3712 ; +225-2021-4343",
-    email: "ambalgci@afnet.net"
-  },
-  {
-    name: "Angola",
-    address: "16 B.P 1734 Abidjan 16, Boulevard Des Martyrs, Abidjan +225, Côte D'Ivoire",
-    phone: "+225 2244 4235 and +225 2244 4591",
-    fax: "+225 2244 4652",
-    email: "ambafcon@aviso.ci"
-  },
-  {
-    name: "Benin",
-    address: "Boulevard André Latrille Lot 244 Cocody 09 Bp 283 Abidjan Ivory Coast",
-    phone: "+225-2241-4413 and +225-2241-4414",
-    fax: "+225-2241-2789",
-    email: "embbenin@yebo.co.za"
-  },
-  {
-    name: "Burkina Faso",
-    address: "159 Boulevard Haussmann Abidjan 01 Cote D'Ivoire",
-    phone: "+225 5961 5564 and +225.2021.1493",
-    fax: "+225.2021.6641",
-    email: "ambassadebfaso@aviso.ci"
-  },
-  {
-    name: "Burkina Faso",
-    address: "Bp 1464 Bouaké Cote D'Ivoire",
-    phone: "+225 537 675 512 and +225 31 63 44 31",
-    fax: "+225 537 675 517",
-    email: "consulatebfbke@africaonlines.com.ci"
-  },
-  {
-    name: "Cameroon",
-    address: "Immeuble Le General Boulevard Botreau Roussel Abidjan Ivory Coast",
-    phone: "+225-20-213-331",
-    fax: "+225-20-216-611"
-  },
-  {
-    name: "Central African Republic",
-    address: "Immeuble Le Général Boulevard Botreau Roussel 06 Bp 326 Abidjan 01 Cote D'Ivoire",
-    phone: "+225 20 21 36 46",
-    fax: "+225 22 44 85 16"
-  },
-  {
-    name: "Chad",
-    address: "Lot 2601 Ilot 219 2 Plateaux Cocody Abidjan Côte D'Ivoire",
-    phone: "+225 2241 7514 and +225 2243 6313",
-    fax: "+225.2241.7621",
-    email: "ambatchadabj@yahoo.fr and ambatchadci@gmail.com"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "Immeuble Dogue, 3Rd Floor 29 Boulevard Closel, Plateau 01 B.P 3961 Abidjan 01 Cote D'Ivoire",
-    phone: "(+225) 20-21-70-46",
-    fax: "(+225) 20-21-07-08"
-  },
-  {
-    name: "Egypt",
-    address: "Rue Du Commerce Immeuble El Nasr 1Er Etage Abidjan Ivory Coast",
-    phone: "+225-202-26231 and +225-203-27925",
-    fax: "+225-202-23053",
-    email: "egypte.ambassade@aviso.ci"
-  },
-  {
-    name: "Equatorial Guinea",
-    address: "Angré 7Ème Tranche Rue L169 Abidjan Cote D'Ivoire",
-    phone: "+225 2241 1672 and +225 2254 4526",
-    fax: "+225 6747 6805",
-    email: "embajadageabidjan@gmail.com"
-  },
-  {
-    name: "Ethiopia",
-    address: "Immeuble Nour Al Hayat 8Th Floor Plateau 3712 Abidjan Ivory Coast",
-    phone: "+225 2021 3365 and +225 2244 0390",
-    fax: "+225-2021-2709",
-    email: "ambethio@gmail.com"
-  },
-  {
-    name: "Gabon",
-    address: "Cocody Danga-Nord Derrière La Direction De La Géologie Et Sodemi Rue B 5101 01 Bp 3765 Abidjan 01 Cote D'Ivoire",
-    phone: "+225 22 44 5154 and +225 22 44 6684",
-    fax: "+225 22 44 7505",
-    email: "munguenzi@yahoo.fr and ambga.coted'ivoire@diplomatie.gouv.ga"
-  },
-  {
-    name: "Ghana",
-    address: "Rue Des Jardins Deux-Plateaux 01 Bp 1871 Abidjan 01 Cote D'Ivoire",
-    phone: "+225 77 827 976 and +225 22 410 288",
-    fax: "+225 22 410 399",
-    email: "ghanaemb.abj@aviso.ci"
-  },
-  {
-    name: "Guinea",
-    address: "Immeuble Duplessis, 08 Bp 2280 Abidjan 08 Ivory Coast",
-    phone: "+225-2022-2520",
-    fax: "+225-2032-8245"
-  },
-  {
-    name: "Liberia",
-    address: "Immeuble La Symphonie Ave General De Gaulle 01 Bp 2514 Abidjan 01 Ivory Coast",
-    phone: "+225 20 22 23 59 and +225 20 00 01 88",
-    fax: "+225 22 44 14 75",
-    email: "libemabidjan@gmail.com"
-  },
-  {
-    name: "Libya",
-    address: "Immeuble Shell 01 Bp 5725 Abidjan 01 Ivory Coast",
-    phone: "+225 20 22 01 27 and +225 22 41 36 86",
-    fax: "+225 20 22 01 30"
-  },
-  {
-    name: "Madagascar",
-    address: "Marcory Résidentiel, Rue Neptune 11 Bp 2730 Abidjan Cote D'Ivoire",
-    phone: "+225 21 26 65 56",
-    fax: "+225 89 98 22 17",
-    email: "consulhonor.mg.abj@gmail.com and consulatmadagascarci@gmail.com"
-  },
-  {
-    name: "Mali",
-    address: "46 Boulevard Lagunaire 01 Bp 2746 Abidjan 01 Ivory Coast",
-    phone: "+225 20 31 15 70 and +225 20 32 31 47",
-    fax: "+225 20 31 15 74",
-    email: "houleynette@yahoo.fr"
-  },
-  {
-    name: "Mali (Bouake)",
-    address: "01 Bp 4198 - Bouake 01 - Cote D'Ivoire",
-    phone: "+225 31 63 50 48"
-  },
-  {
-    name: "Mauritania",
-    address: "Rue Pierre Et Marie Curie 01 Bp 2275 Abidjan 01 Ivory Coast",
-    phone: "+225 22 41 16 43 and +225 22 41 54 13",
-    fax: "+225 22 41 05 77"
-  },
-  {
-    name: "Morocco",
-    address: "24, Rue De La Canebiere, A La Cocody 01 Bp 146 Abidjan 01 Ivory Coast",
-    phone: "+225 22 445 630 and +225 22 445 873",
-    fax: "+225 22 446 058",
-    email: "ambdjn@gmail.com and sifmaabj@aviso.ci"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "Cocody Riviera Golf 4 - Avenue Beverly Hills, Ilot 14 - 08 Bp 3578 - Abidjan 08 - Cote D'Ivoire",
-    phone: "(+225) 22 47 29 00",
-    email: "info@ambacongo-ci.org",
-    website: "www.ambacongo-ci.org"
-  }
+        name: 'Algeria',
+        address: '53 Bd Clozel /01 Bp 1015 Abidjan 01 Rci Abidjan Ivory Coast',
+        phone: '+225-2021-2340; +225-2021-4854',
+        fax: '+225-2022-3712 ; +225-2021-4343',
+        email: 'ambalgci@afnet.net',
+      },
+      {
+        name: 'Angola',
+        address:
+          "16 B.P 1734 Abidjan 16, Boulevard Des Martyrs, Abidjan +225, Côte D'Ivoire",
+        phone: '+225 2244 4235 and +225 2244 4591',
+        fax: '+225 2244 4652',
+        email: 'ambafcon@aviso.ci',
+      },
+      {
+        name: 'Benin',
+        address:
+          'Boulevard André Latrille Lot 244 Cocody 09 Bp 283 Abidjan Ivory Coast',
+        phone: '+225-2241-4413 and +225-2241-4414',
+        fax: '+225-2241-2789',
+        email: 'embbenin@yebo.co.za',
+      },
+      {
+        name: 'Burkina Faso',
+        address: "159 Boulevard Haussmann Abidjan 01 Cote D'Ivoire",
+        phone: '+225 5961 5564 and +225.2021.1493',
+        fax: '+225.2021.6641',
+        email: 'ambassadebfaso@aviso.ci',
+      },
+      {
+        name: 'Burkina Faso',
+        address: "Bp 1464 Bouaké Cote D'Ivoire",
+        phone: '+225 537 675 512 and +225 31 63 44 31',
+        fax: '+225 537 675 517',
+        email: 'consulatebfbke@africaonlines.com.ci',
+      },
+      {
+        name: 'Cameroon',
+        address:
+          'Immeuble Le General Boulevard Botreau Roussel Abidjan Ivory Coast',
+        phone: '+225-20-213-331',
+        fax: '+225-20-216-611',
+      },
+      {
+        name: 'Central African Republic',
+        address:
+          "Immeuble Le Général Boulevard Botreau Roussel 06 Bp 326 Abidjan 01 Cote D'Ivoire",
+        phone: '+225 20 21 36 46',
+        fax: '+225 22 44 85 16',
+      },
+      {
+        name: 'Chad',
+        address: "Lot 2601 Ilot 219 2 Plateaux Cocody Abidjan Côte D'Ivoire",
+        phone: '+225 2241 7514 and +225 2243 6313',
+        fax: '+225.2241.7621',
+        email: 'ambatchadabj@yahoo.fr and ambatchadci@gmail.com',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address:
+          "Immeuble Dogue, 3Rd Floor 29 Boulevard Closel, Plateau 01 B.P 3961 Abidjan 01 Cote D'Ivoire",
+        phone: '(+225) 20-21-70-46',
+        fax: '(+225) 20-21-07-08',
+      },
+      {
+        name: 'Egypt',
+        address:
+          'Rue Du Commerce Immeuble El Nasr 1Er Etage Abidjan Ivory Coast',
+        phone: '+225-202-26231 and +225-203-27925',
+        fax: '+225-202-23053',
+        email: 'egypte.ambassade@aviso.ci',
+      },
+      {
+        name: 'Equatorial Guinea',
+        address: "Angré 7Ème Tranche Rue L169 Abidjan Cote D'Ivoire",
+        phone: '+225 2241 1672 and +225 2254 4526',
+        fax: '+225 6747 6805',
+        email: 'embajadageabidjan@gmail.com',
+      },
+      {
+        name: 'Ethiopia',
+        address:
+          'Immeuble Nour Al Hayat 8Th Floor Plateau 3712 Abidjan Ivory Coast',
+        phone: '+225 2021 3365 and +225 2244 0390',
+        fax: '+225-2021-2709',
+        email: 'ambethio@gmail.com',
+      },
+      {
+        name: 'Gabon',
+        address:
+          "Cocody Danga-Nord Derrière La Direction De La Géologie Et Sodemi Rue B 5101 01 Bp 3765 Abidjan 01 Cote D'Ivoire",
+        phone: '+225 22 44 5154 and +225 22 44 6684',
+        fax: '+225 22 44 7505',
+        email: "munguenzi@yahoo.fr and ambga.coted'ivoire@diplomatie.gouv.ga",
+      },
+      {
+        name: 'Ghana',
+        address:
+          "Rue Des Jardins Deux-Plateaux 01 Bp 1871 Abidjan 01 Cote D'Ivoire",
+        phone: '+225 77 827 976 and +225 22 410 288',
+        fax: '+225 22 410 399',
+        email: 'ghanaemb.abj@aviso.ci',
+      },
+      {
+        name: 'Guinea',
+        address: 'Immeuble Duplessis, 08 Bp 2280 Abidjan 08 Ivory Coast',
+        phone: '+225-2022-2520',
+        fax: '+225-2032-8245',
+      },
+      {
+        name: 'Liberia',
+        address:
+          'Immeuble La Symphonie Ave General De Gaulle 01 Bp 2514 Abidjan 01 Ivory Coast',
+        phone: '+225 20 22 23 59 and +225 20 00 01 88',
+        fax: '+225 22 44 14 75',
+        email: 'libemabidjan@gmail.com',
+      },
+      {
+        name: 'Libya',
+        address: 'Immeuble Shell 01 Bp 5725 Abidjan 01 Ivory Coast',
+        phone: '+225 20 22 01 27 and +225 22 41 36 86',
+        fax: '+225 20 22 01 30',
+      },
+      {
+        name: 'Madagascar',
+        address:
+          "Marcory Résidentiel, Rue Neptune 11 Bp 2730 Abidjan Cote D'Ivoire",
+        phone: '+225 21 26 65 56',
+        fax: '+225 89 98 22 17',
+        email:
+          'consulhonor.mg.abj@gmail.com and consulatmadagascarci@gmail.com',
+      },
+      {
+        name: 'Mali',
+        address: '46 Boulevard Lagunaire 01 Bp 2746 Abidjan 01 Ivory Coast',
+        phone: '+225 20 31 15 70 and +225 20 32 31 47',
+        fax: '+225 20 31 15 74',
+        email: 'houleynette@yahoo.fr',
+      },
+      {
+        name: 'Mali (Bouake)',
+        address: "01 Bp 4198 - Bouake 01 - Cote D'Ivoire",
+        phone: '+225 31 63 50 48',
+      },
+      {
+        name: 'Mauritania',
+        address: 'Rue Pierre Et Marie Curie 01 Bp 2275 Abidjan 01 Ivory Coast',
+        phone: '+225 22 41 16 43 and +225 22 41 54 13',
+        fax: '+225 22 41 05 77',
+      },
+      {
+        name: 'Morocco',
+        address:
+          '24, Rue De La Canebiere, A La Cocody 01 Bp 146 Abidjan 01 Ivory Coast',
+        phone: '+225 22 445 630 and +225 22 445 873',
+        fax: '+225 22 446 058',
+        email: 'ambdjn@gmail.com and sifmaabj@aviso.ci',
+      },
+      {
+        name: 'Republic of the Congo',
+        address:
+          "Cocody Riviera Golf 4 - Avenue Beverly Hills, Ilot 14 - 08 Bp 3578 - Abidjan 08 - Cote D'Ivoire",
+        phone: '(+225) 22 47 29 00',
+        email: 'info@ambacongo-ci.org',
+        website: 'www.ambacongo-ci.org',
+      },
     ],
     currencies: ['XOF'],
     currencyName: 'CFA franc BCEAO',
@@ -3182,125 +3231,127 @@ embassies:[
     ],
     embassies:[
       {
-    name: "Algeria",
-    location: "Yaounde",
-    address: "433 Rue 1828, Quartier Bastos Bp 1619 Yaounde Cameroon",
-    phone: "+237 2 22 21 53 51",
-    fax: "+237 2 22 21 53 51",
-    email: "ambalgerieyde@yahoo.fr"
-  },
-  {
-    name: "Central African Republic",
-    location: "Yaounde",
-    address: "Quartier Bastos Bp 506 Yaoundé Cameroon",
-    phone: "+237 220-5155"
-  },
-  {
-    name: "Central African Republic",
-    location: "Douala",
-    address: "497 Rue Koumassi Bp 2265, Quartier Bali Douala Cameroon",
-    phone: "+237 33 42 73 32"
-  },
-  {
-    name: "Chad",
-    location: "Garoua",
-    address: "Bp 367 - Garoua - Cameroon",
-    phone: "+237 222 27 25 23",
-    fax: "+237 699 39 60 82",
-    email: "consulattchadgaroua@gmail.com"
-  },
-  {
-    name: "Côte d'Ivoire",
-    location: "Yaounde",
-    address: "Bp 11354 Yaoundé Cameroon",
-    phone: "+237-221-3291",
-    fax: "+237-221-3295",
-    email: "info@cameroun.diplomatie.gouv.ci"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    location: "Yaounde",
-    address: "540 Bld De L'Urss B.P. 632 Yaoundé Cameroon",
-    phone: "(+237) 22 220-5103",
-    fax: "(+237) 22 221-1733",
-    email: "missionrdcyaounde@gmail.com"
-  },
-  {
-    name: "Egypt",
-    location: "Yaounde",
-    address: "Nouvelle Route Bastos, Yaoundé, Cameroon",
-    phone: "+237 2 22 20 39 22",
-    fax: "+237 2202647"
-  },
-  {
-    name: "Equatorial Guinea",
-    location: "Yaounde",
-    address: "82 Rue 1851 Quartier Bastos Bp 277 Yaounde Cameroon",
-    phone: "+237 6 90 91 50 44",
-    fax: "+237 2210804"
-  },
-  {
-    name: "Equatorial Guinea",
-    location: "Douala",
-    address: "Quartier Bonapriso, 1038 Av. De L'Independance - Avenue De La Republique - B.P. 5544 - Douala - Cameroon",
-    phone: "+237 23 343 3435",
-    email: "camerun.embregecam@gmail.com"
-  },
-  {
-    name: "Gabon",
-    location: "Yaounde",
-    address: "Quartier Bastos, Ekoudou Bp 4130 Yaounde Cameroon",
-    phone: "+237 6 91 26 83 49",
-    fax: "+237 6 92 21 02 24"
-  },
-  {
-    name: "Libya",
-    location: "Yaounde",
-    address: "Tunis Street, Golf Neighborhood Bp 1980 Yaounde Cameroon",
-    phone: "+237 22 221 4425 and +237 22 220 4138",
-    fax: "+237 22 221 2140",
-    email: "cmlibyaembassy@yahoo.com"
-  },
-  {
-    name: "Morocco",
-    location: "Yaounde",
-    address: "32, Rue 1793 - Bastos Po Box 1629 Yaounde Cameroon",
-    phone: "+237 22 20 50 92",
-    fax: "+237 22 20 68 70",
-    email: "ambmaroccam@yahoo.fr"
-  },
-  {
-    name: "Nigeria",
-    location: "Douala",
-    address: "Douala Cameroon",
-    phone: "+237 343 21 68"
-  },
-  {
-    name: "Nigeria",
-    location: "Yaounde",
-    address: "Quartier Bastos Bp 448 Yaoundé Cameroon",
-    phone: "+237 223-5551"
-  },
-  {
-    name: "Republic of the Congo",
-    location: "Yaounde",
-    address: "Rue 1.975 Derrière L'Usine Bastos Quartier Bastos Bp 1422 Yaoundé Cameroon",
-    phone: "(+237) 22 221 1733 / (+237) 22 221 2458",
-    fax: "(+237) 22 221 1733",
-    email: "ambacongo-cameroun@outlook.com"
-  },
-  {
-    name: "Togo",
-    location: "Douala",
-    address: "Bp 828 494 Rue Dika Mpondo Douala Cameroon",
-    phone: "+237 343 09 66"
-  },
-  {
-    name: "Tunisia",
-    location: "Douala",
-    address: "497 Rue Koumassi Bp 2265, Quartier Bali Douala Cameroon",
-    phone: "+237 (33) 42.14.14 / 5"
-  }
+        name: 'Algeria',
+        location: 'Yaounde',
+        address: '433 Rue 1828, Quartier Bastos Bp 1619 Yaounde Cameroon',
+        phone: '+237 2 22 21 53 51',
+        fax: '+237 2 22 21 53 51',
+        email: 'ambalgerieyde@yahoo.fr',
+      },
+      {
+        name: 'Central African Republic',
+        location: 'Yaounde',
+        address: 'Quartier Bastos Bp 506 Yaoundé Cameroon',
+        phone: '+237 220-5155',
+      },
+      {
+        name: 'Central African Republic',
+        location: 'Douala',
+        address: '497 Rue Koumassi Bp 2265, Quartier Bali Douala Cameroon',
+        phone: '+237 33 42 73 32',
+      },
+      {
+        name: 'Chad',
+        location: 'Garoua',
+        address: 'Bp 367 - Garoua - Cameroon',
+        phone: '+237 222 27 25 23',
+        fax: '+237 699 39 60 82',
+        email: 'consulattchadgaroua@gmail.com',
+      },
+      {
+        name: "Côte d'Ivoire",
+        location: 'Yaounde',
+        address: 'Bp 11354 Yaoundé Cameroon',
+        phone: '+237-221-3291',
+        fax: '+237-221-3295',
+        email: 'info@cameroun.diplomatie.gouv.ci',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        location: 'Yaounde',
+        address: "540 Bld De L'Urss B.P. 632 Yaoundé Cameroon",
+        phone: '(+237) 22 220-5103',
+        fax: '(+237) 22 221-1733',
+        email: 'missionrdcyaounde@gmail.com',
+      },
+      {
+        name: 'Egypt',
+        location: 'Yaounde',
+        address: 'Nouvelle Route Bastos, Yaoundé, Cameroon',
+        phone: '+237 2 22 20 39 22',
+        fax: '+237 2202647',
+      },
+      {
+        name: 'Equatorial Guinea',
+        location: 'Yaounde',
+        address: '82 Rue 1851 Quartier Bastos Bp 277 Yaounde Cameroon',
+        phone: '+237 6 90 91 50 44',
+        fax: '+237 2210804',
+      },
+      {
+        name: 'Equatorial Guinea',
+        location: 'Douala',
+        address:
+          "Quartier Bonapriso, 1038 Av. De L'Independance - Avenue De La Republique - B.P. 5544 - Douala - Cameroon",
+        phone: '+237 23 343 3435',
+        email: 'camerun.embregecam@gmail.com',
+      },
+      {
+        name: 'Gabon',
+        location: 'Yaounde',
+        address: 'Quartier Bastos, Ekoudou Bp 4130 Yaounde Cameroon',
+        phone: '+237 6 91 26 83 49',
+        fax: '+237 6 92 21 02 24',
+      },
+      {
+        name: 'Libya',
+        location: 'Yaounde',
+        address: 'Tunis Street, Golf Neighborhood Bp 1980 Yaounde Cameroon',
+        phone: '+237 22 221 4425 and +237 22 220 4138',
+        fax: '+237 22 221 2140',
+        email: 'cmlibyaembassy@yahoo.com',
+      },
+      {
+        name: 'Morocco',
+        location: 'Yaounde',
+        address: '32, Rue 1793 - Bastos Po Box 1629 Yaounde Cameroon',
+        phone: '+237 22 20 50 92',
+        fax: '+237 22 20 68 70',
+        email: 'ambmaroccam@yahoo.fr',
+      },
+      {
+        name: 'Nigeria',
+        location: 'Douala',
+        address: 'Douala Cameroon',
+        phone: '+237 343 21 68',
+      },
+      {
+        name: 'Nigeria',
+        location: 'Yaounde',
+        address: 'Quartier Bastos Bp 448 Yaoundé Cameroon',
+        phone: '+237 223-5551',
+      },
+      {
+        name: 'Republic of the Congo',
+        location: 'Yaounde',
+        address:
+          "Rue 1.975 Derrière L'Usine Bastos Quartier Bastos Bp 1422 Yaoundé Cameroon",
+        phone: '(+237) 22 221 1733 / (+237) 22 221 2458',
+        fax: '(+237) 22 221 1733',
+        email: 'ambacongo-cameroun@outlook.com',
+      },
+      {
+        name: 'Togo',
+        location: 'Douala',
+        address: 'Bp 828 494 Rue Dika Mpondo Douala Cameroon',
+        phone: '+237 343 09 66',
+      },
+      {
+        name: 'Tunisia',
+        location: 'Douala',
+        address: '497 Rue Koumassi Bp 2265, Quartier Bali Douala Cameroon',
+        phone: '+237 (33) 42.14.14 / 5',
+      },
     ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
@@ -3561,26 +3612,27 @@ embassies:[
     ],
     embassies:[
       {
-    name: "Angola",
-    address: "Rua Dr. Manuel Duarte nº13, Bairro da Prainha, C.P. 78 A, Praia, Cape Verde",
-    phone: "+238 262 3235",
-    fax: "+238 262 3234",
-    email: "embaixada.caboverde@mirex.gov.ao"
-  },
-  {
-    name: "Guinea-Bissau",
-    address: "Ex-Residência de Embaixada de Angola, Praia, Cape Verde",
-    phone: "+238 330 2444",
-    fax: "+238 262 1322",
-    email: "consulgeral.gbcv@hotmail.com"
-  },
-  {
-    name: "Libya",
-    address: "Prainha, CP 177, Praia, Cape Verde",
-    phone: "+238 260 1280",
-    fax: "+238 261 3434",
-    email: "makttebalalam1@yahoo.com"
-  }
+        name: 'Angola',
+        address:
+          'Rua Dr. Manuel Duarte nº13, Bairro da Prainha, C.P. 78 A, Praia, Cape Verde',
+        phone: '+238 262 3235',
+        fax: '+238 262 3234',
+        email: 'embaixada.caboverde@mirex.gov.ao',
+      },
+      {
+        name: 'Guinea-Bissau',
+        address: 'Ex-Residência de Embaixada de Angola, Praia, Cape Verde',
+        phone: '+238 330 2444',
+        fax: '+238 262 1322',
+        email: 'consulgeral.gbcv@hotmail.com',
+      },
+      {
+        name: 'Libya',
+        address: 'Prainha, CP 177, Praia, Cape Verde',
+        phone: '+238 260 1280',
+        fax: '+238 261 3434',
+        email: 'makttebalalam1@yahoo.com',
+      },
     ],
     currencies: ['CVE'],
     currencyName: 'Cape Verde escudo',
@@ -4812,266 +4864,281 @@ embassies:[
     ],
     embassies:[
       {
-    name: "Algeria",
-    address: "14, Brazil St, Zamalek Cairo Egypt",
-    phone: "+202-736-1520; +202-736-8527; +202-738-0363",
-    fax: "+202-736-4158 ; +202-736-6659",
-    email: "nov54@link.net"
-  },
-  {
-    name: "Angola",
-    address: "Street 256, Maadi As Sarayat Al Gharbeyah, Maadi, Cairo Governorate, Egypt",
-    phone: "+20 2 2517 3572",
-    fax: "+20 2 2517 3564",
-    email: "angoembcai@angolaeg.net"
-  },
-  {
-    name: "Burkina Faso",
-    address: "22 Off Rd. 7، Maadi Al Khabiri Ash Sharqeyah, Maadi, Cairo Governorate, Egypt",
-    phone: "+20 2 23808956",
-    fax: "+20 2 380 6974"
-  },
-  {
-    name: "Burundi",
-    address: "Immeuble Freeport Nahda Street, Office #: 4/5/6 Cairo Egypt",
-    phone: "+20 2 302 4301 / 2",
-    fax: "+20 2 344 1997 / 353 1218"
-  },
-  {
-    name: "Cameroon",
-    address: "2, Lumumba Street Cairo Egypt",
-    phone: "+20 2 344 1101 and +20 2 344 1114",
-    fax: "+20 2 345 9208 and +20 2 303 3714"
-  },
-  {
-    name: "Ethiopia",
-    address: "14 Refaa Street Dokki P. O. Box 230 Cairo Egypt",
-    phone: "+20 2 3335 5958 and +20 2 3335 3696",
-    fax: "+20 2 3335 3699",
-    email: "ambassador.cairo@mfa.gov.et"
-  },
-  {
-    name: "Ghana",
-    address: "6,Tanta Street,Agouza,Off، Aswan Square, Agouza, Giza Governorate, Cairo Egypt",
-    phone: "+20 2 3303 2290",
-    fax: "+20 2 3303 2292",
-    email: "ghmfa23@rite.com"
-  },
-  {
-    name: "Kenya",
-    address: "60 Al Kanal Street, Maadi P. O. Box 362 Cairo Egypt",
-    phone: "+20 2 2359 2159 and +20 2 2358 1260",
-    fax: "+20 2 2358 0713",
-    email: "cairo@mfa.go.ke and visa@kenemb-cairo.com"
-  },
-  {
-    name: "Morocco",
-    address: "10, Salah Eddine Street, Zamalek Cairo Egypt",
-    phone: "+20 2 2735 9677 and +20 2 2735 3351",
-    fax: "+20 2 2736 1937",
-    email: "ambmorocco-egypt@maec.gov.ma"
-  },
-  {
-    name: "Nigeria",
-    address: "Calle Simón Bolivar 202 Edificio Finanzas, Oficina 1401 Cairo Egypt",
-    phone: "+20 2 735 6042; +20 2 736 7894",
-    fax: "+20 2 735 7359"
-  },
-  {
-    name: "Rwanda",
-    address: "N Teseen, First New Cairo, Cairo Governorate, Egypt",
-    phone: "+20 2 25378929",
-    fax: "+20 2 335 3364"
-  },
-  {
-    name: "South Africa",
-    address: "Building No. 11, Road 200/203 Degla, Maadi Cairo, Arab Republic Of Egypt 11728",
-    phone: "+ 20 101 387 6128",
-    fax: "+ 202 2521 3277",
-    email: "cairo.dha@dirco.gov.za"
-  },
-  {
-    name: "Central African Republic",
-    address: "49 Gezirat El-Arab Mohandessin Cairo Egypt",
-    phone: "+20 2 344 5942",
-    email: "ambassadecentrafrique@gmail.fr"
-  },
-  {
-    name: "Chad",
-    address: "Gazirat Mit Oqbah, Agouza, Giza Governorate, Cairo Egypt",
-    phone: "+20 2 33356663",
-    fax: "+20 2 337 3232"
-  },
-  {
-    name: "Comoros",
-    address: "2 متفرع من ش مصدق، Ad Doqi, Giza District, Giza Governorate, Egypt",
-    phone: "+20 2 33376114",
-    fax: "+20 2 7609876"
-  },
-  {
-    name: "Côte d'Ivoire",
-    address: "Villa No 2, Rue 212 Maadi- Degla - Medan Victoria Bp 434 Cairo Egypt",
-    phone: "+20 2 2521 4012 and +20 2- 2521 4103",
-    fax: "+20 2-2521 4107",
-    email: "acieg@ambassadeaciegypte.org",
-    website: "http://www.egypte.diplomatie.gouv.ci"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "5 Mansour Mohamed Street Zamalek Cairo Egypt",
-    phone: "(+20) 2 2736 7954 / (+20) 2 2736 1069 / (+20) 2 2735 3662",
-    fax: "(+20) 2 2735 4342",
-    email: "ambardcongoegypte@yahoo.fr"
-  },
-  {
-    name: "Djibouti",
-    address: "15 Off Mossadak St.، Ad Doqi, Giza District, Giza Governorate, Egypt",
-    phone: "+20 2 33366434",
-    fax: "+20 2 3366 437",
-    email: "ambassade1977@hotmail.com"
-  },
-  {
-    name: "Equatorial Guinea",
-    address: "56, Abdel Moneim Riad Street Mohandessin, Giza Cairo Egypt",
-    phone: "+20 2 3345 0495 and +20 2 3345 0945",
-    fax: "+20 2 3345 0497",
-    email: "embajadadeguineaecuatorial.eg@gmail.com"
-  },
-  {
-    name: "Eritrea",
-    address: "6 El Fallah Street Mohandessine P.O. Box 2624 Cairo Egypt",
-    phone: "+20 2 3033503",
-    fax: "+20 2 3030516",
-    email: "eritembe@yahoo.com",
-    website: "egypt.erembassy.com"
-  },
-  {
-    name: "Gabon",
-    address: "Maadi As Sarayat Al Gharbeyah, Maadi, Cairo Governorate, Egypt",
-    phone: "+20 2 304 3972",
-    fax: "+20 2 303 4249"
-  },
-  {
-    name: "Guinea",
-    address: "7 Abou El Feda, Mohammed Mazhar, Zamalek, Cairo Governorate 11211, Egypt",
-    phone: "+20 2 2735 8109 and +20 2 3838 7723",
-    fax: "+20 2 3838 7725",
-    email: "ambassadeguinee_egypte@yahoo.fr"
-  },
-  {
-    name: "Lesotho",
-    address: "10 Bahr El Ghazal Street Saahafeveen Cairo Egypt",
-    phone: "+20 2 748 9545 and +20 2 749 3211",
-    fax: "+20 2 748 9543",
-    email: "lesothocail@link.com.eg and lesotcai@gega.net"
-  },
-  {
-    name: "Liberia",
-    address: "9 Ahmed Sami Said Giza Cairo Egypt",
-    phone: "+20 2 3762 6794",
-    fax: "+20 2 3762 6714",
-    email: "liberiaembassy1@yahoo.com"
-  },
-  {
-    name: "Libya (Cairo)",
-    address: "7, El Saleh Ayoub Street, Zamalek Cairo Egypt",
-    phone: "+20 2 2735 6305 and +20 2 2735 5439",
-    fax: "+20 2 2735 0075 and +20 2 2735 9319",
-    email: "egypt.embassy.ly"
-  },
-  {
-    name: "Libya (Alexandria)",
-    address: "4 Street Patrick Omimba Alexandria Egypt",
-    phone: "+20 3 494 0286 and +20 3 494 0808",
-    fax: "+20 3 494 0810"
-  },
-  {
-    name: "Malawi",
-    address: "13 El-Fallah Street, Off Shehab Street Mohandeseen, Giza Cairo, Egypt",
-    phone: "+20 2 3348 9541 and +20 2 3348 9542",
-    fax: "+20 2 3348 9539",
-    email: "malawiembcairo@gmail.com"
-  },
-  {
-    name: "Mali",
-    address: "3, Kawssar Street Mohandessine Cairo Egypt",
-    phone: "+20 2 3337 1641 and +20 2 3337 1895",
-    fax: "+20 2 3337 1841",
-    email: "ambmalicaire@yahoo.fr"
-  },
-  {
-    name: "Mauritania",
-    address: "114, Mohy Eddine Abou El Ezz Street Dokki Cairo Egypt",
-    phone: "+20 2 3749 0671 and +20 2 3749 0699",
-    fax: "+20 2 3749 1048"
-  },
-  {
-    name: "Mauritius",
-    address: "1St Floor, 33 Ismail Mohamed Street, Zamalek Cairo Egypt",
-    phone: "+20 2 2736 5208 and +20 2 2736 5209",
-    fax: "+20 2 2736 5206",
-    email: "cairoemb@govmu.org"
-  },
-  {
-    name: "Mozambique",
-    address: "24 Off Mossadak St.، Ad Doqi, Giza District, Giza Governorate, Cairo Egypt",
-    phone: "+20 2 33382742",
-    fax: "+20 2 7486378",
-    email: "emozcai@link.net"
-  },
-  {
-    name: "Namibia",
-    address: "Villa No. 59 Road 13, Maadi Cairo Egypt",
-    phone: "+20 2 235 89649 and +20 2 235 89652",
-    fax: "+20 2 2359 8170",
-    email: "namembcai@link.net and cairo@mirco.gov.na"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "7 Rue Fawzi Ramah Al Mohandessine Cairo Egypt",
-    phone: "(+20) 2 3346 2333 / (+20) 2 3345 8626",
-    fax: "(+20) 2 3345 9431 / (+20) 2 3345 8628",
-    email: "ambacolecaire@yahoo.fr"
-  },
-  {
-    name: "São Tomé and Príncipe",
-    address: "26, El Gizera Street Zamalek Cairo Egypt",
-    phone: "+20 63 20 02 202; +20 63 20 28 91",
-    fax: "+20 63 20 20 40"
-  },
-  {
-    name: "Sudan",
-    address: "7-11 Ahmed Al Shatouri, Ad Doqi, Dokki, Giza Governorate, Egypt",
-    phone: "+20 2 27949661",
-    fax: "+20 2 794 2693"
-  },
-  {
-    name: "Tanzania",
-    address: "10 Anas Ibn Malek, Mit Akaba, Agouza, Giza Governorate, Cairo Egypt",
-    phone: "+20 2 33374155",
-    fax: "+20 2 337 4446",
-    email: "tanrepcairo@infinity.com.eg"
-  },
-  {
-    name: "Uganda",
-    address: "66 Road 10 Maadi Cairo Egypt",
-    phone: "+20 2-380 2514; +20 2-748 5544",
-    fax: "+20 2-380 2504",
-    email: "ugembco@link.net"
-  },
-  {
-    name: "Zambia",
-    address: "20 Demashk, Mit Akaba, Agouza, Giza Governorate,Cairo Egypt",
-    phone: "+20 2 33047391",
-    fax: "+20 2 7610833"
-  },
-  {
-    name: "Zimbabwe",
-    address: "7 Off Lebanon St.، Mohandeseen، Giza District, Giza Governorate, Cairo Egypt",
-    phone: "+20 2 33051268",
-    fax: "+20 2 305 9741",
-    email: "zimcairo@thewayout.net"
-  }
+        name: 'Algeria',
+        address: '14, Brazil St, Zamalek Cairo Egypt',
+        phone: '+202-736-1520; +202-736-8527; +202-738-0363',
+        fax: '+202-736-4158 ; +202-736-6659',
+        email: 'nov54@link.net',
+      },
+      {
+        name: 'Angola',
+        address:
+          'Street 256, Maadi As Sarayat Al Gharbeyah, Maadi, Cairo Governorate, Egypt',
+        phone: '+20 2 2517 3572',
+        fax: '+20 2 2517 3564',
+        email: 'angoembcai@angolaeg.net',
+      },
+      {
+        name: 'Burkina Faso',
+        address:
+          '22 Off Rd. 7، Maadi Al Khabiri Ash Sharqeyah, Maadi, Cairo Governorate, Egypt',
+        phone: '+20 2 23808956',
+        fax: '+20 2 380 6974',
+      },
+      {
+        name: 'Burundi',
+        address: 'Immeuble Freeport Nahda Street, Office #: 4/5/6 Cairo Egypt',
+        phone: '+20 2 302 4301 / 2',
+        fax: '+20 2 344 1997 / 353 1218',
+      },
+      {
+        name: 'Cameroon',
+        address: '2, Lumumba Street Cairo Egypt',
+        phone: '+20 2 344 1101 and +20 2 344 1114',
+        fax: '+20 2 345 9208 and +20 2 303 3714',
+      },
+      {
+        name: 'Ethiopia',
+        address: '14 Refaa Street Dokki P. O. Box 230 Cairo Egypt',
+        phone: '+20 2 3335 5958 and +20 2 3335 3696',
+        fax: '+20 2 3335 3699',
+        email: 'ambassador.cairo@mfa.gov.et',
+      },
+      {
+        name: 'Ghana',
+        address:
+          '6,Tanta Street,Agouza,Off، Aswan Square, Agouza, Giza Governorate, Cairo Egypt',
+        phone: '+20 2 3303 2290',
+        fax: '+20 2 3303 2292',
+        email: 'ghmfa23@rite.com',
+      },
+      {
+        name: 'Kenya',
+        address: '60 Al Kanal Street, Maadi P. O. Box 362 Cairo Egypt',
+        phone: '+20 2 2359 2159 and +20 2 2358 1260',
+        fax: '+20 2 2358 0713',
+        email: 'cairo@mfa.go.ke and visa@kenemb-cairo.com',
+      },
+      {
+        name: 'Morocco',
+        address: '10, Salah Eddine Street, Zamalek Cairo Egypt',
+        phone: '+20 2 2735 9677 and +20 2 2735 3351',
+        fax: '+20 2 2736 1937',
+        email: 'ambmorocco-egypt@maec.gov.ma',
+      },
+      {
+        name: 'Nigeria',
+        address:
+          'Calle Simón Bolivar 202 Edificio Finanzas, Oficina 1401 Cairo Egypt',
+        phone: '+20 2 735 6042; +20 2 736 7894',
+        fax: '+20 2 735 7359',
+      },
+      {
+        name: 'Rwanda',
+        address: 'N Teseen, First New Cairo, Cairo Governorate, Egypt',
+        phone: '+20 2 25378929',
+        fax: '+20 2 335 3364',
+      },
+      {
+        name: 'South Africa',
+        address:
+          'Building No. 11, Road 200/203 Degla, Maadi Cairo, Arab Republic Of Egypt 11728',
+        phone: '+ 20 101 387 6128',
+        fax: '+ 202 2521 3277',
+        email: 'cairo.dha@dirco.gov.za',
+      },
+      {
+        name: 'Central African Republic',
+        address: '49 Gezirat El-Arab Mohandessin Cairo Egypt',
+        phone: '+20 2 344 5942',
+        email: 'ambassadecentrafrique@gmail.fr',
+      },
+      {
+        name: 'Chad',
+        address: 'Gazirat Mit Oqbah, Agouza, Giza Governorate, Cairo Egypt',
+        phone: '+20 2 33356663',
+        fax: '+20 2 337 3232',
+      },
+      {
+        name: 'Comoros',
+        address:
+          '2 متفرع من ش مصدق، Ad Doqi, Giza District, Giza Governorate, Egypt',
+        phone: '+20 2 33376114',
+        fax: '+20 2 7609876',
+      },
+      {
+        name: "Côte d'Ivoire",
+        address:
+          'Villa No 2, Rue 212 Maadi- Degla - Medan Victoria Bp 434 Cairo Egypt',
+        phone: '+20 2 2521 4012 and +20 2- 2521 4103',
+        fax: '+20 2-2521 4107',
+        email: 'acieg@ambassadeaciegypte.org',
+        website: 'http://www.egypte.diplomatie.gouv.ci',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address: '5 Mansour Mohamed Street Zamalek Cairo Egypt',
+        phone: '(+20) 2 2736 7954 / (+20) 2 2736 1069 / (+20) 2 2735 3662',
+        fax: '(+20) 2 2735 4342',
+        email: 'ambardcongoegypte@yahoo.fr',
+      },
+      {
+        name: 'Djibouti',
+        address:
+          '15 Off Mossadak St.، Ad Doqi, Giza District, Giza Governorate, Egypt',
+        phone: '+20 2 33366434',
+        fax: '+20 2 3366 437',
+        email: 'ambassade1977@hotmail.com',
+      },
+      {
+        name: 'Equatorial Guinea',
+        address: '56, Abdel Moneim Riad Street Mohandessin, Giza Cairo Egypt',
+        phone: '+20 2 3345 0495 and +20 2 3345 0945',
+        fax: '+20 2 3345 0497',
+        email: 'embajadadeguineaecuatorial.eg@gmail.com',
+      },
+      {
+        name: 'Eritrea',
+        address: '6 El Fallah Street Mohandessine P.O. Box 2624 Cairo Egypt',
+        phone: '+20 2 3033503',
+        fax: '+20 2 3030516',
+        email: 'eritembe@yahoo.com',
+        website: 'egypt.erembassy.com',
+      },
+      {
+        name: 'Gabon',
+        address:
+          'Maadi As Sarayat Al Gharbeyah, Maadi, Cairo Governorate, Egypt',
+        phone: '+20 2 304 3972',
+        fax: '+20 2 303 4249',
+      },
+      {
+        name: 'Guinea',
+        address:
+          '7 Abou El Feda, Mohammed Mazhar, Zamalek, Cairo Governorate 11211, Egypt',
+        phone: '+20 2 2735 8109 and +20 2 3838 7723',
+        fax: '+20 2 3838 7725',
+        email: 'ambassadeguinee_egypte@yahoo.fr',
+      },
+      {
+        name: 'Lesotho',
+        address: '10 Bahr El Ghazal Street Saahafeveen Cairo Egypt',
+        phone: '+20 2 748 9545 and +20 2 749 3211',
+        fax: '+20 2 748 9543',
+        email: 'lesothocail@link.com.eg and lesotcai@gega.net',
+      },
+      {
+        name: 'Liberia',
+        address: '9 Ahmed Sami Said Giza Cairo Egypt',
+        phone: '+20 2 3762 6794',
+        fax: '+20 2 3762 6714',
+        email: 'liberiaembassy1@yahoo.com',
+      },
+      {
+        name: 'Libya (Cairo)',
+        address: '7, El Saleh Ayoub Street, Zamalek Cairo Egypt',
+        phone: '+20 2 2735 6305 and +20 2 2735 5439',
+        fax: '+20 2 2735 0075 and +20 2 2735 9319',
+        email: 'egypt.embassy.ly',
+      },
+      {
+        name: 'Libya (Alexandria)',
+        address: '4 Street Patrick Omimba Alexandria Egypt',
+        phone: '+20 3 494 0286 and +20 3 494 0808',
+        fax: '+20 3 494 0810',
+      },
+      {
+        name: 'Malawi',
+        address:
+          '13 El-Fallah Street, Off Shehab Street Mohandeseen, Giza Cairo, Egypt',
+        phone: '+20 2 3348 9541 and +20 2 3348 9542',
+        fax: '+20 2 3348 9539',
+        email: 'malawiembcairo@gmail.com',
+      },
+      {
+        name: 'Mali',
+        address: '3, Kawssar Street Mohandessine Cairo Egypt',
+        phone: '+20 2 3337 1641 and +20 2 3337 1895',
+        fax: '+20 2 3337 1841',
+        email: 'ambmalicaire@yahoo.fr',
+      },
+      {
+        name: 'Mauritania',
+        address: '114, Mohy Eddine Abou El Ezz Street Dokki Cairo Egypt',
+        phone: '+20 2 3749 0671 and +20 2 3749 0699',
+        fax: '+20 2 3749 1048',
+      },
+      {
+        name: 'Mauritius',
+        address: '1St Floor, 33 Ismail Mohamed Street, Zamalek Cairo Egypt',
+        phone: '+20 2 2736 5208 and +20 2 2736 5209',
+        fax: '+20 2 2736 5206',
+        email: 'cairoemb@govmu.org',
+      },
+      {
+        name: 'Mozambique',
+        address:
+          '24 Off Mossadak St.، Ad Doqi, Giza District, Giza Governorate, Cairo Egypt',
+        phone: '+20 2 33382742',
+        fax: '+20 2 7486378',
+        email: 'emozcai@link.net',
+      },
+      {
+        name: 'Namibia',
+        address: 'Villa No. 59 Road 13, Maadi Cairo Egypt',
+        phone: '+20 2 235 89649 and +20 2 235 89652',
+        fax: '+20 2 2359 8170',
+        email: 'namembcai@link.net and cairo@mirco.gov.na',
+      },
+      {
+        name: 'Republic of the Congo',
+        address: '7 Rue Fawzi Ramah Al Mohandessine Cairo Egypt',
+        phone: '(+20) 2 3346 2333 / (+20) 2 3345 8626',
+        fax: '(+20) 2 3345 9431 / (+20) 2 3345 8628',
+        email: 'ambacolecaire@yahoo.fr',
+      },
+      {
+        name: 'São Tomé and Príncipe',
+        address: '26, El Gizera Street Zamalek Cairo Egypt',
+        phone: '+20 63 20 02 202; +20 63 20 28 91',
+        fax: '+20 63 20 20 40',
+      },
+      {
+        name: 'Sudan',
+        address:
+          '7-11 Ahmed Al Shatouri, Ad Doqi, Dokki, Giza Governorate, Egypt',
+        phone: '+20 2 27949661',
+        fax: '+20 2 794 2693',
+      },
+      {
+        name: 'Tanzania',
+        address:
+          '10 Anas Ibn Malek, Mit Akaba, Agouza, Giza Governorate, Cairo Egypt',
+        phone: '+20 2 33374155',
+        fax: '+20 2 337 4446',
+        email: 'tanrepcairo@infinity.com.eg',
+      },
+      {
+        name: 'Uganda',
+        address: '66 Road 10 Maadi Cairo Egypt',
+        phone: '+20 2-380 2514; +20 2-748 5544',
+        fax: '+20 2-380 2504',
+        email: 'ugembco@link.net',
+      },
+      {
+        name: 'Zambia',
+        address: '20 Demashk, Mit Akaba, Agouza, Giza Governorate,Cairo Egypt',
+        phone: '+20 2 33047391',
+        fax: '+20 2 7610833',
+      },
+      {
+        name: 'Zimbabwe',
+        address:
+          '7 Off Lebanon St.، Mohandeseen، Giza District, Giza Governorate, Cairo Egypt',
+        phone: '+20 2 33051268',
+        fax: '+20 2 305 9741',
+        email: 'zimcairo@thewayout.net',
+      },
     ],
     currencies: ['EGP'],
     currencyName: 'Egyptian pound',
@@ -5241,31 +5308,31 @@ embassies:[
     ],
     embassies : [
       {
-    name: "Djibouti",
-    address: "38 Zeriyacob Street Asmara Eritrea",
-    phone: "+291 1 111 620 and +291 1 125 990",
-    fax: "+291-1-111 622",
-    email: "jibamb@eol.com.er"
-  },
-  {
-    name: "Egypt",
-    address: "5 Moursi Fatma Street Asmara Eritrea",
-    phone: "+29-11-123294",
-    fax: "+29-11-124935",
-    email: "embassy-asmara@mfa.gov.eg and amb.egy.asmara@gmail.com"
-  },
-  {
-    name: "Ethiopia",
-    address: "Franklin D. Roosevelt Street P.O. Box 5570 Asmara Eritrea",
-    phone: "+291 1 116 365",
-    fax: "+291 1 116 144"
-  },
-  {
-    name: "Nigeria",
-    address: "Bihat Street No: 14 Asmara Eritrea",
-    phone: "+291 1 20-24-46; +291 7 12 13 01",
-    fax: "+291 1 12-35-44"
-  }
+        name: 'Djibouti',
+        address: '38 Zeriyacob Street Asmara Eritrea',
+        phone: '+291 1 111 620 and +291 1 125 990',
+        fax: '+291-1-111 622',
+        email: 'jibamb@eol.com.er',
+      },
+      {
+        name: 'Egypt',
+        address: '5 Moursi Fatma Street Asmara Eritrea',
+        phone: '+29-11-123294',
+        fax: '+29-11-124935',
+        email: 'embassy-asmara@mfa.gov.eg and amb.egy.asmara@gmail.com',
+      },
+      {
+        name: 'Ethiopia',
+        address: 'Franklin D. Roosevelt Street P.O. Box 5570 Asmara Eritrea',
+        phone: '+291 1 116 365',
+        fax: '+291 1 116 144',
+      },
+      {
+        name: 'Nigeria',
+        address: 'Bihat Street No: 14 Asmara Eritrea',
+        phone: '+291 1 20-24-46; +291 7 12 13 01',
+        fax: '+291 1 12-35-44',
+      },
     ],
     currencies: ['ERN'],
     currencyName: 'Eritrean nakfa',
@@ -5556,134 +5623,137 @@ embassies:[
     ],
     embassies:[
       {
-    name: "Algeria",
-    address: "B.P. 4008 Libreville Gabon",
-    phone: "+241 011 44 34 80; +241 011 732 318",
-    fax: "+241 011 44 34 81; +241 011 731 403",
-    email: "contact@ambalglibreville.com"
-  },
-  {
-    name: "Angola",
-    address: "Trois Quartiers, Avant Eglise St André B.P. 4884 Libreville Gabon",
-    phone: "+241 011 730 426 and +241 011 738 444",
-    fax: "+241 011 737 624",
-    email: "embaixada.gabao@mirex.gov.ao and embangol@yahoo.fr"
-  },
-  {
-    name: "Benin",
-    address: "Bp 3851 Libreville Gabon",
-    phone: "+241 73 76 82",
-    fax: "+241 73 77 75"
-  },
-  {
-    name: "Burkina Faso",
-    address: "1474, Av. Georges Pompidou, Bp. 4562 , Libreville, Gabon",
-    phone: "+241 73 1880 and +241 44 1147",
-    fax: "+241 73 2930",
-    email: "contacts@ambaburkina-ga.org"
-  },
-  {
-    name: "Cameroon",
-    address: "Bp 14001 Libreville Gabon",
-    phone: "+241.11.732.800",
-    fax: "+241.11.732.910"
-  },
-  {
-    name: "Côte d'Ivoire",
-    address: "Rue Pierre Barrot Bp 3861 Libreville Gabon",
-    phone: "+241 01 73 82 70",
-    fax: "+241 01 73 82 87",
-    email: "info@gabon.diplomatie.gouv.ci and ambacigabon@hotmail.com"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "Batterie Iv B.P. 2257 Libreville Gabon",
-    phone: "(+241) 011.73.11.61 / (+241) 011.73.64.70",
-    fax: "(+241) 011.73.81.41",
-    email: "ambardcgabon@yahoo.fr"
-  },
-  {
-    name: "Egypt",
-    address: "Immeuble Floria 1 Boulevard De La Mer - Batterie Iv P.O. Box 4240 4240 Libreville Gabon",
-    phone: "+241 732538 ; +241 738416",
-    fax: "+241 732519"
-  },
-  {
-    name: "Equatorial Guinea",
-    address: "Bp 1462 Libreville Gabon",
-    phone: "+241 75 10 56"
-  },
-  {
-    name: "Guinea",
-    address: "Bp 4046 Libreville Gabon",
-    phone: "+241 212 284 9882",
-    fax: "+241 212 284 9883",
-    email: "ambassadeaguinegabon@gmail.fr"
-  },
-  {
-    name: "Libya",
-    address: "Bp 13483 Libreville Gabon",
-    phone: "+241 44 36 23",
-    fax: "+241 44 36 24"
-  },
-  {
-    name: "Madagascar",
-    address: "Bp 8020 Libreville Gabon",
-    phone: "+241 011 73 78 14",
-    fax: "+241 011 73 78 15",
-    email: "andrianjafyhenri@yahoo.fr"
-  },
-  {
-    name: "Mali",
-    address: "Bp 4007 Quartier Batterie Iv Libreville Gabon",
-    phone: "+241 73 77 58 and +241 73 52 92",
-    fax: "+241 73 82 80",
-    email: "amaga@int.ga"
-  },
-  {
-    name: "Morocco",
-    address: "Bd Leon Mba Bp 3983 Libreville Gabon",
-    phone: "+241 11 444 892",
-    fax: "+241 11 444 894",
-    email: "sifamalbv@inet.ga"
-  },
-  {
-    name: "Nigeria",
-    address: "Avenue Leon Mba, Quartier L' Universite Bp 1191 Libreville Gabon",
-    phone: "+241 732 203 / 730 322",
-    fax: "+241 732 914",
-    email: "nigembassygabon@yahoo.co.uk"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "P.O. Box 269 Libreville Gabon",
-    phone: "(+241) 011.44.68.62 / (+241) 011.73.29.06",
-    email: "ambacobrazzalibreville@yahoo.fr"
-  },
-  {
-    name: "São Tomé and Príncipe",
-    address: "B.P. 4000, Libreville, Gabon",
-    phone: "+241 01 45 71 00"
-  },
-  {
-    name: "South Africa",
-    address: "Les Arcades Building, 2Nd Floor 142 Rie De Chavannes Centreville Bp 4063 Libreville Gabon",
-    phone: "+241 01 77 45 30",
-    fax: "+241 01 77 45 36",
-    email: "www.dirco.gov.za/gabon/"
-  },
-  {
-    name: "Togo",
-    address: "Unnamed Road, Libreville, Gabon",
-    phone: "+241 01 44 43 97",
-    fax: "+241 01 73 32 61"
-  },
-  {
-    name: "Tunisia",
-    address: "Bp 3844 Libreville Gabon",
-    phone: "+241 73 28 41"
-  }
-
+        name: 'Algeria',
+        address: 'B.P. 4008 Libreville Gabon',
+        phone: '+241 011 44 34 80; +241 011 732 318',
+        fax: '+241 011 44 34 81; +241 011 731 403',
+        email: 'contact@ambalglibreville.com',
+      },
+      {
+        name: 'Angola',
+        address:
+          'Trois Quartiers, Avant Eglise St André B.P. 4884 Libreville Gabon',
+        phone: '+241 011 730 426 and +241 011 738 444',
+        fax: '+241 011 737 624',
+        email: 'embaixada.gabao@mirex.gov.ao and embangol@yahoo.fr',
+      },
+      {
+        name: 'Benin',
+        address: 'Bp 3851 Libreville Gabon',
+        phone: '+241 73 76 82',
+        fax: '+241 73 77 75',
+      },
+      {
+        name: 'Burkina Faso',
+        address: '1474, Av. Georges Pompidou, Bp. 4562 , Libreville, Gabon',
+        phone: '+241 73 1880 and +241 44 1147',
+        fax: '+241 73 2930',
+        email: 'contacts@ambaburkina-ga.org',
+      },
+      {
+        name: 'Cameroon',
+        address: 'Bp 14001 Libreville Gabon',
+        phone: '+241.11.732.800',
+        fax: '+241.11.732.910',
+      },
+      {
+        name: "Côte d'Ivoire",
+        address: 'Rue Pierre Barrot Bp 3861 Libreville Gabon',
+        phone: '+241 01 73 82 70',
+        fax: '+241 01 73 82 87',
+        email: 'info@gabon.diplomatie.gouv.ci and ambacigabon@hotmail.com',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address: 'Batterie Iv B.P. 2257 Libreville Gabon',
+        phone: '(+241) 011.73.11.61 / (+241) 011.73.64.70',
+        fax: '(+241) 011.73.81.41',
+        email: 'ambardcgabon@yahoo.fr',
+      },
+      {
+        name: 'Egypt',
+        address:
+          'Immeuble Floria 1 Boulevard De La Mer - Batterie Iv P.O. Box 4240 4240 Libreville Gabon',
+        phone: '+241 732538 ; +241 738416',
+        fax: '+241 732519',
+      },
+      {
+        name: 'Equatorial Guinea',
+        address: 'Bp 1462 Libreville Gabon',
+        phone: '+241 75 10 56',
+      },
+      {
+        name: 'Guinea',
+        address: 'Bp 4046 Libreville Gabon',
+        phone: '+241 212 284 9882',
+        fax: '+241 212 284 9883',
+        email: 'ambassadeaguinegabon@gmail.fr',
+      },
+      {
+        name: 'Libya',
+        address: 'Bp 13483 Libreville Gabon',
+        phone: '+241 44 36 23',
+        fax: '+241 44 36 24',
+      },
+      {
+        name: 'Madagascar',
+        address: 'Bp 8020 Libreville Gabon',
+        phone: '+241 011 73 78 14',
+        fax: '+241 011 73 78 15',
+        email: 'andrianjafyhenri@yahoo.fr',
+      },
+      {
+        name: 'Mali',
+        address: 'Bp 4007 Quartier Batterie Iv Libreville Gabon',
+        phone: '+241 73 77 58 and +241 73 52 92',
+        fax: '+241 73 82 80',
+        email: 'amaga@int.ga',
+      },
+      {
+        name: 'Morocco',
+        address: 'Bd Leon Mba Bp 3983 Libreville Gabon',
+        phone: '+241 11 444 892',
+        fax: '+241 11 444 894',
+        email: 'sifamalbv@inet.ga',
+      },
+      {
+        name: 'Nigeria',
+        address:
+          "Avenue Leon Mba, Quartier L' Universite Bp 1191 Libreville Gabon",
+        phone: '+241 732 203 / 730 322',
+        fax: '+241 732 914',
+        email: 'nigembassygabon@yahoo.co.uk',
+      },
+      {
+        name: 'Republic of the Congo',
+        address: 'P.O. Box 269 Libreville Gabon',
+        phone: '(+241) 011.44.68.62 / (+241) 011.73.29.06',
+        email: 'ambacobrazzalibreville@yahoo.fr',
+      },
+      {
+        name: 'São Tomé and Príncipe',
+        address: 'B.P. 4000, Libreville, Gabon',
+        phone: '+241 01 45 71 00',
+      },
+      {
+        name: 'South Africa',
+        address:
+          'Les Arcades Building, 2Nd Floor 142 Rie De Chavannes Centreville Bp 4063 Libreville Gabon',
+        phone: '+241 01 77 45 30',
+        fax: '+241 01 77 45 36',
+        email: 'www.dirco.gov.za/gabon/',
+      },
+      {
+        name: 'Togo',
+        address: 'Unnamed Road, Libreville, Gabon',
+        phone: '+241 01 44 43 97',
+        fax: '+241 01 73 32 61',
+      },
+      {
+        name: 'Tunisia',
+        address: 'Bp 3844 Libreville Gabon',
+        phone: '+241 73 28 41',
+      },
     ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
@@ -6463,76 +6533,79 @@ fax: "+220 422 9814"
     ],
     embassies:[
       {
-    name: "Algeria",
-    address: "Cité Des Nations Quartiers Kaloum Bp 1004 Conakry Guinea",
-    phone: "+224-45-1505",
-    fax: "+224-45-1535"
-  },
-  {
-    name: "Côte d'Ivoire", 
-    address: "Boulevard du la République, Boulbinet, Kaloum, B.P. 5258 Conakry Guinea",
-    phone: "+224 656 34 34 34",
-    email: "secretariat.conakry@diplomatie.gouv.ci"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "Quartier Almamya, Avenue De La Gare, Commune Du Kaloum Po Box 880 Conakry Guinea",
-    phone: "+224 6 66 25 83 27",
-    email: "missionrdcconakry2@gmail.com"
-  },
-  {
-    name: "Egypt",
-    address: "P.O. Box 4082 Conakry Guinea",
-    phone: "+224 412394",
-    fax: "+224 412394",
-    email: "ambassadeconakry@hotmail.com"
-  },
-  {
-    name: "Ghana",
-    address: "B.P. 732 Conakry Guinea",
-    phone: "+224-63-409 560",
-    fax: "+224-30-463 136",
-    email: "ghanaem13@yahoo.co.uk"
-  },
-  {
-    name: "Guinea-Bissau",
-    address: "Camayenne Corniche, Près De La Cour Suprême Commune De Dixinn Conakry Guinea",
-    phone: "+224 669 39 9403",
-    fax: "+224 622 57 50 45",
-    email: "ebgb00000@hotmail.com"
-  },
-  {
-    name: "Liberia",
-    address: "Quartier Kaporo Commune De Ratoma B.P. 18 Conakry Guinea",
-    phone: "+224 6 66 144 651",
-    fax: "+224 6 55 945 296",
-    email: "rlemb.cguinea@yahoo.com"
-  },
-  {
-    name: "Mali",
-    address: "Quartier Miniore, Commune De Dixinn B.P. 299 Conakry Guinea",
-    phone: "+224 669 39 94 03",
-    fax: "+224 622 57 50 45",
-    email: "ambassademaliconakry@yahoo.fr"
-  },
-  {
-    name: "Morocco",
-    address: "Villa n°11 & 12, Cité des Nations BP 193 Conakry Guinea",
-    phone: "+224 413 686",
-    email: "sifamgui@biasy.net"
-  },
-  {
-    name: "Nigeria",
-    address: "Cité Ministérielle, Commune De Dixinn Conakry Guinea",
-    phone: "+224 627 26 11 11",
-    email: "nigeria.conakry@foreignaffair.gov.ng"
-  },
-  {
-    name: "Sierra Leone",
-    address: "Bellevue P. O. Box 625 Conakry Guinea",
-    phone: "+224 464084",
-    fax: "+224 412364"
-  }
+        name: 'Algeria',
+        address: 'Cité Des Nations Quartiers Kaloum Bp 1004 Conakry Guinea',
+        phone: '+224-45-1505',
+        fax: '+224-45-1535',
+      },
+      {
+        name: "Côte d'Ivoire",
+        address:
+          'Boulevard du la République, Boulbinet, Kaloum, B.P. 5258 Conakry Guinea',
+        phone: '+224 656 34 34 34',
+        email: 'secretariat.conakry@diplomatie.gouv.ci',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address:
+          'Quartier Almamya, Avenue De La Gare, Commune Du Kaloum Po Box 880 Conakry Guinea',
+        phone: '+224 6 66 25 83 27',
+        email: 'missionrdcconakry2@gmail.com',
+      },
+      {
+        name: 'Egypt',
+        address: 'P.O. Box 4082 Conakry Guinea',
+        phone: '+224 412394',
+        fax: '+224 412394',
+        email: 'ambassadeconakry@hotmail.com',
+      },
+      {
+        name: 'Ghana',
+        address: 'B.P. 732 Conakry Guinea',
+        phone: '+224-63-409 560',
+        fax: '+224-30-463 136',
+        email: 'ghanaem13@yahoo.co.uk',
+      },
+      {
+        name: 'Guinea-Bissau',
+        address:
+          'Camayenne Corniche, Près De La Cour Suprême Commune De Dixinn Conakry Guinea',
+        phone: '+224 669 39 9403',
+        fax: '+224 622 57 50 45',
+        email: 'ebgb00000@hotmail.com',
+      },
+      {
+        name: 'Liberia',
+        address: 'Quartier Kaporo Commune De Ratoma B.P. 18 Conakry Guinea',
+        phone: '+224 6 66 144 651',
+        fax: '+224 6 55 945 296',
+        email: 'rlemb.cguinea@yahoo.com',
+      },
+      {
+        name: 'Mali',
+        address: 'Quartier Miniore, Commune De Dixinn B.P. 299 Conakry Guinea',
+        phone: '+224 669 39 94 03',
+        fax: '+224 622 57 50 45',
+        email: 'ambassademaliconakry@yahoo.fr',
+      },
+      {
+        name: 'Morocco',
+        address: 'Villa n°11 & 12, Cité des Nations BP 193 Conakry Guinea',
+        phone: '+224 413 686',
+        email: 'sifamgui@biasy.net',
+      },
+      {
+        name: 'Nigeria',
+        address: 'Cité Ministérielle, Commune De Dixinn Conakry Guinea',
+        phone: '+224 627 26 11 11',
+        email: 'nigeria.conakry@foreignaffair.gov.ng',
+      },
+      {
+        name: 'Sierra Leone',
+        address: 'Bellevue P. O. Box 625 Conakry Guinea',
+        phone: '+224 464084',
+        fax: '+224 412364',
+      },
     ],
     currencies: ['GNF'],
     currencyName: 'Guinean franc',
@@ -6661,121 +6734,125 @@ fax: "+220 422 9814"
     ],
     embassies : [
       {
-    name: "Angola",
-    address: "Malabo Equatorial Guinea"
-  },
-  {
-    name: "Benin", 
-    address: "Calle De Enrique Nvó 300 Malabo Equatorial Guinea",
-    phone: "+240 222 575 766"
-  },
-  {
-    name: "Cameroon (Mongomo)",
-    address: "Kat:2 No. 207, Çekirge / Osmangaz Mongomo Equatorial Guinea",
-    phone: "+240 21 470 593",
-    fax: "+240 21 470 593"
-  },
-  {
-    name: "Cameroon (Malabo)",
-    address: "Jalan Ss21/39 Damansara Utama Malabo Equatorial Guinea", 
-    phone: "+240 09 23 64",
-    fax: "+240 09 22 63"
-  },
-  {
-    name: "Cameroon (Bata)",
-    address: "Bata Equatorial Guinea",
-    phone: "+240 08 30 83"
-  },
-  {
-    name: "Central African Republic",
-    address: "Calle El Barniz 408 Col. San Felipe Del Agua Malabo Equatorial Guinea",
-    phone: "+240 82 227 17 61",
-    fax: "+240 82 227 1760",
-    email: "contacts@ambassadearcamalabo.org",
-    website: "ambarcamalabo.org"
-  },
-  {
-    name: "Chad",
-    address: "Malabo Equatorial Guinea",
-    phone: "+240 02 6785 3991",
-    fax: "+240 02 6785 3996"
-  },
-  {
-    name: "Côte d'Ivoire",
-    address: "19 Rue De Stade Malabo Equatorial Guinea",
-    phone: "+240 555 537 742",
-    fax: "+240 333 096 531",
-    email: "dorotheackah@gmail.fr"
-  },
-  {
-    name: "Egypt",
-    address: "Malabo/ Caracolas Malabo Equatorial Guinea",
-    phone: "+240 333 096 531",
-    fax: "+240 555 537 742",
-    email: "embassy.malabo@mfa.gov.eg",
-    website: "http://www.mfa.gov.eg/Malabo_Emb"
-  },
-  {
-    name: "Gabon (Bata)",
-    address: "Bata Equatorial Guinea",
-    phone: "+240 08 37 88"
-  },
-  {
-    name: "Gabon (Malabo)",
-    address: "Calle De Argelia, Apt. 18 Malabo Equatorial Guinea",
-    phone: "+240 09 31 80",
-    fax: "+240 09 00 57"
-  },
-  {
-    name: "Ghana",
-    address: "B.P. 289 Caracolas Malabo Equatorial Guinea", 
-    phone: "+240 333 098 909",
-    fax: "+240 333 098 882",
-    email: "ghemb.gq@live.com"
-  },
-  {
-    name: "Mali",
-    address: "Calle Rey Malabo Vivienda 16 Caydasa Malabo Equatorial Guinea",
-    phone: "+240 09 07 42",
-    fax: "+240 09 69 94",
-    email: "consmalimalabo@yahoo.fr"
-  },
-  {
-    name: "Morocco",
-    address: "Avenue Hassan Ii, Caracolas B.P. 329 Malabo Equatorial Guinea",
-    phone: "+240 333 09 26 50",
-    fax: "+240 333 09 26 55",
-    email: "armge1@wanadoo.gq"
-  },
-  {
-    name: "Nigeria (Bata)",
-    address: "Bata Equatorial Guinea",
-    phone: "+240 08 24 02",
-    fax: "+240 08 29 06"
-  },
-  {
-    name: "Nigeria (Malabo)", 
-    address: "4 Paseo De Los Cocoteros, Apt. 78 Malabo Equatorial Guinea",
-    phone: "+240 09 23 86"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "Paraiso, Bp 110 Malabo Equatorial Guinea",
-    phone: "(+240) 222 216 972",
-    email: "ambacomalabo1803@gmail.com"
-  },
-  {
-    name: "São Tomé and Príncipe",
-    address: "Avenida Dos Estados Unidos 29 Malabo Equatorial Guinea",
-    phone: "+240 09-2927"
-  },
-  {
-    name: "South Africa",
-    address: "Avenida Parques De Africa/Caracolas/Sn Guinea Ecuatorial, Malabo P.O.Box 5 Caracolas, Malabo, Equatorial Guinea",
-    phone: "+00240 333 099 522/3",
-    fax: "+00240 333 099 521", 
-    email: "Malabo@dirco.gov.za"
-  }
+        name: 'Angola',
+        address: 'Malabo Equatorial Guinea',
+      },
+      {
+        name: 'Benin',
+        address: 'Calle De Enrique Nvó 300 Malabo Equatorial Guinea',
+        phone: '+240 222 575 766',
+      },
+      {
+        name: 'Cameroon (Mongomo)',
+        address: 'Kat:2 No. 207, Çekirge / Osmangaz Mongomo Equatorial Guinea',
+        phone: '+240 21 470 593',
+        fax: '+240 21 470 593',
+      },
+      {
+        name: 'Cameroon (Malabo)',
+        address: 'Jalan Ss21/39 Damansara Utama Malabo Equatorial Guinea',
+        phone: '+240 09 23 64',
+        fax: '+240 09 22 63',
+      },
+      {
+        name: 'Cameroon (Bata)',
+        address: 'Bata Equatorial Guinea',
+        phone: '+240 08 30 83',
+      },
+      {
+        name: 'Central African Republic',
+        address:
+          'Calle El Barniz 408 Col. San Felipe Del Agua Malabo Equatorial Guinea',
+        phone: '+240 82 227 17 61',
+        fax: '+240 82 227 1760',
+        email: 'contacts@ambassadearcamalabo.org',
+        website: 'ambarcamalabo.org',
+      },
+      {
+        name: 'Chad',
+        address: 'Malabo Equatorial Guinea',
+        phone: '+240 02 6785 3991',
+        fax: '+240 02 6785 3996',
+      },
+      {
+        name: "Côte d'Ivoire",
+        address: '19 Rue De Stade Malabo Equatorial Guinea',
+        phone: '+240 555 537 742',
+        fax: '+240 333 096 531',
+        email: 'dorotheackah@gmail.fr',
+      },
+      {
+        name: 'Egypt',
+        address: 'Malabo/ Caracolas Malabo Equatorial Guinea',
+        phone: '+240 333 096 531',
+        fax: '+240 555 537 742',
+        email: 'embassy.malabo@mfa.gov.eg',
+        website: 'http://www.mfa.gov.eg/Malabo_Emb',
+      },
+      {
+        name: 'Gabon (Bata)',
+        address: 'Bata Equatorial Guinea',
+        phone: '+240 08 37 88',
+      },
+      {
+        name: 'Gabon (Malabo)',
+        address: 'Calle De Argelia, Apt. 18 Malabo Equatorial Guinea',
+        phone: '+240 09 31 80',
+        fax: '+240 09 00 57',
+      },
+      {
+        name: 'Ghana',
+        address: 'B.P. 289 Caracolas Malabo Equatorial Guinea',
+        phone: '+240 333 098 909',
+        fax: '+240 333 098 882',
+        email: 'ghemb.gq@live.com',
+      },
+      {
+        name: 'Mali',
+        address:
+          'Calle Rey Malabo Vivienda 16 Caydasa Malabo Equatorial Guinea',
+        phone: '+240 09 07 42',
+        fax: '+240 09 69 94',
+        email: 'consmalimalabo@yahoo.fr',
+      },
+      {
+        name: 'Morocco',
+        address:
+          'Avenue Hassan Ii, Caracolas B.P. 329 Malabo Equatorial Guinea',
+        phone: '+240 333 09 26 50',
+        fax: '+240 333 09 26 55',
+        email: 'armge1@wanadoo.gq',
+      },
+      {
+        name: 'Nigeria (Bata)',
+        address: 'Bata Equatorial Guinea',
+        phone: '+240 08 24 02',
+        fax: '+240 08 29 06',
+      },
+      {
+        name: 'Nigeria (Malabo)',
+        address: '4 Paseo De Los Cocoteros, Apt. 78 Malabo Equatorial Guinea',
+        phone: '+240 09 23 86',
+      },
+      {
+        name: 'Republic of the Congo',
+        address: 'Paraiso, Bp 110 Malabo Equatorial Guinea',
+        phone: '(+240) 222 216 972',
+        email: 'ambacomalabo1803@gmail.com',
+      },
+      {
+        name: 'São Tomé and Príncipe',
+        address: 'Avenida Dos Estados Unidos 29 Malabo Equatorial Guinea',
+        phone: '+240 09-2927',
+      },
+      {
+        name: 'South Africa',
+        address:
+          'Avenida Parques De Africa/Caracolas/Sn Guinea Ecuatorial, Malabo P.O.Box 5 Caracolas, Malabo, Equatorial Guinea',
+        phone: '+00240 333 099 522/3',
+        fax: '+00240 333 099 521',
+        email: 'Malabo@dirco.gov.za',
+      },
     ],
     currencies: ['XAF'],
     currencyName: 'CFA franc BEAC',
@@ -7524,179 +7601,187 @@ fax: "+220 422 9814"
     ],
     embassies:[
       {
-    name: "Algeria",
-    address: "37 Muthaiga Road P.O. Box 64140 Mobil Plaza Nairobi Kenya",
-    phone: "+254 (20) 2680 728; +254 (20) 405 5559",
-    fax: "+254 (20) 2696 328; +254 (20) 375 558",
-    email: "algeria@algerianembassy.co.ke"
-  },
-  {
-    name: "Angola",
-    address: "Karura, Red Hill Rd, Nairobi, Kenya",
-    phone: "+254 20 712 0318",
-    fax: "+254 77 207 1947",
-    email: "embassyofangolain.kenya@gmail.com"
-  },
-  {
-    name: "Botswana",
-    address: "Bock No. 91/238 Gigiri Drive Gigiri 00606 Sarit Centre P.O. Box 754 Nairobi Kenya",
-    phone: "+254 20 712 3412",
-    fax: "+254 20 712 3418",
-    email: "botken@gov.bw; botkenya47@gmail.com"
-  },
-  {
-    name: "Burundi",
-    address: "Bock No. 91/238 Gigiri Drive Gigiri 00606 Sarit Centre 00200 Nairobi Kenya",
-    phone: "+254 20 712 296 20; +254 20 301 0440",
-    fax: "+254 20 712 00 68",
-    email: "information@burundiembassykenya.org; embunai@gmail.fr"
-  },
-  {
-    name: "Cameroon",
-    address: "Depotstrasse 5 ½ Nairobi Kenya",
-    phone: "+254 21 483 3966",
-    fax: "+254 21 483 6158",
-    email: "consulacamnairobi@hotmail.com"
-  },
-  {
-    name: "Democratic Republic of the Congo",
-    address: "Electricity House, 12Th Floor Harambee Avenue P.O. Box 48106 00100 Nairobi Kenya",
-    phone: "+254 (20) 222 9772/1",
-    fax: "+254 (20) 375 4253",
-    email: "nairobi@ambardcke.org; missionrdcnairobi10@gmail.com"
-  },
-  {
-    name: "Djibouti",
-    address: "Nairobi International House Rue Mama Ngina P.O. Box 34446 - 00100 Nairobi Kenya",
-    phone: "+254-202-122859; +254-202-210124",
-    fax: "+254-203-13120",
-    email: "djiboutiembassy.ke@gmail.com"
-  },
-  {
-    name: "Egypt",
-    address: "Riruta Othaya Road Off Gitanga Road Dagoretti South, Kenya",
-    phone: "+254 20 3870360",
-    fax: "+254 20 570 383"
-  },
-  {
-    name: "Eritrea",
-    address: "New Rehema House, 2Nd Floor Rhapta Road, Kenya",
-    phone: "+254 704 258946",
-    fax: "+254 20 443 165",
-    email: "eriembk@africaonline.co.ke"
-  },
-  {
-    name: "Eswatini",
-    address: "Swazi High Commission Mama Ngina Street Transnational Plaza, 3Rd Floor P.O. Box 41887 Nairobi Kenya",
-    phone: "+254 20-33 9231/2/3; +254 20-233 9231/2/3",
-    fax: "+254 20-33 0540; +254 20-233 0540"
-  },
-  {
-    name: "Ethiopia",
-    address: "45198-00100 Gpo, State House Avenue, Nairobi, Kenya",
-    phone: "+254 722 207025; +254 20 273 2052",
-    fax: "+254 20 273 2054",
-    email: "info@ethioembnairobi.org; ambassador.nairobi@mfa.gov.et"
-  },
-  {
-    name: "Libya",
-    address: "Jamahiriya House Loita Street P.O. Box 47190 Nairobi Kenya",
-    phone: "+254 20 250 380; +254 20 224 7848",
-    fax: "+254 20 243 730",
-    email: "libyaembassy2013@gmail.com"
-  },
-  {
-    name: "Madagascar",
-    address: "Aacc Building, Westlands P.O. Box 14205 00800, Nairobi Kenya",
-    phone: "+254-20-4452410",
-    fax: "+254-20-4443241",
-    email: "madaconsulate@swiftkenya.com"
-  },
-  {
-    name: "Malawi",
-    address: "Westlands, Off Waiyaki Way, Po Box 30453,Nairobi, Kenya",
-    phone: "+254 2 440 569",
-    fax: "+254 2 440 568"
-  },
-  {
-    name: "Morocco",
-    address: "United Nations Street, Gigiri P.O. Box 617 Nairobi 00621 Kenya",
-    phone: "+254 20 7120 765; +254 20 7120 795",
-    fax: "+254 20 7120 817",
-    email: "sifmanbi@clubinternetk.com"
-  },
-  {
-    name: "Mozambique",
-    address: "Bruce House, 3Rd Floor Standard Street P.O. Box 66923 Nairobi Kenya",
-    phone: "+254 (20) 22 1979; +254 (20) 222 1979",
-    fax: "+254 (20) 22 2446; +254 (20) 222 2446",
-    email: "marcos@swiftkenya.com"
-  },
-  {
-    name: "Nigeria",
-    address: "Lenana Road P.O. Box 30516 Nairobi Kenya",
-    phone: "+254-20-2633941",
-    email: "ng@nigeriahighcom.org; consular@nigeriahighcom.org"
-  },
-  {
-    name: "Republic of the Congo",
-    address: "162, Wispers Avenue, Gigiri P. O. Box 1722-00621 Nairobi Kenya",
-    phone: "+254 727 037 408; +254 700 339 702",
-    fax: "+254-727-037408",
-    email: "ambacoken@yahoo.com; teterolland@yahoo.com"
-  },
-  {
-    name: "Rwanda",
-    address: "2Nd Floor, International House P.O. Box 30619 Nairobi Kenya",
-    phone: "+254 20 7121321"
-  },
-  {
-    name: "Seychelles",
-    address: "P.O. Box 81149 80100, Mombasa Kenya",
-    phone: "+254 (11) 22 41 84",
-    fax: "+254 (11) 22 60 72",
-    email: "mason@wasahlan.africaonlines.com",
-    note: "Consulate General in Mombasa"
-  },
-  {
-    name: "South Africa",
-    address: "3Rd Floor Roshanmaer Place 00100 Lenana Road Nairobi Kenya",
-    phone: "+254 709 127 000",
-    email: "sahc@africaonline.co.ke"
-  },
-  {
-    name: "Tanzania",
-    address: "Starehe, Reinsurance Plaza, Taifa Rd, Nairobi, Kenya",
-    phone: "+254 20 311948",
-    fax: "+254 20 72 1874",
-    email: "tanzania@africaonline.co.ke",
-    note: "High Commission in Nairobi"
-  },
-  {
-    name: "Tanzania",
-    address: "Mombasa Kenya",
-    phone: "+254 (011) 228595-6",
-    note: "Consulate General in Mombasa"
-  },
-  {
-    name: "Uganda",
-    address: "P O Box 60853 Nairobi Kenya",
-    phone: "+254 20 444 9096; +254 20 444 5420",
-    fax: "+254 20 444 3772",
-    email: "ugahicom@todaysonlines.com; ugahicom@todays.com.ke"
-  },
-  {
-    name: "Zambia",
-    address: "Nyerere Road P.O. Box 48741 Nairobi Kenya",
-    phone: "+254 (20) 2724 850/796",
-    fax: "+254 (20) 718 494"
-  },
-  {
-    name: "Zimbabwe",
-    address: "111/192, Mumwe Drive, Kenya",
-    phone: "+254 20 744 052",
-    fax: "+254 20 726 503"
-  }
+        name: 'Algeria',
+        address: '37 Muthaiga Road P.O. Box 64140 Mobil Plaza Nairobi Kenya',
+        phone: '+254 (20) 2680 728; +254 (20) 405 5559',
+        fax: '+254 (20) 2696 328; +254 (20) 375 558',
+        email: 'algeria@algerianembassy.co.ke',
+      },
+      {
+        name: 'Angola',
+        address: 'Karura, Red Hill Rd, Nairobi, Kenya',
+        phone: '+254 20 712 0318',
+        fax: '+254 77 207 1947',
+        email: 'embassyofangolain.kenya@gmail.com',
+      },
+      {
+        name: 'Botswana',
+        address:
+          'Bock No. 91/238 Gigiri Drive Gigiri 00606 Sarit Centre P.O. Box 754 Nairobi Kenya',
+        phone: '+254 20 712 3412',
+        fax: '+254 20 712 3418',
+        email: 'botken@gov.bw; botkenya47@gmail.com',
+      },
+      {
+        name: 'Burundi',
+        address:
+          'Bock No. 91/238 Gigiri Drive Gigiri 00606 Sarit Centre 00200 Nairobi Kenya',
+        phone: '+254 20 712 296 20; +254 20 301 0440',
+        fax: '+254 20 712 00 68',
+        email: 'information@burundiembassykenya.org; embunai@gmail.fr',
+      },
+      {
+        name: 'Cameroon',
+        address: 'Depotstrasse 5 ½ Nairobi Kenya',
+        phone: '+254 21 483 3966',
+        fax: '+254 21 483 6158',
+        email: 'consulacamnairobi@hotmail.com',
+      },
+      {
+        name: 'Democratic Republic of the Congo',
+        address:
+          'Electricity House, 12Th Floor Harambee Avenue P.O. Box 48106 00100 Nairobi Kenya',
+        phone: '+254 (20) 222 9772/1',
+        fax: '+254 (20) 375 4253',
+        email: 'nairobi@ambardcke.org; missionrdcnairobi10@gmail.com',
+      },
+      {
+        name: 'Djibouti',
+        address:
+          'Nairobi International House Rue Mama Ngina P.O. Box 34446 - 00100 Nairobi Kenya',
+        phone: '+254-202-122859; +254-202-210124',
+        fax: '+254-203-13120',
+        email: 'djiboutiembassy.ke@gmail.com',
+      },
+      {
+        name: 'Egypt',
+        address: 'Riruta Othaya Road Off Gitanga Road Dagoretti South, Kenya',
+        phone: '+254 20 3870360',
+        fax: '+254 20 570 383',
+      },
+      {
+        name: 'Eritrea',
+        address: 'New Rehema House, 2Nd Floor Rhapta Road, Kenya',
+        phone: '+254 704 258946',
+        fax: '+254 20 443 165',
+        email: 'eriembk@africaonline.co.ke',
+      },
+      {
+        name: 'Eswatini',
+        address:
+          'Swazi High Commission Mama Ngina Street Transnational Plaza, 3Rd Floor P.O. Box 41887 Nairobi Kenya',
+        phone: '+254 20-33 9231/2/3; +254 20-233 9231/2/3',
+        fax: '+254 20-33 0540; +254 20-233 0540',
+      },
+      {
+        name: 'Ethiopia',
+        address: '45198-00100 Gpo, State House Avenue, Nairobi, Kenya',
+        phone: '+254 722 207025; +254 20 273 2052',
+        fax: '+254 20 273 2054',
+        email: 'info@ethioembnairobi.org; ambassador.nairobi@mfa.gov.et',
+      },
+      {
+        name: 'Libya',
+        address: 'Jamahiriya House Loita Street P.O. Box 47190 Nairobi Kenya',
+        phone: '+254 20 250 380; +254 20 224 7848',
+        fax: '+254 20 243 730',
+        email: 'libyaembassy2013@gmail.com',
+      },
+      {
+        name: 'Madagascar',
+        address: 'Aacc Building, Westlands P.O. Box 14205 00800, Nairobi Kenya',
+        phone: '+254-20-4452410',
+        fax: '+254-20-4443241',
+        email: 'madaconsulate@swiftkenya.com',
+      },
+      {
+        name: 'Malawi',
+        address: 'Westlands, Off Waiyaki Way, Po Box 30453,Nairobi, Kenya',
+        phone: '+254 2 440 569',
+        fax: '+254 2 440 568',
+      },
+      {
+        name: 'Morocco',
+        address:
+          'United Nations Street, Gigiri P.O. Box 617 Nairobi 00621 Kenya',
+        phone: '+254 20 7120 765; +254 20 7120 795',
+        fax: '+254 20 7120 817',
+        email: 'sifmanbi@clubinternetk.com',
+      },
+      {
+        name: 'Mozambique',
+        address:
+          'Bruce House, 3Rd Floor Standard Street P.O. Box 66923 Nairobi Kenya',
+        phone: '+254 (20) 22 1979; +254 (20) 222 1979',
+        fax: '+254 (20) 22 2446; +254 (20) 222 2446',
+        email: 'marcos@swiftkenya.com',
+      },
+      {
+        name: 'Nigeria',
+        address: 'Lenana Road P.O. Box 30516 Nairobi Kenya',
+        phone: '+254-20-2633941',
+        email: 'ng@nigeriahighcom.org; consular@nigeriahighcom.org',
+      },
+      {
+        name: 'Republic of the Congo',
+        address:
+          '162, Wispers Avenue, Gigiri P. O. Box 1722-00621 Nairobi Kenya',
+        phone: '+254 727 037 408; +254 700 339 702',
+        fax: '+254-727-037408',
+        email: 'ambacoken@yahoo.com; teterolland@yahoo.com',
+      },
+      {
+        name: 'Rwanda',
+        address: '2Nd Floor, International House P.O. Box 30619 Nairobi Kenya',
+        phone: '+254 20 7121321',
+      },
+      {
+        name: 'Seychelles',
+        address: 'P.O. Box 81149 80100, Mombasa Kenya',
+        phone: '+254 (11) 22 41 84',
+        fax: '+254 (11) 22 60 72',
+        email: 'mason@wasahlan.africaonlines.com',
+        note: 'Consulate General in Mombasa',
+      },
+      {
+        name: 'South Africa',
+        address: '3Rd Floor Roshanmaer Place 00100 Lenana Road Nairobi Kenya',
+        phone: '+254 709 127 000',
+        email: 'sahc@africaonline.co.ke',
+      },
+      {
+        name: 'Tanzania',
+        address: 'Starehe, Reinsurance Plaza, Taifa Rd, Nairobi, Kenya',
+        phone: '+254 20 311948',
+        fax: '+254 20 72 1874',
+        email: 'tanzania@africaonline.co.ke',
+        note: 'High Commission in Nairobi',
+      },
+      {
+        name: 'Tanzania',
+        address: 'Mombasa Kenya',
+        phone: '+254 (011) 228595-6',
+        note: 'Consulate General in Mombasa',
+      },
+      {
+        name: 'Uganda',
+        address: 'P O Box 60853 Nairobi Kenya',
+        phone: '+254 20 444 9096; +254 20 444 5420',
+        fax: '+254 20 444 3772',
+        email: 'ugahicom@todaysonlines.com; ugahicom@todays.com.ke',
+      },
+      {
+        name: 'Zambia',
+        address: 'Nyerere Road P.O. Box 48741 Nairobi Kenya',
+        phone: '+254 (20) 2724 850/796',
+        fax: '+254 (20) 718 494',
+      },
+      {
+        name: 'Zimbabwe',
+        address: '111/192, Mumwe Drive, Kenya',
+        phone: '+254 20 744 052',
+        fax: '+254 20 726 503',
+      },
     ],
     currencies: ['KES'],
     currencyName: 'Kenyan shilling',
@@ -7773,11 +7858,11 @@ fax: "+220 422 9814"
     ],
     embassies:[
       {
-        name: "Libya",
-        address: "B.P. 1787 Moroni Comoros",
-        phone: "+269 773 29 10; +269 773 50 33",
-        fax: "+269 773 28 83"
-      }
+        name: 'Libya',
+        address: 'B.P. 1787 Moroni Comoros',
+        phone: '+269 773 29 10; +269 773 50 33',
+        fax: '+269 773 28 83',
+      },
     ],
     currencies: ['KMF'],
     currencyName: 'Comoro franc',
@@ -8188,13 +8273,13 @@ fax: "+220 422 9814"
     ],
     embassies:[
       {
-        name: "Libya",
-        city: "Maseru",
-        address: "173 Tona-Kholo Road P. O. Box 432 Maseru 100 Lesotho",
-        phone: "+266 22 320 148; +266 22 320 266",
-        fax: "+266 22 327 750",
-        email: "Libureau@leo.co.ls",
-      }
+        name: 'Libya',
+        city: 'Maseru',
+        address: '173 Tona-Kholo Road P. O. Box 432 Maseru 100 Lesotho',
+        phone: '+266 22 320 148; +266 22 320 266',
+        fax: '+266 22 327 750',
+        email: 'Libureau@leo.co.ls',
+      },
     ],
     currencies: ['LSL', 'ZAR'],
     currencyName: 'Lesotho loti',
@@ -11803,167 +11888,177 @@ fax: "+220 422 9814"
         email : "information@nigerian.diplomatique.gouv.ci",
         website : "nigeria.diplomatique.gouv.ci"
       },
-      {   
-        name : "Democratic Republic of the Congo" ,
-        Address : "5 Malabo Street, Off Aminu Kano Crescent Abuja Nigeria" ,
-        number :"	(+234) 709 821 2317 / (+234) 701 338 8298",
-        email : "ambardcnigvispasp@yahoo.fr",
+      {
+        name: 'Democratic Republic of the Congo',
+        Address: '5 Malabo Street, Off Aminu Kano Crescent Abuja Nigeria',
+        number: '	(+234) 709 821 2317 / (+234) 701 338 8298',
+        email: 'ambardcnigvispasp@yahoo.fr',
       },
-      {  
-        name : "Egypt" ,
-        Address : "Alimi Road P.O. Box 242 Kaduna Nigeria" ,
-        number :"+234 62 248689",
-        email : "embassy.abuja@mfa.gov.eg",
+      {
+        name: 'Egypt',
+        Address: 'Alimi Road P.O. Box 242 Kaduna Nigeria',
+        number: '+234 62 248689',
+        email: 'embassy.abuja@mfa.gov.eg',
       },
-      {   
-        name : "Egypt" ,
-        Address : "8Buzi Close, Maitama 900271, Abuja, Nigeria" ,
-        number :"+234 706 418 4050",
-        email : "embassy.abuja@mfa.gov.eg ",
+      {
+        name: 'Egypt',
+        Address: '8Buzi Close, Maitama 900271, Abuja, Nigeria',
+        number: '+234 706 418 4050',
+        email: 'embassy.abuja@mfa.gov.eg ',
       },
-      {   
-        name : "Egypt" ,
-        Address : "34 Kofo Aboyomi Street, Victoria Island - Lagos - Nigeria" ,
-        number :"+234 1-280 5747",
-        email : "embassy.abuja@mfa.gov.eg",
+      {
+        name: 'Egypt',
+        Address: '34 Kofo Aboyomi Street, Victoria Island - Lagos - Nigeria',
+        number: '+234 1-280 5747',
+        email: 'embassy.abuja@mfa.gov.eg',
       },
-      {   
-        name : "Equatorial Guinea" ,
-        Address : "42 Anansa Road (Mcc), Or 5 Captain Otu Close Calabar Nigeria" ,
-        number :"+234 816 481 5343",
-        email : "consuladogeneralgecalabar@yahoo.com",
+      {
+        name: 'Equatorial Guinea',
+        Address: '42 Anansa Road (Mcc), Or 5 Captain Otu Close Calabar Nigeria',
+        number: '+234 816 481 5343',
+        email: 'consuladogeneralgecalabar@yahoo.com',
       },
-      {   
-        name : "Equatorial Guinea" ,
-        Address : "F61003, Adekunle Fajuyi Close Central Business District Abuja Nigeria" ,
-        number :"	+234 9-781-6867",
-        email : "egembassyabj@hotmail.com",
+      {
+        name: 'Equatorial Guinea',
+        Address:
+          'F61003, Adekunle Fajuyi Close Central Business District Abuja Nigeria',
+        number: '	+234 9-781-6867',
+        email: 'egembassyabj@hotmail.com',
       },
-      {   
-        name : "Equatorial Guinea" ,
-        Address : "7 Murtala Mohammed Way, Ikoyi - Lagos - Nigeria" ,
-        number :"	+234 1 269 12 11 and +234 416 849 76",
-        email : "consgralgela@outlook.es",
+      {
+        name: 'Equatorial Guinea',
+        Address: '7 Murtala Mohammed Way, Ikoyi - Lagos - Nigeria',
+        number: '	+234 1 269 12 11 and +234 416 849 76',
+        email: 'consgralgela@outlook.es',
       },
-      {   
-        name : "Eritrea" ,
-        Address : "987Yedseram Cres, Maitama 900271, Abuja, Nigeria" ,
-        number :"+234 9-413-6086 and +234 813 985 6889",
-        email : "eriemba_nigeria@yahoo.com",
+      {
+        name: 'Eritrea',
+        Address: '987Yedseram Cres, Maitama 900271, Abuja, Nigeria',
+        number: '+234 9-413-6086 and +234 813 985 6889',
+        email: 'eriemba_nigeria@yahoo.com',
       },
-      {   
-        name : "Ethiopia" ,
-        Address : "Phase 2, 332 Diplomatic Dr, Central Business Dis, Abuja, Nigeria" ,
-        number :"+234 9 461 8649",
-        email : "etemabuja2@yahoo.com and ethiopianembassyabuja@gmail.com",
+      {
+        name: 'Ethiopia',
+        Address:
+          'Phase 2, 332 Diplomatic Dr, Central Business Dis, Abuja, Nigeria',
+        number: '+234 9 461 8649',
+        email: 'etemabuja2@yahoo.com and ethiopianembassyabuja@gmail.com',
       },
-      {   
-        name : "Gabon" ,
-        Address : "27 Lingu Crescent, Off Aminu Kano Crescent P. M. B. 5172 Wuse Ii Abuja Nigeria" ,
-        number :"+234 98 734 965 and +234-952-32466",
-        email : "ambagabngr@yahoo.fr and ambaga.nigeria@diplomatie.gouv.ga",
+      {
+        name: 'Gabon',
+        Address:
+          '27 Lingu Crescent, Off Aminu Kano Crescent P. M. B. 5172 Wuse Ii Abuja Nigeria',
+        number: '+234 98 734 965 and +234-952-32466',
+        email: 'ambagabngr@yahoo.fr and ambaga.nigeria@diplomatie.gouv.ga',
       },
-      {   
-        name : "Gambia" ,
-        Address : "16, Bayo Dejonwo Close, Maryland Lagos Nigeria" ,
-        number :"+234 811 264 4394",
-        email : "ghc_abuja@yahoo.com",
+      {
+        name: 'Gambia',
+        Address: '16, Bayo Dejonwo Close, Maryland Lagos Nigeria',
+        number: '+234 811 264 4394',
+        email: 'ghc_abuja@yahoo.com',
       },
-      {   
-        name : "Ghana" ,
-        Address : "12, Oba Akinola Crescent Ikeja, Lagos Nigeria" ,
-        number :"+234 1 950 1339",
-        email : "ghacom03@yahoo.com and cons-general@ghc-ng.com",
+      {
+        name: 'Ghana',
+        Address: '12, Oba Akinola Crescent Ikeja, Lagos Nigeria',
+        number: '+234 1 950 1339',
+        email: 'ghacom03@yahoo.com and cons-general@ghc-ng.com',
       },
-      {   
-        name : "Guinea" ,
-        Address : "Miramar Rue Ndunduma Casa N° 159 Abuja Nigeria" ,
-        number :"+234 9 4618 612 and +234 76 211 132",
-        email : "ambassadeaguineab0@gmail.fr",
+      {
+        name: 'Guinea',
+        Address: 'Miramar Rue Ndunduma Casa N° 159 Abuja Nigeria',
+        number: '+234 9 4618 612 and +234 76 211 132',
+        email: 'ambassadeaguineab0@gmail.fr',
       },
-      {   
-        name : "Guinea-Bissau" ,
-        Address : "No. 2, Samura Michele Street, Off Yakubu Gowon Way Asokoro Abuja Nigeria" ,
-        number :"+234 1 741 0425 and +234 94 618 612",
-        email : "	gbembassynigeria@hotmail.com",
+      {
+        name: 'Guinea-Bissau',
+        Address:
+          'No. 2, Samura Michele Street, Off Yakubu Gowon Way Asokoro Abuja Nigeria',
+        number: '+234 1 741 0425 and +234 94 618 612',
+        email: '	gbembassynigeria@hotmail.com',
       },
-      {   
-        name : "Liberia" ,
-        Address :"Plot 352 Cadastral Zone A0, Independence Avenue, Near United Nations House, Central Business District Abuja Nigeria" ,
-        number :"+234 9 291 6733",
-        email : "liberiaembassyabuja@gmail.com",
-        website: "http://liberiaembassyabuja.org/"
+      {
+        name: 'Liberia',
+        Address:
+          'Plot 352 Cadastral Zone A0, Independence Avenue, Near United Nations House, Central Business District Abuja Nigeria',
+        number: '+234 9 291 6733',
+        email: 'liberiaembassyabuja@gmail.com',
+        website: 'http://liberiaembassyabuja.org/',
       },
-      {   
-        name : "Liberia" ,
-        Address : "3, Thorburn Avenue, Off Tos Benson Avenue Yaba Lagos Nigeria" ,
-        number :"+234 9 291 6733",
-        email : "opralbenson@yahoo.co.uk",
+      {
+        name: 'Liberia',
+        Address: '3, Thorburn Avenue, Off Tos Benson Avenue Yaba Lagos Nigeria',
+        number: '+234 9 291 6733',
+        email: 'opralbenson@yahoo.co.uk',
       },
-      {   
-        name : "Libya" ,
-        Address : "Roseline Ukeje Close, Kyari Muhammed Crescent Off Justice Sowemimo Street, Asokoro Abuja Nigeria" ,
-        number :"	+234 563 8363 and +234 816 946 2714",
-        email : "libyanembassyng@yahoo.com",
+      {
+        name: 'Libya',
+        Address:
+          'Roseline Ukeje Close, Kyari Muhammed Crescent Off Justice Sowemimo Street, Asokoro Abuja Nigeria',
+        number: '	+234 563 8363 and +234 816 946 2714',
+        email: 'libyanembassyng@yahoo.com',
       },
-      {   
-        name : "Mali" ,
-        Address : "Plot 465 Wuse Zone 1 Nouakchott Street Abuja Nigeria" ,
-        number :"+234 806 036 1597",
-        email : "ambassademaliabuja@yahoo.fr and dialloalassan@yahoo.fr",
+      {
+        name: 'Mali',
+        Address: 'Plot 465 Wuse Zone 1 Nouakchott Street Abuja Nigeria',
+        number: '+234 806 036 1597',
+        email: 'ambassademaliabuja@yahoo.fr and dialloalassan@yahoo.fr',
       },
-      {   
-        name : "Mauritania" ,
-        Address : "No 7 Danube Cl, Maitama 900271, Abuja, Nigeria" ,
-        number :"+234 807 341 2886",
-        email : "ambarimnigeria@yahoo.com",
+      {
+        name: 'Mauritania',
+        Address: 'No 7 Danube Cl, Maitama 900271, Abuja, Nigeria',
+        number: '+234 807 341 2886',
+        email: 'ambarimnigeria@yahoo.com',
       },
-      {   
-        name : "Morocco" ,
-        Address : "5, Mary Slessor Street, Off Udo Udoma Crescent, Asokoro Abuja Nigeria" ,
-        number :"+234 9 874 6697 and +234 908 781 2101",
-        email : "embassyofmorocco@hotmail.fr",
+      {
+        name: 'Morocco',
+        Address:
+          '5, Mary Slessor Street, Off Udo Udoma Crescent, Asokoro Abuja Nigeria',
+        number: '+234 9 874 6697 and +234 908 781 2101',
+        email: 'embassyofmorocco@hotmail.fr',
       },
-      {   
-        name : "Namibia" ,
-        Address : "36 T. Y. Danjuma St, Asokoro, Abuja, Nigeria" ,
-        number :"+234 9 314 2740",
+      {
+        name: 'Namibia',
+        Address: '36 T. Y. Danjuma St, Asokoro, Abuja, Nigeria',
+        number: '+234 9 314 2740',
       },
-      {   
-        name : "Republic of the Congo" ,
-        Address : "Lobito Crescent Plot 447 Wuse Ii Pmb 540 Garki Abuja Nigeria" ,
-        number :"(+234) 9 413 74 07 / (+234) 803 76 14 28",
-        email : "diplobrazzabuja@gmail.com / ambacoabuja@yahoo.fr",
+      {
+        name: 'Republic of the Congo',
+        Address: 'Lobito Crescent Plot 447 Wuse Ii Pmb 540 Garki Abuja Nigeria',
+        number: '(+234) 9 413 74 07 / (+234) 803 76 14 28',
+        email: 'diplobrazzabuja@gmail.com / ambacoabuja@yahoo.fr',
       },
-      {   
-        name : "Sierra Leone" ,
-        Address : "Plot 2858 Danube Crescent Off Ibrahim Babangida Way Maitama District Abuja Nigeria" ,
-        number :"+234 9 4133480 ; +234 9 4133170",
-        email : "slhc@ighmail.com",
+      {
+        name: 'Sierra Leone',
+        Address:
+          'Plot 2858 Danube Crescent Off Ibrahim Babangida Way Maitama District Abuja Nigeria',
+        number: '+234 9 4133480 ; +234 9 4133170',
+        email: 'slhc@ighmail.com',
       },
-      {   
-        name : "South Africa" ,
-        Address : "24 Molade Okoya Thomas Street - Victoria Island - Lagos - Nigeria" ,
-        number :"	+234 1 461 2981 and +234 1 461 2067",
-        email : "safrica@nigol.net",
-        website:"dirco.gov.za/lagos/"
+      {
+        name: 'South Africa',
+        Address:
+          '24 Molade Okoya Thomas Street - Victoria Island - Lagos - Nigeria',
+        number: '	+234 1 461 2981 and +234 1 461 2067',
+        email: 'safrica@nigol.net',
+        website: 'dirco.gov.za/lagos/',
       },
-      {   
-        name : "South Africa" ,
-        Address : "No. D41004 European Union Crescent Diplomatic Zone Central Business District Abuja" ,
-        number :"+234 09 462 4200",
-        email : "AbujaHC@dirco.gov.za",
+      {
+        name: 'South Africa',
+        Address:
+          'No. D41004 European Union Crescent Diplomatic Zone Central Business District Abuja',
+        number: '+234 09 462 4200',
+        email: 'AbujaHC@dirco.gov.za',
       },
-      {   
-        name : "Tanzania" ,
-        Address : "Igp Residence, Close To, No 21 Yedseram St, Abuja, Nigeria" ,
-        number :"+234 9 4132313",
-        email : "tanabuja@lycos.com",
+      {
+        name: 'Tanzania',
+        Address: 'Igp Residence, Close To, No 21 Yedseram St, Abuja, Nigeria',
+        number: '+234 9 4132313',
+        email: 'tanabuja@lycos.com',
       },
-      {   
-        name : "Uganda" ,
-        Address : "No. 3 Mandara Cl, Three Arms Zone 900271, Abuja, Nigeria" ,
-        number :"+234 813 266 6559",
+      {
+        name: 'Uganda',
+        Address: 'No. 3 Mandara Cl, Three Arms Zone 900271, Abuja, Nigeria',
+        number: '+234 813 266 6559',
       },
     ],
     currencies: ['NGN'],

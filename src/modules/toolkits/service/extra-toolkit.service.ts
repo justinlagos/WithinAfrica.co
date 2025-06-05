@@ -1,13 +1,17 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import {
-  getRegionFromCountryCode,
-  handleErrorCatch,
-} from 'src/libs/common/helpers/util';
 import axios from 'axios';
 import { TravelStyle } from 'src/libs/common';
-import { countryToCurrencyMap, countryMetaMap, travelMetaMap } from 'src/libs/common/helpers/util';
-import { BadRequestException } from '@nestjs/common';
+import { africanCountries } from 'src/libs/common/countries/african-countries';
+import {
+  countryMetaMap,
+  countryToCurrencyMap,
+  getRegionFromCountryCode,
+  resolveCountryCode,
+  travelMetaMap,
+  handleErrorCatch,
+} from 'src/libs/common/helpers/util';
+
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
@@ -85,7 +89,26 @@ export class ExtraToolkitService {
     style: TravelStyle;
   }) {
     try {
+      console.log('Calculating budget estimate with params:', params);
       const region = getRegionFromCountryCode(params.country);
+      if (!region || region === 'Unknown') {
+        throw new BadRequestException(
+          `Unsupported country code: ${params.country}`,
+        );
+      }
+      console.log('Resolved region:', region);
+
+      if (params.days <= 0 || params.people <= 0) {
+        throw new BadRequestException(
+          'Days and people must be greater than zero',
+        );
+      }
+
+      if (!Object.values(TravelStyle).includes(params.style)) {
+        throw new BadRequestException(
+          `Unsupported travel style: ${params.style}`,
+        );
+      }
       const costMatrix = {
         Africa: { budget: 30, mid: 60, luxury: 120 },
         Europe: { budget: 50, mid: 100, luxury: 200 },
@@ -94,7 +117,9 @@ export class ExtraToolkitService {
         'South America': { budget: 35, mid: 75, luxury: 140 },
         Oceania: { budget: 60, mid: 110, luxury: 220 },
       };
-
+      console.log('Cost matrix:', costMatrix);
+      console.log('Selected region:', region);
+      console.log('Selected style:', params.style);
       const dailyCost = costMatrix[region]?.[params.style];
       if (!dailyCost) {
         throw new Error(
@@ -119,17 +144,17 @@ export class ExtraToolkitService {
   async getWeatherForCities(city1?: string, city2?: string, country?: string) {
     try {
       const cities = [city1, city2].filter(Boolean); // remove undefined/null
-  
+
       if (cities.length === 0) {
         throw new BadRequestException('At least one city must be provided');
       }
-  
+
       const apiKey = this.configService.get<string>('WEATHER_API_KEY');
-  
+
       const queries = cities.map((city) =>
         country ? `${city},${country}` : city,
       );
-  
+
       const results = await Promise.all(
         queries.map(async (query) => {
           const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${query}`;
@@ -143,31 +168,30 @@ export class ExtraToolkitService {
           };
         }),
       );
-  
+
       return results;
     } catch (error) {
       this.logger.error('Weather fetch failed', error);
       handleErrorCatch(error);
     }
   }
-  
+
   async getConvertedBudgetPerDay(params: {
     passportCountryCode: string;
     destinationCountryCode: string;
     people?: number;
   }) {
     try {
-      const {
-        passportCountryCode,
-        destinationCountryCode,
-        people = 0, 
-      } = params;
+      const { passportCountryCode, destinationCountryCode, people = 0 } = params;
   
-      const passportCode = passportCountryCode.trim().toUpperCase();
-      const destinationCode = destinationCountryCode.trim().toUpperCase();
+      const passportCode = resolveCountryCode(passportCountryCode);
+      const destinationCode = resolveCountryCode(destinationCountryCode);
   
-      
-      const destinationMeta = countryMetaMap[destinationCode];
+      if (!passportCode || !destinationCode) {
+        throw new Error(`Invalid country input: ${passportCountryCode} / ${destinationCountryCode}`);
+      }
+  
+      const destinationMeta = countryMetaMap[destinationCode.toUpperCase()];
       if (!destinationMeta) {
         throw new Error(`Unsupported destination country: ${destinationCode}`);
       }
@@ -209,6 +233,10 @@ export class ExtraToolkitService {
       }
   
       return {
+        input: {
+          passportInput: passportCountryCode,
+          destinationInput: destinationCountryCode,
+        },
         passportCountry: passportCode,
         destinationCountry: destinationMeta.name,
         currency: passportCurrency,
@@ -226,29 +254,45 @@ export class ExtraToolkitService {
       const code = input.trim().toUpperCase();
       const name = input.trim().toLowerCase();
   
-      // Try direct ISO code match first
-      let entry = travelMetaMap[code];
+      const country = africanCountries.find(
+        (c) =>
+          c.code === code ||
+          c.alpha2 === code ||
+          c.alpha3 === code ||
+          c.name.toLowerCase() === name,
+      );
   
-      // If not found, try matching by name
-      if (!entry) {
-        const matchedEntry = Object.entries(travelMetaMap).find(
-          ([_, value]) => value.name.toLowerCase() === name,
-        );
-        if (matchedEntry) {
-          entry = matchedEntry[1];
-        }
-      }
-  
-      if (!entry) {
+      if (!country) {
         throw new Error(`No travel meta found for '${input}'`);
       }
   
-      return entry;
+      const uiMeta = travelMetaMap[country.alpha2] || {
+        name: country.name,
+        bestTime: 'Year-round',
+        climate: 'Varies by region',
+        drySeason: 'N/A',
+        rainySeason: 'N/A',
+        costOfLiving: {
+          level: 'Moderate',
+          hotel: null,
+          meal: null,
+          transport: null,
+          activities: null,
+        },
+      };
+  
+      return {
+        ...country,
+        capital: country.capital,
+        currencyCode: country.currency,
+        currencySymbol: country.currencySymbol || country.currency,
+        topCities: [country.capital],
+        travelMeta: uiMeta, // ✅ inject enriched data for UI
+      };
     } catch (error) {
       this.logger.error('Travel meta lookup failed', error);
       handleErrorCatch(error);
     }
   }
-  
   
 }

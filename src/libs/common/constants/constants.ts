@@ -121,6 +121,14 @@ export enum BookingStatus {
   CANCELLED = 'CANCELLED',
 }
 
+export enum ToolkitType {
+  CHECKLIST = 'Check List',
+  TRAVEL_GUIDE = 'Travel Guide',
+  MAPS = 'Maps',
+  LOCAL_TIPS = 'Local Tips',
+  LANGUAGE_GUIDE = 'Language Guide',
+}
+
 export const LCC_AIRLINE_CODES: string[] = [
   // Africa & Middle East
   'SM', // Air Arabia Egypt

@@ -60,6 +60,18 @@ export class ToolkitService {
     boldItalic: 'Helvetica-BoldOblique',
   };
 
+  private getAccentColor(): string {
+    const accentColors = [
+      '#FFD54F', // Golden yellow
+      '#FFF176', // Light yellow
+      '#81C784', // Light green
+      '#4FC3F7', // Light blue
+      '#FFB74D', // Orange
+      '#A1C181', // Sage green
+    ];
+    return accentColors[Math.floor(Math.random() * accentColors.length)];
+  }
+
   // Test assets method
   private testAssets() {
     const logoExists = fs.existsSync(this.logoPath);
@@ -153,6 +165,7 @@ export class ToolkitService {
   }
 
   // Text logo fallback
+  // Text logo fallback
   private addTextLogo(
     doc: PDFKit.PDFDocument,
     x: number,
@@ -163,6 +176,7 @@ export class ToolkitService {
   ) {
     const fontSize = Math.min(logoWidth / 8, logoHeight / 3);
 
+    // No background - just the text
     doc
       .fillColor(color)
       .fontSize(fontSize)
@@ -174,7 +188,7 @@ export class ToolkitService {
       .font(this.fonts.bold)
       .text('AFRICA', x, y + fontSize + 2);
 
-    // Simple Africa continent shape (circle)
+    // Africa continent shape (circle) - no background
     const circleSize = fontSize / 3;
     doc.circle(x - circleSize - 5, y + logoHeight / 2, circleSize).fill(color);
   }
@@ -301,52 +315,88 @@ export class ToolkitService {
   }
 
   private async addCoverPage(doc: PDFKit.PDFDocument, toolkit: CountryToolkit) {
-    // Full green background
-    doc.rect(0, 0, doc.page.width, doc.page.height).fill(this.colors.primary);
+    // Create a more dramatic gradient for cover page
+    const coverGradient = doc.linearGradient(0, 0, 0, doc.page.height);
+    coverGradient
+      .stop(0, this.colors.primary) // Top
+      .stop(0.3, this.colors.primaryDark) // Upper middle
+      .stop(0.7, this.colors.primaryDark) // Lower middle
+      .stop(1, '#1B5E20'); // Bottom - even darker green
 
-    // WithinAfrica logo area (top left)
-    this.addLogo(doc, 30, 30, this.colors.white, 150, 50);
+    doc.rect(0, 0, doc.page.width, doc.page.height).fill(coverGradient);
 
-    // Country flag (top right)
-    await this.addFlag(doc, doc.page.width - 70, 30, toolkit.country, 40, 25);
+    // WithinAfrica logo area - moved down from corner (was 50, 50)
+    this.addLogo(doc, 50, 80, this.colors.white, 130, 45);
 
-    // Main title section (centered)
-    const titleY = 200;
+    // Country flag - moved down from corner (was doc.page.width - 90, 50)
+    await this.addFlag(doc, doc.page.width - 90, 80, toolkit.country, 35, 22);
 
-    // Country name
+    // Main title section (moved down more)
+    const titleY = 280;
+
+    // Country name with subtle shadow effect
+    doc
+      .fillColor('rgba(0,0,0,0.3)')
+      .fontSize(44)
+      .font(this.fonts.bold)
+      .text(toolkit.country.toUpperCase(), 2, titleY + 2, {
+        align: 'center',
+        width: doc.page.width,
+      });
+
     doc
       .fillColor(this.colors.white)
-      .fontSize(48)
+      .fontSize(44)
       .font(this.fonts.bold)
       .text(toolkit.country.toUpperCase(), 0, titleY, {
         align: 'center',
         width: doc.page.width,
       });
 
-    // "TRAVEL TOOLKIT" subtitle
+    // "TRAVEL TOOLKIT" subtitle - using lighter green color like in the image
     doc
-      .fontSize(36)
+      .fillColor('#8BC34A') // Light green color to match your screenshot
+      .fontSize(32)
       .font(this.fonts.regular)
-      .text('TRAVEL TOOLKIT', 0, titleY + 70, {
+      .text('TRAVEL TOOLKIT', 0, titleY + 60, {
         align: 'center',
         width: doc.page.width,
       });
 
-    // Decorative line
-    const lineY = titleY + 130;
+    // Decorative line with gradient (moved down accordingly)
+    const lineY = titleY + 115;
+    const lineGradient = doc.linearGradient(
+      doc.page.width / 2 - 50,
+      lineY,
+      doc.page.width / 2 + 50,
+      lineY,
+    );
+    // lineGradient
+    //   .stop(0, 'rgba(255,255,255,0.3)')
+    //   .stop(0.5, 'rgba(255,255,255,0.8)')
+    //   .stop(1, 'rgba(255,255,255,0.3)');
+
     doc
       .moveTo(doc.page.width / 2 - 50, lineY)
       .lineTo(doc.page.width / 2 + 50, lineY)
       .lineWidth(3)
-      .stroke(this.colors.white);
+      .stroke(lineGradient);
 
-    // Content area (white section at bottom)
-    const contentAreaY = 400;
+    // Content area (white section at bottom) with subtle gradient - moved down
+    const contentAreaY = 450;
     const contentAreaHeight = doc.page.height - contentAreaY;
+
+    const contentGradient = doc.linearGradient(
+      0,
+      contentAreaY,
+      0,
+      doc.page.height,
+    );
+    contentGradient.stop(0, this.colors.white).stop(1, '#FAFAFA'); // Very light gray at bottom
 
     doc
       .rect(0, contentAreaY, doc.page.width, contentAreaHeight)
-      .fill(this.colors.white);
+      .fill(contentGradient);
 
     // Content area header
     doc
@@ -426,6 +476,7 @@ export class ToolkitService {
     await this.addPageHeader(doc, toolkit.country);
 
     // Table of Contents title
+    //add offwhite background
     doc
       .fillColor(this.colors.primary)
       .fontSize(32)
@@ -486,7 +537,7 @@ export class ToolkitService {
     });
 
     // Add footer
-    this.addPageFooter(doc, toolkit.country);
+    this.addPageFooter(doc);
 
     doc.addPage();
   }
@@ -504,7 +555,7 @@ export class ToolkitService {
       this.addSectionHeader(doc, section, sectionIndex + 1);
 
       // Section content
-      let yPosition = 200;
+      const yPosition = 200;
       doc.y = yPosition;
 
       // Section description
@@ -532,7 +583,7 @@ export class ToolkitService {
       }
 
       // Add footer
-      this.addPageFooter(doc, toolkit.country);
+      this.addPageFooter(doc);
 
       // Add new page for next section (except for last section)
       if (sectionIndex < sortedSections.length - 1) {
@@ -547,10 +598,23 @@ export class ToolkitService {
   ) {
     doc.addPage();
 
-    // Full green background
-    doc.rect(0, 0, doc.page.width, doc.page.height).fill(this.colors.primary);
+    // Enhanced gradient background for final page
+    const finalGradient = doc.radialGradient(
+      doc.page.width / 2,
+      doc.page.height / 2,
+      0,
+      doc.page.width / 2,
+      doc.page.height / 2,
+      doc.page.width,
+    );
+    finalGradient
+      .stop(0, this.colors.primaryLight)
+      .stop(0.5, this.colors.primary)
+      .stop(1, this.colors.primaryDark);
 
-    // WithinAfrica logo (centered at top)
+    doc.rect(0, 0, doc.page.width, doc.page.height).fill(finalGradient);
+
+    // WithinAfrica logo (centered at top) - transparent background
     this.addLogo(
       doc,
       doc.page.width / 2 - 100,
@@ -610,10 +674,17 @@ export class ToolkitService {
   }
 
   private async addPageHeader(doc: PDFKit.PDFDocument, country: string) {
-    // Header background
-    doc.rect(0, 0, doc.page.width, 80).fill(this.colors.primary);
+    // Header background with gradient
+    const headerGradient = this.createVerticalGradient(
+      doc,
+      0,
+      0,
+      doc.page.width,
+      80,
+    );
+    doc.rect(0, 0, doc.page.width, 80).fill(headerGradient);
 
-    // WithinAfrica logo (left)
+    // WithinAfrica logo (left) - WHITE for header pages (on green background)
     this.addLogo(doc, 30, 25, this.colors.white, 100, 30);
 
     // Country name
@@ -729,7 +800,7 @@ export class ToolkitService {
     }
   }
 
-  private addPageFooter(doc: PDFKit.PDFDocument, country: string) {
+  private addPageFooter(doc: PDFKit.PDFDocument) {
     const footerY = doc.page.height - 50;
 
     // Footer line
@@ -872,5 +943,37 @@ export class ToolkitService {
         reject(error);
       }
     });
+  }
+
+  private createGradient(
+    doc: PDFKit.PDFDocument,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ) {
+    const gradient = doc.linearGradient(x, y, x + width, y);
+    gradient
+      .stop(0, this.colors.primary) // Start with main green
+      .stop(0.5, this.colors.primaryDark) // Middle with darker green
+      .stop(1, this.colors.primary); // End with main green
+    return gradient;
+  }
+
+  // Create a more complex gradient variation
+  private createVerticalGradient(
+    doc: PDFKit.PDFDocument,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ) {
+    const gradient = doc.linearGradient(x, y, x, y + height);
+    gradient
+      .stop(0, this.colors.primary) // Top
+      .stop(0.3, this.colors.primaryDark) // Middle-top
+      .stop(0.7, this.colors.primaryDark) // Middle-bottom
+      .stop(1, this.colors.primary); // Bottom
+    return gradient;
   }
 }
