@@ -165,6 +165,11 @@ export class ExtraToolkitService {
             temperature: data.current.temp_c,
             condition: data.current.condition.text,
             icon: data.current.condition.icon,
+            localtime: data.location.localtime,
+            windKph: data.current.wind_kph,
+            windDir: data.current.wind_dir,
+            humidity: data.current.humidity,
+            visibilityKm: data.current.vis_km,
           };
         }),
       );
