@@ -1,6 +1,5 @@
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
-import { Entity, Column } from 'typeorm';
-
+import { Column, Entity } from 'typeorm';
 
 @Entity('blogs')
 export class Blog extends BaseEntity {
@@ -22,7 +21,7 @@ export class Blog extends BaseEntity {
   @Column('text')
   content: string;
 
-  @Column({nullable :true}) 
+  @Column({ nullable: true })
   category: string;
 
   @Column({ default: false })

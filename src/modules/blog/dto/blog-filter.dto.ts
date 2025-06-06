@@ -14,19 +14,19 @@ export class BlogFilterDto {
   @IsBoolean()
   feature?: boolean;
 
- @ApiProperty()
+  @ApiProperty()
   @IsOptional()
   @IsString()
   search?: string;
 
- @ApiProperty()
+  @ApiProperty()
   @IsOptional()
   @Transform(({ value }) => parseInt(value, 10))
   @IsInt()
   @Min(1)
   limit?: number;
 
- @ApiProperty()
+  @ApiProperty()
   @IsOptional()
   @Transform(({ value }) => parseInt(value, 10))
   @IsInt()
