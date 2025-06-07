@@ -1,12 +1,12 @@
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { AuthService } from '../services/auth.service';
 import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
-import { SignUpDto } from '../dto/signup.dto';
-import { LoginRequestDto } from '../dto/login-request.dto';
-import { ForgotPasswordDto } from '../dto/forgot-password.dto';
-import { ResetPasswordDto } from '../dto/reset-password.dto';
-import { GoogleAuthDto } from '../dto/google-auth.dto';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { ForgotPasswordDto } from '../dto/forgot-password.dto';
+import { GoogleAuthDto } from '../dto/google-auth.dto';
+import { LoginRequestDto } from '../dto/login-request.dto';
+import { ResetPasswordDto } from '../dto/reset-password.dto';
+import { SignUpDto } from '../dto/signup.dto';
+import { AuthService } from '../services/auth.service';
 
 @Controller({
   path: 'auth',

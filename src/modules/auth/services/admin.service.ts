@@ -1,8 +1,7 @@
-import { Inject, Injectable, Logger, } from '@nestjs/common';
-import { UserRepository } from '../repository/user.repository';
-import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { RentalRepository } from 'src/modules/cars/repository/rental.repository';
-
+import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
+import { UserRepository } from '../repository/user.repository';
 
 @Injectable()
 export class AdminService {

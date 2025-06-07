@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   IsArray,
   IsEmail,
@@ -10,7 +11,6 @@ import {
   Matches,
   ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
 
 class NameDto {
   @ApiProperty({ example: 'MR' })
@@ -103,9 +103,8 @@ class RoomDto {
 }
 
 export class HotelBookingDataDto {
-
   @IsString()
-  @ApiProperty({ example: 'HLPAR266' }) 
+  @ApiProperty({ example: 'HLPAR266' })
   hotelId: string;
 
   @ApiProperty({ example: 'ZBC0IYFMFV' })
@@ -131,18 +130,16 @@ export class HotelBookingDataDto {
   rooms: RoomDto[];
 
   @IsString()
-@Matches(/^\d{4}-\d{2}-\d{2}$/, {
-  message: 'checkInDate must be in YYYY-MM-DD format',
-})
-checkInDate: string;
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+    message: 'checkInDate must be in YYYY-MM-DD format',
+  })
+  checkInDate: string;
 
-@IsString()
-@Matches(/^\d{4}-\d{2}-\d{2}$/, {
-  message: 'checkOutDate must be in YYYY-MM-DD format',
-})
-checkOutDate: string;
-
-
+  @IsString()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+    message: 'checkOutDate must be in YYYY-MM-DD format',
+  })
+  checkOutDate: string;
 }
 
 export class HotelBookingWrapperDto {

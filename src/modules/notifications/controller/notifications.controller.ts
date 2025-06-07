@@ -11,12 +11,12 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { CreateNotificationDto } from '../dto/create-notification.dto';
 import { NotificationService } from '../service/notifications.service';
-import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 
 @Controller({
   path: 'notifications',

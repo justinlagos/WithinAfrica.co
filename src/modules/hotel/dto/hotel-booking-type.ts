@@ -1,8 +1,5 @@
+import { IsEnum, IsNumber, IsOptional } from 'class-validator';
 import { BookingStatus } from 'src/libs/common';
-import { ValidateNested } from 'class-validator';
-import { HotelBookingWrapperDto } from './hotel-booking.dto';
-import { Type } from 'class-transformer';
-import { IsEnum, IsOptional, IsNumber } from 'class-validator';
 export interface HotelSearchResult {
   id: string;
   name: string;
@@ -56,8 +53,6 @@ export class HotelBookingDtoType {
       };
     };
   };
-
-
 }
 export class HotelBookingDto {
   guestFirstName: string;

@@ -1,6 +1,6 @@
-import { IsOptional, IsString, IsBoolean, IsInt, Min } from 'class-validator';
-import { Transform } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
+import { IsBoolean, IsInt, IsOptional, IsString, Min } from 'class-validator';
 
 export class BlogFilterDto {
   @ApiProperty()
