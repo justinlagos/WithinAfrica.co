@@ -123,30 +123,30 @@ export class HotelsController {
     }
   }
 
-  @Post('offer/:offerId/book')
-  @HttpCode(200)
-  @UseGuards(AuthGuard)
-  async bookHotel(
-    @Param('offerId') offerId: string,
-    @Body(new ValidationPipe({ transform: true }))
-    bookingWrapper: HotelBookingWrapperDto,
-    @CurrentUser() user: User,
-  ) {
-    this.logger.debug(
-      'RAW booking wrapper:',
-      JSON.stringify(bookingWrapper, null, 2),
-    );
-    this.logger.log(`${user.email} Current user:`);
-    const confirmation = await this.amadeusService.bookHotel(
-      offerId,
-      bookingWrapper.data,
-      user,
-    );
-    return BaseResponse.successResponse(
-      confirmation,
-      'Hotel booked successfully',
-    );
-  }
+ @Post('offer/:offerId/book')
+@HttpCode(200)
+@UseGuards(AuthGuard)
+async bookHotel(
+  @Param('offerId') offerId: string,
+  @Body(new ValidationPipe({ transform: true }))
+  bookingWrapper: HotelBookingWrapperDto,
+  @CurrentUser() user: User,
+) {
+  this.logger.debug(
+    'RAW booking wrapper:',
+    JSON.stringify(bookingWrapper, null, 2),
+  );
+  this.logger.log(`Booking hotel offer ${offerId} for user ${user.email}`);
+
+  // ← pass the whole wrapper now, not bookingWrapper.data
+  const { amadeusConfirmation, localBooking } =
+    await this.amadeusService.bookHotel(offerId, bookingWrapper, user);
+
+  return BaseResponse.successResponse(
+    { amadeusConfirmation, localBooking },
+    'Hotel booked successfully',
+  );
+}
 
   @Get('bookings')
   @HttpCode(200)

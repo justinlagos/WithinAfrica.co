@@ -346,7 +346,7 @@ export class HotelsService implements BaseService<Hotel> {
     this.logger.log(`Booking hotel offer ID: ${offerId} for user: ${user.id}`);
     try {
       const { amadeusConfirmation, localBooking } =
-        await this.amadeusService.bookHotel(offerId, dto.data, user);
+        await this.amadeusService.bookHotel(offerId, dto , user);
 
       const saved = await this.hotelRepository.save(
         this.hotelRepository.create(localBooking),
