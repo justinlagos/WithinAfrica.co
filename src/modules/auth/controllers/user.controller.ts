@@ -9,16 +9,16 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import { UserService } from '../services/user.service';
-import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { Response } from 'express';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
-import { User } from '../entity/user.entity';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard';
 import { BaseResponse } from 'src/libs/core/base/base.response';
-import { UpdateUserDto } from '../dto/update-user-dto';
 import { ChangePasswordDto } from '../dto/change-password.dto';
 import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
-import { ToolkitDto } from '../dto/toolkit.dto';
-import { Response } from 'express';
+import { UpdateUserDto } from '../dto/update-user-dto';
+import { UserToolkitDto } from '../dto/user-toolkit.dto';
+import { User } from '../entity/user.entity';
+import { UserService } from '../services/user.service';
 
 @Controller({
   path: 'user',
@@ -113,7 +113,7 @@ export class UserController {
   @Post('toolkits')
   async createToolkit(
     @CurrentUser() user: User,
-    @Body() dto: ToolkitDto,
+    @Body() dto: UserToolkitDto,
   ): Promise<BaseResponse<any>> {
     const tk = await this.userService.createToolkit(user, dto);
     return BaseResponse.successResponse(tk, 'Toolkit created');
@@ -153,7 +153,7 @@ export class UserController {
   async editToolkit(
     @CurrentUser() user: User,
     @Param('id') id: string,
-    @Body() dto: ToolkitDto,
+    @Body() dto: UserToolkitDto,
   ): Promise<BaseResponse<any>> {
     const updated = await this.userService.updateToolkit(user, id, dto);
     return BaseResponse.successResponse(updated, 'Toolkit updated');

@@ -19,15 +19,18 @@ class RoomDto {
 
   @IsInt()
   @Min(0)
-  @ApiProperty({ description: 'Number of children in the room (ignored by Amadeus)' })
+  @ApiProperty({
+    description: 'Number of children in the room (ignored by Amadeus)',
+  })
   children: number;
 
   @IsArray()
   @IsInt({ each: true })
-  @ApiProperty({ 
-    description: 'Ages of each child (ignored by Amadeus)', 
-    example: [5, 8], 
-    default: [] })
+  @ApiProperty({
+    description: 'Ages of each child (ignored by Amadeus)',
+    example: [5, 8],
+    default: [],
+  })
   childAges: number[];
 }
 
@@ -57,22 +60,30 @@ export class HotelSearchDto {
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional({ description: 'Price range format: min-max (e.g., 100-500)' })
+  @ApiPropertyOptional({
+    description: 'Price range format: min-max (e.g., 100-500)',
+  })
   priceRange?: string;
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional({ description: 'Comma-separated property types (e.g., HOTEL, RESORT)' })
+  @ApiPropertyOptional({
+    description: 'Comma-separated property types (e.g., HOTEL, RESORT)',
+  })
   propertyType?: string;
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional({ description: 'Comma-separated amenities (e.g., Wi-Fi,Pool)' })
+  @ApiPropertyOptional({
+    description: 'Comma-separated amenities (e.g., Wi-Fi,Pool)',
+  })
   amenities?: string;
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional({ description: 'Comma-separated star ratings (e.g., 3,4,5)' })
+  @ApiPropertyOptional({
+    description: 'Comma-separated star ratings (e.g., 3,4,5)',
+  })
   ratings?: string;
 
   @IsOptional()
@@ -93,7 +104,9 @@ export class HotelSearchDto {
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional({ description: '3-letter ISO currency code (e.g., USD)' })
+  @ApiPropertyOptional({
+    description: '3-letter ISO currency code (e.g., USD)',
+  })
   requiredCurrency?: string;
 
   @IsOptional()
@@ -124,7 +137,10 @@ export class HotelSearchDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  @ApiPropertyOptional({ description: 'Page number for pagination', default: 1 })
+  @ApiPropertyOptional({
+    description: 'Page number for pagination',
+    default: 1,
+  })
   page?: number;
 
   @IsOptional()

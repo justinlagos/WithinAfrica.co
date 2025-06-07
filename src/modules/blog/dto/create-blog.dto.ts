@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsDateString, IsNumber, Min, IsNotEmpty, IsOptional, IsBoolean, } from 'class-validator';
+import {
+  IsBoolean,
+  IsDateString,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
 export class CreateBlogDto {
   @ApiProperty({ example: 'The Wonders of Wildlife in Africa' })
@@ -23,14 +30,26 @@ export class CreateBlogDto {
   @IsString()
   authorDetail: string;
 
-  @ApiProperty({ example: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...' })
+  @ApiProperty({
+    example: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...',
+  })
   @IsString()
-  content: string; 
+  content: string;
 
   @IsString()
   category: string;
 
+  @IsString()
+  image: string;
+
+  @IsString()
+  authorImage: string;
+
   @IsBoolean()
   @IsOptional()
   feature?: boolean;
+
+  @IsString()
+  @IsOptional()
+  excerpt?: string;
 }

@@ -1,9 +1,5 @@
-/**
- * DTO for providing user details when booking a ride.
- */
-import { IsString, IsDateString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-
+import { IsDateString, IsString } from 'class-validator';
 
 export class BookRideDto {
   @ApiProperty({

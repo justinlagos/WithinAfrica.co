@@ -1,8 +1,8 @@
 import { InjectEntityManager } from '@nestjs/typeorm';
+import { NotificationStatus } from 'src/libs/common';
 import { BaseRepository } from 'src/libs/core/base/base.repository';
 import { EntityManager } from 'typeorm';
 import { Notification } from '../entity/notifications.entity';
-import { NotificationStatus } from 'src/libs/common';
 
 export class NotificationRepository extends BaseRepository<Notification> {
   constructor(

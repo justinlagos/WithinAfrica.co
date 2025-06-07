@@ -5,10 +5,9 @@ import { UserRepository } from '../auth/repository/user.repository';
 import { HotelsController } from './controller/hotels.controller';
 import { HotelRepository } from './repository/hotels.repository';
 import { AmadeusService } from './service/amadeus.service';
-import { TrawexHotelsService } from './service/trawex-hotels.service';
 import { HotelsService } from './service/hotels.service';
-import { encode } from 'punycode';
-const qs = require('qs');
+import { TrawexHotelsService } from './service/trawex-hotels.service';
+
 @Module({
   imports: [],
   controllers: [HotelsController],

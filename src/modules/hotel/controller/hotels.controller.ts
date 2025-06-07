@@ -10,6 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
+  ValidationPipe,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
@@ -18,11 +19,10 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { HotelsService } from '../service/hotels.service';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { ValidationPipe } from '@nestjs/common';
 import { HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from '../service/amadeus.service';
+import { HotelsService } from '../service/hotels.service';
 @Controller({
   path: 'hotels',
   version: '1',

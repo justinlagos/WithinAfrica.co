@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { SharedModule } from 'src/shared/shared.module';
 import { AuthModule } from './auth/auth.module';
+import { BlogModule } from './blog/blog.module';
 import { CarModule } from './cars/cars.module';
 import { CommunityTipModule } from './community-tip/community-tip.module';
 import { SavedCountryModule } from './countries/country.module';
@@ -11,7 +12,6 @@ import { NotificationModule } from './notifications/notifications.module';
 import { OpenAiModule } from './openai/openai.module';
 import { ToolkitModule } from './toolkits/toolkit.module';
 import { VisaModule } from './visa/visa.module';
-import { BlogModule } from './blog/blog.module';
 
 @Module({
   imports: [

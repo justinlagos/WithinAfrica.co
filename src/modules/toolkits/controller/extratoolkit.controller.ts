@@ -2,7 +2,10 @@ import { Controller, Get, Query, NotFoundException } from '@nestjs/common';
 import { TravelStyle } from 'src/libs/common';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { ExtraToolkitService } from '../service/extra-toolkit.service';
-import { resolveCountryCode, countryToCurrencyMap } from 'src/libs/common/helpers/util'; // adjust path as needed
+import {
+  resolveCountryCode,
+  countryToCurrencyMap,
+} from 'src/libs/common/helpers/util'; // adjust path as needed
 
 @Controller({
   path: 'toolkit',

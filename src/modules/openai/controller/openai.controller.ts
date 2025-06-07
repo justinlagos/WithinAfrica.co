@@ -1,8 +1,6 @@
-// src/modules/openai/controller/openai.controller.ts
-
 import { Body, Controller, Post } from '@nestjs/common';
-import { OpenAiService } from '../service/openai.service';
 import { BaseResponse } from 'src/libs/core/base/base.response';
+import { OpenAiService } from '../service/openai.service';
 
 @Controller({
   path: 'openai',
