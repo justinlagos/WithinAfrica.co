@@ -26,4 +26,16 @@ export class Blog extends BaseEntity {
 
   @Column({ default: false })
   feature: boolean;
+
+  @Column()
+  image: string;
+
+  @Column({ nullable: true })
+  authorImage: string;
+
+  @Column()
+  slug: string;
+
+  @Column()
+  excerpt: string;
 }

@@ -1688,6 +1688,7 @@ export function getTravelMeta(input: string) {
     },
   };
 }
+
 export function resolveCountryCode(input: string): string | null {
   const normalized = input.trim().toUpperCase();
 
@@ -1708,4 +1709,8 @@ export function resolveCountryCode(input: string): string | null {
   if (matchByName) return matchByName.alpha2;
 
   return null;
+}
+
+export function generateExcerpt(content: string, wordLimit = 30): string {
+  return content.split(' ').slice(0, wordLimit).join(' ') + '...';
 }
