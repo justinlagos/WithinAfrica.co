@@ -40,13 +40,13 @@ export enum VisaPurpose {
 }
 
 export enum AmadeusEndpoints {
-  HOTEL_BY_CITY = '/v1/reference-data/locations/hotels/by-city',
-  HOTEL_BY_GEOCODE = '/v1/reference-data/locations/hotels/by-geocode',
-  HOTEL_AUTOCOMPLETE = '/v1/reference-data/locations/hotel',
-  HOTEL_OFFERS = '/v3/shopping/hotel-offers',
-  HOTEL_RATINGS = '/v2/e-reputation/hotel-sentiments',
-  HOTEL_BOOK = '/v1/booking/hotel-bookings',
-  HOTEL_BY_HOTEL_ID = '/v1/reference-data/locations/hotels/by-hotels',
+  HOTEL_BY_CITY = 'https://test.api.amadeus.com/v1/reference-data/locations/hotels/by-city',
+  HOTEL_BY_GEOCODE = 'https://test.api.amadeus.com/v1/reference-data/locations/hotels/by-geocode',
+  HOTEL_AUTOCOMPLETE = 'https://test.api.amadeus.com/v1/reference-data/locations/hotel',
+  HOTEL_OFFERS = 'https://test.api.amadeus.com/v3/shopping/hotel-offers',
+  HOTEL_RATINGS = 'https://test.api.amadeus.com/v2/e-reputation/hotel-sentiments',
+  HOTEL_BOOK = 'https://test.api.amadeus.com/v1/booking/hotel-bookings',
+  HOTEL_BY_HOTEL_ID = 'https://test.api.amadeus.com/v1/reference-data/locations/hotels/by-hotels',
 }
 
 export enum HotelSource {

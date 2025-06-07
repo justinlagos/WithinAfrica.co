@@ -39,7 +39,17 @@ export class CreateBlogDto {
   @IsString()
   category: string;
 
+  @IsString()
+  image: string;
+
+  @IsString()
+  authorImage: string;
+
   @IsBoolean()
   @IsOptional()
   feature?: boolean;
+
+  @IsString()
+  @IsOptional()
+  excerpt?: string;
 }

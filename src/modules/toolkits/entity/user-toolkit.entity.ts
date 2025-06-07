@@ -1,6 +1,6 @@
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
-import { User } from './user.entity';
+import { User } from '../../auth/entity/user.entity';
 
 export enum ToolkitType {
   CHECKLIST = 'Check List',

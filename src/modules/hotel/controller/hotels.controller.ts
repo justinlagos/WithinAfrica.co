@@ -10,6 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
+  ValidationPipe,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { AuthGuard } from 'src/libs/common/guards/auth.guard';
@@ -18,11 +19,10 @@ import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
 import { User } from 'src/modules/auth/entity/user.entity';
-import { HotelsService } from '../service/hotels.service';
-import { HotelSearchDto } from '../dto/hotel-search.dto';
-import { ValidationPipe } from '@nestjs/common';
 import { HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
+import { HotelSearchDto } from '../dto/hotel-search.dto';
 import { AmadeusService } from '../service/amadeus.service';
+import { HotelsService } from '../service/hotels.service';
 @Controller({
   path: 'hotels',
   version: '1',
@@ -123,30 +123,30 @@ export class HotelsController {
     }
   }
 
-  @Post('offer/:offerId/book')
-  @HttpCode(200)
-  @UseGuards(AuthGuard)
-  async bookHotel(
-    @Param('offerId') offerId: string,
-    @Body(new ValidationPipe({ transform: true }))
-    bookingWrapper: HotelBookingWrapperDto,
-    @CurrentUser() user: User,
-  ) {
-    this.logger.debug(
-      'RAW booking wrapper:',
-      JSON.stringify(bookingWrapper, null, 2),
-    );
-    this.logger.log(`${user.email} Current user:`);
-    const confirmation = await this.amadeusService.bookHotel(
-      offerId,
-      bookingWrapper.data,
-      user,
-    );
-    return BaseResponse.successResponse(
-      confirmation,
-      'Hotel booked successfully',
-    );
-  }
+ @Post('offer/:offerId/book')
+@HttpCode(200)
+@UseGuards(AuthGuard)
+async bookHotel(
+  @Param('offerId') offerId: string,
+  @Body(new ValidationPipe({ transform: true }))
+  bookingWrapper: HotelBookingWrapperDto,
+  @CurrentUser() user: User,
+) {
+  this.logger.debug(
+    'RAW booking wrapper:',
+    JSON.stringify(bookingWrapper, null, 2),
+  );
+  this.logger.log(`Booking hotel offer ${offerId} for user ${user.email}`);
+
+  // ← pass the whole wrapper now, not bookingWrapper.data
+  const { amadeusConfirmation, localBooking } =
+    await this.amadeusService.bookHotel(offerId, bookingWrapper, user);
+
+  return BaseResponse.successResponse(
+    { amadeusConfirmation, localBooking },
+    'Hotel booked successfully',
+  );
+}
 
   @Get('bookings')
   @HttpCode(200)

@@ -1,6 +1,6 @@
-import { IsOptional, IsString, IsBoolean, IsInt, Min } from 'class-validator';
-import { Transform } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
+import { IsBoolean, IsInt, IsOptional, IsString, Min } from 'class-validator';
 
 export class BlogFilterDto {
   @ApiProperty()
@@ -10,7 +10,11 @@ export class BlogFilterDto {
 
   @ApiProperty()
   @IsOptional()
-  @Transform(({ value }) => value === 'true')
+  @Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  })
   @IsBoolean()
   feature?: boolean;
 

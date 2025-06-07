@@ -7,7 +7,7 @@ import { Notification } from 'src/modules/notifications/entity/notifications.ent
 import { UserSavedToolkit } from 'src/modules/toolkits/entity/saved-toolkits.entity';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { Otp } from './otp.entity';
-import { UserToolkit } from './user-toolkit.entity';
+import { UserToolkit } from '../../toolkits/entity/user-toolkit.entity';
 
 @Entity('user')
 export class User extends BaseEntity {

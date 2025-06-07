@@ -1,29 +1,28 @@
 import {
+  Body,
   Controller,
   Get,
-  Post,
-  Body,
-  Param,
-  Query,
   HttpCode,
   HttpStatus,
-  ValidationPipe,
+  Param,
+  Post,
+  Query,
+  UseGuards,
   UsePipes,
-  UseGuards
+  ValidationPipe,
 } from '@nestjs/common';
-import { CarService } from '../service/car.service';
+import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
+import { AuthGuard } from 'src/libs/common/guards/auth.guard';
+import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
 import { BaseResponse } from 'src/libs/core/base/base.response';
 import { PaginatedQuery } from 'src/libs/types/global-types';
-import { PaginatedResponse } from 'src/libs/core/base/base.paginated';
-import {SearchRidesDto} from '../dto/searchRides.dto';
-import {SelectRideDto} from '../dto/selectRide.dto';
-import {BookRideDto} from '../dto/bookRide.dto';
-import {AvailableRide} from '../dto/availableRide.dto';
-import {LocationSearchResult} from '../dto/location-search-result.dto';
-import { RentalEntity } from '../entity/rental.entity';
-import { AuthGuard } from 'src/libs/common/guards/auth.guard';
-import { CurrentUser } from 'src/libs/common/decorator/current.user.decorator';
 import { User } from 'src/modules/auth/entity/user.entity';
+import { AvailableRide } from '../dto/availableRide.dto';
+import { BookRideDto } from '../dto/bookRide.dto';
+import { SearchRidesDto } from '../dto/searchRides.dto';
+import { SelectRideDto } from '../dto/selectRide.dto';
+import { RentalEntity } from '../entity/rental.entity';
+import { CarService } from '../service/car.service';
 
 @Controller({
   path: 'car',
@@ -36,7 +35,7 @@ export class CarController {
   @HttpCode(HttpStatus.OK)
   @UsePipes(new ValidationPipe({ transform: true }))
   async searchRides(
-    @Body() searchDto: SearchRidesDto
+    @Body() searchDto: SearchRidesDto,
   ): Promise<BaseResponse<AvailableRide[]>> {
     return await this.carService.searchRides(searchDto);
   }
@@ -45,8 +44,10 @@ export class CarController {
   @HttpCode(HttpStatus.OK)
   @UsePipes(new ValidationPipe({ transform: true }))
   async selectRide(
-    @Body() selectDto: SelectRideDto
-  ): Promise<BaseResponse<{ message: string; redirectUrl: string; rentalId: string }>> {
+    @Body() selectDto: SelectRideDto,
+  ): Promise<
+    BaseResponse<{ message: string; redirectUrl: string; rentalId: string }>
+  > {
     return await this.carService.selectRide(selectDto);
   }
 
@@ -56,11 +57,11 @@ export class CarController {
   @UsePipes(new ValidationPipe({ transform: true }))
   async bookRide(
     @Body() bookDto: BookRideDto,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<BaseResponse<{ message: string; bookingId: string }>> {
-  console.log('Current user from token:', user);
-  console.log('User ID:', user.id);
-  console.log('User ID type:', typeof user.id);
+    console.log('Current user from token:', user);
+    console.log('User ID:', user.id);
+    console.log('User ID type:', typeof user.id);
     return await this.carService.bookRide(bookDto, user.id);
   }
 
@@ -70,13 +71,16 @@ export class CarController {
   @HttpCode(HttpStatus.OK)
   async getAllBookings(
     @Query() query: PaginatedQuery,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<PaginatedResponse<RentalEntity[]>> {
-    const { data, pagination } = await this.carService.findAllBookings(query, user.id);
+    const { data, pagination } = await this.carService.findAllBookings(
+      query,
+      user.id,
+    );
     return PaginatedResponse.successResponse<RentalEntity[]>(
       data,
       pagination,
-      'Bookings retrieved successfully.'
+      'Bookings retrieved successfully.',
     );
   }
 
@@ -86,12 +90,12 @@ export class CarController {
   @HttpCode(HttpStatus.OK)
   async getBookingDetails(
     @Param('bookingId') bookingId: string,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<BaseResponse<RentalEntity>> {
     const booking = await this.carService.findByIdForUser(bookingId, user.id);
     return BaseResponse.successResponse(
       booking,
-      'Booking retrieved successfully.'
+      'Booking retrieved successfully.',
     );
   }
 
@@ -101,12 +105,15 @@ export class CarController {
   @HttpCode(HttpStatus.OK)
   async getBookingByReference(
     @Param('reference') reference: string,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<BaseResponse<RentalEntity>> {
-    const booking = await this.carService.findByBookingReference(reference, user.id);
+    const booking = await this.carService.findByBookingReference(
+      reference,
+      user.id,
+    );
     return BaseResponse.successResponse(
       booking,
-      'Booking retrieved by reference.'
+      'Booking retrieved by reference.',
     );
   }
 }
