@@ -115,19 +115,18 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   IsArray,
   IsEmail,
-  IsInt,
+  IsIn,
   IsNotEmpty,
+  IsNumber,
   IsNumberString,
   IsString,
-  Matches,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
 class GuestOrderDto {
-  @ApiProperty({ example: 1 })
-  @IsInt()
-  @IsNotEmpty()
+  @ApiProperty({ example: '1' })
+  @IsNumber()
   tid: number;
 
   @ApiProperty({ example: 'MR' })
