@@ -66,7 +66,8 @@ class Configuration {
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
   @IsString()
-  readonly HOTELBEDS_SHARED_SECRET = process.env.HOTELBEDS_SHARED_SECRET as string;
+  readonly HOTELBEDS_SHARED_SECRET = process.env
+    .HOTELBEDS_SHARED_SECRET as string;
 
   @IsString()
   readonly SHERPA_BASE_URL = process.env.SHERPA_BASE_URL as string;
@@ -95,7 +96,8 @@ class Configuration {
   readonly OPENTRIPMAP_API_KEY = process.env.OPENTRIPMAP_API_KEY as string;
 
   @IsString()
-  readonly LOCAL_TIPS_REFRESH_DAYS = process.env.LOCAL_TIPS_REFRESH_DAYS as string;
+  readonly LOCAL_TIPS_REFRESH_DAYS = process.env
+    .LOCAL_TIPS_REFRESH_DAYS as string;
 
   @IsString()
   readonly OPENTRIPMAP_BASE_URL = process.env.OPENTRIPMAP_BASE_URL as string;

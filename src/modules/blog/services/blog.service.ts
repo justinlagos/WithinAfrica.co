@@ -1,18 +1,15 @@
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import {
-  Inject,
-  Injectable,
-  Logger,
-  NotFoundException,
-} from '@nestjs/common';
-import { handleErrorCatch } from 'src/libs/common/helpers/util';
+  generateExcerpt,
+  handleErrorCatch,
+} from 'src/libs/common/helpers/util';
 import { BlogRepository } from '../repository/blog.repository';
 import { CreateBlogDto } from '../dto/create-blog.dto';
 import { Blog } from '../entity/blog.entity';
-import { PaginatedQuery } from 'src/libs/types/global-types';
 import { UpdateBlogDto } from '../dto/update-blog.dto';
 import { BlogFilterDto } from '../dto/blog-filter.dto';
-
-
+import { IsNull, Not } from 'typeorm';
+import slugify from 'slugify';
 
 @Injectable()
 export class BlogService {
@@ -21,13 +18,19 @@ export class BlogService {
     this.logger = new Logger();
   }
 
-@Inject()
+  @Inject()
   private readonly blogRepository: BlogRepository;
 
-
-async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
+  async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
     try {
-      const blog = this.blogRepository.create(createBlogDto);
+      const slug = slugify(createBlogDto.topic, { lower: true, strict: true });
+      const excerpt = generateExcerpt(createBlogDto.content, 25);
+
+      const blog = this.blogRepository.create({
+        ...createBlogDto,
+        slug,
+        excerpt,
+      });
       return await this.blogRepository.save(blog);
     } catch (err) {
       handleErrorCatch(err);
@@ -38,13 +41,7 @@ async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
     filters: BlogFilterDto,
   ): Promise<{ data: Blog[]; count: number }> {
     try {
-      const {
-        category,
-        feature,
-        search,
-        limit = 10,
-        offset = 0,
-      } = filters;
+      const { category, feature, search, limit = 10, offset = 0 } = filters;
 
       //QueryBuilder on Blog
       const qb = this.blogRepository.createQueryBuilder('blog');
@@ -53,6 +50,9 @@ async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
       if (category) {
         qb.andWhere('blog.category = :category', { category });
       }
+
+      //  Count total
+      const count = await qb.getCount();
 
       //  If feature is provided, filter by exact boolean
       if (feature !== undefined) {
@@ -69,9 +69,6 @@ async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
 
       //  Order by date descending
       qb.orderBy('blog.date', 'DESC');
-
-      //  Count total 
-      const count = await qb.getCount();
 
       //  Apply limit/offset for pagination
       qb.skip(offset).take(limit);
@@ -117,4 +114,19 @@ async createBlog(createBlogDto: CreateBlogDto): Promise<Blog> {
     }
   }
 
+  async getBlogCategories(): Promise<string[]> {
+    try {
+      // TODO: use query builder
+      const blogs = await this.blogRepository.findAll({
+        where: { category: Not(IsNull()) },
+      });
+
+      const categorySet = new Set(blogs.map((blog) => blog.category));
+      const categories = [...Array.from(categorySet)];
+
+      return categories;
+    } catch (err) {
+      handleErrorCatch(err);
+    }
+  }
 }

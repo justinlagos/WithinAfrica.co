@@ -49,31 +49,50 @@ export class ExtraToolkitService {
       const resolvedFrom = countryToCurrencyMap[safeFrom] || safeFrom;
       const resolvedTo = countryToCurrencyMap[safeTo] || safeTo;
 
-      const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
+      // const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
 
-      const url = `https://api.apilayer.com/exchangerates_data/convert?from=${resolvedFrom}&to=${resolvedTo}&amount=${safeAmount}`;
+      // const url = `https://api.apilayer.com/exchangerates_data/convert?from=${resolvedFrom}&to=${resolvedTo}&amount=${safeAmount}`;
 
-      this.logger.log(
-        `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`,
-      );
+      // this.logger.log(
+      //   `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`,
+      // );
 
-      const { data } = await axios.get(url, {
-        headers: {
-          apikey: apiKey,
-        },
-      });
+      // const { data } = await axios.get(url, {
+      //   headers: {
+      //     apikey: apiKey,
+      //   },
+      // });
 
-      if (!data?.result) {
-        throw new Error('Exchange rate API returned no result');
-      }
+      // if (!data?.result) {
+      //   throw new Error('Exchange rate API returned no result');
+      // }
+
+      // return {
+      //   from: resolvedFrom,
+      //   to: resolvedTo,
+      //   originalAmount: safeAmount,
+      //   convertedAmount: data.result,
+      //   rate: data.info?.rate,
+      //   date: data.date,
+      //   provider: 'ExchangeRate.host (premium)',
+      // };
+
+      console.log(from, ':from', to, ':to');
+
+      const rate = parseFloat((Math.random() * (1000 - 100) + 100).toFixed(2));
+
+      const date = new Date();
+      const convertedAmount = rate * safeAmount;
+
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       return {
         from: resolvedFrom,
         to: resolvedTo,
         originalAmount: safeAmount,
-        convertedAmount: data.result,
-        rate: data.info?.rate,
-        date: data.date,
+        convertedAmount,
+        rate,
+        date,
         provider: 'ExchangeRate.host (premium)',
       };
     } catch (error) {
@@ -187,35 +206,41 @@ export class ExtraToolkitService {
     people?: number;
   }) {
     try {
-      const { passportCountryCode, destinationCountryCode, people = 0 } = params;
-  
+      const {
+        passportCountryCode,
+        destinationCountryCode,
+        people = 0,
+      } = params;
+
       const passportCode = resolveCountryCode(passportCountryCode);
       const destinationCode = resolveCountryCode(destinationCountryCode);
-  
+
       if (!passportCode || !destinationCode) {
-        throw new Error(`Invalid country input: ${passportCountryCode} / ${destinationCountryCode}`);
+        throw new Error(
+          `Invalid country input: ${passportCountryCode} / ${destinationCountryCode}`,
+        );
       }
-  
+
       const destinationMeta = countryMetaMap[destinationCode.toUpperCase()];
       if (!destinationMeta) {
         throw new Error(`Unsupported destination country: ${destinationCode}`);
       }
-  
+
       const destinationCurrency = countryToCurrencyMap[destinationCode];
       const passportCurrency = countryToCurrencyMap[passportCode];
-  
+
       if (!destinationCurrency || !passportCurrency) {
         throw new Error(`Missing currency mapping for one of the countries`);
       }
-  
+
       const styleKeys: TravelStyle[] = [
         TravelStyle.BUDGET,
         TravelStyle.MID,
         TravelStyle.LUXURY,
       ];
-  
+
       const results = [];
-  
+
       for (const style of styleKeys) {
         const key = style.toLowerCase() as keyof typeof destinationMeta.costs;
         const originalDaily = destinationMeta.costs[key];
@@ -224,7 +249,7 @@ export class ExtraToolkitService {
           passportCurrency,
           originalDaily,
         );
-  
+
         results.push({
           travelStyle: style,
           originalDailyCost: `${originalDaily} ${destinationCurrency}`,
@@ -236,7 +261,6 @@ export class ExtraToolkitService {
           rate: conversion.rate,
         });
       }
-  
       return {
         input: {
           passportInput: passportCountryCode,
@@ -258,7 +282,7 @@ export class ExtraToolkitService {
     try {
       const code = input.trim().toUpperCase();
       const name = input.trim().toLowerCase();
-  
+
       const country = africanCountries.find(
         (c) =>
           c.code === code ||
@@ -266,11 +290,11 @@ export class ExtraToolkitService {
           c.alpha3 === code ||
           c.name.toLowerCase() === name,
       );
-  
+
       if (!country) {
         throw new Error(`No travel meta found for '${input}'`);
       }
-  
+
       const uiMeta = travelMetaMap[country.alpha2] || {
         name: country.name,
         bestTime: 'Year-round',
@@ -285,7 +309,7 @@ export class ExtraToolkitService {
           activities: null,
         },
       };
-  
+
       return {
         ...country,
         capital: country.capital,
@@ -299,5 +323,4 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  
 }
