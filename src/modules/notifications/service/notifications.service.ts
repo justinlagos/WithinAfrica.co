@@ -1,10 +1,10 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import { NotificationType } from 'src/libs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
+import { PaginatedQuery } from 'src/libs/types/global-types';
+import { User } from 'src/modules/auth/entity/user.entity';
 import { CreateNotificationDto } from '../dto/create-notification.dto';
 import { NotificationRepository } from '../repository/notifications.repository';
-import { User } from 'src/modules/auth/entity/user.entity';
-import { PaginatedQuery } from 'src/libs/types/global-types';
-import { NotificationType } from 'src/libs/common';
 
 @Injectable()
 export class NotificationService {

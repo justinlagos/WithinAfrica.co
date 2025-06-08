@@ -1,6 +1,6 @@
-import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/libs/core/base/baseEntity';
 import { User } from 'src/modules/auth/entity/user.entity';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
 @Entity('saved_country')
 export class SavedCountry extends BaseEntity {

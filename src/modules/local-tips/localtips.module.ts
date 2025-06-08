@@ -1,4 +1,3 @@
-// src/modules/local-tips/localtips.module.ts
 import { Module } from '@nestjs/common';
 import { UserRepository } from '../auth/repository/user.repository';
 import { OpenAiModule } from '../openai/openai.module';

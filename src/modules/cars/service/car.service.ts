@@ -1,19 +1,16 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';import { BaseService } from 'src/libs/core/base/base.service';
-import { BaseResponse } from 'src/libs/core/base/base.response';
-import { PaginatedQuery } from 'src/libs/types/global-types';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
-import { RentalEntity } from '../entity/rental.entity';
+import { BaseResponse } from 'src/libs/core/base/base.response';
+import { BaseService } from 'src/libs/core/base/base.service';
+import { PaginatedQuery } from 'src/libs/types/global-types';
+import { AvailableRide } from '../dto/availableRide.dto';
+import { BookRideDto } from '../dto/bookRide.dto';
+import { SearchRidesDto } from '../dto/searchRides.dto';
+import { SelectRideDto } from '../dto/selectRide.dto';
 import { LocationEntity } from '../entity/location.entity';
+import { RentalEntity } from '../entity/rental.entity';
 import { CarRepository } from '../repository/car.repository';
 import { LocationRepository } from '../repository/location.repository';
-import {SearchRidesDto} from '../dto/searchRides.dto';
-import {SelectRideDto} from '../dto/selectRide.dto';
-import {BookRideDto} from '../dto/bookRide.dto';
-import {AvailableRide} from '../dto/availableRide.dto';
-import {LocationSearchResult} from '../dto/location-search-result.dto';
-
-
-import { RentalType } from 'src/libs/common/constants/constants';
 
 @Injectable()
 export class CarService implements BaseService<RentalEntity> {
@@ -62,7 +59,10 @@ export class CarService implements BaseService<RentalEntity> {
     }
   }
 
-  async update(id: string, entity: Partial<RentalEntity>): Promise<RentalEntity> {
+  async update(
+    id: string,
+    entity: Partial<RentalEntity>,
+  ): Promise<RentalEntity> {
     try {
       return await this.carRepository.findOneAndUpdateById(id, entity);
     } catch (err) {
@@ -78,7 +78,9 @@ export class CarService implements BaseService<RentalEntity> {
     }
   }
 
-  async searchRides(searchDto: SearchRidesDto): Promise<BaseResponse<AvailableRide[]>> {
+  async searchRides(
+    searchDto: SearchRidesDto,
+  ): Promise<BaseResponse<AvailableRide[]>> {
     try {
       const mockAvailableRides: AvailableRide[] = [
         {
@@ -89,7 +91,7 @@ export class CarService implements BaseService<RentalEntity> {
           carType: 'Automatic',
           bagsAccommodation: 2,
           hasAirConditioning: true,
-          price: 45.00
+          price: 45.0,
         },
         {
           id: '2',
@@ -99,7 +101,7 @@ export class CarService implements BaseService<RentalEntity> {
           carType: 'Manual',
           bagsAccommodation: 3,
           hasAirConditioning: true,
-          price: 55.00
+          price: 55.0,
         },
         {
           id: '3',
@@ -109,11 +111,14 @@ export class CarService implements BaseService<RentalEntity> {
           carType: 'Automatic',
           bagsAccommodation: 5,
           hasAirConditioning: true,
-          price: 85.00
-        }
+          price: 85.0,
+        },
       ];
 
-      return BaseResponse.successResponse(mockAvailableRides, 'Available rides retrieved successfully');
+      return BaseResponse.successResponse(
+        mockAvailableRides,
+        'Available rides retrieved successfully',
+      );
     } catch (err) {
       handleErrorCatch(err);
     }
@@ -121,8 +126,10 @@ export class CarService implements BaseService<RentalEntity> {
 
   async selectRide(selectDto: SelectRideDto): Promise<BaseResponse<any>> {
     try {
-      // Mock location validation for now 
-      console.log(`Validating pickup: ${selectDto.pickupLocation}, dropoff: ${selectDto.dropoffLocation}`);
+      // Mock location validation for now
+      console.log(
+        `Validating pickup: ${selectDto.pickupLocation}, dropoff: ${selectDto.dropoffLocation}`,
+      );
 
       // Generate a temporary ID for the selection
       const tempRentalId = `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -146,8 +153,8 @@ export class CarService implements BaseService<RentalEntity> {
           totalSeats: selectDto.totalSeats,
           bagsAccommodation: selectDto.bagsAccommodation,
           hasAirConditioning: selectDto.hasAirConditioning,
-          price: selectDto.price
-        }
+          price: selectDto.price,
+        },
       };
 
       return BaseResponse.successResponse(result, 'Ride selected successfully');
@@ -156,36 +163,42 @@ export class CarService implements BaseService<RentalEntity> {
     }
   }
 
-  async bookRide(bookDto: BookRideDto, userId: string): Promise<BaseResponse<{ message: string; bookingId: string }>> {
+  async bookRide(
+    bookDto: BookRideDto,
+    userId: string,
+  ): Promise<BaseResponse<{ message: string; bookingId: string }>> {
     try {
       // Generate a booking reference similar to flight service
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      const chars =
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
       const bookingReference = Array.from({ length: 12 }, () =>
-        chars.charAt(Math.floor(Math.random() * chars.length))
+        chars.charAt(Math.floor(Math.random() * chars.length)),
       ).join('');
 
-      // Create a complete rental entity with all data 
+      // Create a complete rental entity with all data
       const rentalData: Partial<RentalEntity> = {
         bookingReference: bookingReference,
-        userId ,
+        userId,
         email: bookDto.email,
         firstName: bookDto.firstName,
         lastName: bookDto.lastName,
         title: bookDto.title,
         phoneNumber: bookDto.phoneNumber,
         dateOfBirth: new Date(bookDto.dateOfBirth),
-        status: 'BOOKED'
+        status: 'BOOKED',
       };
       console.log('About to save rental data:', rentalData);
-      
-      const bookedRental = await this.carRepository.save(rentalData as RentalEntity);
-      
+
+      const bookedRental = await this.carRepository.save(
+        rentalData as RentalEntity,
+      );
+
       console.log('Successfully saved rental:', bookedRental);
 
       const result = {
         message: 'Ride booked successfully',
         bookingId: bookedRental.id,
-        bookingReference: bookingReference
+        bookingReference: bookingReference,
       };
 
       return BaseResponse.successResponse(result, 'Ride booked successfully');
@@ -194,32 +207,39 @@ export class CarService implements BaseService<RentalEntity> {
     }
   }
 
-
   async findAllBookings(
     query: PaginatedQuery,
-    userId: string
- ): Promise<{ data: RentalEntity[]; pagination: { total: number; page: number; size: number } }> {
+    userId: string,
+  ): Promise<{
+    data: RentalEntity[];
+    pagination: { total: number; page: number; size: number };
+  }> {
     try {
       console.log('findAllBookings called with userId:', userId);
       console.log('UserId type:', typeof userId);
       console.log('Query:', JSON.stringify(query, null, 2));
 
       // Always filter by userId for user-specific requests
-      const result = await this.carRepository.findPaginatedByUser(userId, query);
-      
+      const result = await this.carRepository.findPaginatedByUser(
+        userId,
+        query,
+      );
+
       console.log('Query result:', JSON.stringify(result, null, 2));
-      
+
       return result;
     } catch (err) {
       handleErrorCatch(err);
     }
   }
 
-
-  async findByBookingReference(reference: string, userId: string): Promise<RentalEntity> {
+  async findByBookingReference(
+    reference: string,
+    userId: string,
+  ): Promise<RentalEntity> {
     try {
       const rental = await this.carRepository.findByBookingReference(reference);
-      
+
       if (!rental || rental.userId !== userId) {
         throw new NotFoundException('Booking not found');
       }
@@ -229,7 +249,9 @@ export class CarService implements BaseService<RentalEntity> {
     }
   }
 
-  private async getLocationByName(locationName: string): Promise<LocationEntity> {
+  private async getLocationByName(
+    locationName: string,
+  ): Promise<LocationEntity> {
     const location = await this.locationRepository.findByName(locationName);
 
     if (!location) {
@@ -239,10 +261,18 @@ export class CarService implements BaseService<RentalEntity> {
     return location;
   }
 
-  private determineLocationType(locationName: string): 'town' | 'street' | 'hotel' {
-    if (locationName.toLowerCase().includes('hotel') || locationName.toLowerCase().includes('resort')) {
+  private determineLocationType(
+    locationName: string,
+  ): 'town' | 'street' | 'hotel' {
+    if (
+      locationName.toLowerCase().includes('hotel') ||
+      locationName.toLowerCase().includes('resort')
+    ) {
       return 'hotel';
-    } else if (locationName.toLowerCase().includes('street') || locationName.toLowerCase().includes('avenue')) {
+    } else if (
+      locationName.toLowerCase().includes('street') ||
+      locationName.toLowerCase().includes('avenue')
+    ) {
       return 'street';
     } else {
       return 'town';

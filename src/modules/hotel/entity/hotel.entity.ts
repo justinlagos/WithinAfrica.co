@@ -1,3 +1,4 @@
+import { BookingStatus } from 'src/libs/common';
 import {
   Column,
   CreateDateColumn,
@@ -5,7 +6,6 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { BookingStatus } from 'src/libs/common';
 @Entity({ name: 'hotels' })
 export class Hotel {
   @PrimaryGeneratedColumn('uuid')
@@ -53,7 +53,7 @@ export class Hotel {
   @Column({ nullable: true })
   image?: string;
 
-  @Column({ nullable: false})
+  @Column({ nullable: false })
   userId: string;
 
   @Column({ type: 'date', nullable: true })

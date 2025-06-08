@@ -1,17 +1,17 @@
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BookingStatus, VisaStatus } from 'src/libs/common';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { PasswordEncoder } from 'src/libs/common/password-encoder/password.encoder';
+import { FlightBookingRepository } from 'src/modules/flight/repository/flight-booking.repository';
+import { HotelRepository } from 'src/modules/hotel/repository/hotels.repository';
 import { VisaRepository } from 'src/modules/visa/repository/visa.repository';
+import { UserToolkitRepository } from '../../toolkits/repository/user-toolkit.repository';
 import { ChangePasswordDto } from '../dto/change-password.dto';
+import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
 import { UpdateUserDto } from '../dto/update-user-dto';
+import { UserToolkitDto } from '../dto/user-toolkit.dto';
 import { User } from '../entity/user.entity';
 import { UserRepository } from '../repository/user.repository';
-import { UpdateNotificationPreferencesDto } from '../dto/update-notifications.dto';
-import { FlightBookingRepository } from 'src/modules/flight/repository/flight-booking.repository';
-import { BookingStatus, VisaStatus } from 'src/libs/common';
-import { HotelRepository } from 'src/modules/hotel/repository/hotels.repository';
-import { UserToolkitRepository } from '../repository/user-toolkit.repository';
-import { ToolkitDto } from '../dto/toolkit.dto';
 
 @Injectable()
 export class UserService {
@@ -292,7 +292,7 @@ export class UserService {
   }
 
   /** Create a toolkit for the logged-in user */
-  async createToolkit(user: User, dto: ToolkitDto): Promise<any> {
+  async createToolkit(user: User, dto: UserToolkitDto): Promise<any> {
     try {
       const ent = this.tkRepo.create({ ...dto, userId: user.id });
       const saved = await this.tkRepo.save(ent);
@@ -343,7 +343,11 @@ export class UserService {
   }
 
   /** Update a toolkit */
-  async updateToolkit(user: User, id: string, dto: ToolkitDto): Promise<any> {
+  async updateToolkit(
+    user: User,
+    id: string,
+    dto: UserToolkitDto,
+  ): Promise<any> {
     try {
       const k = await this.tkRepo.findOne({ where: { userId: user.id, id } });
       if (!k) throw new NotFoundException('Toolkit not found');

@@ -7,9 +7,10 @@ import { AmadeusEndpoints, BookingStatus } from 'src/libs/common/constants/const
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { User } from 'src/modules/auth/entity/user.entity';
 import { AFRICAN_COUNTRY_CODES } from 'src/libs/common/countries/countries';
-import { HotelBookingDataDto } from '../dto/hotel-booking.dto';
+import { HotelBookingDataDto, HotelBookingWrapperDto } from '../dto/hotel-booking.dto';
 import { HotelRepository } from 'src/modules/hotel/repository/hotels.repository'; 
 import { BadRequestException } from '@nestjs/common';
+import { HotelOrderWrapperDto } from '../dto/amadeus-v1-booking.dto';
 
 @Injectable()
 export class AmadeusService {
@@ -35,7 +36,7 @@ export class AmadeusService {
       // this.logger.debug('CLIENT_SECRET:', Config.AMADEUS_CLIENT_SECRET);
 
       const response = await this.amadeusClient.post(
-        '/v1/security/oauth2/token',
+        'https://test.api.amadeus.com/v1/security/oauth2/token',
         params.toString(),
         { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } },
       );
@@ -249,7 +250,7 @@ export class AmadeusService {
     });
     try{
     const response = await this.amadeusClient.get(
-      '/v2/e-reputation/hotel-sentiments', 
+      'https://test.api.amadeus.com/v2/e-reputation/hotel-sentiments', 
       {
       params: { 
         hotelIds: hotelId,
@@ -276,7 +277,7 @@ async getCitiesByKeyword(keyword: string) {
       const token = await this.getAccessToken();
   
       const response = await this.amadeusClient.get(
-        '/v1/reference-data/locations/cities',
+        'https://test.api.amadeus.com/v1/reference-data/locations/cities',
         {
           params: { keyword, max: 10 },
           headers: { Authorization: `Bearer ${token}` },
@@ -299,7 +300,7 @@ async getCitiesByKeyword(keyword: string) {
   async getHotelById(hotelId: string) {
     const token = await this.getAccessToken();
     const response = await this.amadeusClient.get(
-      '/v1/reference-data/locations/hotels/by-hotels',
+      'https://test.api.amadeus.com/v1/reference-data/locations/hotels/by-hotels',
        {
       params: { hotelIds: hotelId },
       headers: { Authorization: `Bearer ${token}` },
@@ -347,7 +348,7 @@ async getCitiesByKeyword(keyword: string) {
       this.logger.debug('[getHotelOffersById] Final Params:', params);
   
       const response = await this.amadeusClient.get(
-        '/v3/shopping/hotel-offers',
+        'https://test.api.amadeus.com/v3/shopping/hotel-offers',
         {
           headers: { Authorization: `Bearer ${token}` },
           params,
@@ -530,97 +531,125 @@ async getCitiesByKeyword(keyword: string) {
 //   }
 // }
   
-async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
-  // 🛑 1. EARLY DB CHECK
-  const existing = await this.hotelRepository.findOne({
-    where: { offerId: dto.offerId },
-  });
-  if (existing) {
-    this.logger.warn(`[Booking Blocked] Offer already booked: ${dto.offerId}`);
-    throw new BadRequestException('This offer has already been booked.');
-  }
 
-  this.logger.debug('Incoming booking DTO:', JSON.stringify(dto, null, 2));
-  const token = await this.getAccessToken();
+async bookHotel(
+    offerId: string,
+    wrapper: HotelBookingWrapperDto,
+    user: User,
+  ) {
+    const dto = wrapper.data;
 
-  // 🏷 2. Reprice
-  const updatedOffer = await this.repriceSingleOffer(dto.offerId);
-
-  const payload = {
-    data: {
-      offerId: updatedOffer?.data?.id,
-      guests: dto.guests.map((g, i) => ({
-        id: g.id ?? i + 1,
-        name: g.name,
-        contact: g.contact,
-      })),
-      payments: dto.payments,
-      rooms: dto.rooms,
-    },
-  };
-
-  this.logger.debug('Booking payload:', JSON.stringify(payload, null, 2));
-
-  try {
-    const response = await this.amadeusClient.post(
-      '/v1/booking/hotel-bookings',
-      payload,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-      },
-    );
-
-    const data = response.data;
-
-    return {
-      amadeusConfirmation: data,
-      localBooking: {
-        offerId: dto.offerId,
-        bookingReference: data?.[0]?.associatedRecords?.[0]?.reference || data?.[0]?.id,
-        userId: user.id,
-        status: BookingStatus.BOOKED,
-        numberOfGuests: dto.guests.length,
-      },
-    };
-  } catch (error) {
-    const amadeusError = error?.response?.data || error.message;
-    this.logger.error('Hotel booking failed', amadeusError);
-
-    // 🔁 3. Don't duplicate, re-check again for safety
-    const existsAgain = await this.hotelRepository.findOne({
-      where: { offerId: dto.offerId },
-    });
-
-    if (existsAgain) {
+    // 1. EARLY DB CHECK
+    if (!dto || !dto.offerId) {
+      throw new BadRequestException('Missing or invalid booking data: offerId is required.');
+    }
+    const existing = await this.hotelRepository.findOne({ where: { offerId: dto.offerId } });
+    if (existing) {
+      this.logger.warn(`[Booking Blocked] Offer already booked: ${dto.offerId}`);
       throw new BadRequestException('This offer has already been booked.');
     }
 
-    // 4. Simulate booking
-    const fakeBookingRef = `DEMO-${Date.now()}`;
-    const invoice = this.generateInvoice(
-      {
-        id: Number(user.id),
-        email: user.email,
-        firstName: (user as any).firstName,
-        lastName: (user as any).lastName,
-      },
-      fakeBookingRef,
-      dto.offerId,
-      dto.hotelId,
-    );
+    this.logger.debug('Incoming booking DTO:', JSON.stringify(dto, null, 2));
 
-    const saved = await this.hotelRepository.save(
-      this.hotelRepository.create({
+    // 2. REPRICE
+    const updatedOffer = await this.repriceSingleOffer(dto.offerId);
+
+    // 3. BUILD V2 PAYLOAD
+    const payload: { data: HotelOrderWrapperDto } = {
+      data: {
+        type: 'hotel-order',
+        guests: dto.guests.map(g => ({
+          tid: g.id,
+          title: g.name.title,
+          firstName: g.name.firstName,
+          lastName: g.name.lastName,
+          phone: g.contact.phone,
+          email: g.contact.email,
+        })),
+        travelAgent: {
+          contact: { email: dto.guests[0]?.contact.email ?? user.email },
+        },
+        roomAssociations: dto.rooms.map(r => ({
+          guestReferences: r.guestIds.map(id => ({ guestReference: String(id) })),
+          hotelOfferId: dto.offerId,
+        })),
+        payment: {
+          method: 'CREDIT_CARD',
+          paymentCard: {
+            paymentCardInfo: {
+              vendorCode: dto.payments[0].card.vendorCode,
+              cardNumber: dto.payments[0].card.cardNumber,
+              expiryDate: dto.payments[0].card.expiryDate,
+              holderName: `${dto.guests[0].name.firstName} ${dto.guests[0].name.lastName}`,
+            },
+          },
+        },
+      },
+    };
+
+    this.logger.debug('Booking payload v2:', JSON.stringify(payload, null, 2));
+
+    try {
+      const token = await this.getAccessToken();
+      const response = await this.amadeusClient.post(
+        'https://test.api.amadeus.com/v2/booking/hotel-orders',
+        payload,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+
+      // 4. SUCCESS → save locally
+      const data = response.data;
+      const local = this.hotelRepository.create({
+        hotelId: dto.hotelId,
+  offerId: dto.offerId,
+  name: updatedOffer?.data?.hotel?.name ?? 'Unknown Hotel',
+  city: updatedOffer?.data?.hotel?.cityCode ?? 'UNK',
+  country: updatedOffer?.data?.hotel?.address?.countryCode ?? 'XX',
+  latitude: updatedOffer?.data?.hotel?.latitude ?? 0,
+  longitude: updatedOffer?.data?.hotel?.longitude ?? 0,
+  bookingReference: data.data?.id ?? dto.offerId,
+  userId: user.id,
+  status: BookingStatus.BOOKED,
+  numberOfGuests: dto.guests.length,
+  checkInDate: dto.checkInDate,
+  checkOutDate: dto.checkOutDate,
+  price: updatedOffer?.data?.offer?.price?.total ?? 0,
+  currency: updatedOffer?.data?.offer?.price?.currency ?? 'USD',
+      });
+      const saved = await this.hotelRepository.save(local);
+
+      return { amadeusConfirmation: data, localBooking: saved };
+    } catch (error) {
+      // 5. ERROR → fallback / simulate
+      const amadeusError = error?.response?.data || error.message;
+      this.logger.error('Hotel booking failed', amadeusError);
+
+      const existsAgain = await this.hotelRepository.findOne({ where: { offerId: dto.offerId } });
+      if (existsAgain) {
+        throw new BadRequestException('This offer has already been booked.');
+      }
+
+      const fakeBookingRef = `DEMO-${Date.now()}`;
+      const invoice = this.generateInvoice(
+        { id: Number(user.id), email: user.email, firstName: (user as any).firstName, lastName: (user as any).lastName },
+        fakeBookingRef,
+        dto.offerId,
+        dto.hotelId,
+      );
+
+      const fallback = this.hotelRepository.create({
         hotelId: dto.hotelId || 'UNKNOWN',
         offerId: dto.offerId,
-        name: updatedOffer?.data?.hotel?.name || 'Demo Hotel',
-        city: updatedOffer?.data?.hotel?.cityCode || 'Demo City',
-        country: updatedOffer?.data?.hotel?.address?.countryCode || 'XX',
-        latitude: updatedOffer?.data?.hotel?.latitude || 0,
-        longitude: updatedOffer?.data?.hotel?.longitude || 0,
+        name: updatedOffer?.data?.hotel?.name ?? 'Demo Hotel',
+        city: updatedOffer?.data?.hotel?.cityCode ?? 'Demo City',
+        country: updatedOffer?.data?.hotel?.address?.countryCode ?? 'XX',
+        latitude: updatedOffer?.data?.hotel?.latitude ?? 0,
+        longitude: updatedOffer?.data?.hotel?.longitude ?? 0,
         price: 0,
         currency: 'USD',
         bookingReference: fakeBookingRef,
@@ -629,19 +658,16 @@ async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
         numberOfGuests: dto.guests.length,
         checkInDate: dto.checkInDate,
         checkOutDate: dto.checkOutDate,
-      }),
-    );
+      });
+      const saved = await this.hotelRepository.save(fallback);
 
-    return {
-      amadeusConfirmation: {
-        message: 'Simulated booking success (Amadeus error masked)',
-        error: amadeusError,
-      },
-      localBooking: saved,
-      invoice,
-    };
+      return {
+        amadeusConfirmation: { message: 'Simulated booking success', error: amadeusError },
+        localBooking: saved,
+        invoice,
+      };
+    }
   }
-}
 
   async getHotelsByCityCode(cityCode: string): Promise<any[]> {
     const token = await this.getAccessToken();
@@ -664,7 +690,7 @@ async bookHotel(offerId: string, dto: HotelBookingDataDto, user: User) {
   const token = await this.getAccessToken();
 
   try {
-    const response = await this.amadeusClient.get(`/v3/shopping/hotel-offers/${offerId}`, {
+    const response = await this.amadeusClient.get(`https://test.api.amadeus.com/v3/shopping/hotel-offers/${offerId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     this.logger.debug(`[repriceSingleOffer] Offer ${offerId} repriced.`);
@@ -680,7 +706,7 @@ async bulkRepriceOffers(offerIds: string[]): Promise<any[]> {
 
   try {
     const response = await this.amadeusClient.post(
-      '/v3/shopping/hotel-offers/pricing',
+      'https://test.api.amadeus.com/v3/shopping/hotel-offers/pricing',
       {
         data: offerIds.map((id) => ({ id })),
       },

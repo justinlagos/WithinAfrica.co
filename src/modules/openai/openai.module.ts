@@ -1,11 +1,10 @@
-// src/modules/openai/openai.module.ts
 import { Module } from '@nestjs/common';
-import { OpenAiService } from './service/openai.service';
-import { OpenAiController } from './controller/openai.controller';
-import { LocalTipsService } from '../local-tips/service/local-tips.service';
 import axios from 'axios';
 import { Config } from 'src/config';
 import { LocalTipsRepository } from '../local-tips/repository/local-tips.repository';
+import { LocalTipsService } from '../local-tips/service/local-tips.service';
+import { OpenAiController } from './controller/openai.controller';
+import { OpenAiService } from './service/openai.service';
 
 @Module({
   imports: [],
