@@ -49,50 +49,31 @@ export class ExtraToolkitService {
       const resolvedFrom = countryToCurrencyMap[safeFrom] || safeFrom;
       const resolvedTo = countryToCurrencyMap[safeTo] || safeTo;
 
-      // const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
+      const apiKey = this.configService.get<string>('EXCHANGEHOST_API_KEY');
 
-      // const url = `https://api.apilayer.com/exchangerates_data/convert?from=${resolvedFrom}&to=${resolvedTo}&amount=${safeAmount}`;
+      const url = `https://api.apilayer.com/exchangerates_data/convert?from=${resolvedFrom}&to=${resolvedTo}&amount=${safeAmount}`;
 
-      // this.logger.log(
-      //   `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`,
-      // );
+      this.logger.log(
+        `Converting ${safeAmount} from ${resolvedFrom} to ${resolvedTo} via Premium ExchangeRate API`,
+      );
 
-      // const { data } = await axios.get(url, {
-      //   headers: {
-      //     apikey: apiKey,
-      //   },
-      // });
+      const { data } = await axios.get(url, {
+        headers: {
+          apikey: apiKey,
+        },
+      });
 
-      // if (!data?.result) {
-      //   throw new Error('Exchange rate API returned no result');
-      // }
-
-      // return {
-      //   from: resolvedFrom,
-      //   to: resolvedTo,
-      //   originalAmount: safeAmount,
-      //   convertedAmount: data.result,
-      //   rate: data.info?.rate,
-      //   date: data.date,
-      //   provider: 'ExchangeRate.host (premium)',
-      // };
-
-      console.log(from, ':from', to, ':to');
-
-      const rate = parseFloat((Math.random() * (1000 - 100) + 100).toFixed(2));
-
-      const date = new Date();
-      const convertedAmount = rate * safeAmount;
-
-      await new Promise((resolve) => setTimeout(resolve, 3000));
+      if (!data?.result) {
+        throw new Error('Exchange rate API returned no result');
+      }
 
       return {
         from: resolvedFrom,
         to: resolvedTo,
         originalAmount: safeAmount,
-        convertedAmount,
-        rate,
-        date,
+        convertedAmount: data.result,
+        rate: data.info?.rate,
+        date: data.date,
         provider: 'ExchangeRate.host (premium)',
       };
     } catch (error) {
