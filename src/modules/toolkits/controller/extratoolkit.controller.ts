@@ -153,7 +153,7 @@ async getPlannerSummary(
       destinationCountryCode: destination.code,
       people: 1,
     }),
-    this.extraToolkitService.getEmbassyDetails(passportCode, destination.code),
+    this.extraToolkitService.getEmbassyDetails(destination.code, passportCode),
   ]);
 
   const response = {
