@@ -155,7 +155,7 @@ export class AmadeusService {
         .filter((id: string) => typeof id === 'string' && id.trim().length > 0);
 
       if (!paginatedHotelIds.length) {
-        this.logger.warn('❌ No valid hotel IDs found after filtering.');
+        this.logger.warn('No valid hotel IDs found after filtering.');
         return { hotels: [], total, message: `No valid hotels found in ${destination}` };
       }
 

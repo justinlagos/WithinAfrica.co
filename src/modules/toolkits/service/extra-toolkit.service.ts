@@ -11,12 +11,16 @@ import {
   travelMetaMap,
   handleErrorCatch,
 } from 'src/libs/common/helpers/util';
-
+import { EntityManager } from 'typeorm';
+import { InjectEntityManager } from '@nestjs/typeorm';
+import { EmbassyInfo } from '../entity/embassy-info.entity';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService,
+  @InjectEntityManager() private readonly entityManager: EntityManager,
+  ) {}
 
   async getTimezone(city: string, country?: string) {
     try {
@@ -259,49 +263,171 @@ export class ExtraToolkitService {
       handleErrorCatch(error);
     }
   }
-  async getTravelMeta(input: string) {
+  // TODO REMOVE THE TRAVELMETADATA RETURNING EMBASSY AND USE GPT AS THE PROMPT
+  async getTravelMeta(destinationInput: string, passportInput?: string) {
     try {
-      const code = input.trim().toUpperCase();
-      const name = input.trim().toLowerCase();
-
-      const country = africanCountries.find(
-        (c) =>
-          c.code === code ||
-          c.alpha2 === code ||
-          c.alpha3 === code ||
-          c.name.toLowerCase() === name,
-      );
-
-      if (!country) {
-        throw new Error(`No travel meta found for '${input}'`);
-      }
-
-      const uiMeta = travelMetaMap[country.alpha2] || {
-        name: country.name,
-        bestTime: 'Year-round',
-        climate: 'Varies by region',
-        drySeason: 'N/A',
-        rainySeason: 'N/A',
-        costOfLiving: {
-          level: 'Moderate',
-          hotel: null,
-          meal: null,
-          transport: null,
-          activities: null,
-        },
+      const resolveCountry = (input: string) => {
+        const code = input.trim().toUpperCase();
+        const name = input.trim().toLowerCase();
+        return africanCountries.find(
+          (c) =>
+            c.code === code ||
+            c.alpha2 === code ||
+            c.alpha3 === code ||
+            c.name.toLowerCase() === name,
+        );
       };
-
-      return {
+  
+      const destination = resolveCountry(destinationInput);
+      if (!destination) throw new Error(`No travel meta found for '${destinationInput}'`);
+  
+      const passport = passportInput ? resolveCountry(passportInput) : null;
+  
+      const enrich = (country: any) => ({
         ...country,
         capital: country.capital,
         currencyCode: country.currency,
         currencySymbol: country.currencySymbol || country.currency,
         topCities: [country.capital],
-        travelMeta: uiMeta, // ✅ inject enriched data for UI
+        travelMeta: travelMetaMap[country.alpha2] || {
+          name: country.name,
+          bestTime: 'Year-round',
+          climate: 'Varies by region',
+          drySeason: 'N/A',
+          rainySeason: 'N/A',
+          costOfLiving: {
+            level: 'Moderate',
+            hotel: null,
+            meal: null,
+            transport: null,
+            activities: null,
+          },
+        },
+      });
+  
+      return {
+        destination: enrich(destination),
+        passport: passport ? { code: passport.code, name: passport.name } : null,
       };
     } catch (error) {
       this.logger.error('Travel meta lookup failed', error);
       handleErrorCatch(error);
     }
   }
+  async getEmbassyDetails(passport: string, destination: string) {
+    const passportCode = resolveCountryCode(passport);
+    const destinationCode = resolveCountryCode(destination);
+  
+    this.logger.debug(`Input => passport: ${passport}, destination: ${destination}`);
+    this.logger.debug(`Resolved => passportCode: ${passportCode}, destinationCode: ${destinationCode}`);
+  
+    try {
+      if (!passportCode || !destinationCode) {
+        throw new BadRequestException('Invalid passport or destination country');
+      }
+  
+      // Step 1: Check DB cache
+      const existing = await this.entityManager.findOne(EmbassyInfo, {
+        where: {
+          passportCountry: passportCode,
+          destinationCountry: destinationCode,
+        },
+      });
+      if (existing) return existing;
+  
+      // Step 2: Ask GPT if embassy exists
+      const existencePrompt = `Is there a ${destinationCode} embassy located in ${passportCode}? Reply ONLY with JSON like: { "answer": "yes" } or { "answer": "no" }`;
+      const existenceResponse = await axios.post(
+        'https://api.openai.com/v1/chat/completions',
+        {
+          model: 'gpt-4-turbo',
+          messages: [{ role: 'user', content: existencePrompt }],
+          temperature: 0.1,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${this.configService.get<string>('OPENAI_API_KEY')}`,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+  
+      const existenceRaw = existenceResponse.data.choices?.[0]?.message?.content || '{}';
+      const existenceParsed = JSON.parse(existenceRaw.replace(/```json|```/gi, '').trim());
+  
+      this.logger.debug(`GPT embassy existence check response: ${JSON.stringify(existenceParsed)}`);
+  
+      if (existenceParsed.answer?.toLowerCase() !== 'yes') {
+        // ❗ Cache negative response
+        const placeholder = this.entityManager.create(EmbassyInfo, {
+          passportCountry: passportCode,
+          destinationCountry: destinationCode,
+          embassy: null,
+        });
+        return await this.entityManager.save(placeholder);
+      }
+  
+      // Step 3: Ask for details
+      const detailsPrompt = `
+  You are an embassy assistant. Provide information about the embassy of ${destinationCode} located in ${passportCode}.
+  
+  Return ONLY a valid JSON object:
+  {
+    "embassy": "Embassy of ${destinationCode} in ${passportCode}",
+    "location": "official physical address",
+    "phone": {
+      "main": "official main line",
+      "emergency": "emergency contact or null"
+    },
+    "email": "official email address",
+    "businessHours": "e.g. Monday to Friday, 9:00 AM – 5:00 PM"
+  }
+  Do NOT include any commentary, placeholders, or fake data.
+  `;
+  
+      const detailsResponse = await axios.post(
+        'https://api.openai.com/v1/chat/completions',
+        {
+          model: 'gpt-4-turbo',
+          messages: [{ role: 'user', content: detailsPrompt }],
+          temperature: 0.1,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${this.configService.get<string>('OPENAI_API_KEY')}`,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+  
+      const content = detailsResponse.data.choices?.[0]?.message?.content;
+      this.logger.debug(`GPT detailed embassy response: ${content}`);
+  
+      // Clean backticks
+      const cleanJson = content.replace(/```json|```/gi, '').trim();
+      const parsed = JSON.parse(cleanJson);
+  
+      const newEntry = this.entityManager.create(EmbassyInfo, {
+        passportCountry: passportCode,
+        destinationCountry: destinationCode,
+        embassy: parsed.embassy,
+        location: parsed.location,
+        phone: parsed.phone,
+        email: parsed.email,
+        businessHours: parsed.businessHours,
+      });
+  
+      return await this.entityManager.save(newEntry);
+    } catch (error) {
+      this.logger.error('Embassy info fetch/save failed', error?.message || error);
+  
+      return {
+        passportCountry: passportCode,
+        destinationCountry: destinationCode,
+        embassy: null,
+        error: 'No embassy found',
+      };
+    }
+  }
+  
 }

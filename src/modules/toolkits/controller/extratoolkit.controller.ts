@@ -6,7 +6,7 @@ import {
   resolveCountryCode,
   countryToCurrencyMap,
 } from 'src/libs/common/helpers/util'; // adjust path as needed
-
+import { africanCountries } from 'src/libs/common/countries/african-countries';
 @Controller({
   path: 'toolkit',
   version: '1',
@@ -87,99 +87,127 @@ export class ExtraToolkitController {
     return BaseResponse.successResponse(result, 'Travel meta data fetched');
   }
 
+  @Get('planner/embassy')
+  async getEmbassyInfo(
+  @Query('passport') passport: string,
+  @Query('destination') destination: string,
+) {
+  if (!passport || !destination) {
+    throw new NotFoundException('Both passport and destination are required');
+  }
+
+  const embassyInfo = await this.extraToolkitService.getEmbassyDetails(passport, destination);
+  return BaseResponse.successResponse(embassyInfo, 'Embassy information retrieved');
+}
+
+
+  // TODO REMOVE THE TRAVEL METADATA RETURNING EMBASSY AND USE GPT AS THE PROMPT
   @Get('planner/summary')
-  async getPlannerSummary(
-    @Query('country') country: string,
-    @Query('passport') passport?: string,
-  ) {
-    const travelMeta = await this.extraToolkitService.getTravelMeta(country);
-    if (!travelMeta) {
-      throw new NotFoundException(`No travel meta found for '${country}'`);
-    }
+async getPlannerSummary(
+  @Query('country') country: string,
+  @Query('passport') passport?: string,
+) {
+  const meta = await this.extraToolkitService.getTravelMeta(country, passport);
+  if (!meta?.destination) {
+    throw new NotFoundException(`No travel meta found for '${country}'`);
+  }
 
-    // ✅ Use capital city only
-    const city1 = travelMeta.capital;
-    const city2 = travelMeta.states?.[1] || null;
+  const { destination, passport: passportMeta } = meta;
+  const passportCode = passportMeta?.code || '';
+  const passportName = passportMeta?.name?.toLowerCase() || '';
 
-    // Execute all services with individual error handling
-    const [
-      budgetEstimate,
-      weather,
-      timezone,
-      convertedCurrency,
-      convertedBudgetPerDay,
-    ] = await Promise.allSettled([
-      this.extraToolkitService.getBudgetEstimate({
-        country: travelMeta.code || country,
-        days: 5,
-        people: 1,
-        style: TravelStyle.MID,
-      }),
-      this.extraToolkitService.getWeatherForCities(city1, city2, country),
-      this.extraToolkitService.getTimezone(city1, country),
-      this.extraToolkitService.convertCurrency(
-        countryToCurrencyMap[resolveCountryCode(passport || 'USD')] || 'USD',
-        travelMeta.currencyCode,
-        100,
-      ),
-      this.extraToolkitService.getConvertedBudgetPerDay({
-        passportCountryCode: passport || travelMeta.code || 'USD',
-        destinationCountryCode: travelMeta.code || country,
-        people: 1,
-      }),
-    ]);
+  const travelMeta = {
+    ...destination,
+    passport: {
+      code: passportCode,
+      name: passportMeta?.name || passportCode,
+    },
+  };
 
-    // Extract successful results or set to null if failed
-    const response = {
-      travelMeta,
+  const city1 = destination.capital;
+  const city2 = destination.states?.[1]?.name || null;
+
+  const [
+    budgetEstimate,
+    weather,
+    timezone,
+    convertedCurrency,
+    convertedBudgetPerDay,
+    embassyInfo
+  ] = await Promise.allSettled([
+    this.extraToolkitService.getBudgetEstimate({
+      country: destination.code || country,
+      days: 5,
+      people: 1,
+      style: TravelStyle.MID,
+    }),
+    this.extraToolkitService.getWeatherForCities(city1, city2, country),
+    this.extraToolkitService.getTimezone(city1, country),
+    this.extraToolkitService.convertCurrency(
+      countryToCurrencyMap[passportCode] || 'USD',
+      destination.currencyCode,
+      100,
+    ),
+    this.extraToolkitService.getConvertedBudgetPerDay({
+      passportCountryCode: passportCode,
+      destinationCountryCode: destination.code,
+      people: 1,
+    }),
+    this.extraToolkitService.getEmbassyDetails(destination.code, passportCode),
+  ]);
+
+  const response = {
+    budgetEstimate:
+      budgetEstimate.status === 'fulfilled' ? budgetEstimate.value : null,
+    weather: weather.status === 'fulfilled' ? weather.value : null,
+    timezone: timezone.status === 'fulfilled' ? timezone.value : null,
+    convertedCurrency:
+      convertedCurrency.status === 'fulfilled' ? convertedCurrency.value : null,
+    convertedBudgetPerDay:
+      convertedBudgetPerDay.status === 'fulfilled'
+        ? convertedBudgetPerDay.value
+        : null,
+    embassyInfo:
+      embassyInfo.status === 'fulfilled' ? embassyInfo.value : null,
+    errors: {
       budgetEstimate:
-        budgetEstimate.status === 'fulfilled' ? budgetEstimate.value : null,
-      weather: weather.status === 'fulfilled' ? weather.value : null,
-      timezone: timezone.status === 'fulfilled' ? timezone.value : null,
+        budgetEstimate.status === 'rejected'
+          ? budgetEstimate.reason?.message || 'Service unavailable'
+          : null,
+      weather:
+        weather.status === 'rejected'
+          ? weather.reason?.message || 'Service unavailable'
+          : null,
+      timezone:
+        timezone.status === 'rejected'
+          ? timezone.reason?.message || 'Service unavailable'
+          : null,
       convertedCurrency:
-        convertedCurrency.status === 'fulfilled'
-          ? convertedCurrency.value
+        convertedCurrency.status === 'rejected'
+          ? convertedCurrency.reason?.message || 'Service unavailable'
           : null,
       convertedBudgetPerDay:
-        convertedBudgetPerDay.status === 'fulfilled'
-          ? convertedBudgetPerDay.value
+        convertedBudgetPerDay.status === 'rejected'
+          ? convertedBudgetPerDay.reason?.message || 'Service unavailable'
           : null,
-      errors: {
-        budgetEstimate:
-          budgetEstimate.status === 'rejected'
-            ? budgetEstimate.reason?.message || 'Service unavailable'
-            : null,
-        weather:
-          weather.status === 'rejected'
-            ? weather.reason?.message || 'Service unavailable'
-            : null,
-        timezone:
-          timezone.status === 'rejected'
-            ? timezone.reason?.message || 'Service unavailable'
-            : null,
-        convertedCurrency:
-          convertedCurrency.status === 'rejected'
-            ? convertedCurrency.reason?.message || 'Service unavailable'
-            : null,
-        convertedBudgetPerDay:
-          convertedBudgetPerDay.status === 'rejected'
-            ? convertedBudgetPerDay.reason?.message || 'Service unavailable'
-            : null,
-      },
-    };
+      embassyInfo:
+        embassyInfo.status === 'rejected'
+          ? embassyInfo.reason?.message || 'Embassy info unavailable'
+          : null,
+    },
+  };
 
-    // Filter out null errors for cleaner response
-    const filteredErrors = Object.fromEntries(
-      Object.entries(response.errors).filter(([, value]) => value !== null),
-    );
+  const filteredErrors = Object.fromEntries(
+    Object.entries(response.errors).filter(([, value]) => value !== null),
+  );
 
-    return BaseResponse.successResponse(
-      {
-        ...response,
-        errors:
-          Object.keys(filteredErrors).length > 0 ? filteredErrors : undefined,
-      },
-      'Planner summary fetched successfully',
-    );
-  }
+  return BaseResponse.successResponse(
+    {
+      ...response,
+      errors: Object.keys(filteredErrors).length > 0 ? filteredErrors : undefined,
+    },
+    'Planner summary fetched successfully',
+  );
+}
+
 }
