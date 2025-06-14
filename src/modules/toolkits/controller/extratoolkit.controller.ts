@@ -103,7 +103,7 @@ export class ExtraToolkitController {
 
   // TODO REMOVE THE TRAVEL METADATA RETURNING EMBASSY AND USE GPT AS THE PROMPT
   @Get('planner/summary')
-async getPlannerSummary(
+  async getPlannerSummary(
   @Query('country') country: string,
   @Query('passport') passport?: string,
 ) {

@@ -358,7 +358,7 @@ export class ExtraToolkitService {
       this.logger.debug(`GPT embassy existence check response: ${JSON.stringify(existenceParsed)}`);
   
       if (existenceParsed.answer?.toLowerCase() !== 'yes') {
-        // ❗ Cache negative response
+        // Cache negative response
         const placeholder = this.entityManager.create(EmbassyInfo, {
           passportCountry: passportCode,
           destinationCountry: destinationCode,
