@@ -24,49 +24,84 @@ export class LocalTipsController {
   constructor(private readonly localTipsService: LocalTipsService) {}
 
   @Get(':countryCode/safety')
-  async getSafety(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse(
-      tips.safety,
-      'Safety advisory retrieved successfully.',
-    );
-  }
+async getSafety(@Param('countryCode') countryCode: string) {
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const field = await this.localTipsService.regenerateFieldIfInvalid(
+    tips.countryCode,
+    'safety',
+    tips.safety,
+    country?.name || tips.countryCode,
+  );
+  return BaseResponse.successResponse(
+    field,
+    'Safety advisory retrieved successfully.',
+  );
+}
+@Get(':countryCode/customs')
+async getCustoms(@Param('countryCode') countryCode: string) {
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const field = await this.localTipsService.regenerateFieldIfInvalid(
+    tips.countryCode,
+    'customs',
+    tips.customs,
+    country?.name || tips.countryCode,
+  );
+  return BaseResponse.successResponse(
+    field,
+    'Customs information retrieved successfully.',
+  );
+}
 
-  @Get(':countryCode/customs')
-  async getCustoms(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse(
-      tips.customs,
-      'Customs information retrieved successfully.',
-    );
-  }
+@Get(':countryCode/comms')
+async getComms(@Param('countryCode') countryCode: string) {
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const field = await this.localTipsService.regenerateFieldIfInvalid(
+    tips.countryCode,
+    'communication',
+    tips.communication,
+    country?.name || tips.countryCode,
+  );
+  return BaseResponse.successResponse(
+    field,
+    'Communication details retrieved successfully.',
+  );
+}
 
-  @Get(':countryCode/comms')
-  async getComms(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse(
-      tips.communication,
-      'Communication details retrieved successfully.',
-    );
-  }
+@Get(':countryCode/food')
+async getFood(@Param('countryCode') countryCode: string) {
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const field = await this.localTipsService.regenerateFieldIfInvalid(
+    tips.countryCode,
+    'foodNotes',
+    tips.foodNotes,
+    country?.name || tips.countryCode,
+  );
+  return BaseResponse.successResponse(
+    field,
+    'Food tips retrieved successfully.',
+  );
+}
 
-  @Get(':countryCode/food')
-  async getFood(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse(
-      tips.foodNotes,
-      'Food tips retrieved successfully.',
-    );
-  }
+@Get(':countryCode/transport')
+async getTransport(@Param('countryCode') countryCode: string) {
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const field = await this.localTipsService.regenerateFieldIfInvalid(
+    tips.countryCode,
+    'transport',
+    tips.transport,
+    country?.name || tips.countryCode,
+  );
+  return BaseResponse.successResponse(
+    field,
+    'Transport tips retrieved successfully.',
+  );
+}
 
-  @Get(':countryCode/transport')
-  async getTransport(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    return BaseResponse.successResponse(
-      tips.transport,
-      'Transport tips retrieved successfully.',
-    );
-  }
 
   @Get(':countryCode/overview')
   @UseGuards(AuthGuard, RolesGuard)
@@ -84,24 +119,58 @@ export class LocalTipsController {
       'Full local travel guide fetched',
     );
   }
-
   @Get(':countryCode/overview/structured')
   async getStructuredOverview(@Param('countryCode') countryCode: string) {
-    const tips = await this.localTipsService.getByCountryCode(countryCode);
-    const country = countries.find((c) => c.code === tips.countryCode);
+  const tips = await this.localTipsService.getByCountryCode(countryCode);
+  const country = countries.find((c) => c.code === tips.countryCode);
+  const countryName = country?.name || tips.countryCode;
 
-    return BaseResponse.successResponse(
-      {
-        countryCode: tips.countryCode,
-        countryName: country?.name || tips.countryCode,
-        flag: country?.emoji || '🌍',
-        safety: tips.safety,
-        foodNotes: tips.foodNotes,
-        transport: tips.transport,
-        communication: tips.communication,
-        customs: tips.customs,
-      },
-      'Structured travel guide retrieved successfully.',
-    );
-  }
+  const [safety, foodNotes, transport, communication, customs] = await Promise.all([
+    this.localTipsService.regenerateFieldIfInvalid(
+      tips.countryCode,
+      'safety',
+      tips.safety,
+      countryName,
+    ),
+    this.localTipsService.regenerateFieldIfInvalid(
+      tips.countryCode,
+      'foodNotes',
+      tips.foodNotes,
+      countryName,
+    ),
+    this.localTipsService.regenerateFieldIfInvalid(
+      tips.countryCode,
+      'transport',
+      tips.transport,
+      countryName,
+    ),
+    this.localTipsService.regenerateFieldIfInvalid(
+      tips.countryCode,
+      'communication',
+      tips.communication,
+      countryName,
+    ),
+    this.localTipsService.regenerateFieldIfInvalid(
+      tips.countryCode,
+      'customs',
+      tips.customs,
+      countryName,
+    ),
+  ]);
+
+  return BaseResponse.successResponse(
+    {
+      countryCode: tips.countryCode,
+      countryName,
+      flag: country?.emoji || '🌍',
+      safety,
+      foodNotes,
+      transport,
+      communication,
+      customs,
+    },
+    'Structured travel guide retrieved successfully.',
+  );
+}
+
 }
