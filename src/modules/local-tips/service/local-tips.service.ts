@@ -30,7 +30,6 @@ export class LocalTipsService {
     this.refreshDays =
       this.configService.get<number>('localTips.refreshDays') || 60;
   }
-
   async getByCountryCode(
     input: string,
     forceRefresh = false,
@@ -38,11 +37,11 @@ export class LocalTipsService {
     const normalized = input.trim().toLowerCase();
     const code = countryNameToCodeMap[normalized] || input.toUpperCase();
     const fullName = countries.find((c) => c.code === code)?.name || input;
-
+  
     this.logger.log(
       `[getByCountryCode] → Started for input: "${input}", resolved code: ${code}`,
     );
-
+  
     try {
       const fields: GPTField[] = [
         'safety',
@@ -51,61 +50,71 @@ export class LocalTipsService {
         'communication',
         'customs',
       ];
-
+  
       const found = await this.repository.findByCountryCode(code);
-
+  
       if (found) {
         let updated = false;
-
-        // Fill missing fields
+  
+        // Fill missing or invalid fields
         for (const field of fields) {
-          if (!found[field]) {
+          const value = found[field];
+          const needsRegeneration =
+            !value ||
+            Object.values(value).some(
+              (val) =>
+                !val ||
+                val.trim().toLowerCase().includes('no information') ||
+                val.trim().toLowerCase().includes('unavailable'),
+            );
+  
+          if (needsRegeneration) {
             this.logger.warn(
-              `[getByCountryCode] → Missing ${field} for ${code}, generating...`,
+              `[getByCountryCode] → Incomplete or invalid ${field} for ${code}, regenerating...`,
             );
             found[field] = await this.getFieldFromGPT(fullName, field);
             updated = true;
           }
         }
-
-        // Refresh all fields if stale or forced
+  
+        // Refresh all if stale or forced
         const isStale =
           dayjs().diff(dayjs(found.updatedAt), 'day') >= this.refreshDays;
-
+  
         if (forceRefresh || isStale) {
           this.logger.warn(
             `[getByCountryCode] → Record is stale or force-refresh active for ${code}`,
           );
-
+  
           for (const field of fields) {
             found[field] = await this.getFieldFromGPT(fullName, field);
           }
-
+  
           found.updatedAt = new Date();
           return await this.repository.save(found);
         }
-
+  
         if (updated) {
           found.updatedAt = new Date();
           return await this.repository.save(found);
         }
-
+  
         this.logger.log(
           `[getByCountryCode] → Returning complete cached record for ${code}`,
         );
         return found;
       }
-
+  
       // No existing record – generate all fields
       this.logger.warn(
         `[getByCountryCode] → No existing record for ${code}, generating via GPT`,
       );
-
+  
       const data: Partial<LocalTips> = { countryCode: code };
       for (const field of fields) {
         data[field] = await this.getFieldFromGPT(fullName, field);
       }
-
+  
       const created = this.repository.create(data as LocalTips);
       const saved = await this.repository.save(created);
       this.logger.log(
@@ -119,6 +128,7 @@ export class LocalTipsService {
       handleErrorCatch(error);
     }
   }
+  
 
   async getFieldFromGPT(
     countryFullName: string,
@@ -184,4 +194,32 @@ export class LocalTipsService {
       };
     }
   }
+  async regenerateFieldIfInvalid(
+    code: string,
+    field: GPTField,
+    current: Record<string, string>,
+    fullName: string,
+  ): Promise<Record<string, string>> {
+    const needsRegeneration =
+      !current ||
+      Object.values(current).some(
+        (val) =>
+          !val ||
+          val.trim().toLowerCase().includes('no information') ||
+          val.trim().toLowerCase().includes('unavailable'),
+      );
+  
+    if (needsRegeneration) {
+      this.logger.warn(`[regenerateFieldIfInvalid] → Regenerating ${field} for ${code}`);
+      const newValue = await this.getFieldFromGPT(fullName, field);
+      const record = await this.repository.findByCountryCode(code);
+      record[field] = newValue;
+      record.updatedAt = new Date();
+      await this.repository.save(record);
+      return newValue;
+    }
+  
+    return current;
+  }
+  
 }
