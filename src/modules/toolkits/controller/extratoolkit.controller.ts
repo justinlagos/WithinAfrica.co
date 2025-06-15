@@ -108,9 +108,9 @@ export class ExtraToolkitController {
   @Query('passport') passport?: string,
 ) {
   const meta = await this.extraToolkitService.getTravelMeta(country, passport);
-  if (!meta?.destination) {
-    throw new NotFoundException(`No travel meta found for '${country}'`);
-  }
+  // if (!meta?.destination) {
+    // throw new NotFoundException(`No travel meta found for '${country}'`);
+  // }
 
   const { destination, passport: passportMeta } = meta;
   const passportCode = passportMeta?.code || '';
