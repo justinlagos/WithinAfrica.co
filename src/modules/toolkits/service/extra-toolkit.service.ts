@@ -279,7 +279,7 @@ export class ExtraToolkitService {
       };
   
       const destination = resolveCountry(destinationInput);
-      if (!destination) throw new Error(`No travel meta found for '${destinationInput}'`);
+      // if (!destination) throw new Error(`No travel meta found for '${destinationInput}'`);
   
       const passport = passportInput ? resolveCountry(passportInput) : null;
   
