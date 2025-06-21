@@ -14,10 +14,17 @@ import {
 import { EntityManager } from 'typeorm';
 import { InjectEntityManager } from '@nestjs/typeorm';
 import { EmbassyInfo } from '../entity/embassy-info.entity';
+import { countries } from 'src/libs/common/countries/countries';
 @Injectable()
 export class ExtraToolkitService {
   private readonly logger = new Logger(ExtraToolkitService.name);
-
+  private getCountryNameFromCode(alpha2Code: string): string {
+    const match = countries.find(
+      (c) => c.alpha2.toUpperCase() === alpha2Code.toUpperCase(),
+    );
+    return match?.name || alpha2Code;
+  }
+  
   constructor(private readonly configService: ConfigService,
   @InjectEntityManager() private readonly entityManager: EntityManager,
   ) {}
@@ -318,6 +325,9 @@ export class ExtraToolkitService {
     const passportCode = resolveCountryCode(passport);
     const destinationCode = resolveCountryCode(destination);
   
+    const passportName = this.getCountryNameFromCode(passportCode);
+    const destinationName = this.getCountryNameFromCode(destinationCode);
+  
     this.logger.debug(`Input => passport: ${passport}, destination: ${destination}`);
     this.logger.debug(`Resolved => passportCode: ${passportCode}, destinationCode: ${destinationCode}`);
   
@@ -336,13 +346,21 @@ export class ExtraToolkitService {
       if (existing) return existing;
   
       // Step 2: Ask GPT if embassy exists
-      const existencePrompt = `Is there a ${destinationCode} embassy located in ${passportCode}? Reply ONLY with JSON like: { "answer": "yes" } or { "answer": "no" }`;
+      const existencePrompt = `
+  Answer strictly in JSON. Is there an official embassy of ${destinationName} (${destinationCode}) located in ${passportName} (${passportCode})?
+  Return ONLY:
+  { "answer": "yes" }
+  or
+  { "answer": "no" }
+  If unsure or no data, return { "answer": "no" }. No commentary.
+  `;
+  
       const existenceResponse = await axios.post(
         'https://api.openai.com/v1/chat/completions',
         {
           model: 'gpt-4-turbo',
           messages: [{ role: 'user', content: existencePrompt }],
-          temperature: 0.1,
+          temperature: 0.0,
         },
         {
           headers: {
@@ -356,24 +374,41 @@ export class ExtraToolkitService {
       const existenceParsed = JSON.parse(existenceRaw.replace(/```json|```/gi, '').trim());
   
       this.logger.debug(`GPT embassy existence check response: ${JSON.stringify(existenceParsed)}`);
+      this.logger.debug(`Embassy existence answer: ${existenceParsed.answer}`);
   
-      if (existenceParsed.answer?.toLowerCase() !== 'yes') {
-        // Cache negative response
+      if (!['yes', 'no'].includes(existenceParsed.answer?.toLowerCase?.())) {
+        this.logger.warn(`Unexpected GPT answer: ${JSON.stringify(existenceParsed)} — aborting`);
+        throw new Error('GPT did not return a valid embassy existence answer.');
+      }
+  
+      if (existenceParsed.answer?.toLowerCase() === 'no') {
+        this.logger.warn(`[GPT Warning] Embassy marked as "no" for ${destinationName} in ${passportName}. Caching placeholder.`);
+  
         const placeholder = this.entityManager.create(EmbassyInfo, {
           passportCountry: passportCode,
           destinationCountry: destinationCode,
-          embassy: null,
+          embassy: 'Not available',
+          location: 'Not available',
+          phone: {
+            main: 'Not available',
+            emergency: null,
+          },
+          email: 'Not available',
+          businessHours: 'Not available',
         });
+  
         return await this.entityManager.save(placeholder);
       }
   
-      // Step 3: Ask for details
+      // Step 3: Ask GPT for embassy details
+      this.logger.log(`[Embassy Check] → Embassy exists. Fetching detailed info for ${destinationName} in ${passportName}...`);
+  
       const detailsPrompt = `
-  You are an embassy assistant. Provide information about the embassy of ${destinationCode} located in ${passportCode}.
+  You are an embassy assistant. Provide information about the embassy of ${destinationName} located in ${passportName}.
   
   Return ONLY a valid JSON object:
   {
-    "embassy": "Embassy of ${destinationCode} in ${passportCode}",
+    "embassy": "Embassy of ${destinationName} in ${passportName}",
     "location": "official physical address",
     "phone": {
       "main": "official main line",
@@ -382,7 +417,7 @@ export class ExtraToolkitService {
     "email": "official email address",
     "businessHours": "e.g. Monday to Friday, 9:00 AM – 5:00 PM"
   }
-  Do NOT include any commentary, placeholders, or fake data.
+  No commentary, no placeholders, no assumptions.
   `;
   
       const detailsResponse = await axios.post(
@@ -403,7 +438,6 @@ export class ExtraToolkitService {
       const content = detailsResponse.data.choices?.[0]?.message?.content;
       this.logger.debug(`GPT detailed embassy response: ${content}`);
   
-      // Clean backticks
       const cleanJson = content.replace(/```json|```/gi, '').trim();
       const parsed = JSON.parse(cleanJson);
   
@@ -424,10 +458,11 @@ export class ExtraToolkitService {
       return {
         passportCountry: passportCode,
         destinationCountry: destinationCode,
-        embassy: null,
-        error: 'No embassy found',
+        embassy: 'Not available',
+        error: 'Embassy details unavailable',
       };
     }
   }
+  
   
 }
