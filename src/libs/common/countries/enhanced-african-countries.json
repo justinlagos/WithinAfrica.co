@@ -8674,51 +8674,7 @@
     "independent": true,
     "landlocked": false
   },
-  {
-    "code": "RE",
-    "name": "Réunion",
-    "emoji": "🇷🇪",
-    "alpha2": "RE",
-    "alpha3": "REU",
-    "numeric": "638",
-    "status": "assigned",
-    "officialName": "Réunion Island",
-    "nativeName": "",
-    "countryNames": {
-      "en": "Reunion",
-      "fr": "Réunion",
-      "ar": "لا ريونيون",
-      "native": ""
-    },
-    "regions": [
-      {
-        "name": "Réunion"
-      }
-    ],
-    "states": [],
-    "currencies": ["EUR"],
-    "currencyName": "Euro",
-    "currency": "EUR",
-    "currencySymbol": "€",
-    "languages": ["French"],
-    "capital": "Saint-Denis",
-    "region": "Africa",
-    "subregion": "Eastern Africa",
-    "continent": "Africa",
-    "latitude": -21.15,
-    "longitude": 55.5,
-    "latlng": [-21.15, 55.5],
-    "area": 2511,
-    "population": null,
-    "countryCallingCodes": ["+262"],
-    "ioc": "",
-    "borders": [],
-    "timezones": [],
-    "tld": [".re"],
-    "unMember": false,
-    "independent": null,
-    "landlocked": false
-  },
+
   {
     "code": "RW",
     "name": "Rwanda",
@@ -9322,60 +9278,7 @@
     "independent": true,
     "landlocked": false
   },
-  {
-    "code": "SH",
-    "name": "Saint Helena, Ascension and Tristan da Cunha",
-    "emoji": "🇸🇭",
-    "alpha2": "SH",
-    "alpha3": "SHN",
-    "numeric": "654",
-    "status": "assigned",
-    "officialName": "Saint Helena, Ascension and Tristan da Cunha",
-    "nativeName": "",
-    "countryNames": {
-      "en": "Saint Helena",
-      "fr": "Sainte-Hélène",
-      "ar": "سانت هيلينا وأسينشين وتريستان دا كونا",
-      "native": ""
-    },
-    "regions": [
-      {
-        "name": "Ascension",
-        "shortCode": "AC"
-      },
-      {
-        "name": "Saint Helena",
-        "shortCode": "HL"
-      },
-      {
-        "name": "Tristan da Cunha",
-        "shortCode": "TA"
-      }
-    ],
-    "states": [],
-    "currencies": ["SHP"],
-    "currencyName": "Saint Helena pound",
-    "currency": "SHP",
-    "currencySymbol": "£",
-    "languages": ["English"],
-    "capital": "Jamestown",
-    "region": "Africa",
-    "subregion": "Western Africa",
-    "continent": "Africa",
-    "latitude": -15.95,
-    "longitude": -5.72,
-    "latlng": [-15.95, -5.72],
-    "area": 394,
-    "population": null,
-    "countryCallingCodes": ["+290"],
-    "ioc": "",
-    "borders": [],
-    "timezones": [],
-    "tld": [".sh", ".ac"],
-    "unMember": false,
-    "independent": null,
-    "landlocked": false
-  },
+
   {
     "code": "SL",
     "name": "Sierra Leone",
@@ -12223,116 +12126,7 @@
     "independent": true,
     "landlocked": true
   },
-  {
-    "code": "YT",
-    "name": "Mayotte",
-    "emoji": "🇾🇹",
-    "alpha2": "YT",
-    "alpha3": "MYT",
-    "numeric": "175",
-    "status": "assigned",
-    "officialName": "Department of Mayotte",
-    "nativeName": "",
-    "countryNames": {
-      "en": "Mayotte",
-      "fr": "Mayotte",
-      "ar": "مايوت",
-      "native": ""
-    },
-    "regions": [
-      {
-        "name": "Dzaoudzi",
-        "shortCode": "01"
-      },
-      {
-        "name": "Pamandzi",
-        "shortCode": "02"
-      },
-      {
-        "name": "Mamoudzou",
-        "shortCode": "03"
-      },
-      {
-        "name": "Dembeni",
-        "shortCode": "04"
-      },
-      {
-        "name": "Bandrélé",
-        "shortCode": "05"
-      },
-      {
-        "name": "Kani-Kéli",
-        "shortCode": "06"
-      },
-      {
-        "name": "Bouéni",
-        "shortCode": "07"
-      },
-      {
-        "name": "Chirongui",
-        "shortCode": "08"
-      },
-      {
-        "name": "Sada",
-        "shortCode": "09"
-      },
-      {
-        "name": "Ouangani",
-        "shortCode": "10"
-      },
-      {
-        "name": "Chiconi",
-        "shortCode": "11"
-      },
-      {
-        "name": "Tsingoni",
-        "shortCode": "12"
-      },
-      {
-        "name": "M'Tsangamouji",
-        "shortCode": "13"
-      },
-      {
-        "name": "Acoua",
-        "shortCode": "14"
-      },
-      {
-        "name": "Mtsamboro",
-        "shortCode": "15"
-      },
-      {
-        "name": "Bandraboua",
-        "shortCode": "16"
-      },
-      {
-        "name": "Koungou",
-        "shortCode": "17"
-      }
-    ],
-    "states": [],
-    "currencies": ["EUR"],
-    "currencyName": "Euro",
-    "currency": "EUR",
-    "currencySymbol": "€",
-    "languages": ["French"],
-    "capital": "Mamoudzou",
-    "region": "Africa",
-    "subregion": "Eastern Africa",
-    "continent": "Africa",
-    "latitude": -12.83333333,
-    "longitude": 45.16666666,
-    "latlng": [-12.83333333, 45.16666666],
-    "area": 374,
-    "population": null,
-    "countryCallingCodes": ["+262"],
-    "ioc": "",
-    "borders": [],
-    "timezones": [],
-    "tld": [".yt"],
-    "unMember": false,
-    "independent": null,
-    "landlocked": false
-  },
+
   {
     "code": "ZA",
     "name": "South Africa",
