@@ -8,17 +8,18 @@ import { ExtraToolkitService } from './service/extra-toolkit.service';
 import { ToolkitService } from './service/toolkit.service';
 
 import { VisaRepository } from '../visa/repository/visa.repository';
+import { ToolkitDataPopulator } from './service/toolkit-data-populator.service';
+import { OpenAiModule } from '../openai/openai.module';
 
 @Module({
-  imports: [SharedModule],
+  imports: [SharedModule, OpenAiModule],
   controllers: [ToolkitController, ExtraToolkitController],
   providers: [
     ToolkitService,
     ToolkitRepository,
     ExtraToolkitService,
-
     VisaRepository,
-
+    ToolkitDataPopulator,
     SavedToolKitRepository,
   ],
 })
