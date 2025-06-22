@@ -11,6 +11,7 @@ import { SavedToolKitRepository } from '../repository/saved-toolkit-repository';
 import { ToolkitRepository } from '../repository/toolkit.repository';
 import { ToolkitSection } from '../types/ToolKitSection';
 import { findCountryByName } from 'src/libs/common/countries/african-countries';
+import { ToolkitDataPopulator } from './toolkit-data-populator.service';
 
 @Injectable()
 export class ToolkitService {
@@ -30,6 +31,9 @@ export class ToolkitService {
 
   @Inject()
   private readonly savedToolkitRepository: SavedToolKitRepository;
+
+  @Inject()
+  private readonly toolkitDataPopulator: ToolkitDataPopulator;
 
   // Asset paths
   private readonly logoPath = path.join(
@@ -165,7 +169,6 @@ export class ToolkitService {
   }
 
   // Text logo fallback
-  // Text logo fallback
   private addTextLogo(
     doc: PDFKit.PDFDocument,
     x: number,
@@ -269,15 +272,27 @@ export class ToolkitService {
       });
   }
 
-  async generateToolkitPDF(country: string, res: Response) {
-    const toolkit = await this.toolkitRepository.findOne({
+  async generateToolkitPDF(
+    country: string,
+    countryCode: string,
+    res: Response,
+  ) {
+    let toolkit = await this.toolkitRepository.findOne({
       where: { country, isActive: true },
     });
 
     if (!toolkit) {
-      throw new NotFoundException(
-        `Toolkit for country code ${country} not found`,
+      console.log(
+        `Toolkit for ${country} not found. Generating new toolkit...`,
       );
+
+      // Generate new toolkit using OpenAI
+      toolkit = await this.toolkitDataPopulator.populateCountryToolkit(
+        countryCode,
+        country,
+      );
+
+      console.log(`Toolkit for ${country} generated successfully`);
     }
 
     // Create PDF document
@@ -297,7 +312,7 @@ export class ToolkitService {
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename=${country.toLowerCase()}_travel_toolkit.pdf`,
+      `attachment; filename=${country.toLowerCase().replace(/\s+/g, '_')}_travel_toolkit.pdf`,
     );
 
     // Pipe PDF to response
@@ -312,6 +327,91 @@ export class ToolkitService {
     // Finalize PDF
     doc.end();
     return res;
+  }
+
+  async emailToolkit(
+    country: string,
+    countryCode: string,
+    emailDto: EmailToolkitDto,
+  ) {
+    // Find user by email with their saved toolkits
+    const user = await this.userRepository.findOne({
+      where: { email: emailDto.email },
+      relations: ['savedToolkit'],
+    });
+
+    if (!user) {
+      throw new NotFoundException(
+        `User with email ${emailDto.email} not found`,
+      );
+    }
+
+    // Find the toolkit for the specified country
+    let toolkit = await this.toolkitRepository.findOne({
+      where: { country, isActive: true },
+    });
+
+    if (!toolkit) {
+      console.log(
+        `Toolkit for ${country} not found. Generating new toolkit...`,
+      );
+
+      // Generate new toolkit using OpenAI
+      toolkit = await this.toolkitDataPopulator.populateCountryToolkit(
+        countryCode,
+        country,
+      );
+
+      // Make sure the toolkit is properly saved and has an ID
+      if (!toolkit.id) {
+        toolkit = await this.toolkitRepository.save(toolkit);
+      }
+
+      console.log(
+        `Toolkit for ${country} generated successfully with ID: ${toolkit.id}`,
+      );
+    }
+
+    // Check if the user has already saved this toolkit
+    const existingToolkit = user.savedToolkit?.find(
+      (savedToolkit) => savedToolkit.country === country,
+    );
+
+    // If not already saved, save it to user's saved toolkits
+    if (!existingToolkit && toolkit.id) {
+      const savedToolkit = this.savedToolkitRepository.create({
+        country,
+        userId: user.id,
+        toolkitId: toolkit.id,
+        savedAt: new Date(),
+      });
+
+      await this.savedToolkitRepository.save(savedToolkit);
+    }
+
+    // Generate PDF as buffer
+    const pdfBuffer = await this.generateToolkitBuffer(toolkit);
+
+    // Send email with PDF attachment
+    await this.emailService.sendToolKitEMail({
+      to: emailDto.email,
+      subject: `${toolkit.country} Travel Toolkit - Complete Guide`,
+      text: `Your comprehensive travel guide for ${toolkit.country} is attached. Safe travels!`,
+      attachments: [
+        {
+          filename: `${country.toLowerCase().replace(/\s+/g, '_')}_travel_toolkit.pdf`,
+          content: pdfBuffer,
+          contentType: 'application/pdf',
+        },
+      ],
+    });
+
+    return {
+      success: true,
+      message: existingToolkit
+        ? 'Travel toolkit sent successfully'
+        : 'Travel toolkit sent and saved to your profile',
+    };
   }
 
   private async addCoverPage(doc: PDFKit.PDFDocument, toolkit: CountryToolkit) {
@@ -371,10 +471,6 @@ export class ToolkitService {
       doc.page.width / 2 + 50,
       lineY,
     );
-    // lineGradient
-    //   .stop(0, 'rgba(255,255,255,0.3)')
-    //   .stop(0.5, 'rgba(255,255,255,0.8)')
-    //   .stop(1, 'rgba(255,255,255,0.3)');
 
     doc
       .moveTo(doc.page.width / 2 - 50, lineY)
@@ -476,7 +572,6 @@ export class ToolkitService {
     await this.addPageHeader(doc, toolkit.country);
 
     // Table of Contents title
-    //add offwhite background
     doc
       .fillColor(this.colors.primary)
       .fontSize(32)
@@ -841,72 +936,6 @@ export class ToolkitService {
         align: 'center',
         width: doc.page.width,
       });
-  }
-
-  async emailToolkit(country: string, emailDto: EmailToolkitDto) {
-    // Find user by email with their saved toolkits
-    const user = await this.userRepository.findOne({
-      where: { email: emailDto.email },
-      relations: ['savedToolkit'],
-    });
-
-    if (!user) {
-      throw new NotFoundException(
-        `User with email ${emailDto.email} not found`,
-      );
-    }
-
-    // Find the toolkit for the specified country
-    const toolkit = await this.toolkitRepository.findOne({
-      where: { country, isActive: true },
-    });
-
-    if (!toolkit) {
-      throw new NotFoundException(
-        `Toolkit for country code ${country} not found`,
-      );
-    }
-
-    // Check if the user has already saved this toolkit
-    const existingToolkit = user.savedToolkit?.find(
-      (savedToolkit) => savedToolkit.country === country,
-    );
-
-    // If not already saved, save it to user's saved toolkits
-    if (!existingToolkit) {
-      const savedToolkit = this.savedToolkitRepository.create({
-        country,
-        userId: user.id,
-        toolkitId: toolkit.id,
-        savedAt: new Date(),
-      });
-
-      await this.savedToolkitRepository.save(savedToolkit);
-    }
-
-    // Generate PDF as buffer
-    const pdfBuffer = await this.generateToolkitBuffer(toolkit);
-
-    // Send email with PDF attachment
-    await this.emailService.sendToolKitEMail({
-      to: emailDto.email,
-      subject: `${toolkit.country} Travel Toolkit - Complete Guide`,
-      text: `Your comprehensive travel guide for ${toolkit.country} is attached. Safe travels!`,
-      attachments: [
-        {
-          filename: `${country.toLowerCase()}_travel_toolkit.pdf`,
-          content: pdfBuffer,
-          contentType: 'application/pdf',
-        },
-      ],
-    });
-
-    return {
-      success: true,
-      message: existingToolkit
-        ? 'Travel toolkit sent successfully'
-        : 'Travel toolkit sent and saved to your profile',
-    };
   }
 
   private async generateToolkitBuffer(

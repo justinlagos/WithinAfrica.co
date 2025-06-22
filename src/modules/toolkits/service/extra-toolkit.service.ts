@@ -24,9 +24,10 @@ export class ExtraToolkitService {
     );
     return match?.name || alpha2Code;
   }
-  
-  constructor(private readonly configService: ConfigService,
-  @InjectEntityManager() private readonly entityManager: EntityManager,
+
+  constructor(
+    private readonly configService: ConfigService,
+    @InjectEntityManager() private readonly entityManager: EntityManager,
   ) {}
 
   async getTimezone(city: string, country?: string) {
@@ -284,12 +285,12 @@ export class ExtraToolkitService {
             c.name.toLowerCase() === name,
         );
       };
-  
+
       const destination = resolveCountry(destinationInput);
       // if (!destination) throw new Error(`No travel meta found for '${destinationInput}'`);
-  
+
       const passport = passportInput ? resolveCountry(passportInput) : null;
-  
+
       const enrich = (country: any) => ({
         ...country,
         capital: country.capital,
@@ -311,10 +312,12 @@ export class ExtraToolkitService {
           },
         },
       });
-  
+
       return {
         destination: enrich(destination),
-        passport: passport ? { code: passport.code, name: passport.name } : null,
+        passport: passport
+          ? { code: passport.code, name: passport.name }
+          : null,
       };
     } catch (error) {
       this.logger.error('Travel meta lookup failed', error);
@@ -324,18 +327,24 @@ export class ExtraToolkitService {
   async getEmbassyDetails(passport: string, destination: string) {
     const passportCode = resolveCountryCode(passport);
     const destinationCode = resolveCountryCode(destination);
-  
+
     const passportName = this.getCountryNameFromCode(passportCode);
     const destinationName = this.getCountryNameFromCode(destinationCode);
-  
-    this.logger.debug(`Input => passport: ${passport}, destination: ${destination}`);
-    this.logger.debug(`Resolved => passportCode: ${passportCode}, destinationCode: ${destinationCode}`);
-  
+
+    this.logger.debug(
+      `Input => passport: ${passport}, destination: ${destination}`,
+    );
+    this.logger.debug(
+      `Resolved => passportCode: ${passportCode}, destinationCode: ${destinationCode}`,
+    );
+
     try {
       if (!passportCode || !destinationCode) {
-        throw new BadRequestException('Invalid passport or destination country');
+        throw new BadRequestException(
+          'Invalid passport or destination country',
+        );
       }
-  
+
       // Step 1: Check DB cache
       const existing = await this.entityManager.findOne(EmbassyInfo, {
         where: {
@@ -344,7 +353,7 @@ export class ExtraToolkitService {
         },
       });
       if (existing) return existing;
-  
+
       // Step 2: Ask GPT if embassy exists
       const existencePrompt = `
   Answer strictly in JSON. Is there an official embassy of ${destinationName} (${destinationCode}) located in ${passportName} (${passportCode})?
@@ -354,7 +363,7 @@ export class ExtraToolkitService {
   { "answer": "no" }
   If unsure or no data, return { "answer": "no" }. No commentary.
   `;
-  
+
       const existenceResponse = await axios.post(
         'https://api.openai.com/v1/chat/completions',
         {
@@ -369,21 +378,30 @@ export class ExtraToolkitService {
           },
         },
       );
-  
-      const existenceRaw = existenceResponse.data.choices?.[0]?.message?.content || '{}';
-      const existenceParsed = JSON.parse(existenceRaw.replace(/```json|```/gi, '').trim());
-  
-      this.logger.debug(`GPT embassy existence check response: ${JSON.stringify(existenceParsed)}`);
+
+      const existenceRaw =
+        existenceResponse.data.choices?.[0]?.message?.content || '{}';
+      const existenceParsed = JSON.parse(
+        existenceRaw.replace(/```json|```/gi, '').trim(),
+      );
+
+      this.logger.debug(
+        `GPT embassy existence check response: ${JSON.stringify(existenceParsed)}`,
+      );
       this.logger.debug(`Embassy existence answer: ${existenceParsed.answer}`);
-  
+
       if (!['yes', 'no'].includes(existenceParsed.answer?.toLowerCase?.())) {
-        this.logger.warn(`Unexpected GPT answer: ${JSON.stringify(existenceParsed)} — aborting`);
+        this.logger.warn(
+          `Unexpected GPT answer: ${JSON.stringify(existenceParsed)} — aborting`,
+        );
         throw new Error('GPT did not return a valid embassy existence answer.');
       }
-  
+
       if (existenceParsed.answer?.toLowerCase() === 'no') {
-        this.logger.warn(`[GPT Warning] Embassy marked as "no" for ${destinationName} in ${passportName}. Caching placeholder.`);
-  
+        this.logger.warn(
+          `[GPT Warning] Embassy marked as "no" for ${destinationName} in ${passportName}. Caching placeholder.`,
+        );
+
         const placeholder = this.entityManager.create(EmbassyInfo, {
           passportCountry: passportCode,
           destinationCountry: destinationCode,
@@ -396,13 +414,15 @@ export class ExtraToolkitService {
           email: 'Not available',
           businessHours: 'Not available',
         });
-  
+
         return await this.entityManager.save(placeholder);
       }
-  
+
       // Step 3: Ask GPT for embassy details
-      this.logger.log(`[Embassy Check] → Embassy exists. Fetching detailed info for ${destinationName} in ${passportName}...`);
-  
+      this.logger.log(
+        `[Embassy Check] → Embassy exists. Fetching detailed info for ${destinationName} in ${passportName}...`,
+      );
+
       const detailsPrompt = `
   You are an embassy assistant. Provide information about the embassy of ${destinationName} located in ${passportName}.
   
@@ -419,7 +439,7 @@ export class ExtraToolkitService {
   }
   No commentary, no placeholders, no assumptions.
   `;
-  
+
       const detailsResponse = await axios.post(
         'https://api.openai.com/v1/chat/completions',
         {
@@ -434,13 +454,13 @@ export class ExtraToolkitService {
           },
         },
       );
-  
+
       const content = detailsResponse.data.choices?.[0]?.message?.content;
       this.logger.debug(`GPT detailed embassy response: ${content}`);
-  
+
       const cleanJson = content.replace(/```json|```/gi, '').trim();
       const parsed = JSON.parse(cleanJson);
-  
+
       const newEntry = this.entityManager.create(EmbassyInfo, {
         passportCountry: passportCode,
         destinationCountry: destinationCode,
@@ -450,11 +470,14 @@ export class ExtraToolkitService {
         email: parsed.email,
         businessHours: parsed.businessHours,
       });
-  
+
       return await this.entityManager.save(newEntry);
     } catch (error) {
-      this.logger.error('Embassy info fetch/save failed', error?.message || error);
-  
+      this.logger.error(
+        'Embassy info fetch/save failed',
+        error?.message || error,
+      );
+
       return {
         passportCountry: passportCode,
         destinationCountry: destinationCode,
@@ -463,6 +486,4 @@ export class ExtraToolkitService {
       };
     }
   }
-  
-  
 }
