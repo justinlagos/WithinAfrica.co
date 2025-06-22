@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
+import { FirebaseAuthService } from 'src/libs/infra/auth/firebase-auth.service';
 import { handleErrorCatch } from 'src/libs/common/helpers/util';
 import { ForgotPasswordDto } from '../dto/forgot-password.dto';
 import { GoogleAuthDto } from '../dto/google-auth.dto';

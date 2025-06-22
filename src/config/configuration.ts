@@ -108,6 +108,12 @@ class Configuration {
   @IsString()
   readonly FLUXIR_BASE_URL_KEY = process.env.FLUXIR_BASE_URL_KEY as string;
 
+  @IsString()
+  readonly STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY as string;
+
+  @IsString()
+  readonly STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET as string;
+
   constructor() {
     const error = validateSync(this);
 

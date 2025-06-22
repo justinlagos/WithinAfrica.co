@@ -10,11 +10,13 @@ import { HotelModule } from './hotel/hotel.module';
 import { LocalTipsModule } from './local-tips/localtips.module';
 import { NotificationModule } from './notifications/notifications.module';
 import { OpenAiModule } from './openai/openai.module';
+import { PaymentModule } from './payment/payment.module';
 import { ToolkitModule } from './toolkits/toolkit.module';
 import { VisaModule } from './visa/visa.module';
 
 @Module({
   imports: [
+    PaymentModule,
     AuthModule,
     CarModule,
     VisaModule,

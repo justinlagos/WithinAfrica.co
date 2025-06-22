@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { FirebaseAuthService } from 'src/infra/auth/firebase-auth.service';
+import { FirebaseAuthService } from 'src/libs/infra/auth/firebase-auth.service';
 import { SharedModule } from 'src/shared/shared.module';
 import { RentalRepository } from '../cars/repository/rental.repository';
 import { FlightModule } from '../flight/flight.module';
