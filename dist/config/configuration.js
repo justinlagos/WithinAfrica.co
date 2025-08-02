@@ -32,6 +32,8 @@ class Configuration {
         this.REDIS_URL = process.env.REDIS_URL;
         this.REDIS_PORT = Number(process.env.REDIS_PORT);
         this.FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
+        this.FIREBASE_CLIENT_EMAIL = process.env.FIREBASE_CLIENT_EMAIL;
+        this.FIREBASE_PRIVATE_KEY = process.env.FIREBASE_PRIVATE_KEY;
         this.AMADEUS_BASE_URL = process.env.AMADEUS_BASE_URL;
         this.HOTELBEDS_BASE_URL = process.env.HOTELBEDS_BASE_URL;
         this.HOTELBEDS_API_KEY = process.env.HOTELBEDS_API_KEY;
@@ -118,6 +120,14 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)
 ], Configuration.prototype, "FIREBASE_PROJECT_ID", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], Configuration.prototype, "FIREBASE_CLIENT_EMAIL", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], Configuration.prototype, "FIREBASE_PRIVATE_KEY", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)

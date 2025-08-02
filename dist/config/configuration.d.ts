@@ -15,6 +15,8 @@ declare class Configuration {
     readonly REDIS_URL: string;
     readonly REDIS_PORT: number;
     readonly FIREBASE_PROJECT_ID: string;
+    readonly FIREBASE_CLIENT_EMAIL: string;
+    readonly FIREBASE_PRIVATE_KEY: string;
     readonly AMADEUS_BASE_URL: string;
     readonly HOTELBEDS_BASE_URL: string;
     readonly HOTELBEDS_API_KEY: string;

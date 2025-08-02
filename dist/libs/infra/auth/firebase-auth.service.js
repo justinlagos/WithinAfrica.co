@@ -10,29 +10,22 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseAuthService = void 0;
-const admin = require("firebase-admin");
 const common_1 = require("@nestjs/common");
+const admin = require("firebase-admin");
 const config_1 = require("../../../config");
 const util_1 = require("../../common/helpers/util");
-const fs = require("fs");
-const path = require("path");
 let FirebaseAuthService = class FirebaseAuthService {
     constructor() {
-        let serviceAccount;
-        if (process.env.FIREBASE_CONFIG_B64) {
-            serviceAccount = JSON.parse(Buffer.from(process.env.FIREBASE_CONFIG_B64, 'base64').toString('utf8'));
+        if (!admin.apps.length) {
+            admin.initializeApp({
+                credential: admin.credential.cert({
+                    projectId: config_1.Config.FIREBASE_PROJECT_ID,
+                    clientEmail: config_1.Config.FIREBASE_CLIENT_EMAIL,
+                    privateKey: config_1.Config.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+                }),
+                projectId: config_1.Config.FIREBASE_PROJECT_ID,
+            });
         }
-        else {
-            const filePath = path.resolve(__dirname, '../../../config/withinafrica-firebase.json');
-            if (!fs.existsSync(filePath)) {
-                throw new Error(`Firebase config file not found at ${filePath}`);
-            }
-            serviceAccount = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-        }
-        admin.initializeApp({
-            credential: admin.credential.cert(serviceAccount),
-            projectId: config_1.Config.FIREBASE_PROJECT_ID,
-        });
     }
     async verifyToken(token) {
         try {

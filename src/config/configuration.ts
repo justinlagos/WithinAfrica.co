@@ -52,6 +52,12 @@ class Configuration {
   readonly FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID as string;
 
   @IsString()
+  readonly FIREBASE_CLIENT_EMAIL = process.env.FIREBASE_CLIENT_EMAIL as string;
+
+  @IsString()
+  readonly FIREBASE_PRIVATE_KEY = process.env.FIREBASE_PRIVATE_KEY as string;
+
+  @IsString()
   readonly AMADEUS_BASE_URL = process.env.AMADEUS_BASE_URL as string;
 
   @IsString()
@@ -65,6 +71,7 @@ class Configuration {
 
   @IsString()
   readonly AMADEUS_CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET as string;
+
   @IsString()
   readonly HOTELBEDS_SHARED_SECRET = process.env
     .HOTELBEDS_SHARED_SECRET as string;
@@ -92,6 +99,7 @@ class Configuration {
 
   @IsString()
   readonly OPENAI_BASE_URL = process.env.OPENAI_BASE_URL as string;
+
   @IsString()
   readonly OPENTRIPMAP_API_KEY = process.env.OPENTRIPMAP_API_KEY as string;
 
